@@ -1,0 +1,349 @@
+{
+    "target": "curseforge",
+    "mc_versions": [
+        "26.1.2"
+    ],
+    "loaders": {
+        "neoforge": "26.1.2.84"
+    },
+    "projects": [
+        {
+            "pakku_id": "5v0ulnDUV7cmQLVA",
+            "pakku_links": [
+                "iJEkaQfIafYp3P3q",
+                "uHrviCSCWPHFeK2f"
+            ],
+            "type": "MOD",
+            "slug": {
+                "curseforge": "fancymenu"
+            },
+            "name": {
+                "curseforge": "FancyMenu"
+            },
+            "id": {
+                "curseforge": "367706"
+            },
+            "files": [
+                {
+                    "type": "curseforge",
+                    "file_name": "fancymenu_neoforge_3.9.9_MC_26.1.2.jar",
+                    "mc_versions": [
+                        "26.1.2"
+                    ],
+                    "loaders": [
+                        "neoforge"
+                    ],
+                    "release_type": "release",
+                    "url": "https://edge.forgecdn.net/files/8544/977/fancymenu_neoforge_3.9.9_MC_26.1.2.jar",
+                    "id": "8544977",
+                    "parent_id": "367706",
+                    "hashes": {
+                        "sha1": "42700b0b18a9ebacad827ed492433324c3853ab2",
+                        "md5": "6d1ff5783ce97ce6190c7ec14f9a535f"
+                    },
+                    "required_dependencies": [
+                        "410295",
+                        "938643"
+                    ],
+                    "size": 26002331,
+                    "date_published": "2026-07-31T03:47:26.860Z"
+                }
+            ]
+        },
+        {
+            "pakku_id": "iMWhWaaBajZzzJQb",
+            "type": "MOD",
+            "slug": {
+                "curseforge": "ferritecore"
+            },
+            "name": {
+                "curseforge": "FerriteCore ((Neo)Forge)"
+            },
+            "id": {
+                "curseforge": "429235"
+            },
+            "files": [
+                {
+                    "type": "curseforge",
+                    "file_name": "ferritecore-9.0.0-neoforge.jar",
+                    "mc_versions": [
+                        "26.1",
+                        "26.1.1",
+                        "26.1.2"
+                    ],
+                    "loaders": [
+                        "neoforge"
+                    ],
+                    "release_type": "release",
+                    "url": "https://edge.forgecdn.net/files/7806/39/ferritecore-9.0.0-neoforge.jar",
+                    "id": "7806039",
+                    "parent_id": "429235",
+                    "hashes": {
+                        "sha1": "b8bfb14ba6ce7068aae08c3a132ca40bda6bd143",
+                        "md5": "b2fde13466c357340262d60a213f8805"
+                    },
+                    "required_dependencies": [],
+                    "size": 71947,
+                    "date_published": "2026-03-24T18:31:49.263Z"
+                }
+            ]
+        },
+        {
+            "pakku_id": "J1TMTqZJM5wahvqe",
+            "type": "MOD",
+            "slug": {
+                "github": "LuckyMcDev/FoundryEngine"
+            },
+            "name": {
+                "github": "FoundryEngine"
+            },
+            "id": {
+                "github": "1177065895"
+            },
+            "redistributable": false,
+            "files": [
+                {
+                    "type": "github",
+                    "file_name": "foundryengine-26.2-0.1.6-alpha.jar",
+                    "release_type": "release",
+                    "url": "https://github.com/LuckyMcDev/FoundryEngine/releases/download/v0.1.6/foundryengine-26.2-0.1.6-alpha.jar",
+                    "id": "508907613",
+                    "parent_id": "1177065895",
+                    "hashes": {
+                        "sha256": "942799995a2d1c16944bed2a057aa7314e0f1446ac6d66f0aa7db285d69aa027"
+                    },
+                    "size": 35228432,
+                    "date_published": "2026-08-10T14:48:54Z"
+                }
+            ]
+        },
+        {
+            "pakku_id": "iJEkaQfIafYp3P3q",
+            "type": "MOD",
+            "slug": {
+                "curseforge": "konkrete"
+            },
+            "name": {
+                "curseforge": "Konkrete"
+            },
+            "id": {
+                "curseforge": "410295"
+            },
+            "files": [
+                {
+                    "type": "curseforge",
+                    "file_name": "konkrete_neoforge_1.10.1_MC_26.1.1.jar",
+                    "mc_versions": [
+                        "26.1.1",
+                        "26.1.2"
+                    ],
+                    "loaders": [
+                        "neoforge"
+                    ],
+                    "release_type": "release",
+                    "url": "https://edge.forgecdn.net/files/7891/762/konkrete_neoforge_1.10.1_MC_26.1.1.jar",
+                    "id": "7891762",
+                    "parent_id": "410295",
+                    "hashes": {
+                        "sha1": "9d7c67fbb015296236dcc56816ae604815721379",
+                        "md5": "5eb99bc47970488ffd13bf5b029c20be"
+                    },
+                    "required_dependencies": [],
+                    "size": 612182,
+                    "date_published": "2026-04-07T20:05:17.933Z"
+                }
+            ]
+        },
+        {
+            "pakku_id": "uHrviCSCWPHFeK2f",
+            "type": "MOD",
+            "slug": {
+                "curseforge": "melody"
+            },
+            "name": {
+                "curseforge": "Melody"
+            },
+            "id": {
+                "curseforge": "938643"
+            },
+            "files": [
+                {
+                    "type": "curseforge",
+                    "file_name": "melody_neoforge_1.0.16_MC_26.1.1.jar",
+                    "mc_versions": [
+                        "26.1.1",
+                        "26.1.2"
+                    ],
+                    "loaders": [
+                        "neoforge"
+                    ],
+                    "release_type": "release",
+                    "url": "https://edge.forgecdn.net/files/7875/755/melody_neoforge_1.0.16_MC_26.1.1.jar",
+                    "id": "7875755",
+                    "parent_id": "938643",
+                    "hashes": {
+                        "sha1": "293746acacd4bab10a429d157f248116872b2b5c",
+                        "md5": "135539790662277376279725c28618b2"
+                    },
+                    "required_dependencies": [],
+                    "size": 47054,
+                    "date_published": "2026-04-04T19:55:39.727Z"
+                }
+            ]
+        },
+        {
+            "pakku_id": "PnNo0DVFTTIyIdyg",
+            "type": "MOD",
+            "slug": {
+                "curseforge": "modernfix"
+            },
+            "name": {
+                "curseforge": "ModernFix"
+            },
+            "id": {
+                "curseforge": "790626"
+            },
+            "files": [
+                {
+                    "type": "curseforge",
+                    "file_name": "modernfix-neoforge-5.27.20+mc26.1.2.jar",
+                    "mc_versions": [
+                        "26.1.2"
+                    ],
+                    "loaders": [
+                        "neoforge"
+                    ],
+                    "release_type": "release",
+                    "url": "https://edge.forgecdn.net/files/8459/799/modernfix-neoforge-5.27.20+mc26.1.2.jar",
+                    "id": "8459799",
+                    "parent_id": "790626",
+                    "hashes": {
+                        "sha1": "f21c7a93d549f0e1f66f20b2392a2e6971bd6478",
+                        "md5": "37d7889e5db32cd519dcdf9a9c7a43e9"
+                    },
+                    "required_dependencies": [],
+                    "size": 503221,
+                    "date_published": "2026-07-18T18:48:19.063Z"
+                }
+            ]
+        },
+        {
+            "pakku_id": "uiB78tj8TjAltgoQ",
+            "pakku_links": [
+                "cKITP8Xxbd1p7y5Z"
+            ],
+            "type": "MOD",
+            "slug": {
+                "curseforge": "pro-placer"
+            },
+            "name": {
+                "curseforge": "Pro Placer"
+            },
+            "id": {
+                "curseforge": "368320"
+            },
+            "files": [
+                {
+                    "type": "curseforge",
+                    "file_name": "ProPlacer-v26.1.0-mc26.1.x-NeoForge.jar",
+                    "mc_versions": [
+                        "26.1",
+                        "26.1.1",
+                        "26.1.2"
+                    ],
+                    "loaders": [
+                        "neoforge"
+                    ],
+                    "release_type": "release",
+                    "url": "https://edge.forgecdn.net/files/7987/94/ProPlacer-v26.1.0-mc26.1.x-NeoForge.jar",
+                    "id": "7987094",
+                    "parent_id": "368320",
+                    "hashes": {
+                        "sha1": "254d32837cb081d9fc20db026c5d21ce39f05000",
+                        "md5": "26a1c3d9f0ab0fa0d8c71637a97d1b57"
+                    },
+                    "required_dependencies": [
+                        "495476"
+                    ],
+                    "size": 40128,
+                    "date_published": "2026-04-26T10:07:36.753Z"
+                }
+            ]
+        },
+        {
+            "pakku_id": "cKITP8Xxbd1p7y5Z",
+            "type": "MOD",
+            "slug": {
+                "curseforge": "puzzles-lib"
+            },
+            "name": {
+                "curseforge": "Puzzles Lib"
+            },
+            "id": {
+                "curseforge": "495476"
+            },
+            "files": [
+                {
+                    "type": "curseforge",
+                    "file_name": "PuzzlesLib-v26.1.14-mc26.1.x-NeoForge.jar",
+                    "mc_versions": [
+                        "26.1",
+                        "26.1.1",
+                        "26.1.2"
+                    ],
+                    "loaders": [
+                        "neoforge"
+                    ],
+                    "release_type": "release",
+                    "url": "https://edge.forgecdn.net/files/8581/757/PuzzlesLib-v26.1.14-mc26.1.x-NeoForge.jar",
+                    "id": "8581757",
+                    "parent_id": "495476",
+                    "hashes": {
+                        "sha1": "300fbea445eaade33672511fb6ec20732f779fb6",
+                        "md5": "50083b6e2e9ddb322d77196394e0e9f0"
+                    },
+                    "required_dependencies": [],
+                    "size": 1064786,
+                    "date_published": "2026-08-05T11:15:29.990Z"
+                }
+            ]
+        },
+        {
+            "pakku_id": "1I3kuxjBfFLrKoKI",
+            "type": "MOD",
+            "slug": {
+                "curseforge": "yeetusexperimentus"
+            },
+            "name": {
+                "curseforge": "Yeetus Experimentus"
+            },
+            "id": {
+                "curseforge": "635427"
+            },
+            "files": [
+                {
+                    "type": "curseforge",
+                    "file_name": "yeetusexperimentus-neoforge-99.0.0.jar",
+                    "mc_versions": [
+                        "26.1"
+                    ],
+                    "loaders": [
+                        "neoforge"
+                    ],
+                    "release_type": "release",
+                    "url": "https://edge.forgecdn.net/files/7830/957/yeetusexperimentus-neoforge-99.0.0.jar",
+                    "id": "7830957",
+                    "parent_id": "635427",
+                    "hashes": {
+                        "sha1": "7ce53fea8cd627f736bab80a1f804d163fe10608",
+                        "md5": "1984d4343c475c6a21441250ed75be08"
+                    },
+                    "required_dependencies": [],
+                    "size": 567601,
+                    "date_published": "2026-03-28T19:55:20.423Z"
+                }
+            ]
+        }
+    ],
+    "lockfile_version": 1
+}

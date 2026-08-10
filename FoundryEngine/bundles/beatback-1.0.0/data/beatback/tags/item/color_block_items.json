@@ -1,0 +1,20 @@
+{
+    "values": [
+        "beatback:red_block_item",
+        "beatback:orange_block_item",
+        "beatback:yellow_block_item",
+        "beatback:green_block_item",
+        "beatback:lime_block_item",
+        "beatback:light_blue_block_item",
+        "beatback:cyan_block_item",
+        "beatback:blue_block_item",
+        "beatback:purple_block_item",
+        "beatback:magenta_block_item",
+        "beatback:pink_block_item",
+        "beatback:gray_block_item",
+        "beatback:light_gray_block_item",
+        "beatback:white_block_item",
+        "beatback:black_block_item",
+        "beatback:brown_block_item"
+    ]
+}
