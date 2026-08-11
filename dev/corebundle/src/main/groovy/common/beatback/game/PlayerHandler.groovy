@@ -207,10 +207,10 @@ class PlayerHandler implements BundleEntrypoint { // TODO: disable drop damage i
     void onUnload() {}
 
     static boolean isSpike(BlockState state) {
-        return state.is(TagKey.create(Registries.BLOCK, Common.id("beatback", "spike_blocks")))
+        return state.is(TagKey.create(Registries.BLOCK, HelperFunctions.id("spike_blocks")))
     }
     static String getPad(BlockState state) {
-        if (!state.is(TagKey.create(Registries.BLOCK, Common.id("beatback", "pads")))) return null
+        if (!state.is(TagKey.create(Registries.BLOCK, HelperFunctions.id("pads")))) return null
         return BuiltInRegistries.BLOCK.getKey(state.block).path.replace("_pad", "")
     }
 
