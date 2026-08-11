@@ -26,8 +26,8 @@ import net.minecraft.world.item.Items
 import net.minecraft.world.level.block.state.BlockState
 
 class TriggerBuildHandler implements BundleEntrypoint {
-    static final def TRIGGER_BLOCK_TAG = TagKey.create(Registries.BLOCK, Common.id("beatback", "trigger_blocks"))
-    static final def NO_FM_UI_TRIGGER_BLOCK_TAG = TagKey.create(Registries.BLOCK, Common.id("beatback", "trigger_blocks/no_fm_ui"))
+    static final def TRIGGER_BLOCK_TAG = TagKey.create(Registries.BLOCK, HelperFunctions.id("trigger_blocks"))
+    static final def NO_FM_UI_TRIGGER_BLOCK_TAG = TagKey.create(Registries.BLOCK, HelperFunctions.id("trigger_blocks/no_fm_ui"))
 
     static final def FM_SAVE_BLOCK_ENTITY_VARIABLE_NAME = "blockentityvalueschanged"
     static final def FM_BLOCK_ENTITY_DATA_VARIABLE_PREFIX = "blockentityvalue_"

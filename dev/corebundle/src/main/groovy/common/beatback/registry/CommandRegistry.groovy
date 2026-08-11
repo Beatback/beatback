@@ -1,6 +1,7 @@
 package common.beatback.registry
 
 import com.mojang.brigadier.arguments.DoubleArgumentType
+import common.beatback.lib.HelperFunctions
 import common.beatback.session.BeatbackData
 import de.luckymcdev.foundryengine.common.Common
 import de.luckymcdev.foundryengine.common.event.CommandEvents
@@ -79,7 +80,7 @@ class CommandRegistry implements BundleEntrypoint {
 
         player.setGameMode(GameType.SURVIVAL)
         player.teleport(new TeleportTransition(
-            server.getLevel(ResourceKey.create(Registries.DIMENSION, Common.id("beatback", "level_dim"))),
+            server.getLevel(ResourceKey.create(Registries.DIMENSION, HelperFunctions.id("level_dim"))),
             new Vec3(0, 1, 0), Vec3.ZERO,
             0, 0, TeleportTransition.DO_NOTHING
         ))

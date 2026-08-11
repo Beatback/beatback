@@ -1,5 +1,6 @@
 package common.beatback.game
 
+import common.beatback.lib.HelperFunctions
 import de.luckymcdev.foundryengine.common.Common
 import de.luckymcdev.foundryengine.common.event.BlockEvents
 import de.luckymcdev.foundryengine.common.script.BundleEntrypoint
@@ -11,9 +12,9 @@ import net.minecraft.world.level.block.SlabBlock
 class PlaceHandler implements BundleEntrypoint {
     @Override
     void onLoad() {
-        final def COLOR_BLOCK_ITEM_TAG = TagKey.create(Registries.ITEM, Common.id("beatback", "color_block_items"))
-        final def EMPTY_BLOCK_TAG = TagKey.create(Registries.BLOCK, Common.id("beatback", "empty_blocks"))
-        final def EMPTY_SLAB_BLOCK_TAG = TagKey.create(Registries.BLOCK, Common.id("beatback", "empty_slab_blocks"))
+        final def COLOR_BLOCK_ITEM_TAG = TagKey.create(Registries.ITEM, HelperFunctions.id("color_block_items"))
+        final def EMPTY_BLOCK_TAG = TagKey.create(Registries.BLOCK, HelperFunctions.id("empty_blocks"))
+        final def EMPTY_SLAB_BLOCK_TAG = TagKey.create(Registries.BLOCK, HelperFunctions.id("empty_slab_blocks"))
 
         BlockEvents.rightClicked {
             def state = it.level.getBlockState(it.pos)
@@ -27,10 +28,10 @@ class PlaceHandler implements BundleEntrypoint {
                 itemColor != blockColor
             ) return
 
-            if (state.is(EMPTY_BLOCK_TAG)) it.level.setBlock(it.pos, BuiltInRegistries.BLOCK.getValue(Common.id("beatback", itemColor + "_block")).defaultBlockState(), 3)
+            if (state.is(EMPTY_BLOCK_TAG)) it.level.setBlock(it.pos, BuiltInRegistries.BLOCK.getValue(HelperFunctions.id(itemColor + "_block")).defaultBlockState(), 3)
             else if (state.is(EMPTY_SLAB_BLOCK_TAG)) it.level.setBlock(
                 it.pos,
-                BuiltInRegistries.BLOCK.getValue(Common.id("beatback", itemColor + "_slab_block")).defaultBlockState().setValue(SlabBlock.TYPE, state.getValue(SlabBlock.TYPE)),
+                BuiltInRegistries.BLOCK.getValue(HelperFunctions.id(itemColor + "_slab_block")).defaultBlockState().setValue(SlabBlock.TYPE, state.getValue(SlabBlock.TYPE)),
                 3
             )
             else return
