@@ -1,1 +1,11 @@
-pakku.jar
+/*
+
+!/config
+!/dev
+!/FoundryEngine
+!/levels
+!/pakku*.json
+!/icon.png
+!/LICENSE
+
+/FoundryEngine/.cache/icons
