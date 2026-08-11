@@ -2,13 +2,10 @@ plugins {
     id 'groovy'
     id 'java-library'
     id 'net.neoforged.moddev' version '2.0.140'
+    id 'foundry-bundle'
 }
 
-// Apply the internal helper tasks
-apply from: 'gradle/internal.gradle'
-
 group = 'UNDEFINED'
-version = project.version
 
 repositories {
     mavenCentral()
@@ -16,8 +13,14 @@ repositories {
 
 java.toolchain.languageVersion = JavaLanguageVersion.of(25)
 
+foundryDeploy {
+    bundlesDir = "../../FoundryEngine/bundles" // idk if this is correct, u gotta tell me :D
+}
+
+var neoforgeVersion = '26.1.2.93'
+
 neoForge {
-    version = '26.1.2.31-beta'
+    version = neoforgeVersion
     runs {
         client {
             client()
@@ -42,25 +45,4 @@ tasks.named('runClient') {
 
 dependencies {
     implementation "org.apache.groovy:groovy:5.0.4"
-    testImplementation platform('org.junit:junit-bom:5.10.0')
-    testImplementation 'org.junit.jupiter:junit-jupiter'
-    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
-
-    def propsFile = file('dynamic-mods.properties')
-    if (propsFile.exists()) {
-        def props = new Properties()
-        propsFile.withInputStream { props.load(it) }
-        def modsPath = props.getProperty('modsPath')
-
-        if (modsPath) {
-            def modsDir = file(modsPath)
-            if (modsDir.exists() && modsDir.isDirectory()) {
-                implementation files(fileTree(dir: modsDir, include: '**/*.jar'))
-            }
-        }
-    }
-}
-
-test {
-    useJUnitPlatform()
 }
