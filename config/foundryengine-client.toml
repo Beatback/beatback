@@ -1,8 +1,10 @@
 #The currently selected ImGui theme. Available themes: Bess Dark, Catpuccin Mocha, Modern Dark, Dark, Cherry, VidLib, Veil
-SELECTED_THEME = "Bess Dark"
+#Allowed Values: BESS_DARK, CATPUCCIN_MOCHA, MODERN_DARK, DARK, CHERRY, VIDLIB, VEIL
+SELECTED_THEME = "BESS_DARK"
 #What should happen with fonts.
 #Can be: [MINIMAL, NORMAL, DISABLED]
 #
+#Allowed Values: MINIMAL, NORMAL, DISABLED
 FONT_OPTION = "NORMAL"
 #A Funny Offhand rendering technique. It makes it be rendered the same way the main hand is.
 RENDER_OFFHAND = false
@@ -25,3 +27,7 @@ TEXT_EDITOR_THEME = "dark"
 SHOW_SLOT_TOOLTIP = true
 #If the custom skybox rendering is used
 CUSTOM_SKYBOX = false
+#The port the mod path broadcaster connects to so the Gradle plugin can pick up the mods directory.
+# Default: 56656
+# Range: 1 ~ 65535
+MOD_PATH_BROADCAST_PORT = 56656

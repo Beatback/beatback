@@ -4,3 +4,11 @@ FILENAME_HASH_COMPONENTS = true
 PACK_MODE = ""
 #This is just info for where you temp directory is if you need it.
 TEMP_DIRECTORY_INFO = "/tmp/foundryengine"
+#Allows the /engine screeneffect command to chain an arbitrary server command after the effect finishes. Disable to block command chaining.
+SCREEN_EFFECT_COMMAND_CHAINING = true
+#Allows the editor cutscene command network packet to execute an arbitrary server command. Disable to block command execution from cutscenes.
+CUTSCENE_COMMAND_EXECUTION = true
+#Skip the Experimental warning on world join.
+SKIP_EXPERIMENTAL_WARNING = true
+#A list of folders that are displayed in the Explorer.
+ALLOWED_EXPLORER_FOLDERS = ["config", "FoundryEngine"]

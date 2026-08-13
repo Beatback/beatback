@@ -1,8 +1,0 @@
-#Whether to dump generated resource packs to the dump directory (debug).
-DUMP_PACKS = false
-#This is a config option for developers.
-#If you want to see the virtual resources of each bundle, they will be dumped here.
-#Only if DUMP is set to true
-PACK_DUMP_DUMP_DIRECTORY = "/tmp/foundryengine"
-#For the Icon Exporter, If components should be MD5-hashed in file names (and an auxiliary .txt file written with the full components string).
-FILENAME_HASH_COMPONENTS = true

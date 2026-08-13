@@ -1,4 +1,0 @@
-#This is just info for where you temp directory is if you need it.
-DUMP_PACKS = "/tmp/foundryengine"
-#For the Icon Exporter, If components should be MD5-hashed in file names (and an auxiliary .txt file written with the full components string).
-FILENAME_HASH_COMPONENTS = true

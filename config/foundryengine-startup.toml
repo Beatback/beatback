@@ -8,3 +8,16 @@ EVAL_COMMAND_ENABLED = true
 EVAL_COMMAND_PERMISSION = 4
 #If in the next run the data cache should be cleared.
 CLEAR_DATA_CACHE = true
+#Sets the compatibility mode for FoundryEngine.
+#Compatibility means, what you support.
+#That means, when set to Client, you are client only,
+#when set to Server, you are server only,
+#and when set to Both, you are required on both client and server.
+#Allowed Values: BOTH, CLIENT, SERVER
+COMPATIBILITY_MODE = "BOTH"
+#Enables / disables skipping the warning which appears when incompatible with the current compatibility mode.
+COMPATIBILITY_MODE_WARNING_SKIP = false
+#Maximum seconds a bundle script onLoad() or /engine eval may run before it is aborted and skipped.
+# Default: 30
+# Range: 1 ~ 600
+SCRIPT_TIMEOUT_SECONDS = 30
