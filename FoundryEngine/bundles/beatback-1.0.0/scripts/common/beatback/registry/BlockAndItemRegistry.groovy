@@ -4,6 +4,7 @@ import common.beatback.game.EntityHandler
 import common.beatback.game.triggers.be.InventoryTriggerBlockEntity
 import common.beatback.game.triggers.be.LogTriggerBlockEntity
 import common.beatback.game.triggers.be.SpeedTriggerBlockEntity
+import common.beatback.lib.HelperFunctions
 import common.beatback.lib.RotatableHalfBlock
 import common.beatback.session.BeatbackData
 import de.keksuccino.fancymenu.commands.OpenGuiScreenCommand
@@ -51,42 +52,42 @@ class BlockAndItemRegistry implements BundleEntrypoint {
         "black",
         "brown"
     ]
-    static def color_blocks = COLORS.collect {c -> BlockBuilder.create(Identifier.fromNamespaceAndPath("beatback", "${c}_block"))
+    static def color_blocks = COLORS.collect {c -> BlockBuilder.create(HelperFunctions.id("${c}_block"))
         .properties {it.noOcclusion().lightLevel {15}}
 //        .tag(Common.id("beatback", "color_blocks"))
     }
-    static def color_empty_blocks = COLORS.collect {c -> BlockBuilder.create(Identifier.fromNamespaceAndPath("beatback", "${c}_empty_block"))
+    static def color_empty_blocks = COLORS.collect {c -> BlockBuilder.create(HelperFunctions.id("${c}_empty_block"))
         .properties {it.noOcclusion().noCollision().lightLevel {15}}
 //        .tag(Common.id("beatback", "empty_blocks"))
     }
-    static def color_slab_blocks = COLORS.collect {c -> BlockBuilder.create(Identifier.fromNamespaceAndPath("beatback", "${c}_slab_block"))
+    static def color_slab_blocks = COLORS.collect {c -> BlockBuilder.create(HelperFunctions.id("${c}_slab_block"))
         .factory {new SlabBlock(it)}
         .properties {it.noOcclusion().lightLevel {15}}
 //        .tag(Common.id("beatback", "slab_blocks"))
     }
-    static def color_empty_slab_blocks = COLORS.collect {c -> BlockBuilder.create(Identifier.fromNamespaceAndPath("beatback", "${c}_empty_slab_block")) // TODO: empty slopes?
+    static def color_empty_slab_blocks = COLORS.collect {c -> BlockBuilder.create(HelperFunctions.id("${c}_empty_slab_block")) // TODO: empty slopes?
         .factory {new SlabBlock(it)}
         .properties {it.noOcclusion().noCollision().lightLevel {15}}
 //        .tag(Common.id("beatback", "empty_slab_blocks"))
     }
-    static def color_slope_blocks = COLORS.collect {c -> BlockBuilder.create(Identifier.fromNamespaceAndPath("beatback", "${c}_slope_block")) // TODO: disable connection to other slabs? + fix aabb
-        .factory {new StairBlock(BuiltInRegistries.BLOCK.getValue(Identifier.fromNamespaceAndPath("beatback", "${c}_block")).defaultBlockState(), it)}
+    static def color_slope_blocks = COLORS.collect {c -> BlockBuilder.create(HelperFunctions.id("${c}_slope_block")) // TODO: disable connection to other slabs? + fix aabb
+        .factory {new StairBlock(BuiltInRegistries.BLOCK.getValue(HelperFunctions.id("${c}_block")).defaultBlockState(), it)}
         .properties {it.noOcclusion().lightLevel {15}}
 //        .tag(Common.id("beatback", "slope_blocks"))
     }
-    static def color_spike_blocks = COLORS.collect {c -> BlockBuilder.create(Identifier.fromNamespaceAndPath("beatback", "${c}_spike_block"))
+    static def color_spike_blocks = COLORS.collect {c -> BlockBuilder.create(HelperFunctions.id("${c}_spike_block"))
         .factory {new RotatableHalfBlock(it)}
         .properties {it.noOcclusion().noCollision().lightLevel {15}}
 //        .tag(Common.id("beatback", "spike_blocks"))
     }
-    static def color_block_items = COLORS.collect {c -> ItemBuilder.create(Identifier.fromNamespaceAndPath("beatback", "${c}_block_item"))
+    static def color_block_items = COLORS.collect {c -> ItemBuilder.create(HelperFunctions.id("${c}_block_item"))
 //        .tag(Common.id("beatback", "color_block_items"))
     }
 
-    static def beatbackPickaxe = ItemBuilder.create(Identifier.fromNamespaceAndPath("beatback", "pickaxe"))
+    static def beatbackPickaxe = ItemBuilder.create(HelperFunctions.id("pickaxe"))
         .properties {it.stacksTo(1)
     }
-    static def beatbackSword = ItemBuilder.create(Identifier.fromNamespaceAndPath("beatback", "sword"))
+    static def beatbackSword = ItemBuilder.create(HelperFunctions.id("sword"))
         .properties {it.stacksTo(1)
     }
 
@@ -95,7 +96,7 @@ class BlockAndItemRegistry implements BundleEntrypoint {
         "yellow",
         "red"
     ]
-    static def pads = PAD_COLORS.collect {c -> BlockBuilder.create(Identifier.fromNamespaceAndPath("beatback", "${c}_pad"))
+    static def pads = PAD_COLORS.collect {c -> BlockBuilder.create(HelperFunctions.id("${c}_pad"))
         .factory {new RotatableHalfBlock(it)}
         .properties {it.noOcclusion().noCollision().lightLevel {15}}
 //        .tag(Common.id("beatback", "pads"))
@@ -103,33 +104,33 @@ class BlockAndItemRegistry implements BundleEntrypoint {
 
     static final def TRIGGER_TYPES = [
         "log":
-            BlockEntityBuilder.create(Identifier.fromNamespaceAndPath("beatback", "log_trigger_entity"))
+            BlockEntityBuilder.create(HelperFunctions.id("log_trigger_entity"))
                 .factory {pos, state -> new LogTriggerBlockEntity(pos, state)},
         "speed":
-            BlockEntityBuilder.create(Identifier.fromNamespaceAndPath("beatback", "speed_trigger_entity"))
+            BlockEntityBuilder.create(HelperFunctions.id("speed_trigger_entity"))
                 .factory {pos, state -> new SpeedTriggerBlockEntity(pos, state)},
         "inventory":
-            BlockEntityBuilder.create(Identifier.fromNamespaceAndPath("beatback", "inventory_trigger_entity"))
+            BlockEntityBuilder.create(HelperFunctions.id("inventory_trigger_entity"))
                 .factory {pos, state -> new InventoryTriggerBlockEntity(pos, state)}
     ]
     static def trigger_blocks = TRIGGER_TYPES.keySet().collect {b ->
-        BlockBuilder.create(Identifier.fromNamespaceAndPath("beatback", "${b}_trigger"))
+        BlockBuilder.create(HelperFunctions.id("${b}_trigger"))
             .blockEntity(TRIGGER_TYPES.get(b))
             .ghost((player, state) -> BeatbackData.INSTANCE.buildMode)
 //            .tag(Common.id("beatback", "trigger_blocks"))
     }
 
     static def tags = [
-        TagBuilder.create(Common.id("beatback", "color_blocks"), Registries.BLOCK),
-        TagBuilder.create(Common.id("beatback", "empty_blocks"), Registries.BLOCK),
-        TagBuilder.create(Common.id("beatback", "slab_blocks"), Registries.BLOCK),
-        TagBuilder.create(Common.id("beatback", "empty_slab_blocks"), Registries.BLOCK),
-        TagBuilder.create(Common.id("beatback", "slope_blocks"), Registries.BLOCK),
-        TagBuilder.create(Common.id("beatback", "spike_blocks"), Registries.BLOCK),
-        TagBuilder.create(Common.id("beatback", "color_block_items"), Registries.ITEM),
-        TagBuilder.create(Common.id("beatback", "pads"), Registries.BLOCK),
-        TagBuilder.create(Common.id("beatback", "trigger_blocks"), Registries.BLOCK),
-        TagBuilder.create(Common.id("beatback", "trigger_blocks/no_fm_ui"), Registries.BLOCK)
+        TagBuilder.create(HelperFunctions.id("color_blocks"), Registries.BLOCK),
+        TagBuilder.create(HelperFunctions.id("empty_blocks"), Registries.BLOCK),
+        TagBuilder.create(HelperFunctions.id("slab_blocks"), Registries.BLOCK),
+        TagBuilder.create(HelperFunctions.id("empty_slab_blocks"), Registries.BLOCK),
+        TagBuilder.create(HelperFunctions.id("slope_blocks"), Registries.BLOCK),
+        TagBuilder.create(HelperFunctions.id("spike_blocks"), Registries.BLOCK),
+        TagBuilder.create(HelperFunctions.id("color_block_items"), Registries.ITEM),
+        TagBuilder.create(HelperFunctions.id("pads"), Registries.BLOCK),
+        TagBuilder.create(HelperFunctions.id("trigger_blocks"), Registries.BLOCK),
+        TagBuilder.create(HelperFunctions.id("trigger_blocks/no_fm_ui"), Registries.BLOCK)
     ]
     static { // TODO: change to use .tag again once fixed
         color_blocks.forEach {b -> tags[0].addOptional(ResourceKey.create(Registries.BLOCK, b.id))}
@@ -144,7 +145,7 @@ class BlockAndItemRegistry implements BundleEntrypoint {
 
         [
             "inventory"
-        ].forEach {t -> tags[9].addOptional(ResourceKey.create(Registries.BLOCK, Common.id("beatback", "${t}_trigger")))}
+        ].forEach {t -> tags[9].addOptional(ResourceKey.create(Registries.BLOCK, HelperFunctions.id("${t}_trigger")))}
     }
 
     @Override
@@ -154,8 +155,8 @@ class BlockAndItemRegistry implements BundleEntrypoint {
             // TODO
 //            COLORS.forEach {c ->
 //                it.blocks(
-//                    BlockBuilder.create(Identifier.fromNamespaceAndPath("beatback", "${c}_block")),
-//                    BlockBuilder.create(Identifier.fromNamespaceAndPath("beatback", "${c}_empty_block"))
+//                    BlockBuilder.create(HelperFunctions.id("${c}_block")),
+//                    BlockBuilder.create(HelperFunctions.id("${c}_empty_block"))
 //                )
 //            }
             color_blocks.forEach {b -> it.blocks(b)}
@@ -186,11 +187,11 @@ class BlockAndItemRegistry implements BundleEntrypoint {
 
     @SubscribeEvent
     void onBuildCreativeModeTabContentsEvent(BuildCreativeModeTabContentsEvent it) { // TODO: change tab name and add shutup experimental
-        if (BuiltInRegistries.CREATIVE_MODE_TAB.getKey(it.tab).namespace != "beatback") return
+        if (BuiltInRegistries.CREATIVE_MODE_TAB.getKey(it.tab).namespace != HelperFunctions.BUNDLEID) return
 
-        def lastItem = BuiltInRegistries.ITEM.getValue(Identifier.fromNamespaceAndPath("beatback", "${COLORS.getLast()}_block")).defaultInstance
+        def lastItem = BuiltInRegistries.ITEM.getValue(HelperFunctions.id("${COLORS.getLast()}_block")).defaultInstance
         COLORS.forEach {c ->
-            def nextItem = BuiltInRegistries.ITEM.getValue(Identifier.fromNamespaceAndPath("minecraft", "${c}_stained_glass")).defaultInstance
+            def nextItem = BuiltInRegistries.ITEM.getValue(Common.mId("${c}_stained_glass")).defaultInstance
             it.insertAfter(
                 lastItem,
                 nextItem,

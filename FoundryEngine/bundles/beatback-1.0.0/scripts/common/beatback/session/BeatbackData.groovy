@@ -1,6 +1,6 @@
 package common.beatback.session
 
-import de.luckymcdev.foundryengine.common.Common
+import common.beatback.lib.HelperFunctions
 import de.luckymcdev.foundryengine.common.game.GameData
 import net.minecraft.nbt.ListTag
 
@@ -8,25 +8,70 @@ class BeatbackData extends GameData {
     public static final BeatbackData INSTANCE = new BeatbackData()
 
     BeatbackData() {
-        super(Common.id("beatback", "session"))
+        super(HelperFunctions.id("session"))
     }
 
-    double getSpeed() { data().getDouble("speed").orElse(1) }
-    void setSpeed(double v) { putDouble("speed", v) }
-    boolean getBuildMode() { data().getBoolean("buildMode").orElse(false) }
-    void setBuildMode(boolean v) { putBoolean("buildMode", v) }
+    double getSpeed() {
+        data().getDouble("speed").orElse(1)
+    }
 
-    boolean getDeadNextTick() { data().getBoolean("deadNextTick").orElse(false) }
-    void setDeadNextTick(boolean v) { putBoolean("deadNextTick", v) }
-    boolean getTiltingLeft() { data().getBoolean("tiltingLeft").orElse(false) }
-    void setTiltingLeft(boolean v) { putBoolean("tiltingLeft", v) }
-    boolean getTiltingRight() { data().getBoolean("tiltingRight").orElse(false) }
-    void setTiltingRight(boolean v) { putBoolean("tiltingRight", v) }
-    boolean getBreakingBlocks() { data().getBoolean("breakingBlocks").orElse(false) }
-    void setBreakingBlocks(boolean v) { putBoolean("breakingBlocks", v) }
+    void setSpeed(double v) {
+        putDouble("speed", v)
+    }
 
-    ListTag getTriggersInLevel() { data().getList("triggersInLevel").orElse(new ListTag(0)) }
-    void setTriggersInLevel(ListTag v) { data().put("triggersInLevel", v) }
-    ListTag getEditingTrigger() { data().getList("editingTrigger").orElse(new ListTag(0)) }
-    void setEditingTrigger(ListTag v) { data().put("editingTrigger", v) }
+    boolean getBuildMode() {
+        data().getBoolean("buildMode").orElse(false)
+    }
+
+    void setBuildMode(boolean v) {
+        putBoolean("buildMode", v)
+    }
+
+    boolean getDeadNextTick() {
+        data().getBoolean("deadNextTick").orElse(false)
+    }
+
+    void setDeadNextTick(boolean v) {
+        putBoolean("deadNextTick", v)
+    }
+
+    boolean getTiltingLeft() {
+        data().getBoolean("tiltingLeft").orElse(false)
+    }
+
+    void setTiltingLeft(boolean v) {
+        putBoolean("tiltingLeft", v)
+    }
+
+    boolean getTiltingRight() {
+        data().getBoolean("tiltingRight").orElse(false)
+    }
+
+    void setTiltingRight(boolean v) {
+        putBoolean("tiltingRight", v)
+    }
+
+    boolean getBreakingBlocks() {
+        data().getBoolean("breakingBlocks").orElse(false)
+    }
+
+    void setBreakingBlocks(boolean v) {
+        putBoolean("breakingBlocks", v)
+    }
+
+    ListTag getTriggersInLevel() {
+        data().getList("triggersInLevel").orElse(new ListTag(0))
+    }
+
+    void setTriggersInLevel(ListTag v) {
+        data().put("triggersInLevel", v)
+    }
+
+    ListTag getEditingTrigger() {
+        data().getList("editingTrigger").orElse(new ListTag(0))
+    }
+
+    void setEditingTrigger(ListTag v) {
+        data().put("editingTrigger", v)
+    }
 }

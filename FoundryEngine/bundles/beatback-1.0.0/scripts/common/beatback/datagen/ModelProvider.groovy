@@ -28,15 +28,15 @@ class ModelProvider extends BundleModelProvider {
 
     private static final Closure<TextureMapping> CUSTOM_PARTICLE_MAPPING = { String c ->
         new TextureMapping()
-            .put(TextureSlot.PARTICLE, new Material(Common.id("beatback", "block/${c}")))
+            .put(TextureSlot.PARTICLE, new Material(Common.id(HelperFunctions.BUNDLEID, "block/${c}")))
     }
     private static final Closure<TextureMapping> CUSTOM_TEXTURE_MAPPING = { String c ->
         CUSTOM_PARTICLE_MAPPING(c)
-            .put(ZERO_SLOT, new Material(Common.id("beatback", "block/${c}")))
+            .put(ZERO_SLOT, new Material(Common.id(HelperFunctions.BUNDLEID, "block/${c}")))
     }
     private static final Closure<ModelTemplate> INHERIT_PARENT_MODEL = { String parent ->
         new ModelTemplate(
-            Optional.of(Common.id("beatback", "block/${parent}")),
+            Optional.of(Common.id(HelperFunctions.BUNDLEID, "block/${parent}")),
             Optional.empty(),
             ZERO_SLOT,
             TextureSlot.PARTICLE
@@ -50,7 +50,7 @@ class ModelProvider extends BundleModelProvider {
             TextureSlot.PARTICLE
         ).extend()
             .customLoader(ObjModelBuilder::new, {
-                it.modelLocation(Common.id("beatback", "models/block/${parent}.obj"))
+                it.modelLocation(Common.id(HelperFunctions.BUNDLEID, "models/block/${parent}.obj"))
             })
         .build()
     }
@@ -105,12 +105,12 @@ class ModelProvider extends BundleModelProvider {
     }
 
     ModelProvider(PackOutput output) {
-        super(output, "beatback")
+        super(output, HelperFunctions.BUNDLEID)
     }
     @Override
     protected void generate(BlockModelGenerators blockModels, ItemModelGenerators itemModels) {
         BlockAndItemRegistry.COLORS.forEach { c ->
-            def colorMaterial = new Material(Common.id("beatback", "block/${c}"))
+            def colorMaterial = new Material(Common.id(HelperFunctions.BUNDLEID, "block/${c}"))
             def colorMapping = CUSTOM_TEXTURE_MAPPING(c)
 
             def colorBlock = HelperFunctions.getBlockByName("${c}_block")
@@ -213,7 +213,7 @@ class ModelProvider extends BundleModelProvider {
                 ItemModelUtils.plainModel(
                     ModelTemplates.FLAT_ITEM.create(
                         trigger.asItem(),
-                        TextureMapping.layer0(new Material(Common.id("beatback", "block/${triggerTexture}"))),
+                        TextureMapping.layer0(new Material(Common.id(HelperFunctions.BUNDLEID, "block/${triggerTexture}"))),
                         itemModels.modelOutput
                     )
                 )

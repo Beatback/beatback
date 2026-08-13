@@ -119,13 +119,13 @@ class PlayerHandler implements BundleEntrypoint { // TODO: disable drop damage i
 
             it.entity.setDeltaMovement(0, it.entity.deltaMovement.y, blockPerTick) // TODO: default settings: disable head bop, disable all sounds except UI and music (and death sfx), make FOV fixed
 
-            def pads = [
-                getPad(it.entity.level().getBlockState(halfBlockCheckPos)),
-                getPad(it.entity.level().getBlockState(halfBlockCheckPos.offset(0, 1, 0)))
-            ]
-            if (pads.any { it != null }) {
-                def upwardsMomentum = PAD_MOMENTUMS[pads.find { it != null }]
-                it.entity.addDeltaMovement(new Vec3(0, upwardsMomentum, 0))
+            def padLower = getPad(it.entity.level().getBlockState(halfBlockCheckPos))
+            def padUpper = getPad(it.entity.level().getBlockState(halfBlockCheckPos.offset(0, 1, 0)))
+            def activePad = padLower != null ? padLower : padUpper
+
+            if (activePad != null && PAD_MOMENTUMS.containsKey(activePad)) {
+                def upwardsMomentum = PAD_MOMENTUMS[activePad]
+                it.entity.addDeltaMovement(new Vec3(0, (double) upwardsMomentum, 0))
             }
 
             it.entity.setPos(xPos.val, it.entity.y, it.entity.z)
@@ -207,10 +207,10 @@ class PlayerHandler implements BundleEntrypoint { // TODO: disable drop damage i
     void onUnload() {}
 
     static boolean isSpike(BlockState state) {
-        return state.is(TagKey.create(Registries.BLOCK, Common.id("beatback", "spike_blocks")))
+        return state.is(TagKey.create(Registries.BLOCK, HelperFunctions.id("spike_blocks")))
     }
     static String getPad(BlockState state) {
-        if (!state.is(TagKey.create(Registries.BLOCK, Common.id("beatback", "pads")))) return null
+        if (!state.is(TagKey.create(Registries.BLOCK, HelperFunctions.id("pads")))) return null
         return BuiltInRegistries.BLOCK.getKey(state.block).path.replace("_pad", "")
     }
 
