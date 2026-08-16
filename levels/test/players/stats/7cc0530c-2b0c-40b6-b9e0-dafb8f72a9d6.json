@@ -1,18 +1,22 @@
 {
   "stats": {
+    "minecraft:picked_up": {
+      "minecraft:torch": 4
+    },
     "minecraft:custom": {
-      "minecraft:sprint_one_cm": 10845,
-      "minecraft:time_since_rest": 164889,
-      "minecraft:walk_one_cm": 655960,
-      "minecraft:total_world_time": 492830,
-      "minecraft:leave_game": 17,
-      "minecraft:fly_one_cm": 526937,
-      "minecraft:crouch_one_cm": 728,
-      "minecraft:sneak_time": 1723,
-      "minecraft:play_time": 164889,
+      "minecraft:time_since_rest": 177409,
+      "minecraft:walk_one_cm": 661444,
+      "minecraft:leave_game": 21,
+      "minecraft:play_time": 177409,
       "minecraft:damage_dealt": 0,
-      "minecraft:jump": 394,
-      "minecraft:time_since_death": 164013
+      "minecraft:jump": 483,
+      "minecraft:time_since_death": 176533,
+      "minecraft:sprint_one_cm": 12253,
+      "minecraft:open_chest": 1,
+      "minecraft:total_world_time": 506239,
+      "minecraft:fly_one_cm": 581683,
+      "minecraft:crouch_one_cm": 2144,
+      "minecraft:sneak_time": 2429
     },
     "minecraft:used": {
       "beatback:white_slab_block": 10,
@@ -58,7 +62,7 @@
       "minecraft:red_stained_glass": 1,
       "beatback:magenta_slope_block": 4,
       "beatback:lime_slope_block": 2,
-      "beatback:red_block": 149,
+      "beatback:red_block": 157,
       "beatback:yellow_slope_block": 2,
       "beatback:orange_spike_block": 4,
       "beatback:cyan_spike_block": 22,
@@ -66,15 +70,13 @@
       "beatback:purple_spike_block": 12,
       "beatback:white_block": 239,
       "beatback:cyan_slab_block": 28,
+      "minecraft:chest": 3,
       "beatback:cyan_block": 18,
       "beatback:light_blue_block": 21,
       "beatback:inventory_trigger": 1,
       "beatback:lime_block": 55,
       "beatback:light_blue_spike_block": 12,
       "beatback:purple_block": 11
-    },
-    "minecraft:picked_up": {
-      "minecraft:torch": 4
     }
   },
   "DataVersion": 4790

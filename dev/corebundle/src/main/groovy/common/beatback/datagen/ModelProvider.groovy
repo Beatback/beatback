@@ -11,9 +11,7 @@ import net.minecraft.client.data.models.blockstates.PropertyDispatch
 import net.minecraft.client.data.models.model.*
 import net.minecraft.client.resources.model.sprite.Material
 import net.minecraft.core.Direction
-import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.data.PackOutput
-import net.minecraft.world.item.Item
 import net.minecraft.world.item.ItemDisplayContext
 import net.minecraft.world.item.Items
 import net.minecraft.world.level.block.Block
@@ -28,15 +26,15 @@ class ModelProvider extends BundleModelProvider {
 
     private static final Closure<TextureMapping> CUSTOM_PARTICLE_MAPPING = { String c ->
         new TextureMapping()
-            .put(TextureSlot.PARTICLE, new Material(Common.id(HelperFunctions.BUNDLEID, "block/${c}")))
+            .put(TextureSlot.PARTICLE, new Material(Common.id(HelperFunctions.BUNDLE_ID, "block/${c}")))
     }
     private static final Closure<TextureMapping> CUSTOM_TEXTURE_MAPPING = { String c ->
         CUSTOM_PARTICLE_MAPPING(c)
-            .put(ZERO_SLOT, new Material(Common.id(HelperFunctions.BUNDLEID, "block/${c}")))
+            .put(ZERO_SLOT, new Material(Common.id(HelperFunctions.BUNDLE_ID, "block/${c}")))
     }
     private static final Closure<ModelTemplate> INHERIT_PARENT_MODEL = { String parent ->
         new ModelTemplate(
-            Optional.of(Common.id(HelperFunctions.BUNDLEID, "block/${parent}")),
+            Optional.of(Common.id(HelperFunctions.BUNDLE_ID, "block/${parent}")),
             Optional.empty(),
             ZERO_SLOT,
             TextureSlot.PARTICLE
@@ -50,7 +48,7 @@ class ModelProvider extends BundleModelProvider {
             TextureSlot.PARTICLE
         ).extend()
             .customLoader(ObjModelBuilder::new, {
-                it.modelLocation(Common.id(HelperFunctions.BUNDLEID, "models/block/${parent}.obj"))
+                it.modelLocation(Common.id(HelperFunctions.BUNDLE_ID, "models/block/${parent}.obj"))
             })
         .build()
     }
@@ -105,12 +103,12 @@ class ModelProvider extends BundleModelProvider {
     }
 
     ModelProvider(PackOutput output) {
-        super(output, HelperFunctions.BUNDLEID)
+        super(output, HelperFunctions.BUNDLE_ID)
     }
     @Override
     protected void generate(BlockModelGenerators blockModels, ItemModelGenerators itemModels) {
         BlockAndItemRegistry.COLORS.forEach { c ->
-            def colorMaterial = new Material(Common.id(HelperFunctions.BUNDLEID, "block/${c}"))
+            def colorMaterial = new Material(Common.id(HelperFunctions.BUNDLE_ID, "block/${c}"))
             def colorMapping = CUSTOM_TEXTURE_MAPPING(c)
 
             def colorBlock = HelperFunctions.getBlockByName("${c}_block")
@@ -213,7 +211,7 @@ class ModelProvider extends BundleModelProvider {
                 ItemModelUtils.plainModel(
                     ModelTemplates.FLAT_ITEM.create(
                         trigger.asItem(),
-                        TextureMapping.layer0(new Material(Common.id(HelperFunctions.BUNDLEID, "block/${triggerTexture}"))),
+                        TextureMapping.layer0(new Material(Common.id(HelperFunctions.BUNDLE_ID, "block/${triggerTexture}"))),
                         itemModels.modelOutput
                     )
                 )

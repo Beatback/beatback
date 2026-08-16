@@ -1,26 +1,32 @@
 package common.beatback.game.triggers.be
 
 import common.beatback.lib.HelperFunctions
+import common.beatback.registry.MenuAndScreenRegistry
+import de.luckymcdev.foundryengine.common.Common
+import net.minecraft.client.gui.GuiGraphicsExtractor
+import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen
+import net.minecraft.client.renderer.RenderPipelines
 import net.minecraft.core.BlockPos
+import net.minecraft.core.NonNullList
+import net.minecraft.core.registries.BuiltInRegistries
+import net.minecraft.network.chat.Component
 import net.minecraft.server.level.ServerPlayer
-import net.minecraft.world.item.Item
+import net.minecraft.world.Container
+import net.minecraft.world.ContainerHelper
+import net.minecraft.world.MenuProvider
+import net.minecraft.world.entity.player.Inventory
+import net.minecraft.world.entity.player.Player
+import net.minecraft.world.inventory.AbstractContainerMenu
+import net.minecraft.world.inventory.ContainerLevelAccess
+import net.minecraft.world.inventory.Slot
 import net.minecraft.world.item.ItemStack
-import net.minecraft.world.level.block.entity.ChestBlockEntity
+import net.minecraft.world.level.Level
 import net.minecraft.world.level.block.state.BlockState
 import net.minecraft.world.level.storage.ValueInput
 import net.minecraft.world.level.storage.ValueOutput
-import net.neoforged.neoforge.items.ItemStackHandler
-import net.neoforged.neoforge.transfer.item.ItemResource
-import net.neoforged.neoforge.transfer.item.ItemStacksResourceHandler
-import net.neoforged.neoforge.transfer.item.ItemUtil
 
-class InventoryTriggerBlockEntity extends AbstractTriggerBlockEntity {
-    final ItemStacksResourceHandler inventory = new ItemStacksResourceHandler(9) {
-        @Override
-        protected int getCapacity(int index, ItemResource resource) {
-            return 1
-        }
-    }
+class InventoryTriggerBlockEntity extends AbstractTriggerBlockEntity implements MenuProvider, Container {
+    NonNullList<ItemStack> items = NonNullList.withSize(9, ItemStack.EMPTY)
 
     InventoryTriggerBlockEntity(BlockPos pos, BlockState state) {
         super(HelperFunctions.getBlockEntityTypeByName("inventory_trigger_entity"), pos, state)
@@ -29,19 +35,103 @@ class InventoryTriggerBlockEntity extends AbstractTriggerBlockEntity {
     @Override
     void loadAdditional(ValueInput input) {
         super.loadAdditional(input)
-        inventory.deserialize(input)
+        ContainerHelper.loadAllItems(input, this.items)
     }
     @Override
     void saveAdditional(ValueOutput output) {
         super.saveAdditional(output)
-        inventory.serialize(output)
+        ContainerHelper.saveAllItems(output, this.items)
     }
 
     @Override
     void trigger(ServerPlayer player) {
-        for (def i = 0; i < inventory.size(); i++) {
-            ItemStack stack = ItemUtil.getStack(inventory, i)
+        for (def i = 0; i < items.size(); i++) {
+            ItemStack stack = items.get(i)
             player.inventory.setItem(i, stack)
+        }
+    }
+
+    @Override
+    Component getDisplayName() {
+        return Component.translatable("block.${HelperFunctions.BUNDLE_ID}.inventory_trigger")
+    }
+    @Override
+    AbstractContainerMenu createMenu(int i, Inventory inventory, Player player) {
+        return new InventoryTriggerMenu(i, inventory, this)
+    }
+
+    @Override
+    int getContainerSize() {
+        return 9
+    }
+    @Override
+    boolean isEmpty() {
+        return items.isEmpty()
+    }
+    @Override
+    ItemStack getItem(int i) {
+        return items.get(i)
+    }
+    @Override
+    ItemStack removeItem(int i, int c) {
+        return ContainerHelper.removeItem(items, i, c)
+    }
+    @Override
+    ItemStack removeItemNoUpdate(int i) {
+        return ContainerHelper.takeItem(items, i)
+    }
+    @Override
+    void setItem(int i, ItemStack stack) {
+        def newStack = stack.copy()
+        newStack.setCount(1)
+        items.set(i, newStack)
+    }
+    @Override
+    boolean stillValid(Player player) {
+        return Container.stillValidBlockEntity(this, player)
+    }
+    @Override
+    void clearContent() {
+        items.clear()
+    }
+
+    class InventoryTriggerMenu extends AbstractContainerMenu {
+        InventoryTriggerBlockEntity blockEntity
+        Level level
+
+        InventoryTriggerMenu(int containerId, Inventory inv, InventoryTriggerBlockEntity entity) {
+            super(HelperFunctions.getRegistryValueByName(BuiltInRegistries.MENU, "inventory_trigger_menu"), containerId)
+
+            blockEntity = entity
+            level = inv.player.level()
+
+            for(int i = 0; i < 9; ++i) {
+                this.addSlot(new Slot(blockEntity, i, 8 + i * 18, 20));
+            }
+            this.addStandardInventorySlots(blockEntity, 8, 51)
+        }
+
+        @Override
+        ItemStack quickMoveStack(Player player, int i) {
+            return blockEntity.removeItem(i, 1)
+        }
+        @Override
+        boolean stillValid(Player player) {
+            return stillValid(ContainerLevelAccess.create(level, blockEntity.blockPos), player, HelperFunctions.getBlockByName("inventory_trigger"))
+        }
+    }
+    class InventoryTriggerScreen extends AbstractContainerScreen<InventoryTriggerMenu> {
+        InventoryTriggerScreen(InventoryTriggerMenu menu, Inventory inventory, Component title) {
+            super(menu, inventory, title, 176, 133)
+            this.inventoryLabelY = this.imageHeight - 94
+        }
+
+        @Override
+        void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
+            super.extractBackground(graphics, mouseX, mouseY, a)
+            def xo = (this.width - this.imageWidth) / 2
+            def yo = (this.height - this.imageHeight) / 2
+            graphics.blit(RenderPipelines.GUI_TEXTURED, Common.id(HelperFunctions.BUNDLE_ID, "textures/gui/inventory_trigger_gui.png"), (int)xo, (int)yo, 0.0F, 0.0F, this.imageWidth, this.imageHeight, 256, 256)
         }
     }
 }

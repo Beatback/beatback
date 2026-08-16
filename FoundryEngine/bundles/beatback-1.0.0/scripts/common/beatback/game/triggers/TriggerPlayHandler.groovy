@@ -56,7 +56,7 @@ class TriggerPlayHandler implements BundleEntrypoint {
             if (xTriggers.containsKey(pos.x)) xTriggers.get(pos.x).push(pos)
             else xTriggers.put(pos.x, [pos])
 
-            xTriggers.put(pos.x, new ArrayList<BlockPos>(xTriggers.get(pos.x).sort {p1, p2 -> Integer.compare(p1.y, p2.y)}.reversed()))
+            xTriggers.put(pos.x, new ArrayList<BlockPos>(xTriggers.get(pos.x).sort {p1, p2 -> p2 == null ? 0 : Integer.compare(p1.y, p2.y)}.reversed()))
             ZXTriggers.put(pos.z, xTriggers)
         }
 

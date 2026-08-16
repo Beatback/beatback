@@ -9,17 +9,17 @@ import net.neoforged.neoforge.common.data.LanguageProvider
 
 class LangProvider extends LanguageProvider {
     public LangProvider(PackOutput output) {
-        super(output, HelperFunctions.BUNDLEID, "en_us")
+        super(output, HelperFunctions.BUNDLE_ID, "en_us")
     }
 
     @Override
     protected void addTranslations() {
         this.add("itemGroup.beatback.beatback_creative_tab", "Beatback")
 
-        BuiltInRegistries.BLOCK.findAll {BuiltInRegistries.BLOCK.getKey(it).namespace == HelperFunctions.BUNDLEID}.forEach { Block it ->
+        BuiltInRegistries.BLOCK.findAll {BuiltInRegistries.BLOCK.getKey(it).namespace == HelperFunctions.BUNDLE_ID}.forEach { Block it ->
             this.add(it, BuiltInRegistries.BLOCK.getKey(it).path.replaceAll("_", " ").split(" ").collect {i -> i.capitalize()}.join(" "))
         }
-        BuiltInRegistries.ITEM.findAll {BuiltInRegistries.ITEM.getKey(it).namespace == HelperFunctions.BUNDLEID}.forEach { Item it ->
+        BuiltInRegistries.ITEM.findAll {BuiltInRegistries.ITEM.getKey(it).namespace == HelperFunctions.BUNDLE_ID}.forEach { Item it ->
             this.add(it, BuiltInRegistries.ITEM.getKey(it).path.replaceAll("_", " ").split(" ").collect {i -> i.capitalize()}.join(" "))
         }
     }

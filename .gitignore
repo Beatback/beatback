@@ -9,4 +9,5 @@
 !/LICENSE
 
 /FoundryEngine/.cache/icons
+/config/fancymenu/user_variables.db
 *.bak

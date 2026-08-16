@@ -1,6 +1,8 @@
 package common.beatback.lib
 
 import de.luckymcdev.foundryengine.common.Common
+import net.minecraft.core.DefaultedRegistry
+import net.minecraft.core.Registry
 import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.core.registries.Registries
 import net.minecraft.resources.Identifier
@@ -12,10 +14,10 @@ import net.minecraft.world.level.block.Block
 import net.minecraft.world.level.block.entity.BlockEntityType
 
 class HelperFunctions {
-    static final String BUNDLEID = "beatback"
+    static final String BUNDLE_ID = "beatback"
 
     static Identifier id(String path) {
-        return Common.id(BUNDLEID, path)
+        return Common.id(BUNDLE_ID, path)
     }
 
     static double easeOutSine(double x) {
@@ -23,16 +25,19 @@ class HelperFunctions {
     }
 
     static ServerLevel getLevelDim(MinecraftServer server) {
-        return server.getLevel(ResourceKey.create(Registries.DIMENSION, Common.id("beatback", "level_dim")))
+        return server.getLevel(ResourceKey.create(Registries.DIMENSION, Common.id(BUNDLE_ID, "level_dim")))
     }
 
+    static <T> T getRegistryValueByName(Registry<T> registry, String name) {
+        return registry.getValue(Common.id(BUNDLE_ID, name))
+    }
     static Block getBlockByName(String name) {
-        return BuiltInRegistries.BLOCK.getValue(Common.id("beatback", name))
+        return getRegistryValueByName(BuiltInRegistries.BLOCK, name)
     }
     static BlockEntityType getBlockEntityTypeByName(String name) {
-        return BuiltInRegistries.BLOCK_ENTITY_TYPE.getValue(Common.id("beatback", name))
+        return getRegistryValueByName(BuiltInRegistries.BLOCK_ENTITY_TYPE, name)
     }
     static Item getItemByName(String name) {
-        return BuiltInRegistries.ITEM.getValue(Common.id("beatback", name))
+        return getRegistryValueByName(BuiltInRegistries.ITEM, name)
     }
 }

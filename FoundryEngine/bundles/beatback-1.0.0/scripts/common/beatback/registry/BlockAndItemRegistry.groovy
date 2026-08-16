@@ -7,7 +7,6 @@ import common.beatback.game.triggers.be.SpeedTriggerBlockEntity
 import common.beatback.lib.HelperFunctions
 import common.beatback.lib.RotatableHalfBlock
 import common.beatback.session.BeatbackData
-import de.keksuccino.fancymenu.commands.OpenGuiScreenCommand
 import de.luckymcdev.foundryengine.FoundryEngineMod
 import de.luckymcdev.foundryengine.common.Common
 import de.luckymcdev.foundryengine.common.builder.block.BlockBuilder
@@ -20,11 +19,11 @@ import de.luckymcdev.foundryengine.common.util.ReflectionHelper
 import net.minecraft.client.renderer.LevelRenderer
 import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.core.registries.Registries
-import net.minecraft.nbt.IntTag
-import net.minecraft.nbt.ListTag
+import net.minecraft.network.chat.Component
 import net.minecraft.resources.Identifier
 import net.minecraft.resources.ResourceKey
 import net.minecraft.server.level.ServerPlayer
+import net.minecraft.world.SimpleMenuProvider
 import net.minecraft.world.item.CreativeModeTab
 import net.minecraft.world.item.Items
 import net.minecraft.world.level.block.SlabBlock
@@ -118,6 +117,15 @@ class BlockAndItemRegistry implements BundleEntrypoint {
             .blockEntity(TRIGGER_TYPES.get(b))
             .ghost((player, state) -> BeatbackData.INSTANCE.buildMode)
 //            .tag(Common.id("beatback", "trigger_blocks"))
+            .use {state, level, pos, player ->
+                if (
+                    b != "inventory" ||
+                    !BeatbackData.INSTANCE.buildMode ||
+                    level.isClientSide() ||
+                    player.isCrouching()
+                ) return
+                ((ServerPlayer)player).openMenu((InventoryTriggerBlockEntity)(level.getBlockEntity(pos)))
+            }
     }
 
     static def tags = [
@@ -151,7 +159,6 @@ class BlockAndItemRegistry implements BundleEntrypoint {
     @Override
     void onLoad() {
         BundleEvents.registry {
-            LevelRenderer
             // TODO
 //            COLORS.forEach {c ->
 //                it.blocks(
@@ -186,8 +193,8 @@ class BlockAndItemRegistry implements BundleEntrypoint {
     }
 
     @SubscribeEvent
-    void onBuildCreativeModeTabContentsEvent(BuildCreativeModeTabContentsEvent it) { // TODO: change tab name and add shutup experimental
-        if (BuiltInRegistries.CREATIVE_MODE_TAB.getKey(it.tab).namespace != HelperFunctions.BUNDLEID) return
+    void onBuildCreativeModeTabContentsEvent(BuildCreativeModeTabContentsEvent it) { // TODO: make multiple tabs?
+        if (BuiltInRegistries.CREATIVE_MODE_TAB.getKey(it.tab).namespace != HelperFunctions.BUNDLE_ID) return
 
         def lastItem = BuiltInRegistries.ITEM.getValue(HelperFunctions.id("${COLORS.getLast()}_block")).defaultInstance
         COLORS.forEach {c ->
