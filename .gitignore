@@ -10,4 +10,5 @@
 
 /FoundryEngine/.cache/icons
 /config/fancymenu/user_variables.db
+/dev/corebundle/bin
 *.bak

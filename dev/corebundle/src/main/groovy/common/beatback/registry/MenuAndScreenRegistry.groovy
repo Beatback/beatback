@@ -4,8 +4,11 @@ import common.beatback.game.triggers.be.InventoryTriggerBlockEntity
 import common.beatback.lib.HelperFunctions
 import de.luckymcdev.foundryengine.FoundryEngineMod
 import de.luckymcdev.foundryengine.common.Common
+import de.luckymcdev.foundryengine.common.builder.item.ItemBuilder
+import de.luckymcdev.foundryengine.common.builder.menu.MenuBuilder
 import de.luckymcdev.foundryengine.common.event.BundleEvents
 import de.luckymcdev.foundryengine.common.script.BundleEntrypoint
+import net.minecraft.client.Minecraft
 import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.core.registries.Registries
 import net.minecraft.resources.ResourceKey
@@ -19,12 +22,20 @@ import net.neoforged.neoforge.registries.DeferredHolder
 import net.neoforged.neoforge.registries.DeferredRegister
 
 class MenuAndScreenRegistry implements BundleEntrypoint {
+    static def inventoryTriggerMenu = MenuBuilder.create(Common.id(HelperFunctions.BUNDLE_ID, "inventory_trigger_menu")).extraFactory {containerId, inventory, extra ->
+        return new InventoryTriggerBlockEntity.InventoryTriggerMenu(
+            containerId,
+            inventory,
+            (InventoryTriggerBlockEntity)(HelperFunctions.getLevelDim(Minecraft.getInstance().singleplayerServer).getBlockEntity(extra.readBlockPos()))
+        )
+    }
+
     @Override
     void onLoad() {
         BundleEvents.registry {
-            it.register(Registries.MENU, { // TODO: fix
-                it.register(Common.id(HelperFunctions.BUNDLE_ID, "inventory_trigger_menu"), IMenuTypeExtension.create(InventoryTriggerBlockEntity.InventoryTriggerMenu::new))
-            })
+            it.menus(
+                inventoryTriggerMenu
+            )
         }
 
         FoundryEngineMod.modBus.register(this)
