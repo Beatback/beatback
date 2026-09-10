@@ -37,6 +37,7 @@ class InventoryTriggerBlockEntity extends AbstractTriggerBlockEntity implements 
         super.loadAdditional(input)
         ContainerHelper.loadAllItems(input, this.items)
     }
+
     @Override
     void saveAdditional(ValueOutput output) {
         super.saveAdditional(output)
@@ -55,6 +56,7 @@ class InventoryTriggerBlockEntity extends AbstractTriggerBlockEntity implements 
     Component getDisplayName() {
         return Component.translatable("block.${HelperFunctions.BUNDLE_ID}.inventory_trigger")
     }
+
     @Override
     AbstractContainerMenu createMenu(int i, Inventory inventory, Player player) {
         return new InventoryTriggerMenu(i, inventory, this)
@@ -64,38 +66,45 @@ class InventoryTriggerBlockEntity extends AbstractTriggerBlockEntity implements 
     int getContainerSize() {
         return 9
     }
+
     @Override
     boolean isEmpty() {
         return items.isEmpty()
     }
+
     @Override
     ItemStack getItem(int i) {
         return items.get(i)
     }
+
     @Override
     ItemStack removeItem(int i, int c) {
         return ContainerHelper.removeItem(items, i, c)
     }
+
     @Override
     ItemStack removeItemNoUpdate(int i) {
         return ContainerHelper.takeItem(items, i)
     }
+
     @Override
     void setItem(int i, ItemStack stack) {
         def newStack = stack.copy()
         newStack.setCount(1)
         items.set(i, newStack)
     }
+
     @Override
     boolean stillValid(Player player) {
         return Container.stillValidBlockEntity(this, player)
     }
+
     @Override
     void clearContent() {
         items.clear()
     }
 
-    class InventoryTriggerMenu extends AbstractContainerMenu {
+    static class InventoryTriggerMenu extends AbstractContainerMenu {
         InventoryTriggerBlockEntity blockEntity
         Level level
 
@@ -105,22 +114,28 @@ class InventoryTriggerBlockEntity extends AbstractTriggerBlockEntity implements 
             blockEntity = entity
             level = inv.player.level()
 
-            for(int i = 0; i < 9; ++i) {
-                this.addSlot(new Slot(blockEntity, i, 8 + i * 18, 20));
+            for (int i = 0; i < 9; ++i) {
+                this.addSlot(new Slot(blockEntity, i, 8 + i * 18, 20))
             }
-            this.addStandardInventorySlots(blockEntity, 8, 51)
+            this.addStandardInventorySlots(inv, 8, 51)
         }
 
         @Override
         ItemStack quickMoveStack(Player player, int i) {
             return blockEntity.removeItem(i, 1)
         }
+
         @Override
         boolean stillValid(Player player) {
-            return stillValid(ContainerLevelAccess.create(level, blockEntity.blockPos), player, HelperFunctions.getBlockByName("inventory_trigger"))
+            return stillValid(
+                    ContainerLevelAccess.create(level, blockEntity.blockPos),
+                    player,
+                    HelperFunctions.getBlockByName("inventory_trigger")
+            )
         }
     }
-    class InventoryTriggerScreen extends AbstractContainerScreen<InventoryTriggerMenu> {
+
+    static class InventoryTriggerScreen extends AbstractContainerScreen<InventoryTriggerMenu> {
         InventoryTriggerScreen(InventoryTriggerMenu menu, Inventory inventory, Component title) {
             super(menu, inventory, title, 176, 133)
             this.inventoryLabelY = this.imageHeight - 94
@@ -131,7 +146,18 @@ class InventoryTriggerBlockEntity extends AbstractTriggerBlockEntity implements 
             super.extractBackground(graphics, mouseX, mouseY, a)
             def xo = (this.width - this.imageWidth) / 2
             def yo = (this.height - this.imageHeight) / 2
-            graphics.blit(RenderPipelines.GUI_TEXTURED, Common.id(HelperFunctions.BUNDLE_ID, "textures/gui/inventory_trigger_gui.png"), (int)xo, (int)yo, 0.0F, 0.0F, this.imageWidth, this.imageHeight, 256, 256)
+            graphics.blit(
+                    RenderPipelines.GUI_TEXTURED,
+                    Common.id(HelperFunctions.BUNDLE_ID, "textures/gui/inventory_trigger_gui.png"),
+                    (int) xo,
+                    (int) yo,
+                    0.0F,
+                    0.0F,
+                    this.imageWidth,
+                    this.imageHeight,
+                    256,
+                    256
+            )
         }
     }
 }

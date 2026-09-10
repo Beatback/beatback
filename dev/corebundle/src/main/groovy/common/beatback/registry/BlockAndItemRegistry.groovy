@@ -23,6 +23,7 @@ import net.minecraft.network.chat.Component
 import net.minecraft.resources.Identifier
 import net.minecraft.resources.ResourceKey
 import net.minecraft.server.level.ServerPlayer
+import net.minecraft.world.InteractionResult
 import net.minecraft.world.SimpleMenuProvider
 import net.minecraft.world.item.CreativeModeTab
 import net.minecraft.world.item.Items
@@ -123,8 +124,10 @@ class BlockAndItemRegistry implements BundleEntrypoint {
                     !BeatbackData.INSTANCE.buildMode ||
                     level.isClientSide() ||
                     player.isCrouching()
-                ) return
-                ((ServerPlayer)player).openMenu((InventoryTriggerBlockEntity)(level.getBlockEntity(pos)))
+                ) return InteractionResult.PASS
+                def be = (InventoryTriggerBlockEntity)(level.getBlockEntity(pos))
+                ((ServerPlayer) player).openMenu(be, { buf -> buf.writeBlockPos(pos) })
+                return InteractionResult.SUCCESS
             }
     }
 
