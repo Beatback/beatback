@@ -26,8 +26,9 @@ class MenuAndScreenRegistry implements BundleEntrypoint {
         return new InventoryTriggerBlockEntity.InventoryTriggerMenu(
             containerId,
             inventory,
-            (InventoryTriggerBlockEntity)(HelperFunctions.getLevelDim(Minecraft.getInstance().singleplayerServer).getBlockEntity(extra.readBlockPos()))
+            null
         )
+
     }
 
     @Override
