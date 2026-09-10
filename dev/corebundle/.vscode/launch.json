@@ -6,10 +6,10 @@
       "request": "launch",
       "name": "Client",
       "presentation": {
-        "group": "Mod Development - ExampleBundle",
+        "group": "Mod Development - corebundle",
         "order": 0
       },
-      "projectName": "ExampleBundle",
+      "projectName": "corebundle",
       "mainClass": "net.neoforged.devlaunch.Main",
       "args": [
         "@/media/g_cat/BIGGAMES/PrismLauncher/instances/Beatback/.minecraft/dev/corebundle/build/moddev/clientRunProgramArgs.txt"
@@ -28,10 +28,10 @@
       "request": "launch",
       "name": "Server",
       "presentation": {
-        "group": "Mod Development - ExampleBundle",
+        "group": "Mod Development - corebundle",
         "order": 1
       },
-      "projectName": "ExampleBundle",
+      "projectName": "corebundle",
       "mainClass": "net.neoforged.devlaunch.Main",
       "args": [
         "@/media/g_cat/BIGGAMES/PrismLauncher/instances/Beatback/.minecraft/dev/corebundle/build/moddev/serverRunProgramArgs.txt"

@@ -33,8 +33,6 @@ class TriggerBuildHandler implements BundleEntrypoint {
     static final def FM_BLOCK_ENTITY_DATA_VARIABLE_PREFIX = "blockentityvalue_"
     static final def FM_BLOCK_ENTITY_PREVIOUS_DATA_VARIABLE_PREFIX = "prevblockentityvalue_"
 
-    static def triggerGuiOpenLock = false
-
     @Override
     void onLoad() {
         BlockEvents.placed {
@@ -126,15 +124,11 @@ class TriggerBuildHandler implements BundleEntrypoint {
         newEditingTrigger.addAll([pos.x, pos.y, pos.z].collect(it -> IntTag.valueOf(it)))
         BeatbackData.INSTANCE.editingTrigger = newEditingTrigger
 
-        if (!(player instanceof ServerPlayer)) return
+        if (
+            HelperFunctions.triggerGuiOpenLock ||
+            !(player instanceof ServerPlayer)
+        ) return
         def sPlayer = (ServerPlayer)player
-
-        // Weird ass bug but idk if there's a better way of avoiding the gui opening twice
-        if (triggerGuiOpenLock) {
-            triggerGuiOpenLock = false
-            return
-        }
-        triggerGuiOpenLock = true
 
         def entity = sPlayer.level().getBlockEntity(pos)
         def dataAccessor = new BlockDataAccessor(entity, pos)
@@ -145,9 +139,6 @@ class TriggerBuildHandler implements BundleEntrypoint {
             VariableHandler.setVariable("${FM_BLOCK_ENTITY_PREVIOUS_DATA_VARIABLE_PREFIX}${k}", ((StringTag)v).asString().get())
         }
 
-        sPlayer.level().server.commands.performPrefixedCommand(
-            sPlayer.createCommandSourceStack(),
-            "openguiscreen trigger_edit.${triggerType}"
-        )
+        HelperFunctions.openFmGui(sPlayer, "trigger_edit.${triggerType}")
     }
 }

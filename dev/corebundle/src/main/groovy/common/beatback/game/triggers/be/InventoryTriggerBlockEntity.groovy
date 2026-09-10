@@ -128,9 +128,9 @@ class InventoryTriggerBlockEntity extends AbstractTriggerBlockEntity implements 
         @Override
         boolean stillValid(Player player) {
             return stillValid(
-                    ContainerLevelAccess.create(level, blockEntity.blockPos),
-                    player,
-                    HelperFunctions.getBlockByName("inventory_trigger")
+                ContainerLevelAccess.create(level, blockEntity.blockPos),
+                player,
+                HelperFunctions.getBlockByName("inventory_trigger")
             )
         }
     }
@@ -147,16 +147,16 @@ class InventoryTriggerBlockEntity extends AbstractTriggerBlockEntity implements 
             def xo = (this.width - this.imageWidth) / 2
             def yo = (this.height - this.imageHeight) / 2
             graphics.blit(
-                    RenderPipelines.GUI_TEXTURED,
-                    Common.id(HelperFunctions.BUNDLE_ID, "textures/gui/inventory_trigger_gui.png"),
-                    (int) xo,
-                    (int) yo,
-                    0.0F,
-                    0.0F,
-                    this.imageWidth,
-                    this.imageHeight,
-                    256,
-                    256
+                RenderPipelines.GUI_TEXTURED,
+                Common.id(HelperFunctions.BUNDLE_ID, "textures/gui/inventory_trigger_gui.png"),
+                (int) xo,
+                (int) yo,
+                0.0F,
+                0.0F,
+                this.imageWidth,
+                this.imageHeight,
+                256,
+                256
             )
         }
     }

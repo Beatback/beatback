@@ -4,6 +4,7 @@ import common.beatback.game.EntityHandler
 import common.beatback.game.triggers.be.InventoryTriggerBlockEntity
 import common.beatback.game.triggers.be.LogTriggerBlockEntity
 import common.beatback.game.triggers.be.SpeedTriggerBlockEntity
+import common.beatback.game.triggers.be.WinTriggerBlockEntity
 import common.beatback.lib.HelperFunctions
 import common.beatback.lib.RotatableHalfBlock
 import common.beatback.session.BeatbackData
@@ -111,7 +112,10 @@ class BlockAndItemRegistry implements BundleEntrypoint {
                 .factory {pos, state -> new SpeedTriggerBlockEntity(pos, state)},
         "inventory":
             BlockEntityBuilder.create(HelperFunctions.id("inventory_trigger_entity"))
-                .factory {pos, state -> new InventoryTriggerBlockEntity(pos, state)}
+                .factory {pos, state -> new InventoryTriggerBlockEntity(pos, state)},
+        "win":
+            BlockEntityBuilder.create(HelperFunctions.id("win_trigger_entity"))
+                .factory {pos, state -> new WinTriggerBlockEntity(pos, state)}
     ]
     static def trigger_blocks = TRIGGER_TYPES.keySet().collect {b ->
         BlockBuilder.create(HelperFunctions.id("${b}_trigger"))
@@ -125,8 +129,10 @@ class BlockAndItemRegistry implements BundleEntrypoint {
                     level.isClientSide() ||
                     player.isCrouching()
                 ) return InteractionResult.PASS
+
                 def be = (InventoryTriggerBlockEntity)(level.getBlockEntity(pos))
                 ((ServerPlayer) player).openMenu(be, { buf -> buf.writeBlockPos(pos) })
+
                 return InteractionResult.SUCCESS
             }
     }
@@ -155,7 +161,8 @@ class BlockAndItemRegistry implements BundleEntrypoint {
         trigger_blocks.forEach {b -> tags[8].addOptional(ResourceKey.create(Registries.BLOCK, b.id))}
 
         [
-            "inventory"
+            "inventory",
+            "win"
         ].forEach {t -> tags[9].addOptional(ResourceKey.create(Registries.BLOCK, HelperFunctions.id("${t}_trigger")))}
     }
 

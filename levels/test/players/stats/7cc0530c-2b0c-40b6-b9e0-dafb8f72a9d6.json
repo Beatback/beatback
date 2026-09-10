@@ -1,23 +1,5 @@
 {
   "stats": {
-    "minecraft:picked_up": {
-      "minecraft:torch": 4
-    },
-    "minecraft:custom": {
-      "minecraft:time_since_rest": 177409,
-      "minecraft:walk_one_cm": 661444,
-      "minecraft:leave_game": 21,
-      "minecraft:play_time": 177409,
-      "minecraft:damage_dealt": 0,
-      "minecraft:jump": 483,
-      "minecraft:time_since_death": 176533,
-      "minecraft:sprint_one_cm": 12253,
-      "minecraft:open_chest": 1,
-      "minecraft:total_world_time": 506239,
-      "minecraft:fly_one_cm": 581683,
-      "minecraft:crouch_one_cm": 2144,
-      "minecraft:sneak_time": 2429
-    },
     "minecraft:used": {
       "beatback:white_slab_block": 10,
       "beatback:purple_slab_block": 11,
@@ -52,6 +34,7 @@
       "minecraft:barrier": 45,
       "beatback:pink_spike_block": 14,
       "beatback:pink_block": 3,
+      "beatback:win_trigger": 3,
       "minecraft:armor_stand": 3,
       "beatback:speed_trigger": 1,
       "minecraft:lime_stained_glass": 31,
@@ -73,10 +56,28 @@
       "minecraft:chest": 3,
       "beatback:cyan_block": 18,
       "beatback:light_blue_block": 21,
-      "beatback:inventory_trigger": 1,
+      "beatback:inventory_trigger": 2,
       "beatback:lime_block": 55,
       "beatback:light_blue_spike_block": 12,
       "beatback:purple_block": 11
+    },
+    "minecraft:custom": {
+      "minecraft:time_since_rest": 181536,
+      "minecraft:walk_one_cm": 662385,
+      "minecraft:leave_game": 27,
+      "minecraft:play_time": 181536,
+      "minecraft:damage_dealt": 0,
+      "minecraft:jump": 496,
+      "minecraft:time_since_death": 180660,
+      "minecraft:sprint_one_cm": 27934,
+      "minecraft:open_chest": 1,
+      "minecraft:total_world_time": 510632,
+      "minecraft:fly_one_cm": 697904,
+      "minecraft:crouch_one_cm": 2163,
+      "minecraft:sneak_time": 2541
+    },
+    "minecraft:picked_up": {
+      "minecraft:torch": 4
     }
   },
   "DataVersion": 4790
