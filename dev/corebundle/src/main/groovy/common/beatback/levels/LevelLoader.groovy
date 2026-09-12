@@ -131,5 +131,6 @@ class LevelLoader implements BundleEntrypoint {
             "playsound beatback:music.beatback_test_map master ${player.name.string} ~ ~ ~" // TODO: play the correct map song
         )
         BeatbackData.INSTANCE.buildMode = false
+        BeatbackData.INSTANCE.won = false
     }
 }

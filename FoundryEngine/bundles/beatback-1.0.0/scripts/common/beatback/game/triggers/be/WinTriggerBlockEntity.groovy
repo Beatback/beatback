@@ -13,7 +13,7 @@ class WinTriggerBlockEntity extends AbstractTriggerBlockEntity {
 
     @Override
     void trigger(ServerPlayer player) {
-        BeatbackData.INSTANCE.speed = 0
+        BeatbackData.INSTANCE.won = true
         HelperFunctions.openFmGui(player, "win_screen")
     }
 }

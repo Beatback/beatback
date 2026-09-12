@@ -12,7 +12,7 @@ class BeatbackData extends GameData {
     }
 
     double getSpeed() {
-        data().getDouble("speed").orElse(1)
+        this.won ? 0 : data().getDouble("speed").orElse(1)
     }
     void setSpeed(double v) {
         putDouble("speed", v)
@@ -23,6 +23,12 @@ class BeatbackData extends GameData {
     }
     void setBuildMode(boolean v) {
         putBoolean("buildMode", v)
+    }
+    boolean getWon() {
+        data().getBoolean("won").orElse(false)
+    }
+    void setWon(boolean v) {
+        putBoolean("won", v)
     }
 
     boolean getDeadNextTick() {
