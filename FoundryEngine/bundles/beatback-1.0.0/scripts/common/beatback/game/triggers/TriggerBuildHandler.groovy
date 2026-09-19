@@ -101,6 +101,7 @@ class TriggerBuildHandler implements BundleEntrypoint {
                 editingTrigger.getInt(2).get()
             )
             def entity = HelperFunctions.getLevelDim(it.server).getBlockEntity(pos)
+            if (entity == null) return
             def dataAccessor = new BlockDataAccessor(entity, pos)
             BeatbackData.INSTANCE.editingTrigger = new ListTag(0)
 
@@ -108,7 +109,10 @@ class TriggerBuildHandler implements BundleEntrypoint {
             VariableHandler.variables.forEach {v ->
                 if (!v.name.startsWith(FM_BLOCK_ENTITY_DATA_VARIABLE_PREFIX)) return
 
-                newData.putString(v.name.replace(FM_BLOCK_ENTITY_DATA_VARIABLE_PREFIX, ""), v.value)
+                def varName = v.name.replace(FM_BLOCK_ENTITY_DATA_VARIABLE_PREFIX, "")
+                if (varName == "bpm") BeatbackData.INSTANCE.prevSetBPM = Double.parseDouble(v.value)
+                newData.putString(varName, v.value)
+
                 VariableHandler.removeVariable(v.name)
             }
             dataAccessor.setData(newData)
@@ -119,6 +123,7 @@ class TriggerBuildHandler implements BundleEntrypoint {
 
     static void openEditGui(BlockState state, BlockPos pos, Player player) {
         def triggerType = BuiltInRegistries.BLOCK.getKey(state.block).path.replace("_trigger", "")
+        def guiName = "trigger_edit.${triggerType}"
 
         def newEditingTrigger = new ListTag()
         newEditingTrigger.addAll([pos.x, pos.y, pos.z].collect(it -> IntTag.valueOf(it)))
@@ -127,7 +132,10 @@ class TriggerBuildHandler implements BundleEntrypoint {
         if (
             HelperFunctions.triggerGuiOpenLock ||
             !(player instanceof ServerPlayer)
-        ) return
+        ) {
+            HelperFunctions.openFmGui(null, guiName)
+            return
+        }
         def sPlayer = (ServerPlayer)player
 
         def entity = sPlayer.level().getBlockEntity(pos)
@@ -139,6 +147,6 @@ class TriggerBuildHandler implements BundleEntrypoint {
             VariableHandler.setVariable("${FM_BLOCK_ENTITY_PREVIOUS_DATA_VARIABLE_PREFIX}${k}", ((StringTag)v).asString().get())
         }
 
-        HelperFunctions.openFmGui(sPlayer, "trigger_edit.${triggerType}")
+        HelperFunctions.openFmGui(sPlayer, guiName)
     }
 }

@@ -72,4 +72,10 @@ class BeatbackData extends GameData {
     void setEditingTrigger(ListTag v) {
         data().put("editingTrigger", v)
     }
+    double getPrevSetBPM() {
+        data().getDouble("prevSetBPM").orElse(0)
+    }
+    void setPrevSetBPM(double v) {
+        putDouble("prevSetBPM", v)
+    }
 }

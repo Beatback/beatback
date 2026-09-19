@@ -14,6 +14,7 @@ class SpeedTriggerBlockEntity extends AbstractTriggerBlockEntity {
 
     SpeedTriggerBlockEntity(BlockPos pos, BlockState state) {
         super(HelperFunctions.getBlockEntityTypeByName("speed_trigger_entity"), pos, state)
+        this.bpm = BeatbackData.INSTANCE.prevSetBPM
     }
 
     @Override

@@ -54,6 +54,7 @@ class HelperFunctions {
         }
         triggerGuiOpenLock = true
 
+        if (player == null) return
         player.level().server.commands.performPrefixedCommand(
             player.createCommandSourceStack(),
             "openguiscreen ${gui}"
