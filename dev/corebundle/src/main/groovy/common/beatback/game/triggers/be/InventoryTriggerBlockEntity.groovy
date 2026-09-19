@@ -1,7 +1,7 @@
 package common.beatback.game.triggers.be
 
+
 import common.beatback.lib.HelperFunctions
-import common.beatback.registry.MenuAndScreenRegistry
 import de.luckymcdev.foundryengine.common.Common
 import net.minecraft.client.gui.GuiGraphicsExtractor
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen
@@ -17,6 +17,7 @@ import net.minecraft.world.MenuProvider
 import net.minecraft.world.entity.player.Inventory
 import net.minecraft.world.entity.player.Player
 import net.minecraft.world.inventory.AbstractContainerMenu
+import net.minecraft.world.inventory.ContainerInput
 import net.minecraft.world.inventory.ContainerLevelAccess
 import net.minecraft.world.inventory.Slot
 import net.minecraft.world.item.ItemStack
@@ -115,7 +116,7 @@ class InventoryTriggerBlockEntity extends AbstractTriggerBlockEntity implements 
             level = inv.player.level()
 
             for (int i = 0; i < 9; ++i) {
-                this.addSlot(new Slot(blockEntity, i, 8 + i * 18, 20))
+                this.addSlot(new Slot(blockEntity, i, 8 + i * 18, 18))
             }
             this.addStandardInventorySlots(inv, 8, 51)
         }
@@ -124,7 +125,6 @@ class InventoryTriggerBlockEntity extends AbstractTriggerBlockEntity implements 
         ItemStack quickMoveStack(Player player, int i) {
             return blockEntity.removeItem(i, 1)
         }
-
         @Override
         boolean stillValid(Player player) {
             return stillValid(
@@ -132,6 +132,42 @@ class InventoryTriggerBlockEntity extends AbstractTriggerBlockEntity implements 
                 player,
                 HelperFunctions.getBlockByName("inventory_trigger")
             )
+        }
+
+        @Override
+        void clicked(int slotIndex, int buttonNum, ContainerInput containerInput, Player player) { // TODO: fix
+            ItemStack carried = this.getCarried()
+            boolean inFilter = slotIndex >= 0 && slotIndex < 9
+
+            if (
+                containerInput != ContainerInput.PICKUP ||
+                !inFilter
+            ) {
+//                println(containerInput)
+//                println(slotIndex)
+
+                if (
+                    containerInput != ContainerInput.THROW &&
+                    (
+                        !inFilter || containerInput != ContainerInput.QUICK_CRAFT
+                    )
+                ) super.clicked(slotIndex, buttonNum, containerInput, player)
+                return
+            }
+
+            Slot slot = this.getSlot(slotIndex)
+            ItemStack slotItem = carried.copy()
+            slotItem.setCount(1)
+            slot.set(slotItem)
+            slot.setChanged()
+        }
+        @Override
+        boolean canDragTo(Slot slot) {
+            return slot.index < 0 || slot.index >= 9
+        }
+        @Override
+        boolean canTakeItemForPickAll(ItemStack carried, Slot target) {
+            return target.index < 0 || target.index >= 9
         }
     }
 
