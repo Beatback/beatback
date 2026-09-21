@@ -26,13 +26,13 @@ import net.minecraft.world.phys.Vec3
 import net.neoforged.neoforge.client.event.ScreenEvent
 
 class LevelLoader implements BundleEntrypoint {
-    public static final def LEVELS_INSTANCE_SUBDIRECTORY = "levels"
+    static final def LEVELS_INSTANCE_SUBDIRECTORY = "levels"
 
-    public static final def FM_LEVEL_VARIABLE_NAME = "level_to_open"
-    public static final def FM_RESTART_VARIABLE_NAME = "restart_level"
+    static final def FM_LEVEL_VARIABLE_NAME = "level_to_open"
+    static final def FM_RESTART_VARIABLE_NAME = "restart_level"
 
-    public static String currentlyOpenedLevel
-    public static String currentlyOpenedInstance
+    static String currentlyOpenedLevel
+    static String currentlyOpenedInstance
 
     @Override
     void onLoad() {
@@ -80,7 +80,7 @@ class LevelLoader implements BundleEntrypoint {
         StorageSourceManager.clearInstanced()
     }
 
-    public static String instanceLevel(String levelId) {
+    static String instanceLevel(String levelId) {
         // println(levelId) // TEST
         def instanceLevelId = "${levelId}_${UUID.randomUUID().toString()}"
 
@@ -89,7 +89,7 @@ class LevelLoader implements BundleEntrypoint {
         return instanceLevelId
     }
 
-    public static void openLevel(String levelId) {
+    static void openLevel(String levelId) {
         if (levelId == null) return
 
         if (Minecraft.getInstance().level != null) Minecraft.getInstance().disconnect(new TitleScreen(), true)
@@ -104,11 +104,11 @@ class LevelLoader implements BundleEntrypoint {
 
         new EnterWorldAction().execute(currentlyOpenedInstance)
     }
-    public static void restartLevel() {
+    static void restartLevel() {
         openLevel(currentlyOpenedLevel)
     }
 
-    public static void startLevel(ServerPlayer player) {
+    static void startLevel(ServerPlayer player) {
         def server = player.level().server
 
         player.setGameMode(GameType.SURVIVAL) // TODO: add inventory set trigger
