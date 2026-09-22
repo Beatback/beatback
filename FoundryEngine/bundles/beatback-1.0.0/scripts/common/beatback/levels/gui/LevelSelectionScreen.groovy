@@ -4,26 +4,22 @@ import de.keksuccino.fancymenu.customization.customgui.CustomGuiBaseScreen
 import de.keksuccino.fancymenu.customization.variables.VariableHandler
 import de.luckymcdev.foundryengine.common.event.BundleEvents
 import de.luckymcdev.foundryengine.common.script.BundleEntrypoint
-import de.luckymcdev.foundryengine.common.util.ReflectionHelper
 import net.minecraft.client.Minecraft
 import net.minecraft.client.gui.GuiGraphicsExtractor
-import net.minecraft.client.gui.components.AbstractWidget
-import net.minecraft.client.gui.components.Button
 import net.minecraft.client.gui.components.ObjectSelectionList
-import net.minecraft.client.gui.screens.DeathScreen
+import net.minecraft.client.gui.components.SelectableEntry
 import net.minecraft.client.gui.screens.Screen
 import net.minecraft.client.gui.screens.worldselection.CreateWorldScreen
-import net.minecraft.client.gui.screens.worldselection.SelectWorldScreen
-import net.minecraft.client.gui.screens.worldselection.WorldCreationGameRulesScreen
-import net.minecraft.client.gui.screens.worldselection.WorldSelectionList
 import net.minecraft.network.chat.Component
+import net.minecraft.world.level.storage.LevelSummary
 import net.neoforged.neoforge.client.event.ScreenEvent
+import org.jspecify.annotations.Nullable
 
 class LevelSelectionScreen implements BundleEntrypoint {
     final def LEVEL_SELECTION_SCREEN_IDENTIFIER = "main_menu.level_selection"
     final def LEVEL_SELECTION_TAB_VARIABLE = "level_selection_tab"
 
-    def levelList
+    LevelSelectionList levelList
     def prevTab
 
     @Override
@@ -54,6 +50,7 @@ class LevelSelectionScreen implements BundleEntrypoint {
             def tab = Integer.valueOf(VariableHandler.getVariable(LEVEL_SELECTION_TAB_VARIABLE).value)
             if (tab == prevTab) return
 
+            levelList.clearEntries()
             switch (tab) {
                 case 0:
                     renderLevelpacksTab(levelList, it.screen)
@@ -72,25 +69,63 @@ class LevelSelectionScreen implements BundleEntrypoint {
     void onUnload() {}
 
     static void renderLevelpacksTab(LevelSelectionList levelList, Screen screen) {
-        println("levelpacks")
+
     }
     static void renderSavedTab(LevelSelectionList levelList, Screen screen) {
-        println("saved")
+        for (int i = 0; i < 25; i++) {
+            levelList.addEntry(new LevelSelectionList.Entry((int)(0xFF000000 + new Random().nextInt(0x00FFFFFF))))
+        }
     }
     static void renderSearchTab(LevelSelectionList levelList, Screen screen) {
-        println("search")
+
     }
 
-    static class LevelSelectionList extends ObjectSelectionList<WorldSelectionList.Entry> {
+    static class LevelSelectionList extends ObjectSelectionList<Entry> {
         LevelSelectionList(Minecraft minecraft, int width, int height, int x, int y) {
             super(minecraft, width, height, 0, 100)
             setPosition(x, y)
-            CreateWorldScreen
         }
 
         @Override
         protected void extractListSeparators(GuiGraphicsExtractor graphics) {}
         @Override
         protected void extractListBackground(GuiGraphicsExtractor graphics) {}
+
+        @Override
+        int getRowLeft() {
+            return this.getX()
+        }
+        @Override
+        int getRowWidth() {
+            return this.getWidth()
+        }
+
+        @Override
+        boolean mouseScrolled(double mx, double my, double scrollX, double scrollY) {
+            this.setScrollAmount(this.scrollAmount() - scrollY * this.scrollRate())
+            println(this.contentHeight())
+            println(this.children())
+            return true
+        }
+
+        int addEntry(Entry entry) {
+            return super.addEntry(entry, this.defaultEntryHeight)
+        }
+
+        static class Entry extends ObjectSelectionList.Entry<Entry> implements SelectableEntry {
+            int color
+            Entry(int color) {
+                this.color = color
+            }
+
+            @Override
+            void extractContent(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, boolean hovering, float partialTicks) {
+                guiGraphics.fill(this.getContentX() - 1, this.getContentY() - 1, this.getContentRight() + 1, this.getContentBottom() + 1, this.color)
+            }
+            @Override
+            Component getNarration() {
+                return Component.empty()
+            }
+        }
     }
 }
