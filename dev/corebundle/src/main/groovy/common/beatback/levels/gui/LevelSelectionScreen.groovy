@@ -100,14 +100,6 @@ class LevelSelectionScreen implements BundleEntrypoint {
             return this.getWidth()
         }
 
-        @Override
-        boolean mouseScrolled(double mx, double my, double scrollX, double scrollY) {
-            this.setScrollAmount(this.scrollAmount() - scrollY * this.scrollRate())
-            println(this.contentHeight())
-            println(this.children())
-            return true
-        }
-
         int addEntry(Entry entry) {
             return super.addEntry(entry, this.defaultEntryHeight)
         }
