@@ -1,4 +1,4 @@
-package common.beatback.lib
+package common.beatback.lib.audiofiles
 
 import java.nio.charset.StandardCharsets
 

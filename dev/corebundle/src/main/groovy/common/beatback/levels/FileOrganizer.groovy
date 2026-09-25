@@ -1,6 +1,10 @@
 package common.beatback.levels
 
-import common.beatback.lib.ID3v2CoverExtractor
+import com.google.gson.JsonObject
+import com.google.gson.JsonParser
+import common.beatback.levels.info.LevelInfo
+import common.beatback.levels.info.TrackInfo
+import common.beatback.lib.audiofiles.ID3v2CoverExtractor
 import de.luckymcdev.foundryengine.common.script.BundleEntrypoint
 import de.luckymcdev.foundryengine.common.util.FileIO
 
@@ -53,44 +57,57 @@ class FileOrganizer implements BundleEntrypoint {
                 !fileName.endsWith(".${MAP_EXT}")
             ) return
 
-            def levelName = fileName.split("\\.")[0]
-            FileIO.listZip(it).forEach {f ->
-                def pathParts = f.split("/")
-                if (pathParts.length < 2) return
+            def levelId = fileName.split("\\.")[0]
+            LevelLoader.levelIds.push(levelId)
 
-                def fName = pathParts[1]
+            FileIO.listZip(it).forEach {f ->
+                def fName = f.split("/")[0]
                 if (!CACHED_FILES.contains(fName)) return
 
                 def fExtension = fName.split("\\.", 2)[1]
-//                def cachedPath = cache.resolve("${levelName}.${fExtension}")
-                def cachedPath = FileIO.gameDir().resolve("cache/${levelName}.${fExtension}") // TODO: temp implementation! uncomment above once this gets fixed in FE
+//                def cachedPath = cache.resolve("${levelId}.${fExtension}")
+                def cachedPath = FileIO.gameDir().resolve("cache/${levelId}.${fExtension}") // TODO: temp implementation! uncomment above once this gets fixed in FE
                 if (FileIO.exists(cachedPath)) FileIO.delete(cachedPath)
                 FileIO.saveZipEntry(it, f, cachedPath)
 
                 if (SONG_EXTS.contains(fExtension)) {
-//                    def coverPath = cache.resolve("${levelName}.png")
-                    def coverPath = FileIO.gameDir().resolve("cache/${levelName}.png")
+//                    def coverPath = cache.resolve("${levelId}.png")
+                    def coverPath = FileIO.gameDir().resolve("cache/${levelId}.png")
                     if (FileIO.exists(coverPath)) FileIO.delete(coverPath)
 
-                    extractCover(coverPath, cachedPath, fExtension)
+                    def info = extractCoverAndTrackInfo(coverPath, cachedPath, fExtension)
+                    LevelLoader.levelIdToTrackInfo[levelId] = info
+                }
+                else if (fExtension == "json") {
+                    JsonObject json = JsonParser.parseString(FileIO.readText(cachedPath)).getAsJsonObject()
+                    LevelLoader.levelIdToInfo[levelId] = new LevelInfo(
+                        json.getAsJsonPrimitive("name").getAsString(),
+                        json.getAsJsonPrimitive("author").getAsString(),
+                        json.getAsJsonPrimitive("description").getAsString(),
+                        json.getAsJsonPrimitive("protocol_version").getAsInt()
+                    )
                 }
             }
         }
     }
 
-    static void extractCover(Path coverPath, Path songPath, String ext) {
+    static TrackInfo extractCoverAndTrackInfo(Path coverPath, Path songPath, String ext) {
         byte[] cover
+        TrackInfo info
+
         switch (ext) {
             case "mp3":
                 cover = ID3v2CoverExtractor.extractFrontCover(FileIO.readBytes(songPath))
+                info = new TrackInfo("???", "???") // TODO
                 break
             default:
-                return
+                return new TrackInfo("???", "???")
         }
 
         FileIO.writeBytes(
             coverPath,
             cover
         )
+        return info
     }
 }

@@ -3,7 +3,6 @@ package common.beatback.game
 import common.beatback.lib.HelperFunctions
 import common.beatback.lib.Tweened
 import common.beatback.session.BeatbackData
-import de.luckymcdev.foundryengine.common.Common
 import de.luckymcdev.foundryengine.common.event.BlockEvents
 import de.luckymcdev.foundryengine.common.event.BundleEvents
 import de.luckymcdev.foundryengine.common.event.PlayerEvents
@@ -15,7 +14,6 @@ import net.minecraft.core.Direction
 import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.core.registries.Registries
 import net.minecraft.network.protocol.game.ClientboundStopSoundPacket
-import net.minecraft.server.commands.StopSoundCommand
 import net.minecraft.server.level.ServerPlayer
 import net.minecraft.tags.TagKey
 import net.minecraft.world.entity.ai.attributes.Attributes

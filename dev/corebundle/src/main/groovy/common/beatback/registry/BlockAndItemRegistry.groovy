@@ -17,15 +17,12 @@ import de.luckymcdev.foundryengine.common.builder.tag.TagBuilder
 import de.luckymcdev.foundryengine.common.event.BundleEvents
 import de.luckymcdev.foundryengine.common.script.BundleEntrypoint
 import de.luckymcdev.foundryengine.common.util.ReflectionHelper
-import net.minecraft.client.renderer.LevelRenderer
 import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.core.registries.Registries
-import net.minecraft.network.chat.Component
 import net.minecraft.resources.Identifier
 import net.minecraft.resources.ResourceKey
 import net.minecraft.server.level.ServerPlayer
 import net.minecraft.world.InteractionResult
-import net.minecraft.world.SimpleMenuProvider
 import net.minecraft.world.item.CreativeModeTab
 import net.minecraft.world.item.Items
 import net.minecraft.world.level.block.SlabBlock

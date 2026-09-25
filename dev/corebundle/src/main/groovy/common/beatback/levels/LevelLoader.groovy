@@ -1,24 +1,22 @@
 package common.beatback.levels
 
 import common.beatback.game.triggers.TriggerPlayHandler
+import common.beatback.levels.info.LevelInfo
+import common.beatback.levels.info.TrackInfo
 import common.beatback.lib.HelperFunctions
-import common.beatback.registry.CommandRegistry
 import common.beatback.session.BeatbackData
 import de.keksuccino.fancymenu.customization.action.actions.level.EnterWorldAction
-import de.luckymcdev.foundryengine.common.Common
 import de.luckymcdev.foundryengine.common.event.BundleEvents
 import de.luckymcdev.foundryengine.common.event.ClientEvents
 import de.luckymcdev.foundryengine.common.event.PlayerEvents
-import de.luckymcdev.foundryengine.common.event.ServerEvents
 import de.luckymcdev.foundryengine.common.script.BundleEntrypoint
 import de.keksuccino.fancymenu.customization.variables.VariableHandler
+import de.luckymcdev.foundryengine.common.util.FileIO
 import de.luckymcdev.foundryengine.common.world.StorageSourceManager
 import net.minecraft.client.Minecraft
 import net.minecraft.client.gui.screens.DeathScreen
 import net.minecraft.client.gui.screens.TitleScreen
-import net.minecraft.core.registries.Registries
 import net.minecraft.network.protocol.game.ClientboundSetHeldSlotPacket
-import net.minecraft.resources.ResourceKey
 import net.minecraft.server.level.ServerPlayer
 import net.minecraft.world.level.GameType
 import net.minecraft.world.level.portal.TeleportTransition
@@ -26,13 +24,15 @@ import net.minecraft.world.phys.Vec3
 import net.neoforged.neoforge.client.event.ScreenEvent
 
 class LevelLoader implements BundleEntrypoint {
-    static final def LEVELS_INSTANCE_SUBDIRECTORY = "levels"
-
     static final def FM_LEVEL_VARIABLE_NAME = "level_to_open"
     static final def FM_RESTART_VARIABLE_NAME = "restart_level"
 
     static String currentlyOpenedLevel
     static String currentlyOpenedInstance
+
+    static ArrayList<String> levelIds = []
+    static LinkedHashMap<String, LevelInfo> levelIdToInfo = []
+    static LinkedHashMap<String, TrackInfo> levelIdToTrackInfo = []
 
     @Override
     void onLoad() {
@@ -60,9 +60,11 @@ class LevelLoader implements BundleEntrypoint {
         PlayerEvents.loggedOut {
             if (currentlyOpenedInstance == null) return
 
+            StorageSourceManager.deleteInstance(currentlyOpenedInstance)
+            FileIO.delete(FileIO.gameDir().resolve("cache/${currentlyOpenedLevel}"))
+
             currentlyOpenedLevel = null
             currentlyOpenedInstance = null
-            StorageSourceManager.deleteInstance(currentlyOpenedInstance) // This technically doesnt delete everything so I also clear whenever a new instance is opened, keep in mind
         }
         BundleEvents.custom(ScreenEvent.Opening.class, {
             if (
@@ -84,8 +86,14 @@ class LevelLoader implements BundleEntrypoint {
         // println(levelId) // TEST
         def instanceLevelId = "${levelId}_${UUID.randomUUID().toString()}"
 
-        def levelsSubDir = Minecraft.getInstance().gameDirectory.toPath().resolve(LEVELS_INSTANCE_SUBDIRECTORY)
-        StorageSourceManager.ensureInstanced(instanceLevelId, StorageSourceManager.resolveWorldPath(levelsSubDir, levelId))
+        def mapPath = FileIO.gameDir().resolve("cache/${levelId}")
+        if (FileIO.exists(mapPath)) FileIO.delete(mapPath)
+        FileIO.saveZipEntry(
+            FileIO.gameDir().resolve("levels/${levelId}.bbmap"),
+            "level/",
+            mapPath
+        ) // TODO: change once FE updates in all instances of resolving levels and cache
+        StorageSourceManager.ensureInstanced(instanceLevelId, StorageSourceManager.resolveWorldPath(FileOrganizer.DEFAULT_SUBDIRS["cache"], levelId))
         return instanceLevelId
     }
 
@@ -102,7 +110,7 @@ class LevelLoader implements BundleEntrypoint {
         BeatbackData.INSTANCE.tiltingLeft = false
         BeatbackData.INSTANCE.breakingBlocks = false
 
-        new EnterWorldAction().execute(currentlyOpenedInstance)
+        new EnterWorldAction().execute(currentlyOpenedInstance) // TODO: figure out why it's not launching the world
     }
     static void restartLevel() {
         openLevel(currentlyOpenedLevel)

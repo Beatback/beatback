@@ -3,9 +3,7 @@ package common.beatback.registry
 import com.mojang.brigadier.arguments.DoubleArgumentType
 import common.beatback.lib.HelperFunctions
 import common.beatback.session.BeatbackData
-import de.luckymcdev.foundryengine.common.Common
 import de.luckymcdev.foundryengine.common.event.CommandEvents
-import de.luckymcdev.foundryengine.common.event.PlayerEvents
 import de.luckymcdev.foundryengine.common.script.BundleEntrypoint
 import net.minecraft.commands.Commands
 import net.minecraft.core.BlockPos

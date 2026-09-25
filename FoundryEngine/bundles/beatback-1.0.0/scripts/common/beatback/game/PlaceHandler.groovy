@@ -1,7 +1,6 @@
 package common.beatback.game
 
 import common.beatback.lib.HelperFunctions
-import de.luckymcdev.foundryengine.common.Common
 import de.luckymcdev.foundryengine.common.event.BlockEvents
 import de.luckymcdev.foundryengine.common.script.BundleEntrypoint
 import net.minecraft.core.registries.BuiltInRegistries
