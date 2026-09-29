@@ -3,11 +3,13 @@ package common.beatback.levels.gui
 import common.beatback.levels.LevelLoader
 import common.beatback.levels.info.LevelInfo
 import common.beatback.levels.info.TrackInfo
+import common.beatback.lib.HelperFunctions
 import de.keksuccino.fancymenu.customization.customgui.CustomGuiBaseScreen
 import de.keksuccino.fancymenu.customization.variables.VariableHandler
 import de.luckymcdev.foundryengine.common.Common
 import de.luckymcdev.foundryengine.common.event.BundleEvents
 import de.luckymcdev.foundryengine.common.script.BundleEntrypoint
+import de.luckymcdev.foundryengine.common.util.FileIO
 import net.minecraft.ChatFormatting
 import net.minecraft.client.Minecraft
 import net.minecraft.client.gui.GuiGraphicsExtractor
@@ -129,6 +131,11 @@ class LevelSelectionScreen implements BundleEntrypoint {
                 VariableHandler.setVariable(FM_SELECTED_LEVELINFO_VARIABLE_NAME, "{\"name\": \"${info.name()}\", \"author\": \"${info.author()}\", \"description\": \"${info.description()}\", \"track\": \"${selected.trackInfo.format()}\", \"difficulty\": \"-\"}") // TODO: difficulty colors and info
             } else VariableHandler.setVariable(FM_SELECTED_LEVELINFO_VARIABLE_NAME, "{}")
             VariableHandler.setVariable(FM_LEVEL_SELECTED_VARIABLE_NAME, (selected == null ? "0" : "1"))
+
+            FileIO.list(FileIO.gameDir().resolve("config/fancymenu/assets/selected_level")).forEach {
+                FileIO.delete(it)
+            }
+            if (selected != null) FileIO.copy(FileIO.gameDir().resolve("cache/${selected.levelId}.png"), FileIO.gameDir().resolve("config/fancymenu/assets/selected_level/${selected.levelId}.png")) // TODO: FE update
         }
 
         static class Entry extends ObjectSelectionList.Entry<Entry> implements SelectableEntry {
@@ -155,7 +162,7 @@ class LevelSelectionScreen implements BundleEntrypoint {
                 guiGraphics.fill(this.getContentX() - 1, this.getContentY() - 1, this.getContentRight() + 1, this.getContentBottom() + 1, (int)(0x66010101)) // BG
                 guiGraphics.blit(
                     RenderPipelines.GUI_TEXTURED,
-                    Common.id("beatback", "test"),
+                    Common.id(HelperFunctions.BUNDLE_ID, "textures/level_icon/${levelId}"),
                     this.getContentX() + INNER_MARGIN,
                     this.getContentY() + INNER_MARGIN,
                     0.0F, 0.0F,

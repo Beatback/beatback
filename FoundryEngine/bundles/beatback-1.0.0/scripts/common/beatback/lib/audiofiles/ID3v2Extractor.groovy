@@ -1,5 +1,7 @@
 package common.beatback.lib.audiofiles
 
+import common.beatback.levels.info.TrackInfo
+
 import java.nio.charset.StandardCharsets
 
 /*
@@ -9,8 +11,8 @@ import java.nio.charset.StandardCharsets
     such as a library I can install, I'll replace this slop
 */
 
-class ID3v2CoverExtractor {
-    static byte[] extractFrontCover(byte[] mp3) {
+class ID3v2Extractor {
+    static <V> V extractTag(byte[] mp3, String tag, Closure<V> parser) {
         // Need at least an ID3v2 header
         if (mp3.length < 10 ||
                 mp3[0] != 'I' ||
@@ -50,14 +52,23 @@ class ID3v2CoverExtractor {
                 break
             }
 
-            if (frameId.equals("APIC")) {
-                return parseApic(mp3, pos + 10, frameSize)
+            if (frameId == tag) {
+                return parser(mp3, pos + 10, frameSize)
             }
 
             pos += 10 + frameSize
         }
 
         return null
+    }
+    static byte[] extractFrontCover(byte[] mp3) {
+        return extractTag(mp3, "APIC", {byte[] data, int offset, int length -> parseApic(data, offset, length)})
+    }
+    static TrackInfo extractTrackInfo(byte[] mp3) {
+        return new TrackInfo(
+            extractTag(mp3, "TPE1", {byte[] data, int offset, int length -> parseTextFrame(data, offset, length)}) ?: "???",
+            extractTag(mp3, "TIT2", {byte[] data, int offset, int length -> parseTextFrame(data, offset, length)}) ?: "???"
+        )
     }
 
     private static byte[] parseApic(byte[] data, int offset, int length) {
@@ -127,6 +138,53 @@ class ID3v2CoverExtractor {
         }
 
         return image
+    }
+    private static String parseTextFrame(byte[] data, int offset, int length) {
+        if (length < 1) {
+            return null;
+        }
+
+        int encoding = data[offset] & 0xFF;
+        offset++;
+
+        int remaining = length - 1;
+
+        return switch (encoding) {
+
+        // ISO-8859-1
+            case 0 -> new String(
+                    data,
+                    offset,
+                    remaining,
+                    StandardCharsets.ISO_8859_1
+            ).trim();
+
+                // UTF-16 with BOM
+            case 1 -> new String(
+                    data,
+                    offset,
+                    remaining,
+                    StandardCharsets.UTF_16
+            ).trim();
+
+                // UTF-16BE without BOM
+            case 2 -> new String(
+                    data,
+                    offset,
+                    remaining,
+                    StandardCharsets.UTF_16BE
+            ).trim();
+
+                // UTF-8
+            case 3 -> new String(
+                    data,
+                    offset,
+                    remaining,
+                    StandardCharsets.UTF_8
+            ).trim();
+
+            default -> null;
+        };
     }
 
     private static int findZero(byte[] data, int start, int end) {

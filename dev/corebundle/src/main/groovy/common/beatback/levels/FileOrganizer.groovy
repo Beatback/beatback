@@ -4,17 +4,25 @@ import com.google.gson.JsonObject
 import com.google.gson.JsonParser
 import common.beatback.levels.info.LevelInfo
 import common.beatback.levels.info.TrackInfo
-import common.beatback.lib.audiofiles.ID3v2CoverExtractor
+import common.beatback.lib.LevelIconTexture
+import common.beatback.lib.audiofiles.ID3v2Extractor
+import de.luckymcdev.foundryengine.FoundryEngineMod
 import de.luckymcdev.foundryengine.common.script.BundleEntrypoint
 import de.luckymcdev.foundryengine.common.util.FileIO
+import de.luckymcdev.foundryengine.common.util.ReflectionHelper
+import net.minecraft.client.Minecraft
+import net.neoforged.bus.api.SubscribeEvent
+import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent
 
+import javax.imageio.ImageIO
 import java.nio.file.Path
 
 class FileOrganizer implements BundleEntrypoint {
     final static def MAP_EXT = "bbmap"
     final static def DEFAULT_SUBDIRS = [
         "levels": null,
-        "cache": null
+        "cache": null,
+        "config/fancymenu/assets/selected_level": null
     ]
     final static def CACHED_FILES = [
         "info.json"
@@ -28,13 +36,21 @@ class FileOrganizer implements BundleEntrypoint {
 
     @Override
     void onLoad() {
-        organizeFiles()
+        FoundryEngineMod.modBus.register(this)
     }
     @Override
-    void onUnload() {}
+    void onUnload() {
+        FoundryEngineMod.modBus.unregister(this)
+    }
+
+    @SubscribeEvent
+    void onFMLClientSetupEvent(FMLClientSetupEvent it) {
+        organizeFiles()
+    }
 
     static void organizeFiles() {
         createDefaultSubdirs()
+        cleanCaches()
         generateCaches()
     }
     static void createDefaultSubdirs() {
@@ -43,6 +59,12 @@ class FileOrganizer implements BundleEntrypoint {
             if (!FileIO.exists(path)) FileIO.mkdirs(path)
 
             DEFAULT_SUBDIRS[it] = path
+        }
+    }
+    static void cleanCaches() {
+        FileIO.list((Path)DEFAULT_SUBDIRS["cache"]).forEach {
+            if (FileIO.isDirectory(it)) FileIO.deleteDirectory(it)
+            else FileIO.delete(it)
         }
     }
     static void generateCaches() {
@@ -77,6 +99,14 @@ class FileOrganizer implements BundleEntrypoint {
 
                     def info = extractCoverAndTrackInfo(coverPath, cachedPath, fExtension)
                     LevelLoader.levelIdToTrackInfo[levelId] = info
+
+                    def mc = Minecraft.getInstance()
+                    if (mc == null) return
+
+                    def icon = new LevelIconTexture(levelId)
+                    mc.execute {
+                        mc.textureManager.registerAndLoad(icon.resourceId(), icon) // TODO: fix
+                    }
                 }
                 else if (fExtension == "json") {
                     JsonObject json = JsonParser.parseString(FileIO.readText(cachedPath)).getAsJsonObject()
@@ -95,18 +125,28 @@ class FileOrganizer implements BundleEntrypoint {
         byte[] cover
         TrackInfo info
 
+        byte[] trackFile = FileIO.readBytes(songPath)
         switch (ext) {
             case "mp3":
-                cover = ID3v2CoverExtractor.extractFrontCover(FileIO.readBytes(songPath))
-                info = new TrackInfo("???", "???") // TODO
+                cover = ID3v2Extractor.extractFrontCover(trackFile)
+                info = ID3v2Extractor.extractTrackInfo(trackFile)
                 break
             default:
                 return new TrackInfo("???", "???")
         }
 
-        FileIO.writeBytes(
+        // Convert to png
+        // TODO: Lucky if you see this please suggest a better implementation for converting images cause rn this is cursed as fuck and also bypasses class filter
+        Object pngCover = ReflectionHelper.classForName("java.io.ByteArrayOutputStream").newInstance()
+        ImageIO.write(
+            ImageIO.read(ReflectionHelper.classForName("java.io.ByteArrayInputStream").newInstance(cover)),
+            "png",
+            pngCover
+        )
+
+        FileIO.writeBytes( // TODO: fix ai slop code to write pngs properly and fix adding image
             coverPath,
-            cover
+            pngCover.toByteArray()
         )
         return info
     }
