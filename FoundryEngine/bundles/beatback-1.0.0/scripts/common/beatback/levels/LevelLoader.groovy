@@ -6,18 +6,27 @@ import common.beatback.levels.info.TrackInfo
 import common.beatback.lib.HelperFunctions
 import common.beatback.session.BeatbackData
 import de.keksuccino.fancymenu.customization.action.actions.level.EnterWorldAction
+import de.keksuccino.melody.resources.audio.openal.ALAudioBuffer
+import de.keksuccino.melody.resources.audio.openal.ALAudioClip
+import de.luckymcdev.foundryengine.client.sound.Mp3AudioStream
 import de.luckymcdev.foundryengine.common.event.BundleEvents
 import de.luckymcdev.foundryengine.common.event.ClientEvents
+import de.luckymcdev.foundryengine.common.event.EntityEvents
 import de.luckymcdev.foundryengine.common.event.PlayerEvents
 import de.luckymcdev.foundryengine.common.script.BundleEntrypoint
 import de.keksuccino.fancymenu.customization.variables.VariableHandler
 import de.luckymcdev.foundryengine.common.util.FileIO
+import de.luckymcdev.foundryengine.common.util.ReflectionHelper
 import de.luckymcdev.foundryengine.common.world.StorageSourceManager
 import net.minecraft.client.Minecraft
 import net.minecraft.client.gui.screens.DeathScreen
+import net.minecraft.client.gui.screens.PauseScreen
+import net.minecraft.client.gui.screens.Screen
 import net.minecraft.client.gui.screens.TitleScreen
+import net.minecraft.client.sounds.AudioStream
 import net.minecraft.network.protocol.game.ClientboundSetHeldSlotPacket
 import net.minecraft.server.level.ServerPlayer
+import net.minecraft.world.entity.player.Player
 import net.minecraft.world.level.GameType
 import net.minecraft.world.level.portal.TeleportTransition
 import net.minecraft.world.phys.Vec3
@@ -29,6 +38,7 @@ class LevelLoader implements BundleEntrypoint {
 
     static String currentlyOpenedLevel
     static String currentlyOpenedInstance
+    static ALAudioClip currentlyPlayingSong
 
     static ArrayList<String> levelIds = []
     static LinkedHashMap<String, LevelInfo> levelIdToInfo = []
@@ -55,11 +65,12 @@ class LevelLoader implements BundleEntrypoint {
 
             // TODO: remove hunger from hud as well
             // CommandRegistry.startTestMap((ServerPlayer)it.entity) // TEST
-            startLevel((ServerPlayer)it.entity)
+            startLevel((ServerPlayer)it.entity) // TODO: add some delay?
         }
         PlayerEvents.loggedOut {
             if (currentlyOpenedInstance == null) return
 
+            stopLevelSong()
             StorageSourceManager.deleteInstance(currentlyOpenedInstance)
             FileIO.delete(FileIO.gameDir().resolve("cache/${currentlyOpenedLevel}"))
 
@@ -75,6 +86,21 @@ class LevelLoader implements BundleEntrypoint {
             it.setCanceled(true)
 
             restartLevel() // TODO: add x tick delay
+        })
+        BundleEvents.custom(ScreenEvent.Init.Post.class, {
+            if (currentlyPlayingSong == null) return
+
+            Screen screen = it.getScreen()
+            if (screen.isPauseScreen()) currentlyPlayingSong.pause()
+            else if (screen instanceof DeathScreen) stopLevelSong()
+        })
+        BundleEvents.custom(ScreenEvent.Closing.class, {
+            if (
+                currentlyPlayingSong == null ||
+                !currentlyPlayingSong.paused
+            ) return
+
+            currentlyPlayingSong.resume()
         })
     }
     @Override
@@ -151,11 +177,38 @@ class LevelLoader implements BundleEntrypoint {
             player.createCommandSourceStack(),
             "stopsound ${player.name.string}"
         )
-        server.commands.performPrefixedCommand(
-            player.createCommandSourceStack(),
-            "playsound beatback:music.beatback_test_map master ${player.name.string} ~ ~ ~" // TODO: play the correct map song
-        )
         BeatbackData.INSTANCE.buildMode = false
         BeatbackData.INSTANCE.won = false
+
+        playLevelSong(currentlyOpenedLevel, levelIdToTrackInfo[currentlyOpenedLevel].ext())
+    }
+
+    static void playLevelSong(String levelId, String ext) {
+        def songPath = FileIO.gameDir().resolve("cache/${levelId}.${ext}") // TODO: fe update
+
+        ALAudioClip clip = ALAudioClip.create()
+        AudioStream stream
+
+        switch (ext) {
+            case "mp3":
+                stream = new Mp3AudioStream(
+                    ReflectionHelper.classForName("java.io.ByteArrayInputStream").newInstance(FileIO.readBytes(songPath)) // TODO: non-cursed implementation
+                )
+                break
+            default:
+                return
+        }
+
+        clip.setStaticBuffer(
+            new ALAudioBuffer(stream.readAll(), stream.getFormat())
+        )
+        currentlyPlayingSong = clip
+        currentlyPlayingSong.play()
+    }
+    static void stopLevelSong() {
+        if (currentlyPlayingSong == null) return
+
+        currentlyPlayingSong.stop()
+        currentlyPlayingSong = null
     }
 }

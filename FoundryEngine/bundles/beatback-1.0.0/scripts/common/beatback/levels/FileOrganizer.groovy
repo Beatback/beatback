@@ -7,10 +7,12 @@ import common.beatback.levels.info.TrackInfo
 import common.beatback.lib.LevelIconTexture
 import common.beatback.lib.audiofiles.ID3v2Extractor
 import de.luckymcdev.foundryengine.FoundryEngineMod
+import de.luckymcdev.foundryengine.client.sound.Mp3AudioStream
 import de.luckymcdev.foundryengine.common.script.BundleEntrypoint
 import de.luckymcdev.foundryengine.common.util.FileIO
 import de.luckymcdev.foundryengine.common.util.ReflectionHelper
 import net.minecraft.client.Minecraft
+import net.minecraft.server.commands.PlaySoundCommand
 import net.neoforged.bus.api.SubscribeEvent
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent
 
@@ -105,7 +107,7 @@ class FileOrganizer implements BundleEntrypoint {
 
                     def icon = new LevelIconTexture(levelId)
                     mc.execute {
-                        mc.textureManager.registerAndLoad(icon.resourceId(), icon) // TODO: fix
+                        mc.textureManager.registerAndLoad(icon.resourceId(), icon)
                     }
                 }
                 else if (fExtension == "json") {
@@ -132,7 +134,7 @@ class FileOrganizer implements BundleEntrypoint {
                 info = ID3v2Extractor.extractTrackInfo(trackFile)
                 break
             default:
-                return new TrackInfo("???", "???")
+                return new TrackInfo("???", "???", "")
         }
 
         // Convert to png

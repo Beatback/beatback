@@ -67,7 +67,8 @@ class ID3v2Extractor {
     static TrackInfo extractTrackInfo(byte[] mp3) {
         return new TrackInfo(
             extractTag(mp3, "TPE1", {byte[] data, int offset, int length -> parseTextFrame(data, offset, length)}) ?: "???",
-            extractTag(mp3, "TIT2", {byte[] data, int offset, int length -> parseTextFrame(data, offset, length)}) ?: "???"
+            extractTag(mp3, "TIT2", {byte[] data, int offset, int length -> parseTextFrame(data, offset, length)}) ?: "???",
+            "mp3"
         )
     }
 
