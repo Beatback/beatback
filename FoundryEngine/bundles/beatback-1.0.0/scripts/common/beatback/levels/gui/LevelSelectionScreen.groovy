@@ -17,13 +17,9 @@ import net.minecraft.client.gui.components.ObjectSelectionList
 import net.minecraft.client.gui.components.SelectableEntry
 import net.minecraft.client.gui.components.StringWidget
 import net.minecraft.client.gui.screens.Screen
-import net.minecraft.client.gui.screens.worldselection.CreateWorldScreen
 import net.minecraft.client.renderer.RenderPipelines
 import net.minecraft.network.chat.Component
-import net.minecraft.network.chat.Style
-import net.minecraft.world.level.storage.LevelSummary
 import net.neoforged.neoforge.client.event.ScreenEvent
-import org.jspecify.annotations.Nullable
 
 class LevelSelectionScreen implements BundleEntrypoint {
     final def LEVEL_SELECTION_SCREEN_IDENTIFIER = "main_menu.level_selection"
@@ -41,14 +37,14 @@ class LevelSelectionScreen implements BundleEntrypoint {
             ) return
 
             def levelListWidth = (int)Math.floor(it.screen.width * (3/5) - 25)
-            def levelListHeight = (int)Math.floor(it.screen.height * (11/13) - 20)
+            def levelListHeight = (int)Math.floor(it.screen.height * (11/13) - 40)
 
             levelList = new LevelSelectionList(
                 Minecraft.getInstance(),
                 levelListWidth,
                 levelListHeight,
                 (int)Math.floor(it.screen.width - levelListWidth - (it.screen.height * (1/13))),
-                (int)Math.floor((it.screen.height / 2) - (levelListHeight / 2) + 10)
+                (int)Math.floor((it.screen.height / 2) - (levelListHeight / 2) + 20) // TODO: in levelpacks, account for search bar not being there
             )
 
             prevTab = null
@@ -83,7 +79,9 @@ class LevelSelectionScreen implements BundleEntrypoint {
     }
     static void renderSavedTab(LevelSelectionList levelList, Screen screen) {
         LevelLoader.levelIds.forEach {
-            levelList.addEntry(new LevelSelectionList.Entry(it))
+            def entry = new LevelSelectionList.Entry(it)
+            levelList.originalEntries.push(entry)
+            levelList.addEntry(entry)
         }
     }
     static void renderSearchTab(LevelSelectionList levelList, Screen screen) {
@@ -91,12 +89,16 @@ class LevelSelectionScreen implements BundleEntrypoint {
     }
 
     static class LevelSelectionList extends ObjectSelectionList<Entry> {
+        static def FM_LEVEL_SEARCHBAR_VARIABLE_NAME = "level_searchbar"
         static def FM_SELECTED_LEVELID_VARIABLE_NAME = "selected_levelid" // TODO: fix play button
         static def FM_SELECTED_LEVELINFO_VARIABLE_NAME = "selected_levelinfo"
         static def FM_LEVEL_SELECTED_VARIABLE_NAME = "level_selected"
 
         static def HORIZONTAL_MARGIN = 5
         static def ITEM_HEIGHT = 80
+
+        def searchBar = ""
+        ArrayList<Entry> originalEntries = []
 
         LevelSelectionList(Minecraft minecraft, int width, int height, int x, int y) {
             super(minecraft, width, height, 0, ITEM_HEIGHT)
@@ -107,6 +109,29 @@ class LevelSelectionScreen implements BundleEntrypoint {
         protected void extractListSeparators(GuiGraphicsExtractor graphics) {}
         @Override
         protected void extractListBackground(GuiGraphicsExtractor graphics) {}
+        @Override
+        void extractWidgetRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
+            super.extractWidgetRenderState(graphics, mouseX, mouseY, partialTicks)
+
+            def newSearchbar = VariableHandler.variableExists(FM_LEVEL_SEARCHBAR_VARIABLE_NAME) ? VariableHandler.getVariable(FM_LEVEL_SEARCHBAR_VARIABLE_NAME).value : ""
+            if (newSearchbar == searchBar) return
+
+            searchBar = newSearchbar
+            def lowerSearchBar = searchBar.toLowerCase()
+
+            removeEntries(originalEntries)
+            originalEntries.forEach {
+                if (
+                    !searchBar || (
+                        it.levelId.toLowerCase().contains(lowerSearchBar) ||
+                        it.levelInfo.name().toLowerCase().contains(lowerSearchBar) ||
+                        it.levelInfo.author().toLowerCase().contains(lowerSearchBar) ||
+                        it.levelInfo.description().toLowerCase().contains(lowerSearchBar) ||
+                        it.trackInfo.format().toLowerCase().contains(lowerSearchBar)
+                    )
+                ) addEntry(it)
+            }
+        }
 
         @Override
         int getRowLeft() {
@@ -158,9 +183,9 @@ class LevelSelectionScreen implements BundleEntrypoint {
             }
 
             @Override
-            void extractContent(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, boolean hovering, float partialTicks) {
-                guiGraphics.fill(this.getContentX() - 1, this.getContentY() - 1, this.getContentRight() + 1, this.getContentBottom() + 1, (int)(0x66010101)) // BG
-                guiGraphics.blit(
+            void extractContent(GuiGraphicsExtractor graphics, int mouseX, int mouseY, boolean hovering, float partialTicks) {
+                graphics.fill(this.getContentX() - 1, this.getContentY() - 1, this.getContentRight() + 1, this.getContentBottom() + 1, (int)(0x66010101)) // BG
+                graphics.blit(
                     RenderPipelines.GUI_TEXTURED,
                     Common.id(HelperFunctions.BUNDLE_ID, "textures/level_icon/${levelId}"),
                     this.getContentX() + INNER_MARGIN,
@@ -179,7 +204,7 @@ class LevelSelectionScreen implements BundleEntrypoint {
                     (int)(((this.getContentY() + INNER_MARGIN + 1) / NAME_WIDGET_SIZE))
                 )
                 renderText(
-                    guiGraphics,
+                    graphics,
                     nameWidget,
                     NAME_WIDGET_SIZE,
                     mouseX,
@@ -193,7 +218,7 @@ class LevelSelectionScreen implements BundleEntrypoint {
                     (int)(((this.getContentY() + INNER_MARGIN + ((nameWidget.height * NAME_WIDGET_SIZE) - (authorWidget.height * AUTHOR_WIDGET_SIZE))) / AUTHOR_WIDGET_SIZE))
                 )
                 renderText(
-                    guiGraphics,
+                    graphics,
                     authorWidget,
                     AUTHOR_WIDGET_SIZE,
                     mouseX,
@@ -207,7 +232,7 @@ class LevelSelectionScreen implements BundleEntrypoint {
                     (int)(((this.getContentY() + INNER_MARGIN + (nameWidget.height * NAME_WIDGET_SIZE) + 4) / DESC_WIDGET_SIZE))
                 )
                 renderText(
-                    guiGraphics,
+                    graphics,
                     descWidget,
                     DESC_WIDGET_SIZE,
                     mouseX,
@@ -221,7 +246,7 @@ class LevelSelectionScreen implements BundleEntrypoint {
                     (int)(((this.getContentY() + ITEM_HEIGHT - 4 - INNER_MARGIN - 8) / TRACK_WIDGET_SIZE))
                 )
                 renderText(
-                    guiGraphics,
+                    graphics,
                     trackWidget,
                     TRACK_WIDGET_SIZE,
                     mouseX,
@@ -234,16 +259,16 @@ class LevelSelectionScreen implements BundleEntrypoint {
                 return Component.empty()
             }
 
-            private static void renderText(GuiGraphicsExtractor guiGraphics, StringWidget widget, float size, int mouseX, int mouseY, float partialTicks) {
-                guiGraphics.pose().pushMatrix()
-                guiGraphics.pose().scale(size, size)
+            private static void renderText(GuiGraphicsExtractor graphics, StringWidget widget, float size, int mouseX, int mouseY, float partialTicks) {
+                graphics.pose().pushMatrix()
+                graphics.pose().scale(size, size)
                 widget.extractRenderState(
-                    guiGraphics,
+                    graphics,
                     (int)(mouseX / size),
                     (int)(mouseY / size),
                     partialTicks
                 )
-                guiGraphics.pose().popMatrix()
+                graphics.pose().popMatrix()
             }
         }
     }
