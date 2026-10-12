@@ -1,0 +1,825 @@
+type = fancymenu_layout
+
+layout-meta {
+  identifier = main_menu.level_selection.difficulty_tooltip
+  render_custom_elements_behind_vanilla = false
+  last_edited_time = 1791830319897
+  is_enabled = true
+  randommode = false
+  randomgroup = 1
+  randomonlyfirsttime = false
+  layout_index = 0
+  [loading_requirement_container_meta:76cf7961-bd2b-4c69-afe8-121bd99b4416-1791830284817] = [groups:][instances:]
+}
+
+menu_background {
+  instance_identifier = cf2bc296-d63f-4d31-bfc6-5e58e57f6caa-1791826164084
+  background_type = color_fancymenu
+  show_background = false
+  color = #FFC80055
+}
+
+menu_background {
+  instance_identifier = 4c65f84c-57e1-4f9c-9aa4-c2bde5354fda-1791826164084
+  background_type = panorama
+  show_background = false
+}
+
+menu_background {
+  instance_identifier = c8d4786a-8da3-497d-aa45-b78e0fc4079e-1791826164084
+  background_type = image
+  show_background = false
+  slide = false
+  repeat_texture = false
+  parallax = false
+  parallax_intensity_x = 0.02
+  parallax_intensity_y = 0.02
+  invert_parallax = false
+  restart_animated_on_menu_load = false
+}
+
+menu_background {
+  instance_identifier = 504785bf-59a2-40e4-a1e7-e2a9475b987b-1791826164084
+  background_type = slideshow
+  show_background = false
+}
+
+menu_background {
+  instance_identifier = 77170cbe-85c5-4f0f-9982-5f28154ffe53-1791826164084
+  background_type = video
+  show_background = false
+  loop = false
+  volume = 1.0
+  sound_source = master
+  parallax = false
+  parallax_intensity_x = 0.02
+  parallax_intensity_y = 0.02
+  invert_parallax = false
+  play_in_editor = true
+}
+
+menu_background {
+  instance_identifier = 6cb666fd-9f31-49cc-bb33-957ea51832d1-1791826164084
+  background_type = video_rinku
+  show_background = false
+  loop = false
+  volume = 1.0
+  sound_source = master
+  parallax = false
+  parallax_intensity_x = 0.02
+  parallax_intensity_y = 0.02
+  invert_parallax = false
+}
+
+menu_background {
+  instance_identifier = 88a58b79-2aa4-497c-ad74-7f6548c39fc5-1791826164084
+  background_type = browser
+  show_background = false
+  url = https://docs.fancymenu.net
+  consume_mouse_clicks = true
+  consume_mouse_scrolls = true
+  consume_keyboard_presses = true
+  process_mouse_clicks = true
+  process_mouse_scrolls = true
+  process_keyboard_presses = true
+  hide_video_controls = false
+  loop_videos = false
+  mute_media = false
+  media_volume = 1.0
+}
+
+menu_background {
+  instance_identifier = cd0edbdf-d262-4163-bc3c-1a84ed9a1b3c-1791826164084
+  background_type = glsl
+  show_background = false
+  inline_shader_source = 
+  buffer_a_inline_source = 
+  buffer_b_inline_source = 
+  buffer_c_inline_source = 
+  buffer_d_inline_source = 
+  image_ichannel0_input = none
+  image_ichannel1_input = none
+  image_ichannel2_input = none
+  image_ichannel3_input = none
+  buffer_a_ichannel0_input = none
+  buffer_a_ichannel1_input = none
+  buffer_a_ichannel2_input = none
+  buffer_a_ichannel3_input = none
+  buffer_b_ichannel0_input = none
+  buffer_b_ichannel1_input = none
+  buffer_b_ichannel2_input = none
+  buffer_b_ichannel3_input = none
+  buffer_c_ichannel0_input = none
+  buffer_c_ichannel1_input = none
+  buffer_c_ichannel2_input = none
+  buffer_c_ichannel3_input = none
+  buffer_d_ichannel0_input = none
+  buffer_d_ichannel1_input = none
+  buffer_d_ichannel2_input = none
+  buffer_d_ichannel3_input = none
+  compile_mode = auto
+  force_shadertoy_compatibility = true
+  freeze_time = false
+  time_scale = 1.0
+  enable_blending = true
+  use_input = true
+  mouse_position_requires_hold = false
+  opacity_multiplier = 1.0
+  show_compile_errors = true
+}
+
+decoration_overlay {
+  overlay_type = browser
+  instance_identifier = d8c06b0c-ae79-4f76-9a56-e39aafcf97d0-1791826164084
+  show_decoration_overlay = false
+  url = https://docs.fancymenu.net
+  consume_mouse_clicks = true
+  consume_mouse_scrolls = true
+  consume_keyboard_presses = true
+  process_mouse_clicks = true
+  process_mouse_scrolls = true
+  process_keyboard_presses = true
+  hide_video_controls = false
+  loop_videos = false
+  mute_media = false
+  media_volume = 1.0
+}
+
+decoration_overlay {
+  overlay_type = glsl
+  instance_identifier = 838032c6-a9e5-48bb-9b16-57bb0cd72134-1791826164084
+  show_decoration_overlay = false
+  inline_shader_source = 
+  buffer_a_inline_source = 
+  buffer_b_inline_source = 
+  buffer_c_inline_source = 
+  buffer_d_inline_source = 
+  image_ichannel0_input = none
+  image_ichannel1_input = none
+  image_ichannel2_input = none
+  image_ichannel3_input = none
+  buffer_a_ichannel0_input = none
+  buffer_a_ichannel1_input = none
+  buffer_a_ichannel2_input = none
+  buffer_a_ichannel3_input = none
+  buffer_b_ichannel0_input = none
+  buffer_b_ichannel1_input = none
+  buffer_b_ichannel2_input = none
+  buffer_b_ichannel3_input = none
+  buffer_c_ichannel0_input = none
+  buffer_c_ichannel1_input = none
+  buffer_c_ichannel2_input = none
+  buffer_c_ichannel3_input = none
+  buffer_d_ichannel0_input = none
+  buffer_d_ichannel1_input = none
+  buffer_d_ichannel2_input = none
+  buffer_d_ichannel3_input = none
+  compile_mode = auto
+  force_shadertoy_compatibility = true
+  freeze_time = false
+  time_scale = 1.0
+  enable_blending = true
+  use_input = true
+  mouse_position_requires_hold = false
+  opacity_multiplier = 1.0
+  show_compile_errors = true
+}
+
+decoration_overlay {
+  overlay_type = buddy
+  instance_identifier = d9cdf045-6627-4ef3-a596-9075c77ce144-1791826164084
+  show_decoration_overlay = false
+  buddy_hunger_decay_per_tick = 0.005
+  buddy_happiness_decay_per_tick = 0.003
+  buddy_fun_decay_per_tick = 0.002
+  buddy_energy_decay_per_tick = 0.002
+  buddy_energy_sleep_regen_per_tick = 0.03
+  buddy_play_energy_drain_per_tick = 0.03
+  buddy_play_fun_gain_per_tick = 0.05
+  buddy_play_happiness_gain_per_tick = 0.01
+  buddy_play_hunger_drain_per_tick = 0.01
+  buddy_chase_energy_drain_per_tick = 0.024
+  buddy_chase_hunger_drain_per_tick = 0.005
+  buddy_hop_energy_drain_per_tick = 0.005
+  buddy_hop_hunger_drain_per_tick = 0.002
+  buddy_excited_energy_drain_per_tick = 0.01
+  buddy_excited_happiness_gain_per_tick = 0.01
+  buddy_excited_hunger_drain_per_tick = 0.003
+  buddy_running_energy_drain_per_tick = 0.01
+  buddy_running_hunger_drain_per_tick = 0.005
+  buddy_food_hunger_gain = 20.0
+  buddy_food_happiness_gain = 5.0
+  buddy_pet_happiness_gain = 15.0
+  buddy_wakeup_happiness_penalty = 2.5
+  buddy_max_poops_cap = 10
+  buddy_can_die = true
+}
+
+decoration_overlay {
+  overlay_type = string_lights
+  instance_identifier = beeee114-5e24-4f2e-be83-1ff966a3517e-1791826164084
+  show_decoration_overlay = false
+  string_lights_scale = 1.0
+  string_lights_wind_strength = 1.0
+  string_lights_flicker_speed = 1.0
+  string_lights_left_center_to_top_center = true
+  string_lights_right_center_to_top_center = true
+  string_lights_bottom_left_to_top_center = false
+  string_lights_bottom_right_to_top_center = false
+  string_lights_top_left_to_top_right = true
+  string_lights_bottom_left_to_bottom_right = false
+  string_lights_loose_left_top = false
+  string_lights_loose_right_top = false
+  string_lights_left_center_to_top_center_christmas_mode = false
+  string_lights_right_center_to_top_center_christmas_mode = false
+  string_lights_bottom_left_to_top_center_christmas_mode = false
+  string_lights_bottom_right_to_top_center_christmas_mode = false
+  string_lights_top_left_to_top_right_christmas_mode = false
+  string_lights_bottom_left_to_bottom_right_christmas_mode = false
+  string_lights_loose_left_top_christmas_mode = false
+  string_lights_loose_right_top_christmas_mode = false
+  string_lights_left_center_to_top_center_color_hex = #FFD27A
+  string_lights_right_center_to_top_center_color_hex = #FFD27A
+  string_lights_bottom_left_to_top_center_color_hex = #FFD27A
+  string_lights_bottom_right_to_top_center_color_hex = #FFD27A
+  string_lights_top_left_to_top_right_color_hex = #FFD27A
+  string_lights_bottom_left_to_bottom_right_color_hex = #FFD27A
+  string_lights_loose_left_top_color_hex = #FFD27A
+  string_lights_loose_right_top_color_hex = #FFD27A
+}
+
+decoration_overlay {
+  overlay_type = fireworks
+  instance_identifier = ef5b8bd4-8467-4757-a3e8-8e3621d012bd-1791826164084
+  show_decoration_overlay = false
+  fireworks_scale = 1.0
+  fireworks_explosion_size = 1.0
+  fireworks_amount = 1.0
+  fireworks_show_rockets = true
+}
+
+decoration_overlay {
+  overlay_type = snowfall
+  instance_identifier = 24de7234-d8ce-4ee4-93a1-659c24960759-1791826164084
+  show_decoration_overlay = false
+  snow_intensity = 1.0
+  snow_scale = 1.0
+  snow_speed = 1.0
+  snow_accumulation = true
+  snow_color_hex = #FFFFFF
+}
+
+decoration_overlay {
+  overlay_type = rainfall
+  instance_identifier = 4c7e9de3-e3b6-4d87-96e1-167601c6b567-1791826164084
+  show_decoration_overlay = false
+  rain_intensity = 1.0
+  rain_scale = 1.0
+  rain_thunder_brightness = 1.0
+  rain_puddles = true
+  rain_drips = true
+  rain_thunder = false
+  rain_color_hex = #CFE7FF
+}
+
+decoration_overlay {
+  overlay_type = fireflies
+  instance_identifier = 0a00718e-f017-4161-a07b-e66c55eaff6d-1791826164084
+  show_decoration_overlay = false
+  firefly_group_density = 1.0
+  firefly_group_amount = 1.0
+  firefly_group_size = 1.0
+  firefly_scale = 1.0
+  firefly_follow_mouse = true
+  firefly_landing = true
+  firefly_color_hex = #FFE08A
+}
+
+decoration_overlay {
+  overlay_type = leaves
+  instance_identifier = 9372dd14-7f1a-4300-bc04-c5b1ecf83850-1791826164084
+  show_decoration_overlay = false
+  leaves_density = 1.0
+  leaves_wind_intensity = 1.0
+  leaves_wind_blows = true
+  leaves_fall_speed = 1.0
+  leaves_scale = 1.0
+  leaves_color_start_hex = #7BA84F
+  leaves_color_end_hex = #D58A3B
+}
+
+decoration_overlay {
+  overlay_type = confetti
+  instance_identifier = 39272527-7a6d-4d4c-8ff3-d26fc9c6dafd-1791826164084
+  show_decoration_overlay = false
+  confetti_scale = 1.0
+  confetti_fall_speed = 1.0
+  confetti_burst_density = 1.0
+  confetti_burst_amount = 1.0
+  confetti_particle_cap = 500
+  confetti_color_mix_mode = true
+  confetti_mouse_click_mode = false
+  confetti_color_hex = #FFFFFF
+}
+
+customization {
+  action = backgroundoptions
+  keepaspectratio = false
+}
+
+scroll_list_customization {
+  preserve_scroll_list_header_footer_aspect_ratio = true
+  render_scroll_list_header_shadow = true
+  render_scroll_list_footer_shadow = true
+  show_scroll_list_header_footer_preview_in_editor = false
+  repeat_scroll_list_header_texture = false
+  repeat_scroll_list_footer_texture = false
+  show_screen_background_overlay_on_custom_background = false
+  apply_vanilla_background_blur = false
+}
+
+layout_action_executable_blocks {
+  close_screen_executable_block_identifier = 1b8f53b0-f779-4e2a-94a8-dbb999a66ef6-1791826168746
+  [executable_action_instance:10bf5fb2-8f25-4bb0-bd49-c09142785dde-1791826171629][action_type:set_variable] = clear_level_selection:0
+  [executable_block:1b8f53b0-f779-4e2a-94a8-dbb999a66ef6-1791826168746][type:generic] = [executables:10bf5fb2-8f25-4bb0-bd49-c09142785dde-1791826171629;]
+}
+
+layer_group {
+  group_name = FG
+  element_ids = c4b15b4a-ea10-4749-aeaa-4dc55ab865a3-1791827219568;3873ea41-3f6b-49a0-b334-0d302aeccea9-1791827535736;46392df1-46f1-475d-830f-62d4b04fdc36-1791826605106;82efeb50-fd5e-4411-97bb-e0f6939b4c8d-1791827732066;
+}
+
+element {
+  element_type = shape
+  instance_identifier = 178ddfff-325d-4cb9-9490-c65b6b729440-1791826509618
+  custom_element_layer_name = BG
+  appearance_delay = no_delay
+  disappearance_delay = no_delay
+  fade_in_v2 = no_fading
+  fade_out = no_fading
+  auto_sizing = false
+  auto_sizing_base_screen_width = 1906
+  auto_sizing_base_screen_height = 1036
+  auto_sizing_base_gui_scale = 2
+  sticky_anchor = false
+  anchor_point = mid-centered
+  x = -196
+  y = -90
+  width = 100
+  height = 100
+  stay_on_screen = true
+  element_loading_requirement_container_identifier = 1028b1d5-d52c-499c-a900-2418a8a3d568-1791826509618
+  [loading_requirement_container_meta:1028b1d5-d52c-499c-a900-2418a8a3d568-1791826509618] = [groups:][instances:]
+  enable_parallax = false
+  invert_parallax = false
+  animated_offset_x = 0
+  animated_offset_y = 0
+  load_once_per_session = false
+  layer_hidden_in_editor = false
+  advanced_rotation_mode = false
+  advanced_vertical_tilt_mode = false
+  advanced_horizontal_tilt_mode = false
+  should_be_affected_by_decoration_overlays = false
+  in_editor_color = #FFC800FF
+  advanced_posx = -2147483648
+  advanced_posy = -2147483648
+  advanced_width = -2147483648
+  advanced_height = -2147483648
+  stretch_x = true
+  stretch_y = true
+  appearance_delay_seconds = 1.0
+  disappearance_delay_seconds = 1.0
+  fade_in_speed = 1.0
+  fade_out_speed = 1.0
+  base_opacity = 1.0
+  parallax_intensity_x = 0.5
+  parallax_intensity_y = 0.5
+  rotation_degrees = 0.0
+  advanced_rotation_degrees = 0.0
+  vertical_tilt_degrees = 0.0
+  advanced_vertical_tilt_degrees = 0.0
+  horizontal_tilt_degrees = 0.0
+  advanced_horizontal_tilt_degrees = 0.0
+  color = #00000066
+  blur_enabled = false
+  blur_radius = 3.0
+  corner_radius_top_left = 0.0
+  corner_radius_top_right = 0.0
+  corner_radius_bottom_right = 0.0
+  corner_radius_bottom_left = 0.0
+}
+
+element {
+  input_field_type = text
+  navigatable = true
+  element_type = fancymenu_customization_item_input_field
+  instance_identifier = c4b15b4a-ea10-4749-aeaa-4dc55ab865a3-1791827219568
+  custom_element_layer_name = FG Outline
+  appearance_delay = no_delay
+  disappearance_delay = no_delay
+  fade_in_v2 = no_fading
+  fade_out = no_fading
+  auto_sizing = false
+  auto_sizing_base_screen_width = 1906
+  auto_sizing_base_screen_height = 1036
+  auto_sizing_base_gui_scale = 2
+  sticky_anchor = false
+  anchor_point = element
+  anchor_point_element = 46392df1-46f1-475d-830f-62d4b04fdc36-1791826605106
+  x = 66
+  y = -104
+  width = 100
+  height = 19
+  stay_on_screen = true
+  element_loading_requirement_container_identifier = 48dc3ced-1eb3-4c9b-aa6d-c1389c84a001-1791827219567
+  [loading_requirement_container_meta:48dc3ced-1eb3-4c9b-aa6d-c1389c84a001-1791827219567] = [groups:][instances:]
+  enable_parallax = false
+  invert_parallax = false
+  animated_offset_x = 0
+  animated_offset_y = 0
+  load_once_per_session = false
+  layer_hidden_in_editor = false
+  advanced_rotation_mode = false
+  advanced_vertical_tilt_mode = false
+  advanced_horizontal_tilt_mode = false
+  should_be_affected_by_decoration_overlays = true
+  in_editor_color = #FFC800FF
+  advanced_posx = {"placeholder":"elementposx","values":{"id":"46392df1-46f1-475d-830f-62d4b04fdc36-1791826605106"}}
+  advanced_posy = {"placeholder":"elementposy","values":{"id":"46392df1-46f1-475d-830f-62d4b04fdc36-1791826605106"}}
+  advanced_width = {"placeholder":"elementwidth","values":{"id":"46392df1-46f1-475d-830f-62d4b04fdc36-1791826605106"}}
+  advanced_height = {"placeholder":"elementheight","values":{"id":"46392df1-46f1-475d-830f-62d4b04fdc36-1791826605106"}}
+  stretch_x = false
+  stretch_y = false
+  appearance_delay_seconds = 1.0
+  disappearance_delay_seconds = 1.0
+  fade_in_speed = 1.0
+  fade_out_speed = 1.0
+  base_opacity = 1.0
+  parallax_intensity_x = 0.5
+  parallax_intensity_y = 0.5
+  rotation_degrees = 0.0
+  advanced_rotation_degrees = 0.0
+  vertical_tilt_degrees = 0.0
+  advanced_vertical_tilt_degrees = 0.0
+  horizontal_tilt_degrees = 0.0
+  advanced_horizontal_tilt_degrees = 0.0
+  max_text_length = 10000
+  background_color = #00000000
+  border_color = #FFFFFFFF
+  border_color_focused = #FFFFFFFF
+  border_rounding_radius = 15.0
+  text_color = #E0E0E0FF
+  hint_text = 
+}
+
+element {
+  interactable = true
+  source =  
+  source_mode = direct
+  shadow = true
+  enable_scrolling = true
+  auto_line_wrapping = true
+  remove_html_breaks = true
+  code_block_single_color = #737373FF
+  code_block_multi_color = #565656FF
+  headline_line_color = #A9A9A9FF
+  separation_line_color = #A9A9A9FF
+  hyperlink_color = #0771FCFF
+  click_event_color = #0771FCFF
+  hover_event_color = #0771FCFF
+  quote_color = #818181FF
+  quote_italic = false
+  bullet_list_dot_color = #A9A9A9FF
+  parse_markdown = true
+  table_show_header = true
+  table_alternate_row_colors = true
+  table_line_color = #787878FF
+  table_header_background_color = #323232FF
+  table_row_background_color = #282828FF
+  table_alternate_row_color = #3C3C3CFF
+  element_type = text_v2
+  instance_identifier = 3873ea41-3f6b-49a0-b334-0d302aeccea9-1791827535736
+  custom_element_layer_name = FG Outline Blocker
+  appearance_delay = no_delay
+  disappearance_delay = no_delay
+  fade_in_v2 = no_fading
+  fade_out = no_fading
+  auto_sizing = false
+  auto_sizing_base_screen_width = 1906
+  auto_sizing_base_screen_height = 1036
+  auto_sizing_base_gui_scale = 2
+  sticky_anchor = false
+  anchor_point = element
+  anchor_point_element = c4b15b4a-ea10-4749-aeaa-4dc55ab865a3-1791827219568
+  x = 98
+  y = 70
+  width = 200
+  height = 40
+  stay_on_screen = true
+  element_loading_requirement_container_identifier = 7c96479e-21f1-4c67-a0a3-bf5d90722f9b-1791827535736
+  [loading_requirement_container_meta:7c96479e-21f1-4c67-a0a3-bf5d90722f9b-1791827535736] = [groups:][instances:]
+  enable_parallax = false
+  invert_parallax = false
+  animated_offset_x = 0
+  animated_offset_y = 0
+  load_once_per_session = false
+  layer_hidden_in_editor = false
+  advanced_rotation_mode = false
+  advanced_vertical_tilt_mode = false
+  advanced_horizontal_tilt_mode = false
+  should_be_affected_by_decoration_overlays = false
+  in_editor_color = #FFC800FF
+  advanced_posx = {"placeholder":"elementposx","values":{"id":"c4b15b4a-ea10-4749-aeaa-4dc55ab865a3-1791827219568"}}
+  advanced_posy = {"placeholder":"elementposy","values":{"id":"c4b15b4a-ea10-4749-aeaa-4dc55ab865a3-1791827219568"}}
+  advanced_width = {"placeholder":"elementwidth","values":{"id":"c4b15b4a-ea10-4749-aeaa-4dc55ab865a3-1791827219568"}}
+  advanced_height = {"placeholder":"elementheight","values":{"id":"c4b15b4a-ea10-4749-aeaa-4dc55ab865a3-1791827219568"}}
+  stretch_x = false
+  stretch_y = false
+  appearance_delay_seconds = 1.0
+  disappearance_delay_seconds = 1.0
+  fade_in_speed = 1.0
+  fade_out_speed = 1.0
+  base_opacity = 1.0
+  parallax_intensity_x = 0.5
+  parallax_intensity_y = 0.5
+  rotation_degrees = 0.0
+  advanced_rotation_degrees = 0.0
+  vertical_tilt_degrees = 0.0
+  advanced_vertical_tilt_degrees = 0.0
+  horizontal_tilt_degrees = 0.0
+  advanced_horizontal_tilt_degrees = 0.0
+  base_color = #FFFFFFFF
+  scale = 1.0
+  text_border = 2
+  line_spacing = 2
+  quote_indent = 8
+  bullet_list_indent = 8
+  bullet_list_spacing = 3
+  table_line_thickness = 1.0
+  table_cell_padding = 8.0
+  table_margin = 4.0
+}
+
+element {
+  element_type = shape
+  instance_identifier = 46392df1-46f1-475d-830f-62d4b04fdc36-1791826605106
+  custom_element_layer_name = FG
+  appearance_delay = no_delay
+  disappearance_delay = no_delay
+  fade_in_v2 = no_fading
+  fade_out = no_fading
+  auto_sizing = false
+  auto_sizing_base_screen_width = 1906
+  auto_sizing_base_screen_height = 1036
+  auto_sizing_base_gui_scale = 2
+  sticky_anchor = false
+  anchor_point = element
+  anchor_point_element = 82efeb50-fd5e-4411-97bb-e0f6939b4c8d-1791827732066
+  x = 32
+  y = -40
+  width = 234
+  height = 243
+  stay_on_screen = true
+  element_loading_requirement_container_identifier = d56b3200-4cd6-4f33-ae97-d513dd520e59-1791826605106
+  [loading_requirement_container_meta:d56b3200-4cd6-4f33-ae97-d513dd520e59-1791826605106] = [groups:][instances:]
+  enable_parallax = false
+  invert_parallax = false
+  animated_offset_x = 0
+  animated_offset_y = 0
+  load_once_per_session = false
+  layer_hidden_in_editor = false
+  advanced_rotation_mode = false
+  advanced_vertical_tilt_mode = false
+  advanced_horizontal_tilt_mode = false
+  should_be_affected_by_decoration_overlays = false
+  in_editor_color = #FFC800FF
+  advanced_posx = {"placeholder":"elementposx","values":{"id":"82efeb50-fd5e-4411-97bb-e0f6939b4c8d-1791827732066"}}
+  advanced_posy = {"placeholder":"elementposy","values":{"id":"82efeb50-fd5e-4411-97bb-e0f6939b4c8d-1791827732066"}}
+  advanced_width = {"placeholder":"elementwidth","values":{"id":"82efeb50-fd5e-4411-97bb-e0f6939b4c8d-1791827732066"}}
+  advanced_height = {"placeholder":"elementheight","values":{"id":"82efeb50-fd5e-4411-97bb-e0f6939b4c8d-1791827732066"}}
+  stretch_x = false
+  stretch_y = false
+  appearance_delay_seconds = 1.0
+  disappearance_delay_seconds = 1.0
+  fade_in_speed = 1.0
+  fade_out_speed = 1.0
+  base_opacity = 0.75
+  parallax_intensity_x = 0.5
+  parallax_intensity_y = 0.5
+  rotation_degrees = 0.0
+  advanced_rotation_degrees = 0.0
+  vertical_tilt_degrees = 0.0
+  advanced_vertical_tilt_degrees = 0.0
+  horizontal_tilt_degrees = 0.0
+  advanced_horizontal_tilt_degrees = 0.0
+  color = #000000
+  blur_enabled = true
+  blur_radius = 10.1
+  corner_radius_top_left = 15.0
+  corner_radius_top_right = 15.0
+  corner_radius_bottom_right = 15.0
+  corner_radius_bottom_left = 15.0
+}
+
+element {
+  save_drag_offset = true
+  element_type = dragger
+  instance_identifier = 82efeb50-fd5e-4411-97bb-e0f6939b4c8d-1791827732066
+  custom_element_layer_name = FG Dragger
+  appearance_delay = no_delay
+  disappearance_delay = no_delay
+  fade_in_v2 = no_fading
+  fade_out = no_fading
+  auto_sizing = false
+  auto_sizing_base_screen_width = 1906
+  auto_sizing_base_screen_height = 1036
+  auto_sizing_base_gui_scale = 2
+  sticky_anchor = false
+  anchor_point = mid-centered
+  x = -65
+  y = -55
+  width = 213
+  height = 261
+  stay_on_screen = true
+  element_loading_requirement_container_identifier = 257c19e8-cebd-4d36-95d4-1a25fc9ee81e-1791827732066
+  [loading_requirement_container_meta:257c19e8-cebd-4d36-95d4-1a25fc9ee81e-1791827732066] = [groups:][instances:]
+  enable_parallax = false
+  invert_parallax = false
+  animated_offset_x = 0
+  animated_offset_y = 0
+  load_once_per_session = false
+  layer_hidden_in_editor = false
+  advanced_rotation_mode = false
+  advanced_vertical_tilt_mode = false
+  advanced_horizontal_tilt_mode = false
+  should_be_affected_by_decoration_overlays = false
+  in_editor_color = #00000000
+  advanced_posx = {"placeholder":"calc","values":{"expression":"%!n!%%!s!%%!s!%%!s!%%!s!%({"placeholder":"guiwidth"} / 2) - ({"placeholder":"elementwidth","values":{"id":"82efeb50-fd5e-4411-97bb-e0f6939b4c8d-1791827732066"}} / 2)%!n!%","decimal":"true"}}
+  advanced_posy = {"placeholder":"calc","values":{"expression":"%!n!%%!s!%%!s!%%!s!%%!s!%({"placeholder":"guiheight"} / 2) - ({"placeholder":"elementheight","values":{"id":"82efeb50-fd5e-4411-97bb-e0f6939b4c8d-1791827732066"}} / 2)%!n!%","decimal":"true"}}
+  advanced_width = -2147483648
+  advanced_height = -2147483648
+  stretch_x = false
+  stretch_y = false
+  appearance_delay_seconds = 1.0
+  disappearance_delay_seconds = 1.0
+  fade_in_speed = 1.0
+  fade_out_speed = 1.0
+  base_opacity = 1.0
+  parallax_intensity_x = 0.5
+  parallax_intensity_y = 0.5
+  rotation_degrees = 0.0
+  advanced_rotation_degrees = 0.0
+  vertical_tilt_degrees = 0.0
+  advanced_vertical_tilt_degrees = 0.0
+  horizontal_tilt_degrees = 0.0
+  advanced_horizontal_tilt_degrees = 0.0
+}
+
+element {
+  button_element_executable_block_identifier = 9a02a67c-3172-4825-97d0-9eefa988c753-1791828130089
+  [executable_action_instance:e074057d-a836-4148-ae97-60acbf9160c3-1791828397413][action_type:back_to_last_screen] = 
+  [executable_block:9a02a67c-3172-4825-97d0-9eefa988c753-1791828130089][type:generic] = [executables:e074057d-a836-4148-ae97-60acbf9160c3-1791828397413;]
+  iconnormal = [source:local]/config/fancymenu/assets/back_deactivated.png
+  iconhovered = [source:local]/config/fancymenu/assets/back.png
+  underline_label_on_hover = false
+  transparent_background = true
+  restartbackgroundanimations = true
+  nine_slice_custom_background = false
+  label = 
+  navigatable = true
+  widget_active_state_requirement_container_identifier = c5ad2de6-6900-4d22-afe9-e236ad72bdb7-1791828130089
+  [loading_requirement_container_meta:c5ad2de6-6900-4d22-afe9-e236ad72bdb7-1791828130089] = [groups:][instances:]
+  is_template = false
+  template_apply_width = false
+  template_apply_height = false
+  template_apply_posx = false
+  template_apply_posy = false
+  template_apply_opacity = false
+  template_apply_visibility = false
+  template_apply_label = false
+  template_share_with = buttons
+  nine_slice_slider_handle = false
+  element_type = custom_button
+  instance_identifier = c1c034b4-e371-4712-8bcb-308787096495-1791828130089
+  custom_element_layer_name = Back Button
+  appearance_delay = no_delay
+  disappearance_delay = no_delay
+  fade_in_v2 = no_fading
+  fade_out = no_fading
+  auto_sizing = false
+  auto_sizing_base_screen_width = 1906
+  auto_sizing_base_screen_height = 1036
+  auto_sizing_base_gui_scale = 2
+  sticky_anchor = false
+  anchor_point = element
+  anchor_point_element = 46392df1-46f1-475d-830f-62d4b04fdc36-1791826605106
+  x = 313
+  y = 53
+  width = 32
+  height = 20
+  stay_on_screen = true
+  element_loading_requirement_container_identifier = 433c7f3a-4f12-4fa8-98f1-9c1572765297-1791828130089
+  [loading_requirement_container_meta:433c7f3a-4f12-4fa8-98f1-9c1572765297-1791828130089] = [groups:][instances:]
+  enable_parallax = false
+  invert_parallax = false
+  animated_offset_x = 0
+  animated_offset_y = 0
+  load_once_per_session = false
+  layer_hidden_in_editor = false
+  advanced_rotation_mode = false
+  advanced_vertical_tilt_mode = false
+  advanced_horizontal_tilt_mode = false
+  should_be_affected_by_decoration_overlays = true
+  in_editor_color = #FFC800FF
+  advanced_posx = {"placeholder":"calc","values":{"expression":"%!n!%%!s!%%!s!%%!s!%%!s!%{"placeholder":"elementposx","values":{"id":"46392df1-46f1-475d-830f-62d4b04fdc36-1791826605106"}} + 10%!n!%","decimal":"true"}}
+  advanced_posy = {"placeholder":"calc","values":{"expression":"%!n!%%!s!%%!s!%%!s!%%!s!%{"placeholder":"elementposy","values":{"id":"46392df1-46f1-475d-830f-62d4b04fdc36-1791826605106"}} + 10%!n!%","decimal":"true"}}
+  advanced_width = 24
+  advanced_height = {"placeholder":"elementwidth","values":{"id":"c1c034b4-e371-4712-8bcb-308787096495-1791828130089"}}
+  stretch_x = false
+  stretch_y = false
+  appearance_delay_seconds = 1.0
+  disappearance_delay_seconds = 1.0
+  fade_in_speed = 1.0
+  fade_out_speed = 1.0
+  base_opacity = 1.0
+  parallax_intensity_x = 0.5
+  parallax_intensity_y = 0.5
+  rotation_degrees = 0.0
+  advanced_rotation_degrees = 0.0
+  vertical_tilt_degrees = 0.0
+  advanced_vertical_tilt_degrees = 0.0
+  horizontal_tilt_degrees = 0.0
+  advanced_horizontal_tilt_degrees = 0.0
+  label_scale = 1.0
+  label_shadow = true
+  nine_slice_border_x = 5
+  nine_slice_border_y = 5
+  nine_slice_slider_handle_border_x = 5
+  nine_slice_slider_handle_border_y = 5
+}
+
+element {
+  element_type = image
+  instance_identifier = 2d9f1e85-cdd4-44cc-8193-8d87ece7eeac-1791829814051
+  custom_element_layer_name = Difficulty Gradient
+  appearance_delay = no_delay
+  disappearance_delay = no_delay
+  fade_in_v2 = no_fading
+  fade_out = no_fading
+  auto_sizing = false
+  auto_sizing_base_screen_width = 1906
+  auto_sizing_base_screen_height = 1036
+  auto_sizing_base_gui_scale = 2
+  sticky_anchor = false
+  anchor_point = element
+  anchor_point_element = 46392df1-46f1-475d-830f-62d4b04fdc36-1791826605106
+  x = 89
+  y = 28
+  width = 16
+  height = 160
+  stay_on_screen = true
+  element_loading_requirement_container_identifier = 70059a1c-2b9e-43da-b5d2-4fe261a5b732-1791829814051
+  [loading_requirement_container_meta:70059a1c-2b9e-43da-b5d2-4fe261a5b732-1791829814051] = [groups:][instances:]
+  enable_parallax = false
+  invert_parallax = false
+  animated_offset_x = 0
+  animated_offset_y = 0
+  load_once_per_session = false
+  layer_hidden_in_editor = false
+  advanced_rotation_mode = false
+  advanced_vertical_tilt_mode = false
+  advanced_horizontal_tilt_mode = false
+  should_be_affected_by_decoration_overlays = false
+  in_editor_color = #FFC800FF
+  advanced_posx = {"placeholder":"calc","values":{"expression":"%!n!%%!s!%%!s!%%!s!%%!s!%{"placeholder":"elementposx","values":{"id":"46392df1-46f1-475d-830f-62d4b04fdc36-1791826605106"}} + ({"placeholder":"elementwidth","values":{"id":"46392df1-46f1-475d-830f-62d4b04fdc36-1791826605106"}} / 2) - ({"placeholder":"elementwidth","values":{"id":"2d9f1e85-cdd4-44cc-8193-8d87ece7eeac-1791829814051"}} / 2)%!n!%","decimal":"true"}}
+  advanced_posy = {"placeholder":"calc","values":{"expression":"%!n!%%!s!%%!s!%%!s!%%!s!%{"placeholder":"elementposy","values":{"id":"46392df1-46f1-475d-830f-62d4b04fdc36-1791826605106"}} + ({"placeholder":"elementheight","values":{"id":"46392df1-46f1-475d-830f-62d4b04fdc36-1791826605106"}} / 2) - ({"placeholder":"elementheight","values":{"id":"2d9f1e85-cdd4-44cc-8193-8d87ece7eeac-1791829814051"}} / 2)%!n!%","decimal":"true"}}
+  advanced_width = -2147483648
+  advanced_height = -2147483648
+  stretch_x = false
+  stretch_y = false
+  appearance_delay_seconds = 1.0
+  disappearance_delay_seconds = 1.0
+  fade_in_speed = 1.0
+  fade_out_speed = 1.0
+  base_opacity = 1.0
+  parallax_intensity_x = 0.5
+  parallax_intensity_y = 0.5
+  rotation_degrees = 0.0
+  advanced_rotation_degrees = 0.0
+  vertical_tilt_degrees = 0.0
+  advanced_vertical_tilt_degrees = 0.0
+  horizontal_tilt_degrees = 0.0
+  advanced_horizontal_tilt_degrees = 0.0
+  source = [source:local]/config/fancymenu/assets/difficulty_gradient.png
+  repeat_texture = false
+  nine_slice_texture = false
+  nine_slice_texture_border_x = 5
+  nine_slice_texture_border_y = 5
+  restart_animated_on_menu_load = false
+  image_tint = #FFFFFF
+  rounding_radius_top_left = 0.0
+  rounding_radius_top_right = 0.0
+  rounding_radius_bottom_right = 0.0
+  rounding_radius_bottom_left = 0.0
+}
+
