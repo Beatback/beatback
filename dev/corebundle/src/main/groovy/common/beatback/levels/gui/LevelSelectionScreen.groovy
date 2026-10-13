@@ -22,11 +22,11 @@ import net.minecraft.network.chat.Component
 import net.neoforged.neoforge.client.event.ScreenEvent
 
 class LevelSelectionScreen implements BundleEntrypoint {
-    final def LEVEL_SELECTION_SCREEN_IDENTIFIER = "main_menu.level_selection"
-    final def LEVEL_SELECTION_TAB_VARIABLE = "level_selection_tab"
+    static final def LEVEL_SELECTION_SCREEN_IDENTIFIER = "main_menu.level_selection"
+    static final def LEVEL_SELECTION_TAB_VARIABLE = "level_selection_tab"
 
-    LevelSelectionList levelList
-    def prevTab
+    static LevelSelectionList levelList
+    static def prevTab
 
     @Override
     void onLoad() {
@@ -57,6 +57,8 @@ class LevelSelectionScreen implements BundleEntrypoint {
             if (tab == prevTab) return
 
             levelList.clearEntries()
+            levelList.originalEntries = []
+
             switch (tab) {
                 case 0:
                     renderLevelpacksTab(levelList, it.screen)

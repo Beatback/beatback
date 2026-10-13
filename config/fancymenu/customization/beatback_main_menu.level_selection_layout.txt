@@ -3,13 +3,13 @@ type = fancymenu_layout
 layout-meta {
   identifier = main_menu.level_selection
   render_custom_elements_behind_vanilla = true
-  last_edited_time = 1791905710218
+  last_edited_time = 1791908613495
   is_enabled = true
   randommode = false
   randomgroup = 1
   randomonlyfirsttime = false
   layout_index = 0
-  [loading_requirement_container_meta:9b7ac6f7-0d28-48a1-8cc7-681d34a499ad-1791905693235] = [groups:][instances:]
+  [loading_requirement_container_meta:c3c1b6f0-32ce-4ef6-b798-03ff6821b341-1791908474205] = [groups:][instances:]
 }
 
 customization {
@@ -350,14 +350,24 @@ layout_action_executable_blocks {
   [executable_action_instance:50c89dd3-3ad0-442e-b22c-7dc0eda4b0a1-1790362415313][action_type:set_variable] = selected_levelid:
   [executable_action_instance:44e9fc55-504d-4a47-a8b3-d91dff2ce077-1790362601835][action_type:set_variable] = level_selected:0
   [executable_action_instance:3ceefeeb-a2e3-4f84-85d7-093a7aff6618-1790363933213][action_type:set_variable] = selected_levelinfo:{}
-  [executable_block:2365947c-a42c-4ce5-bfd1-ab004d0aee1f-1791826091068][type:if] = [executables:78d80b5a-fc71-4b23-ba41-9b0b1e48b9d9-1790089671890;50c89dd3-3ad0-442e-b22c-7dc0eda4b0a1-1790362415313;44e9fc55-504d-4a47-a8b3-d91dff2ce077-1790362601835;3ceefeeb-a2e3-4f84-85d7-093a7aff6618-1790363933213;][appended:90d363c2-8193-4fcf-84d5-86b485b43872-1791826108326]
+  [executable_action_instance:e99466aa-8221-4fd3-81fe-70ac037b353d-1791906824850][action_type:set_variable] = level_searchbar:
+  [executable_block:2365947c-a42c-4ce5-bfd1-ab004d0aee1f-1791826091068][type:if] = [executables:78d80b5a-fc71-4b23-ba41-9b0b1e48b9d9-1790089671890;50c89dd3-3ad0-442e-b22c-7dc0eda4b0a1-1790362415313;44e9fc55-504d-4a47-a8b3-d91dff2ce077-1790362601835;3ceefeeb-a2e3-4f84-85d7-093a7aff6618-1790363933213;e99466aa-8221-4fd3-81fe-70ac037b353d-1791906824850;][appended:90d363c2-8193-4fcf-84d5-86b485b43872-1791826108326]
   [executable_action_instance:7715e4e2-0b45-4f97-bd10-0f14fa669c13-1791826115147][action_type:set_variable] = clear_level_selection:1
   [executable_block:90d363c2-8193-4fcf-84d5-86b485b43872-1791826108326][type:else] = [executables:7715e4e2-0b45-4f97-bd10-0f14fa669c13-1791826115147;]
   [if_executable_block_body:2365947c-a42c-4ce5-bfd1-ab004d0aee1f-1791826091068] = 3a7028f8-7480-4412-8a5e-305fe36dffd5-1791826027195
   [loading_requirement_container_meta:3a7028f8-7480-4412-8a5e-305fe36dffd5-1791826027195] = [groups:][instances:0d677a30-d99e-45de-942d-1580f1c7fc87-1791826038597;]
   [loading_requirement:fancymenu_visibility_requirement_is_variable_value][requirement_mode:if][req_id:0d677a30-d99e-45de-942d-1580f1c7fc87-1791826038597] = clear_level_selection:1
   [if_executable_block_collapsed:2365947c-a42c-4ce5-bfd1-ab004d0aee1f-1791826091068] = false
-  [executable_block:6a34231b-461e-4db1-ba6c-7f69eefd136c-1790089669333][type:generic] = [executables:2365947c-a42c-4ce5-bfd1-ab004d0aee1f-1791826091068;]
+  [executable_action_instance:4219e137-850b-4193-8abf-33ddb8c150aa-1791908540153][action_type:set_variable] = clear_search_bar:1
+  [executable_block:6a34231b-461e-4db1-ba6c-7f69eefd136c-1790089669333][type:generic] = [executables:2365947c-a42c-4ce5-bfd1-ab004d0aee1f-1791826091068;4219e137-850b-4193-8abf-33ddb8c150aa-1791908540153;]
+  close_screen_executable_block_identifier = a930738b-6ef8-492c-bd8e-f040bec71022-1791908437238
+  [executable_action_instance:167f0044-9f07-4bab-ab91-a3d2cf5702da-1791908439731][action_type:set_variable] = level_searchbar:
+  [executable_block:b0f33079-844f-45b5-99e6-e86f49473ab9-1791908608819][type:if] = [executables:167f0044-9f07-4bab-ab91-a3d2cf5702da-1791908439731;]
+  [if_executable_block_body:b0f33079-844f-45b5-99e6-e86f49473ab9-1791908608819] = 64b5a060-f75d-4a77-bff2-2005ac7e176e-1791908599518
+  [loading_requirement_container_meta:64b5a060-f75d-4a77-bff2-2005ac7e176e-1791908599518] = [groups:][instances:5bde043b-d7de-473c-b8b2-c70684750b09-1791908601087;]
+  [loading_requirement:fancymenu_visibility_requirement_is_variable_value][requirement_mode:if][req_id:5bde043b-d7de-473c-b8b2-c70684750b09-1791908601087] = clear_search_bar:1
+  [if_executable_block_collapsed:b0f33079-844f-45b5-99e6-e86f49473ab9-1791908608819] = false
+  [executable_block:a930738b-6ef8-492c-bd8e-f040bec71022-1791908437238][type:generic] = [executables:b0f33079-844f-45b5-99e6-e86f49473ab9-1791908608819;]
 }
 
 layer_group {
@@ -831,7 +841,8 @@ element {
 element {
   button_element_executable_block_identifier = 7db8e60d-3554-4434-b48e-4a0b6c74b85d-1790087100589
   [executable_action_instance:cfeddf2e-143b-4649-aab7-9b85fa4fbc11-1790089651933][action_type:set_variable] = level_selection_tab:2
-  [executable_block:7db8e60d-3554-4434-b48e-4a0b6c74b85d-1790087100589][type:generic] = [executables:cfeddf2e-143b-4649-aab7-9b85fa4fbc11-1790089651933;]
+  [executable_action_instance:2ae3798f-aab1-41d9-b547-ad2eeba8bd25-1791906931298][action_type:set_variable] = level_searchbar:
+  [executable_block:7db8e60d-3554-4434-b48e-4a0b6c74b85d-1790087100589][type:generic] = [executables:cfeddf2e-143b-4649-aab7-9b85fa4fbc11-1790089651933;2ae3798f-aab1-41d9-b547-ad2eeba8bd25-1791906931298;]
   backgroundnormal = [source:local]/config/fancymenu/assets/tab_button_bg.png
   backgroundhovered = [source:local]/config/fancymenu/assets/tab_button_bg_active.png
   underline_label_on_hover = false
@@ -998,7 +1009,8 @@ element {
 element {
   button_element_executable_block_identifier = 7db8e60d-3554-4434-b48e-4a0b6c74b85d-1790087100589
   [executable_action_instance:af7974be-e777-4a51-9ce4-9d1c4735772a-1790089633453][action_type:set_variable] = level_selection_tab:1
-  [executable_block:7db8e60d-3554-4434-b48e-4a0b6c74b85d-1790087100589][type:generic] = [executables:af7974be-e777-4a51-9ce4-9d1c4735772a-1790089633453;]
+  [executable_action_instance:52897b61-a7b2-417a-a647-0a399776d75d-1791906950251][action_type:set_variable] = level_searchbar:
+  [executable_block:7db8e60d-3554-4434-b48e-4a0b6c74b85d-1790087100589][type:generic] = [executables:af7974be-e777-4a51-9ce4-9d1c4735772a-1790089633453;52897b61-a7b2-417a-a647-0a399776d75d-1791906950251;]
   backgroundnormal = [source:local]/config/fancymenu/assets/tab_button_bg.png
   backgroundhovered = [source:local]/config/fancymenu/assets/tab_button_bg_active.png
   underline_label_on_hover = false
@@ -1568,8 +1580,9 @@ element {
 
 element {
   button_element_executable_block_identifier = 6ff8c820-01c6-4f62-873e-08b8fb79fad5-1790375294660
+  [executable_action_instance:71958fb7-734c-40bd-9b6b-c88de7fa0fac-1791908577997][action_type:set_variable] = clear_search_bar:0
   [executable_action_instance:830b7145-3274-4a60-bed5-c7ee3016ca8f-1791825599639][action_type:opengui] = main_menu.level_selection.difficulty_tooltip
-  [executable_block:6ff8c820-01c6-4f62-873e-08b8fb79fad5-1790375294660][type:generic] = [executables:830b7145-3274-4a60-bed5-c7ee3016ca8f-1791825599639;]
+  [executable_block:6ff8c820-01c6-4f62-873e-08b8fb79fad5-1790375294660][type:generic] = [executables:71958fb7-734c-40bd-9b6b-c88de7fa0fac-1791908577997;830b7145-3274-4a60-bed5-c7ee3016ca8f-1791825599639;]
   underline_label_on_hover = true
   transparent_background = true
   restartbackgroundanimations = true
