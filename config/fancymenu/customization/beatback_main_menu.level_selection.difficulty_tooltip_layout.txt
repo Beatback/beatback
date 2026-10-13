@@ -3,13 +3,13 @@ type = fancymenu_layout
 layout-meta {
   identifier = main_menu.level_selection.difficulty_tooltip
   render_custom_elements_behind_vanilla = false
-  last_edited_time = 1791905559558
+  last_edited_time = 1791905660833
   is_enabled = true
   randommode = false
   randomgroup = 1
   randomonlyfirsttime = false
   layout_index = 0
-  [loading_requirement_container_meta:3fcc4555-395a-4982-852a-65c2e4088849-1791905496733] = [groups:][instances:]
+  [loading_requirement_container_meta:87e28403-5ad4-42d1-b4a1-630ece17f3a2-1791905559577] = [groups:][instances:]
 }
 
 menu_background {
