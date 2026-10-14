@@ -7,12 +7,9 @@ import common.beatback.levels.info.TrackInfo
 import common.beatback.lib.LevelIconTexture
 import common.beatback.lib.audiofiles.ID3v2Extractor
 import de.luckymcdev.foundryengine.FoundryEngineMod
-import de.luckymcdev.foundryengine.client.sound.Mp3AudioStream
 import de.luckymcdev.foundryengine.common.script.BundleEntrypoint
 import de.luckymcdev.foundryengine.common.util.FileIO
-import de.luckymcdev.foundryengine.common.util.ReflectionHelper
 import net.minecraft.client.Minecraft
-import net.minecraft.server.commands.PlaySoundCommand
 import net.neoforged.bus.api.SubscribeEvent
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent
 

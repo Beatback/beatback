@@ -2,15 +2,15 @@ package common.beatback.levels
 
 import com.google.gson.JsonObject
 import com.google.gson.JsonParser
-import com.sun.net.httpserver.HttpExchange
 import com.sun.net.httpserver.HttpServer
 import common.beatback.lib.HelperFunctions
 import de.keksuccino.fancymenu.customization.variables.VariableHandler
+import de.luckymcdev.foundryengine.common.event.BundleEvents
 import de.luckymcdev.foundryengine.common.script.BundleEntrypoint
-import de.luckymcdev.foundryengine.common.util.FileIO
-import de.luckymcdev.foundryengine.common.util.ReflectionHelper
+import net.minecraft.client.gui.screens.DeathScreen
+import net.minecraft.client.gui.screens.TitleScreen
+import net.neoforged.neoforge.client.event.ScreenEvent
 
-import java.net.http.HttpClient
 import java.net.http.HttpRequest
 import java.net.http.HttpResponse
 
@@ -39,9 +39,13 @@ class GithubAuth implements BundleEntrypoint {
 
     @Override
     void onLoad() {
-        if (!VariableHandler.variableExists(ACCESS_TOKEN_FM_VARIABLE_NAME)) VariableHandler.setVariable(ACCESS_TOKEN_FM_VARIABLE_NAME, "")
-        accessToken = VariableHandler.getVariable(ACCESS_TOKEN_FM_VARIABLE_NAME).value
-        updateGithubData() // TODO: put in an event after variable load
+        BundleEvents.custom(ScreenEvent.Init.Post.class, {
+            if (!(it.getScreen() instanceof TitleScreen)) return
+
+            if (!VariableHandler.variableExists(ACCESS_TOKEN_FM_VARIABLE_NAME)) VariableHandler.setVariable(ACCESS_TOKEN_FM_VARIABLE_NAME, "")
+            accessToken = VariableHandler.getVariable(ACCESS_TOKEN_FM_VARIABLE_NAME).value
+            updateGithubData()
+        })
 
         server = HttpServer.create(new InetSocketAddress(LOGIN_SERVER_PORT), 0)
         server.createContext("/init_auth", {
