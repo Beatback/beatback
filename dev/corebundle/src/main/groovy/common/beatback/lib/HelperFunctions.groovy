@@ -14,8 +14,11 @@ import net.minecraft.world.item.Item
 import net.minecraft.world.level.block.Block
 import net.minecraft.world.level.block.entity.BlockEntityType
 
+import java.net.http.HttpClient
+
 class HelperFunctions {
     static final String BUNDLE_ID = "beatback"
+    static final HttpClient HTTP_CLIENT = HttpClient.newHttpClient()
     static def triggerGuiOpenLock = false
 
     static Identifier id(String path) {

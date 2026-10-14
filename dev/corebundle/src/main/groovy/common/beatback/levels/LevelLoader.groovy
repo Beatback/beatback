@@ -72,7 +72,7 @@ class LevelLoader implements BundleEntrypoint {
 
             stopLevelSong()
             StorageSourceManager.deleteInstance(currentlyOpenedInstance)
-            FileIO.delete(FileIO.gameDir().resolve("cache/${currentlyOpenedLevel}"))
+            FileIO.delete(FileOrganizer.DEFAULT_SUBDIRS["cache"].resolve("${currentlyOpenedLevel}"))
 
             currentlyOpenedLevel = null
             currentlyOpenedInstance = null
@@ -112,14 +112,14 @@ class LevelLoader implements BundleEntrypoint {
         // println(levelId) // TEST
         def instanceLevelId = "${levelId}_${UUID.randomUUID().toString()}"
 
-        def mapPath = FileIO.gameDir().resolve("cache/${levelId}/")
+        def mapPath = FileOrganizer.DEFAULT_SUBDIRS["cache"].resolve("${levelId}")
         if (FileIO.exists(mapPath)) FileIO.delete(mapPath)
 
 //        FileIO.saveZipEntry(
-//            FileIO.gameDir().resolve("levels/${levelId}.bbmap"),
+//            FileOrganizer.DEFAULT_SUBDIRS["levels"].resolve("${levelId}.bbmap"),
 //            "level/",
 //            mapPath
-//        ) // TODO: change once FE updates in all instances of resolving levels and cache
+//        )
         // TODO: uncomment the non-cursed implementation above once the bug is fixed in FE
         FileIO.extractZip(
             FileIO.gameDir().resolve("levels/${levelId}.bbmap"),
@@ -184,7 +184,7 @@ class LevelLoader implements BundleEntrypoint {
     }
 
     static void playLevelSong(String levelId, String ext) {
-        def songPath = FileIO.gameDir().resolve("cache/${levelId}.${ext}") // TODO: fe update
+        def songPath = FileOrganizer.DEFAULT_SUBDIRS["cache"].resolve("${levelId}.${ext}")
 
         ALAudioClip clip = ALAudioClip.create()
         AudioStream stream
@@ -192,7 +192,7 @@ class LevelLoader implements BundleEntrypoint {
         switch (ext) {
             case "mp3":
                 stream = new Mp3AudioStream(
-                    ReflectionHelper.classForName("java.io.ByteArrayInputStream").newInstance(FileIO.readBytes(songPath)) // TODO: non-cursed implementation
+                    new ByteArrayInputStream(FileIO.readBytes(songPath))
                 )
                 break
             default:

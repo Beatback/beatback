@@ -21,11 +21,12 @@ import java.nio.file.Path
 
 class FileOrganizer implements BundleEntrypoint {
     final static def MAP_EXT = "bbmap"
-    final static def DEFAULT_SUBDIRS = [
-        "levels": null,
-        "cache": null,
-        "config/fancymenu/assets/selected_level": null
-    ]
+    final static HashMap<String, Path> DEFAULT_SUBDIRS = []
+    static {
+        DEFAULT_SUBDIRS.put("levels", null)
+        DEFAULT_SUBDIRS.put("cache", null)
+        DEFAULT_SUBDIRS.put("config/fancymenu/assets/selected_level", null)
+    }
     final static def CACHED_FILES = [
         "info.json"
     ]
@@ -90,13 +91,13 @@ class FileOrganizer implements BundleEntrypoint {
 
                 def fExtension = fName.split("\\.", 2)[1]
 //                def cachedPath = cache.resolve("${levelId}.${fExtension}")
-                def cachedPath = FileIO.gameDir().resolve("cache/${levelId}.${fExtension}") // TODO: temp implementation! uncomment above once this gets fixed in FE
+                def cachedPath = DEFAULT_SUBDIRS["cache"].resolve("${levelId}.${fExtension}")
                 if (FileIO.exists(cachedPath)) FileIO.delete(cachedPath)
                 FileIO.saveZipEntry(it, f, cachedPath)
 
                 if (SONG_EXTS.contains(fExtension)) {
 //                    def coverPath = cache.resolve("${levelId}.png")
-                    def coverPath = FileIO.gameDir().resolve("cache/${levelId}.png")
+                    def coverPath = DEFAULT_SUBDIRS["cache"].resolve("${levelId}.png")
                     if (FileIO.exists(coverPath)) FileIO.delete(coverPath)
 
                     def info = extractCoverAndTrackInfo(coverPath, cachedPath, fExtension)
@@ -138,10 +139,9 @@ class FileOrganizer implements BundleEntrypoint {
         }
 
         // Convert to png
-        // TODO: Lucky if you see this please suggest a better implementation for converting images cause rn this is cursed as fuck and also bypasses class filter
-        Object pngCover = ReflectionHelper.classForName("java.io.ByteArrayOutputStream").newInstance()
+        def pngCover = new ByteArrayOutputStream()
         ImageIO.write(
-            ImageIO.read(ReflectionHelper.classForName("java.io.ByteArrayInputStream").newInstance(cover)),
+            ImageIO.read(new ByteArrayInputStream(cover)),
             "png",
             pngCover
         )

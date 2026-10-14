@@ -1,5 +1,6 @@
 package common.beatback.levels.gui
 
+import common.beatback.levels.FileOrganizer
 import common.beatback.levels.LevelLoader
 import common.beatback.levels.info.LevelInfo
 import common.beatback.levels.info.TrackInfo
@@ -159,10 +160,10 @@ class LevelSelectionScreen implements BundleEntrypoint {
             } else VariableHandler.setVariable(FM_SELECTED_LEVELINFO_VARIABLE_NAME, "{}")
             VariableHandler.setVariable(FM_LEVEL_SELECTED_VARIABLE_NAME, (selected == null ? "0" : "1"))
 
-            FileIO.list(FileIO.gameDir().resolve("config/fancymenu/assets/selected_level")).forEach {
+            FileIO.list(FileOrganizer.DEFAULT_SUBDIRS["config/fancymenu/assets/selected_level"]).forEach {
                 FileIO.delete(it)
             }
-            if (selected != null) FileIO.copy(FileIO.gameDir().resolve("cache/${selected.levelId}.png"), FileIO.gameDir().resolve("config/fancymenu/assets/selected_level/${selected.levelId}.png")) // TODO: FE update
+            if (selected != null) FileIO.copy(FileOrganizer.DEFAULT_SUBDIRS["cache"].resolve("${selected.levelId}.png"), FileOrganizer.DEFAULT_SUBDIRS["config/fancymenu/assets/selected_level"].resolve("${selected.levelId}.png"))
         }
 
         static class Entry extends ObjectSelectionList.Entry<Entry> implements SelectableEntry {

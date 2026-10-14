@@ -4,6 +4,7 @@ import com.google.gson.JsonObject
 import com.google.gson.JsonParser
 import com.sun.net.httpserver.HttpExchange
 import com.sun.net.httpserver.HttpServer
+import common.beatback.lib.HelperFunctions
 import de.keksuccino.fancymenu.customization.variables.VariableHandler
 import de.luckymcdev.foundryengine.common.script.BundleEntrypoint
 import de.luckymcdev.foundryengine.common.util.FileIO
@@ -33,7 +34,7 @@ class GithubAuth implements BundleEntrypoint {
 """
     static final String DEFAULT_RESPONSE_PAGE = """<script>window.onload = () => {window.open(\"\", \"_self\", \"\"); window.close()}</script>"""
 
-    static def server
+    static HttpServer server
     static String accessToken
 
     @Override
@@ -42,13 +43,7 @@ class GithubAuth implements BundleEntrypoint {
         accessToken = VariableHandler.getVariable(ACCESS_TOKEN_FM_VARIABLE_NAME).value
         updateGithubData() // TODO: put in an event after variable load
 
-        server = ReflectionHelper.classForName("com.sun.net.httpserver.HttpServer").getMethod("create",
-            ReflectionHelper.classForName("java.net.InetSocketAddress"),
-            int.class
-        ).invoke(null,
-            ReflectionHelper.classForName("java.net.InetSocketAddress").newInstance(LOGIN_SERVER_PORT),
-            0
-        ) // TODO: un-curse implementation
+        server = HttpServer.create(new InetSocketAddress(LOGIN_SERVER_PORT), 0)
         server.createContext("/init_auth", {
             it.responseHeaders.set("Content-Type", "text/html")
             it.sendResponseHeaders(200, DEFAULT_INIT_PAGE.length())
@@ -65,16 +60,14 @@ class GithubAuth implements BundleEntrypoint {
                 }
             }
             
-            if (code != null) { // TODO: definitely un-curse impl
-                String response = ReflectionHelper.classForName("java.net.http.HttpClient").getMethod("newHttpClient").invoke(null).send(
-                    ReflectionHelper.classForName("java.net.http.HttpRequest").getMethod("newBuilder", ReflectionHelper.classForName("java.net.URI")).invoke(null,
-                        ReflectionHelper.classForName("java.net.URI").getMethod("create", String.class).invoke(null, (String)("https://github.com/login/oauth/access_token?client_id=${OAUTH_APP_CLIENT_ID}&client_secret=${OAUTH_APP_CLIENT_SECRET}&code=${code}"))
-                    )
-                        .POST(ReflectionHelper.classForName("java.net.http.HttpRequest\$BodyPublishers").getMethod("noBody").invoke(null))
-                        .header("Accept", "application/json")
-                        .build(),
-                    ReflectionHelper.classForName("java.net.http.HttpResponse\$BodyHandlers").getMethod("ofString").invoke(null)
-                ).body()
+            if (code != null) {
+                HttpRequest request = HttpRequest.newBuilder(
+                    new URI("https://github.com/login/oauth/access_token?client_id=${OAUTH_APP_CLIENT_ID}&client_secret=${OAUTH_APP_CLIENT_SECRET}&code=${code}")
+                )
+                    .POST(HttpRequest.BodyPublishers.noBody())
+                    .header("Accept", "application/json")
+                    .build()
+                String response = HelperFunctions.HTTP_CLIENT.send(request, HttpResponse.BodyHandlers.ofString()).body()
 
                 JsonObject json = JsonParser.parseString(response).getAsJsonObject()
                 if (json.has("access_token")) {
@@ -101,17 +94,15 @@ class GithubAuth implements BundleEntrypoint {
         if (!accessToken) return
         VariableHandler.setVariable(GITHUB_LOGIN_FM_VARIABLE_NAME, getGithubApiData("user").get("login").getAsString())
     }
-    static JsonObject getGithubApiData(String endpoint) { // TODO: VERY definitely un-curse impl (+ combine with auth?)
-        String response = ReflectionHelper.classForName("java.net.http.HttpClient").getMethod("newHttpClient").invoke(null).send(
-                ReflectionHelper.classForName("java.net.http.HttpRequest").getMethod("newBuilder", ReflectionHelper.classForName("java.net.URI")).invoke(null,
-                    ReflectionHelper.classForName("java.net.URI").getMethod("create", String.class).invoke(null, "https://api.github.com/" + endpoint)
-                )
-                    .GET()
-                    .header("Accept", "application/json")
-                    .header("Authorization", "Bearer " + accessToken)
-                    .build(),
-                ReflectionHelper.classForName("java.net.http.HttpResponse\$BodyHandlers").getMethod("ofString").invoke(null)
-        ).body()
+    static JsonObject getGithubApiData(String endpoint) {
+        HttpRequest request = HttpRequest.newBuilder(
+            new URI("https://api.github.com/${endpoint}")
+        )
+            .GET()
+            .header("Accept", "application/json")
+            .header("Authorization", "Bearer " + accessToken)
+            .build()
+        String response = HelperFunctions.HTTP_CLIENT.send(request, HttpResponse.BodyHandlers.ofString()).body()
 
         return JsonParser.parseString(response).getAsJsonObject()
     }

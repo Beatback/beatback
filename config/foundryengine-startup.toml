@@ -21,3 +21,8 @@ COMPATIBILITY_MODE_WARNING_SKIP = false
 # Default: 30
 # Range: 1 ~ 600
 SCRIPT_TIMEOUT_SECONDS = 30
+#Disables the blacklist filter on groovy scripts.
+#requires approval by the user on first launch. If the user disagrees it will be set to false again.
+DISABLE_CLASS_FILTER = true
+#Set automatically when the user approves disabling the class filter. Do not set this manually.
+CLASS_FILTER_ACKNOWLEDGED = true
