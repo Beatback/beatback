@@ -34,13 +34,17 @@ class GithubAuth implements BundleEntrypoint {
 """
     static final String DEFAULT_RESPONSE_PAGE = """<script>window.onload = () => {window.open(\"\", \"_self\", \"\"); window.close()}</script>"""
 
+    static boolean sessionInitiated = false
     static HttpServer server
     static String accessToken
+
+    static String githubName
 
     @Override
     void onLoad() {
         BundleEvents.custom(ScreenEvent.Init.Post.class, {
-            if (!(it.getScreen() instanceof TitleScreen)) return
+            if (sessionInitiated || !(it.getScreen() instanceof TitleScreen)) return
+            sessionInitiated = true
 
             if (!VariableHandler.variableExists(ACCESS_TOKEN_FM_VARIABLE_NAME)) VariableHandler.setVariable(ACCESS_TOKEN_FM_VARIABLE_NAME, "")
             accessToken = VariableHandler.getVariable(ACCESS_TOKEN_FM_VARIABLE_NAME).value
@@ -96,7 +100,9 @@ class GithubAuth implements BundleEntrypoint {
     
     static void updateGithubData() {
         if (!accessToken) return
-        VariableHandler.setVariable(GITHUB_LOGIN_FM_VARIABLE_NAME, getGithubApiData("user").get("login").getAsString())
+
+        githubName = getGithubApiData("user").get("login").getAsString()
+        VariableHandler.setVariable(GITHUB_LOGIN_FM_VARIABLE_NAME, githubName)
     }
     static JsonObject getGithubApiData(String endpoint) {
         HttpRequest request = HttpRequest.newBuilder(

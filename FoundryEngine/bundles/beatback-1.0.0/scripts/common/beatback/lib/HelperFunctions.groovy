@@ -18,6 +18,8 @@ import java.net.http.HttpClient
 
 class HelperFunctions {
     static final String BUNDLE_ID = "beatback"
+    static final Integer CURRENT_PROTOCOL_VERSION = 1
+
     static final HttpClient HTTP_CLIENT = HttpClient.newHttpClient()
     static def triggerGuiOpenLock = false
 

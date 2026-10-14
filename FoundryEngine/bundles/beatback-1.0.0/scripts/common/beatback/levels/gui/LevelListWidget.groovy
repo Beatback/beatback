@@ -1,0 +1,159 @@
+package common.beatback.levels.gui
+
+import common.beatback.levels.info.LevelInfo
+import common.beatback.levels.info.TrackInfo
+import de.keksuccino.fancymenu.customization.variables.VariableHandler
+import net.minecraft.ChatFormatting
+import net.minecraft.client.Minecraft
+import net.minecraft.client.gui.Font
+import net.minecraft.client.gui.GuiGraphicsExtractor
+import net.minecraft.client.gui.components.ObjectSelectionList
+import net.minecraft.client.gui.components.SelectableEntry
+import net.minecraft.client.gui.components.StringWidget
+import net.minecraft.network.chat.Component
+
+class LevelListWidget<T extends Entry> extends ObjectSelectionList<T> {
+    static def FM_SELECTED_LEVELID_VARIABLE_NAME = "selected_levelid"
+    static def FM_LEVEL_SEARCHBAR_VARIABLE_NAME = "level_searchbar"
+    static def FM_SELECTED_LEVELINFO_VARIABLE_NAME = "selected_levelinfo"
+    static def FM_LEVEL_SELECTED_VARIABLE_NAME = "level_selected"
+
+    static def HORIZONTAL_MARGIN = 5
+    static def ITEM_HEIGHT = 80
+
+    static Font font
+
+    def searchBar = ""
+    ArrayList<T> originalEntries = []
+
+    LevelListWidget(Minecraft minecraft, int width, int height, int x, int y) {
+        super(minecraft, width, height, 0, ITEM_HEIGHT)
+        setPosition(x, y)
+    }
+
+    @Override
+    protected void extractListSeparators(GuiGraphicsExtractor graphics) {}
+    @Override
+    protected void extractListBackground(GuiGraphicsExtractor graphics) {}
+    @Override
+    void extractWidgetRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
+        super.extractWidgetRenderState(graphics, mouseX, mouseY, partialTicks)
+
+        def newSearchbar = VariableHandler.variableExists(FM_LEVEL_SEARCHBAR_VARIABLE_NAME) ? VariableHandler.getVariable(FM_LEVEL_SEARCHBAR_VARIABLE_NAME).value : ""
+        if (newSearchbar == searchBar) return
+
+        searchBar = newSearchbar
+        def lowerSearchBar = searchBar.toLowerCase()
+
+        removeEntries(originalEntries)
+        originalEntries.forEach {
+            if (
+                !searchBar || (
+                    it.levelId.toLowerCase().contains(lowerSearchBar) ||
+                    it.levelInfo.name().toLowerCase().contains(lowerSearchBar) ||
+                    it.levelInfo.author().toLowerCase().contains(lowerSearchBar) ||
+                    it.levelInfo.description().toLowerCase().contains(lowerSearchBar) ||
+                    it.trackInfo.format().toLowerCase().contains(lowerSearchBar)
+                )
+            ) addEntry(it)
+        }
+    }
+
+    @Override
+    int getRowLeft() {
+        return this.getX() + HORIZONTAL_MARGIN
+    }
+    @Override
+    int getRowWidth() {
+        return this.getWidth() - (HORIZONTAL_MARGIN * 2)
+    }
+
+    int addEntry(T entry) {
+        return super.addEntry(entry, this.defaultEntryHeight)
+    }
+    int addOriginalEntry(T entry) {
+        originalEntries.push(entry)
+        return addEntry(entry)
+    }
+
+    @Override
+    void setSelected(T selected) { // TODO: protocol version checking
+        super.setSelected(selected)
+        VariableHandler.setVariable(FM_SELECTED_LEVELID_VARIABLE_NAME, selected == null ? "" : selected.levelId)
+
+        if (selected != null) {
+            def info = selected.levelInfo
+//                "name": "${info.name()}"
+            VariableHandler.setVariable(FM_SELECTED_LEVELINFO_VARIABLE_NAME, "{\"name\": \"${info.name()}\", \"author\": \"${info.author()}\", \"description\": \"${info.description()}\", \"track\": \"${selected.trackInfo.format()}\", \"difficulty\": \"-\"}") // TODO: difficulty colors and info
+        } else VariableHandler.setVariable(FM_SELECTED_LEVELINFO_VARIABLE_NAME, "{}")
+        VariableHandler.setVariable(FM_LEVEL_SELECTED_VARIABLE_NAME, (selected == null ? "0" : "1"))
+    }
+
+    static abstract class Entry extends ObjectSelectionList.Entry<Entry> implements SelectableEntry {
+        static def INNER_MARGIN = 5
+        static def ICON_SIZE = ITEM_HEIGHT - (INNER_MARGIN * 2) - 4
+
+        static def NAME_WIDGET_SIZE = 2.5
+        static def TRACK_WIDGET_SIZE = 1
+
+        StringWidget nameWidget
+
+        String levelId
+        LevelInfo levelInfo
+        TrackInfo trackInfo
+
+        @Override
+        void extractContent(GuiGraphicsExtractor graphics, int mouseX, int mouseY, boolean hovering, float partialTicks) {
+            graphics.fill(this.getContentX() - 1, this.getContentY() - 1, this.getContentRight() + 1, this.getContentBottom() + 1, (int)(0x66010101)) // BG
+            extractIcon(graphics, mouseX, mouseY, hovering, partialTicks)
+
+            // Text
+            font = Minecraft.getInstance().font
+
+            nameWidget = new StringWidget(Component.literal(levelInfo.name()), font)
+            nameWidget.setPosition(
+                (int)((this.getContentX() + INNER_MARGIN + ICON_SIZE + 8) / NAME_WIDGET_SIZE),
+                (int)(((this.getContentY() + INNER_MARGIN + 1) / NAME_WIDGET_SIZE))
+            )
+            renderText(
+                graphics,
+                nameWidget,
+                NAME_WIDGET_SIZE,
+                mouseX,
+                mouseY,
+                partialTicks
+            )
+
+            def trackWidget = new StringWidget(Component.literal("♫ ${trackInfo.format()}").withStyle(ChatFormatting.GRAY), font)
+            trackWidget.setPosition(
+                (int)((this.getContentX() + INNER_MARGIN + ICON_SIZE + 8) / TRACK_WIDGET_SIZE),
+                (int)(((this.getContentY() + ITEM_HEIGHT - 4 - INNER_MARGIN - 8) / TRACK_WIDGET_SIZE))
+            )
+            renderText(
+                graphics,
+                trackWidget,
+                TRACK_WIDGET_SIZE,
+                mouseX,
+                mouseY,
+                partialTicks
+            )
+        }
+        abstract void extractIcon(GuiGraphicsExtractor graphics, int mouseX, int mouseY, boolean hovering, float partialTicks)
+        @Override
+        Component getNarration() {
+            return Component.empty()
+        }
+
+        protected static void renderText(GuiGraphicsExtractor graphics, StringWidget widget, float size, int mouseX, int mouseY, float partialTicks) {
+            graphics.pose().pushMatrix()
+            graphics.pose().scale(size, size)
+            widget.extractRenderState(
+                graphics,
+                (int)(mouseX / size),
+                (int)(mouseY / size),
+                partialTicks
+            )
+            graphics.pose().popMatrix()
+        }
+    }
+}

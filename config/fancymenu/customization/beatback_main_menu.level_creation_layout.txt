@@ -3,13 +3,13 @@ type = fancymenu_layout
 layout-meta {
   identifier = main_menu.level_creation
   render_custom_elements_behind_vanilla = true
-  last_edited_time = 1791909315869
+  last_edited_time = 1792004918335
   is_enabled = true
   randommode = false
   randomgroup = 1
   randomonlyfirsttime = false
   layout_index = 0
-  [loading_requirement_container_meta:7c9b9ae8-8cf9-44f9-93cb-373fc87d7449-1791909303696] = [groups:][instances:]
+  [loading_requirement_container_meta:69cdb3f1-1097-4079-8767-4322cdd73ed6-1792004906149] = [groups:][instances:]
 }
 
 customization {
@@ -377,7 +377,6 @@ layer_group {
 
 layer_group {
   group_name = Selected
-  collapsed = true
   element_ids = 885527e7-c176-4e67-811c-6a018cb00b71-1789917533689;f7ffd270-db88-4eed-b0f4-c06b55576b5a-1790365176986;6e60e048-d56a-486c-b1d1-b4fbb26144bc-1790366493574;1c47da35-f2d7-4143-ab6a-cae8525429d8-1790374680437;9c3e3a36-996e-4996-ba7c-85fe13de6980-1790363514476;36514291-fcb7-409c-a0be-d2537a97de57-1790362557415;
 }
 
@@ -715,15 +714,15 @@ element {
 
 element {
   button_element_executable_block_identifier = d0d085a5-19fc-4db5-842f-75032a5d2fa8-1790365176986
-  [executable_action_instance:b54ba910-05a5-43fb-99a4-95b225e3962b-1790366545867][action_type:set_variable] = level_to_open:{"placeholder":"getvariable","values":{"name":"selected_levelid"}}
-  [executable_block:d0d085a5-19fc-4db5-842f-75032a5d2fa8-1790365176986][type:generic] = [executables:b54ba910-05a5-43fb-99a4-95b225e3962b-1790366545867;]
+  [executable_action_instance:56ab9e6b-b52d-4cfa-bf9d-33d6ea8cb89b-1792004792199][action_type:loadworld] = {"placeholder":"getvariable","values":{"name":"selected_levelid"}}
+  [executable_block:d0d085a5-19fc-4db5-842f-75032a5d2fa8-1790365176986][type:generic] = [executables:56ab9e6b-b52d-4cfa-bf9d-33d6ea8cb89b-1792004792199;]
   backgroundnormal = [source:local]/config/fancymenu/assets/button_bg.png
   backgroundhovered = [source:local]/config/fancymenu/assets/button_bg_active.png
   underline_label_on_hover = true
   transparent_background = false
   restartbackgroundanimations = true
   nine_slice_custom_background = false
-  label = Play
+  label = Edit
   navigatable = true
   widget_active_state_requirement_container_identifier = bc1a746a-dc48-4199-9281-2aec2d3a8f53-1790365176986
   [loading_requirement_container_meta:bc1a746a-dc48-4199-9281-2aec2d3a8f53-1790365176986] = [groups:][instances:]
@@ -925,7 +924,7 @@ element {
   anchor_point = element
   anchor_point_element = 885527e7-c176-4e67-811c-6a018cb00b71-1789917533689
   x = 58
-  y = 259
+  y = 258
   width = 117
   height = 12
   stay_on_screen = true
@@ -944,7 +943,7 @@ element {
   should_be_affected_by_decoration_overlays = false
   in_editor_color = #FFC800FF
   advanced_posx = {"placeholder":"calc","values":{"expression":"%!n!%%!s!%%!s!%%!s!%%!s!%{"placeholder":"elementposx","values":{"id":"6e60e048-d56a-486c-b1d1-b4fbb26144bc-1790366493574"}} %!n!%","decimal":"true"}}
-  advanced_posy = {"placeholder":"calc","values":{"expression":"%!n!%%!s!%%!s!%%!s!%%!s!%{"placeholder":"elementposy","values":{"id":"6e60e048-d56a-486c-b1d1-b4fbb26144bc-1790366493574"}} - {"placeholder":"elementheight","values":{"id":"64d909fe-6b1e-4487-8db0-db13fd0c0e39-1790374329958"}} %!n!%","decimal":"true"}}
+  advanced_posy = {"placeholder":"calc","values":{"expression":"%!n!%%!s!%%!s!%%!s!%%!s!%{"placeholder":"elementposy","values":{"id":"6e60e048-d56a-486c-b1d1-b4fbb26144bc-1790366493574"}} - {"placeholder":"elementheight","values":{"id":"1c47da35-f2d7-4143-ab6a-cae8525429d8-1790374680437"}} %!n!%","decimal":"true"}}
   advanced_width = {"placeholder":"calc","values":{"expression":"%!n!%%!s!%%!s!%%!s!%%!s!%({"placeholder":"elementwidth","values":{"id":"f7ffd270-db88-4eed-b0f4-c06b55576b5a-1790365176986"}} / 2) - 3%!n!%","decimal":"true"}}
   advanced_height = -2147483648
   stretch_x = false
@@ -979,7 +978,7 @@ element {
   source = ^^^%n%{"placeholder":"json","values":{"source":"{"placeholder":"getvariable","values":{"name":"selected_levelinfo"}}","json_path":"$.name"}}%n%^^^
   source_mode = direct
   shadow = true
-  enable_scrolling = true
+  enable_scrolling = false
   auto_line_wrapping = true
   remove_html_breaks = true
   code_block_single_color = #737373FF

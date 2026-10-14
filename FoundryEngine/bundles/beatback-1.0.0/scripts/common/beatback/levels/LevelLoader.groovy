@@ -61,6 +61,7 @@ class LevelLoader implements BundleEntrypoint {
         }
 
         PlayerEvents.loggedIn {
+            println(currentlyOpenedInstance)
             if (currentlyOpenedInstance == null || !(it.entity instanceof ServerPlayer)) return
 
             // TODO: remove hunger from hud as well
@@ -72,7 +73,7 @@ class LevelLoader implements BundleEntrypoint {
 
             stopLevelSong()
             StorageSourceManager.deleteInstance(currentlyOpenedInstance)
-            FileIO.delete(FileOrganizer.DEFAULT_SUBDIRS["cache"].resolve("${currentlyOpenedLevel}"))
+            FileIO.deleteDirectory(FileOrganizer.DEFAULT_SUBDIRS["cache"].resolve("${currentlyOpenedLevel}"))
 
             currentlyOpenedLevel = null
             currentlyOpenedInstance = null
