@@ -1,8 +1,10 @@
 package common.beatback.levels.gui
 
+import common.beatback.levels.FileOrganizer
 import common.beatback.levels.info.LevelInfo
 import common.beatback.levels.info.TrackInfo
 import de.keksuccino.fancymenu.customization.variables.VariableHandler
+import de.luckymcdev.foundryengine.common.util.FileIO
 import net.minecraft.ChatFormatting
 import net.minecraft.client.Minecraft
 import net.minecraft.client.gui.Font
@@ -87,6 +89,10 @@ class LevelListWidget<T extends Entry> extends ObjectSelectionList<T> {
             VariableHandler.setVariable(FM_SELECTED_LEVELINFO_VARIABLE_NAME, "{\"name\": \"${info.name()}\", \"author\": \"${info.author()}\", \"description\": \"${info.description()}\", \"track\": \"${selected.trackInfo.format()}\", \"difficulty\": \"-\"}") // TODO: difficulty colors and info
         } else VariableHandler.setVariable(FM_SELECTED_LEVELINFO_VARIABLE_NAME, "{}")
         VariableHandler.setVariable(FM_LEVEL_SELECTED_VARIABLE_NAME, (selected == null ? "0" : "1"))
+
+        FileIO.list(FileOrganizer.DEFAULT_SUBDIRS["config/fancymenu/assets/selected_level"]).forEach {
+            FileIO.delete(it)
+        }
     }
 
     static abstract class Entry extends ObjectSelectionList.Entry<Entry> implements SelectableEntry {

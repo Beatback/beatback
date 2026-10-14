@@ -1,16 +1,23 @@
 package common.beatback.levels.gui
 
+import com.mojang.blaze3d.platform.NativeImage
+import common.beatback.levels.FileOrganizer
 import common.beatback.levels.info.LevelInfo
 import common.beatback.levels.info.TrackInfo
 import common.beatback.lib.HelperFunctions
 import de.keksuccino.fancymenu.customization.customgui.CustomGuiBaseScreen
 import de.luckymcdev.foundryengine.common.event.BundleEvents
 import de.luckymcdev.foundryengine.common.script.BundleEntrypoint
+import de.luckymcdev.foundryengine.common.util.FileIO
 import net.minecraft.client.Minecraft
 import net.minecraft.client.gui.GuiGraphicsExtractor
 import net.minecraft.client.gui.components.SelectableEntry
+import net.minecraft.client.gui.screens.FaviconTexture
+import net.minecraft.client.renderer.RenderPipelines
 import net.minecraft.world.level.storage.LevelSummary
 import net.neoforged.neoforge.client.event.ScreenEvent
+
+import java.nio.file.Path
 
 class LevelCreationScreen implements BundleEntrypoint {
     static final def LEVEL_CREATION_SCREEN_IDENTIFIER = "main_menu.level_creation"
@@ -53,17 +60,15 @@ class LevelCreationScreen implements BundleEntrypoint {
         }
 
         @Override
-        void setSelected(Entry selected) {
+        void setSelected(Entry selected) { // TODO: make icons generate a bit after world creation so they are in the building dimension? or regen them sometimes?
             super.setSelected(selected)
-
-            // TODO
-//            FileIO.list(FileOrganizer.DEFAULT_SUBDIRS["config/fancymenu/assets/selected_level"]).forEach {
-//                FileIO.delete(it)
-//            }
-//            if (selected != null) FileIO.copy(FileOrganizer.DEFAULT_SUBDIRS["cache"].resolve("${selected.levelId}.png"), FileOrganizer.DEFAULT_SUBDIRS["config/fancymenu/assets/selected_level"].resolve("${selected.levelId}.png"))
+            if (selected != null) FileIO.copy(selected.iconFile, FileOrganizer.DEFAULT_SUBDIRS["config/fancymenu/assets/selected_level"].resolve("__${selected.levelId}.png"))
         }
 
         static class Entry extends LevelListWidget.Entry implements SelectableEntry {
+            Path iconFile
+            FaviconTexture icon
+
             Entry(LevelSummary level) {
                 this.levelId = level.levelId
                 this.levelInfo = new LevelInfo(
@@ -73,11 +78,32 @@ class LevelCreationScreen implements BundleEntrypoint {
                     HelperFunctions.CURRENT_PROTOCOL_VERSION
                 )
                 this.trackInfo = new TrackInfo("???", "???", "") // TODO
+
+                this.iconFile = FileIO.gameDir().resolve("saves/${levelId}/icon.png")
+                this.icon = FaviconTexture.forWorld(Minecraft.getInstance().textureManager, levelId)
+                loadIcon()
             }
 
             @Override
             void extractIcon(GuiGraphicsExtractor graphics, int mouseX, int mouseY, boolean hovering, float partialTicks) {
-
+                graphics.blit(
+                    RenderPipelines.GUI_TEXTURED,
+                    icon.textureLocation(),
+                    this.getContentX() + INNER_MARGIN,
+                    this.getContentY() + INNER_MARGIN,
+                    0.0F, 0.0F,
+                    ICON_SIZE, ICON_SIZE,
+                    ICON_SIZE, ICON_SIZE
+                )
+            }
+            private void loadIcon() {
+                boolean shouldHaveIcon = this.iconFile != null && FileIO.exists(this.iconFile)
+                if (shouldHaveIcon) {
+                    InputStream stream = new ByteArrayInputStream(FileIO.readBytes(this.iconFile))
+                    this.icon.upload(NativeImage.read(stream))
+                } else {
+                    this.icon.clear()
+                }
             }
         }
     }

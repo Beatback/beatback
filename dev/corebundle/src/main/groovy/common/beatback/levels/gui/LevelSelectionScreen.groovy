@@ -95,10 +95,6 @@ class LevelSelectionScreen implements BundleEntrypoint {
         @Override
         void setSelected(Entry selected) { // TODO: protocol version checking
             super.setSelected(selected)
-
-            FileIO.list(FileOrganizer.DEFAULT_SUBDIRS["config/fancymenu/assets/selected_level"]).forEach {
-                FileIO.delete(it)
-            }
             if (selected != null) FileIO.copy(FileOrganizer.DEFAULT_SUBDIRS["cache"].resolve("${selected.levelId}.png"), FileOrganizer.DEFAULT_SUBDIRS["config/fancymenu/assets/selected_level"].resolve("${selected.levelId}.png"))
         }
 
