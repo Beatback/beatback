@@ -7,6 +7,7 @@ import de.keksuccino.fancymenu.customization.customgui.CustomGuiBaseScreen
 import de.keksuccino.fancymenu.customization.variables.VariableHandler
 import de.luckymcdev.foundryengine.common.Common
 import de.luckymcdev.foundryengine.common.event.BundleEvents
+import de.luckymcdev.foundryengine.common.event.ClientEvents
 import de.luckymcdev.foundryengine.common.script.BundleEntrypoint
 import de.luckymcdev.foundryengine.common.util.FileIO
 import net.minecraft.ChatFormatting
@@ -19,15 +20,26 @@ import net.minecraft.client.renderer.RenderPipelines
 import net.minecraft.network.chat.Component
 import net.neoforged.neoforge.client.event.ScreenEvent
 
+import org.jspecify.annotations.Nullable
+
 class LevelSelectionScreen implements BundleEntrypoint {
     static final def LEVEL_SELECTION_SCREEN_IDENTIFIER = "main_menu.level_selection"
     static final def LEVEL_SELECTION_TAB_VARIABLE = "level_selection_tab"
+    static final def RELOAD_LEVELS_VARIABLE_NAME = "reload_levels"
 
     static LevelSelectionList levelList
-    static def prevTab
+    static Integer prevTab
 
     @Override
     void onLoad() {
+        ClientEvents.tick {
+            if (!VariableHandler.variableExists(RELOAD_LEVELS_VARIABLE_NAME)) return
+
+            VariableHandler.removeVariable(RELOAD_LEVELS_VARIABLE_NAME)
+
+            FileOrganizer.regenerateCaches()
+            if (prevTab != null) setListTab(prevTab, null)
+        }
         BundleEvents.custom(ScreenEvent.Init.Pre.class, {
             if (
                 !(it.screen instanceof CustomGuiBaseScreen) ||
@@ -54,25 +66,31 @@ class LevelSelectionScreen implements BundleEntrypoint {
             def tab = Integer.valueOf(VariableHandler.getVariable(LEVEL_SELECTION_TAB_VARIABLE).value)
             if (tab == prevTab) return
 
-            levelList.clearEntries()
-            levelList.originalEntries = []
-
-            switch (tab) {
-                case 0:
-                    renderLevelpacksTab(levelList, it.screen)
-                    break
-                case 1:
-                    renderSavedTab(levelList, it.screen)
-                    break
-                case 2:
-                    renderSearchTab(levelList, it.screen)
-                    break
-            }
-            prevTab = tab
+            setListTab(tab, it.screen)
         })
     }
     @Override
     void onUnload() {}
+
+    static void setListTab(Integer tab, @Nullable Screen screen) {
+        if (screen == null) screen == Minecraft.getInstance().screen
+
+        levelList.clearEntries()
+        levelList.originalEntries = []
+
+        switch (tab) {
+            case 0:
+                renderLevelpacksTab(levelList, screen)
+                break
+            case 1:
+                renderSavedTab(levelList, screen)
+                break
+            case 2:
+                renderSearchTab(levelList, screen)
+                break
+        }
+        prevTab = tab
+    }
 
     static void renderLevelpacksTab(LevelSelectionList levelList, Screen screen) {
 

@@ -50,9 +50,13 @@ class FileOrganizer implements BundleEntrypoint {
 
     static void organizeFiles() {
         createDefaultSubdirs()
+        regenerateCaches()
+    }
+    static void regenerateCaches() {
         cleanCaches()
         generateCaches()
     }
+
     static void createDefaultSubdirs() {
         DEFAULT_SUBDIRS.forEach {
             def path = FileIO.gameDir().resolve(it)
@@ -66,10 +70,14 @@ class FileOrganizer implements BundleEntrypoint {
             if (FileIO.isDirectory(it)) FileIO.deleteDirectory(it)
             else FileIO.delete(it)
         }
+
+        LevelLoader.levelIds = []
+        LevelLoader.levelIdToInfo = []
+        LevelLoader.levelIdToTrackInfo = []
     }
     static void generateCaches() {
         Path levels = (Path)DEFAULT_SUBDIRS["levels"]
-        Path cache = (Path)DEFAULT_SUBDIRS["cache"]
+        Path cache = (Path)DEFAULT_SUBDIRS["cache"] // TODO: ??? (Method calls not allowed on [java.nio.file.Path])
 
         FileIO.list(levels).forEach {
             def fileName = it.getFileName().toString()
