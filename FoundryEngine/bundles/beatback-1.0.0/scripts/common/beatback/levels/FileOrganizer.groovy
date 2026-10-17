@@ -33,6 +33,7 @@ class FileOrganizer implements BundleEntrypoint {
     static {
         SONG_EXTS.forEach {CACHED_FILES.push("song." + it)}
     }
+    final static def DEFAULT_COVER_PATH = FileIO.gameDir().resolve("config/fancymenu/assets/default_cover.png")
 
     @Override
     void onLoad() {
@@ -146,7 +147,7 @@ class FileOrganizer implements BundleEntrypoint {
         // Convert to png
         def pngCover = new ByteArrayOutputStream()
         ImageIO.write(
-            ImageIO.read(new ByteArrayInputStream(cover)),
+            ImageIO.read(new ByteArrayInputStream(cover ?: FileIO.readBytes(DEFAULT_COVER_PATH))),
             "png",
             pngCover
         )
