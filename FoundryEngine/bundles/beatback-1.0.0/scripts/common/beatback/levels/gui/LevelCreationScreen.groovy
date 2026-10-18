@@ -66,6 +66,8 @@ class LevelCreationScreen implements BundleEntrypoint {
         }
 
         static class Entry extends LevelListWidget.Entry implements SelectableEntry {
+            Path songFile = null
+
             Path iconFile
             FaviconTexture icon
 
@@ -77,7 +79,19 @@ class LevelCreationScreen implements BundleEntrypoint {
                     "",
                     HelperFunctions.CURRENT_PROTOCOL_VERSION
                 )
-                this.trackInfo = new TrackInfo("???", "???", "") // TODO
+
+                String ext = null
+                FileIO.list(FileIO.gameDir().resolve("saves/${levelId}")).forEach {
+                    def fileName = it.fileName.toString()
+                    if (!fileName.contains(".")) return // TODO: test
+
+                    def tryExt = fileName.split("\\.", 2)[1]
+                    if (FileOrganizer.SONG_EXTS.contains(tryExt)) {
+                        this.songFile = it
+                        ext = tryExt
+                    }
+                }
+                this.trackInfo = FileOrganizer.extractTrackInfo(this.songFile != null ? FileIO.readBytes(this.songFile) : null, ext)
 
                 this.iconFile = FileIO.gameDir().resolve("saves/${levelId}/icon.png")
                 this.icon = FaviconTexture.forWorld(Minecraft.getInstance().textureManager, levelId)

@@ -12,6 +12,7 @@ import de.luckymcdev.foundryengine.common.util.FileIO
 import net.minecraft.client.Minecraft
 import net.neoforged.bus.api.SubscribeEvent
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent
+import org.jspecify.annotations.Nullable
 
 import javax.imageio.ImageIO
 import java.nio.file.Path
@@ -81,7 +82,7 @@ class FileOrganizer implements BundleEntrypoint {
         Path cache = (Path)DEFAULT_SUBDIRS["cache"] // TODO: ??? (Method calls not allowed on [java.nio.file.Path])
 
         FileIO.list(levels).forEach {
-            def fileName = it.getFileName().toString()
+            def fileName = it.fileName.toString()
 
             if (
                 FileIO.isDirectory(it) ||
@@ -131,17 +132,14 @@ class FileOrganizer implements BundleEntrypoint {
     }
 
     static TrackInfo extractCoverAndTrackInfo(Path coverPath, Path songPath, String ext) {
-        byte[] cover
-        TrackInfo info
-
         byte[] trackFile = FileIO.readBytes(songPath)
+        TrackInfo info = extractTrackInfo(trackFile, ext)
+
+        byte[] cover = null
         switch (ext) {
             case "mp3":
                 cover = ID3v2Extractor.extractFrontCover(trackFile)
-                info = ID3v2Extractor.extractTrackInfo(trackFile)
                 break
-            default:
-                return new TrackInfo("???", "???", "")
         }
 
         // Convert to png
@@ -151,11 +149,20 @@ class FileOrganizer implements BundleEntrypoint {
             "png",
             pngCover
         )
-
         FileIO.writeBytes( // TODO: fix ai slop code to write pngs properly and fix adding image
             coverPath,
             pngCover.toByteArray()
         )
+
         return info
+    }
+    static TrackInfo extractTrackInfo(@Nullable byte[] trackFile, @Nullable String ext) {
+        if (trackFile == null) ext = null
+        switch (ext) {
+            case "mp3":
+                return ID3v2Extractor.extractTrackInfo(trackFile)
+            default:
+                return new TrackInfo("???", "???", "")
+        }
     }
 }
