@@ -3,13 +3,13 @@ type = fancymenu_layout
 layout-meta {
   identifier = main_menu.level_creation
   render_custom_elements_behind_vanilla = true
-  last_edited_time = 1792270341335
+  last_edited_time = 1792520002019
   is_enabled = true
   randommode = false
   randomgroup = 1
   randomonlyfirsttime = false
   layout_index = 0
-  [loading_requirement_container_meta:3076a583-3a89-453d-8f29-e0e24385f213-1792270300898] = [groups:][instances:]
+  [loading_requirement_container_meta:04a4131c-1d8b-4230-98b5-d39ce4fe0126-1792519987051] = [groups:][instances:]
 }
 
 customization {
@@ -1130,7 +1130,9 @@ element {
 
 element {
   button_element_executable_block_identifier = d0d085a5-19fc-4db5-842f-75032a5d2fa8-1790365176986
-  [executable_block:d0d085a5-19fc-4db5-842f-75032a5d2fa8-1790365176986][type:generic] = [executables:]
+  [executable_action_instance:ba13339b-23f4-44dd-83d0-8c37eaf4ed0e-1792511919057][action_type:set_variable] = clear_level_selection:0
+  [executable_action_instance:3a0d0868-5ff7-4a70-ac7a-0135ae018630-1792511845894][action_type:opengui] = main_menu.level_creation.new_level
+  [executable_block:d0d085a5-19fc-4db5-842f-75032a5d2fa8-1790365176986][type:generic] = [executables:ba13339b-23f4-44dd-83d0-8c37eaf4ed0e-1792511919057;3a0d0868-5ff7-4a70-ac7a-0135ae018630-1792511845894;]
   backgroundnormal = [source:local]/config/fancymenu/assets/button_bg.png
   backgroundhovered = [source:local]/config/fancymenu/assets/button_bg_active.png
   underline_label_on_hover = true
