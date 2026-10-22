@@ -35,6 +35,8 @@ import java.nio.file.Path
 
 class LevelCreationScreen implements BundleEntrypoint {
     static final def LEVEL_CREATION_SCREEN_IDENTIFIER = "main_menu.level_creation"
+    static final def RELOAD_WORLDS_VARIABLE_NAME = "reload_worlds"
+
     static LevelCreationList levelList
 
     @Override
@@ -57,16 +59,30 @@ class LevelCreationScreen implements BundleEntrypoint {
             )
             it.addListener(levelList)
 
-            def levelSource = Minecraft.getInstance().levelSource
-            def levels = levelSource.loadLevelSummaries(levelSource.findLevelCandidates()).get()
-            levels.forEach {
-                def entry = new LevelCreationList.Entry(it)
-                levelList.addOriginalEntry(entry)
-            }
+            reloadListEntries()
         })
+        ClientEvents.tick {
+            if (!VariableHandler.variableExists(RELOAD_WORLDS_VARIABLE_NAME)) return
+            VariableHandler.removeVariable(RELOAD_WORLDS_VARIABLE_NAME)
+
+            reloadListEntries()
+        }
     }
     @Override
     void onUnload() {}
+
+    static void reloadListEntries() {
+        def levelSource = Minecraft.getInstance().levelSource
+        def levels = levelSource.loadLevelSummaries(levelSource.findLevelCandidates()).get()
+
+        levelList.clearEntries()
+        levelList.originalEntries = []
+
+        levels.forEach {
+            def entry = new LevelCreationList.Entry(it)
+            levelList.addOriginalEntry(entry)
+        }
+    }
 
     static class LevelCreationList extends LevelListWidget<Entry> {
         LevelCreationList(Minecraft minecraft, int width, int height, int x, int y) {

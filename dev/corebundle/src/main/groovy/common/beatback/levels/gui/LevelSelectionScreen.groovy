@@ -32,14 +32,6 @@ class LevelSelectionScreen implements BundleEntrypoint {
 
     @Override
     void onLoad() {
-        ClientEvents.tick {
-            if (!VariableHandler.variableExists(RELOAD_LEVELS_VARIABLE_NAME)) return
-
-            VariableHandler.removeVariable(RELOAD_LEVELS_VARIABLE_NAME)
-
-            FileOrganizer.regenerateCaches()
-            if (prevTab != null) setListTab(prevTab, null)
-        }
         BundleEvents.custom(ScreenEvent.Init.Pre.class, {
             if (
                 !(it.screen instanceof CustomGuiBaseScreen) ||
@@ -68,6 +60,13 @@ class LevelSelectionScreen implements BundleEntrypoint {
 
             setListTab(tab, it.screen)
         })
+        ClientEvents.tick {
+            if (!VariableHandler.variableExists(RELOAD_LEVELS_VARIABLE_NAME)) return
+            VariableHandler.removeVariable(RELOAD_LEVELS_VARIABLE_NAME)
+
+            FileOrganizer.regenerateCaches()
+            if (prevTab != null) setListTab(prevTab, null)
+        }
     }
     @Override
     void onUnload() {}
