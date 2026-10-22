@@ -76,7 +76,10 @@ class LevelCreationScreen implements BundleEntrypoint {
         @Override
         void setSelected(Entry selected) { // TODO: make icons generate a bit after world creation so they are in the building dimension? or regen them sometimes?
             super.setSelected(selected)
-            if (selected != null) FileIO.copy(selected.iconFile, FileOrganizer.DEFAULT_SUBDIRS["config/fancymenu/assets/selected_level"].resolve("__${selected.levelId}.png"))
+            if (
+                selected != null &&
+                FileIO.exists(selected.iconFile)
+            ) FileIO.copy(selected.iconFile, FileOrganizer.DEFAULT_SUBDIRS["config/fancymenu/assets/selected_level"].resolve("__${selected.levelId}.png"))
         }
 
         static class Entry extends LevelListWidget.Entry implements SelectableEntry {
