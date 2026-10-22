@@ -11,7 +11,7 @@ class MenuAndScreenRegistry implements BundleEntrypoint {
 
     static final MenuBuilder<InventoryTriggerBlockEntity.InventoryTriggerMenu> INVENTORY_TRIGGER_MENU =
         MenuBuilder.<InventoryTriggerBlockEntity.InventoryTriggerMenu> create(
-            Common.id(HelperFunctions.BUNDLE_ID, "inventory_trigger_menu")
+            HelperFunctions.id("inventory_trigger_menu")
         )
         .containerFactory { type, containerId, inventory, extraData ->
             def pos = extraData.readBlockPos()

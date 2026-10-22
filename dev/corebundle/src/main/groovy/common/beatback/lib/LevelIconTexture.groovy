@@ -13,7 +13,7 @@ class LevelIconTexture extends ReloadableTexture {
     String levelId
 
     LevelIconTexture(String levelId) {
-        super(Common.id(HelperFunctions.BUNDLE_ID, "textures/level_icon/${levelId}"))
+        super(HelperFunctions.id("textures/level_icon/${levelId}"))
         this.levelId = levelId
     }
 

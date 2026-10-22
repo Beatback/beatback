@@ -166,11 +166,7 @@ class LevelLoader implements BundleEntrypoint {
         player.setGameMode(GameType.SURVIVAL) // TODO: add inventory set trigger
         player.inventory.selectedSlot = 0
         player.connection.send(new ClientboundSetHeldSlotPacket(0))
-        player.teleport(new TeleportTransition(
-            HelperFunctions.getLevelDim(server),
-            new Vec3(0, 1, 0), Vec3.ZERO,
-            0, 0, TeleportTransition.DO_NOTHING
-        ))
+        HelperFunctions.teleportToLevelDim(player)
         BeatbackData.INSTANCE.speed = 0
 
         TriggerPlayHandler.calculateSortedTriggers()

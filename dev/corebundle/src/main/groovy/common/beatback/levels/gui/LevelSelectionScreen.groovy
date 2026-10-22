@@ -162,7 +162,7 @@ class LevelSelectionScreen implements BundleEntrypoint {
             void extractIcon(GuiGraphicsExtractor graphics, int mouseX, int mouseY, boolean hovering, float partialTicks) {
                 graphics.blit(
                     RenderPipelines.GUI_TEXTURED,
-                    Common.id(HelperFunctions.BUNDLE_ID, "textures/level_icon/${levelId}"),
+                    HelperFunctions.id("textures/level_icon/${levelId}"),
                     this.getContentX() + INNER_MARGIN,
                     this.getContentY() + INNER_MARGIN,
                     0.0F, 0.0F,

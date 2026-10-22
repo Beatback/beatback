@@ -3,13 +3,13 @@ type = fancymenu_layout
 layout-meta {
   identifier = main_menu.level_creation.new_level
   render_custom_elements_behind_vanilla = false
-  last_edited_time = 1792520154674
+  last_edited_time = 1792694064141
   is_enabled = true
   randommode = false
   randomgroup = 1
   randomonlyfirsttime = false
   layout_index = 0
-  [loading_requirement_container_meta:d876ee92-2ac0-421b-9277-ce28f94afdcb-1792520120817] = [groups:][instances:]
+  [loading_requirement_container_meta:425d7146-8a97-4e58-b1b7-f4df544118c4-1792694032729] = [groups:][instances:]
 }
 
 menu_background {
@@ -339,6 +339,14 @@ scroll_list_customization {
 }
 
 layout_action_executable_blocks {
+  open_screen_executable_block_identifier = 970035f5-0595-490d-971f-12a192b974f4-1792694043667
+  [executable_action_instance:397be0aa-9f45-49b0-a211-012fb4b21727-1792694046400][action_type:set_variable] = new_level_name:
+  [executable_action_instance:dbd8d356-b877-4b0f-acb6-86debccf6887-1792694055391][action_type:set_variable] = new_level_description:
+  [executable_block:970035f5-0595-490d-971f-12a192b974f4-1792694043667][type:generic] = [executables:397be0aa-9f45-49b0-a211-012fb4b21727-1792694046400;dbd8d356-b877-4b0f-acb6-86debccf6887-1792694055391;]
+  close_screen_executable_block_identifier = 637bed0a-c85c-41d5-8a98-f8e89a1f8acf-1792693852238
+  [executable_action_instance:ece81316-4cdf-4dbe-8674-fd734b8ded94-1792693863937][action_type:set_variable] = new_level_name:
+  [executable_action_instance:10e0faab-3d1b-4d09-92a1-92f60e1447c7-1792693854788][action_type:set_variable] = new_level_description:
+  [executable_block:637bed0a-c85c-41d5-8a98-f8e89a1f8acf-1792693852238][type:generic] = [executables:ece81316-4cdf-4dbe-8674-fd734b8ded94-1792693863937;10e0faab-3d1b-4d09-92a1-92f60e1447c7-1792693854788;]
 }
 
 layer_group {
@@ -556,6 +564,7 @@ element {
 }
 
 element {
+  linked_variable = new_level_description
   input_field_type = text
   navigatable = true
   element_type = fancymenu_customization_item_input_field
@@ -707,6 +716,7 @@ element {
 }
 
 element {
+  linked_variable = new_level_name
   input_field_type = text
   navigatable = true
   element_type = fancymenu_customization_item_input_field
@@ -1007,9 +1017,11 @@ element {
 
 element {
   button_element_executable_block_identifier = c0ddbb20-e1f3-4c07-8cec-f87c8932da47-1792519598232
-  [executable_block:c0ddbb20-e1f3-4c07-8cec-f87c8932da47-1792519598232][type:generic] = [executables:]
+  [executable_action_instance:67f3b46c-3902-45d4-bddc-2b49a13cef4f-1792693729199][action_type:set_variable] = create_new_level:1
+  [executable_block:c0ddbb20-e1f3-4c07-8cec-f87c8932da47-1792519598232][type:generic] = [executables:67f3b46c-3902-45d4-bddc-2b49a13cef4f-1792693729199;]
   backgroundnormal = [source:local]/config/fancymenu/assets/button_bg.png
   backgroundhovered = [source:local]/config/fancymenu/assets/button_bg_active.png
+  background_texture_inactive = [source:local]/config/fancymenu/assets/button_bg.png
   underline_label_on_hover = false
   transparent_background = false
   restartbackgroundanimations = true
@@ -1017,7 +1029,10 @@ element {
   label = Create
   navigatable = true
   widget_active_state_requirement_container_identifier = 6a97ba09-7069-43e6-9c0b-a721c406dd65-1792519598232
-  [loading_requirement_container_meta:6a97ba09-7069-43e6-9c0b-a721c406dd65-1792519598232] = [groups:][instances:]
+  [loading_requirement_container_meta:6a97ba09-7069-43e6-9c0b-a721c406dd65-1792519598232] = [groups:group_1;][instances:]
+  [loading_requirement_group:group_1] = [group_mode:and]
+  [loading_requirement:fancymenu_visibility_requirement_is_variable_value][requirement_mode:if_not][group:group_1][req_id:471a7efe-e0f3-4562-83de-1229dabfac50-1792693920066] = new_level_name:
+  [loading_requirement:fancymenu_visibility_requirement_is_variable_value][requirement_mode:if_not][group:group_1][req_id:72875953-9e62-4190-a861-df169c81b60d-1792693927685] = new_level_description:
   is_template = false
   template_apply_width = false
   template_apply_height = false

@@ -13,6 +13,8 @@ import net.minecraft.server.level.ServerPlayer
 import net.minecraft.world.item.Item
 import net.minecraft.world.level.block.Block
 import net.minecraft.world.level.block.entity.BlockEntityType
+import net.minecraft.world.level.portal.TeleportTransition
+import net.minecraft.world.phys.Vec3
 
 import java.net.http.HttpClient
 
@@ -32,11 +34,18 @@ class HelperFunctions {
     }
 
     static ServerLevel getLevelDim(MinecraftServer server) {
-        return server.getLevel(ResourceKey.create(Registries.DIMENSION, Common.id(BUNDLE_ID, "level_dim")))
+        return server.getLevel(ResourceKey.create(Registries.DIMENSION, id("level_dim")))
+    }
+    static void teleportToLevelDim(ServerPlayer player) {
+        player.teleport(new TeleportTransition(
+            player.level().server.getLevel(ResourceKey.create(Registries.DIMENSION, id("level_dim"))),
+            new Vec3(0, 1, 0), Vec3.ZERO,
+            0, 0, TeleportTransition.DO_NOTHING
+        ))
     }
 
     static <T> T getRegistryValueByName(Registry<T> registry, String name) {
-        return registry.getValue(Common.id(BUNDLE_ID, name))
+        return registry.getValue(id(name))
     }
     static Block getBlockByName(String name) {
         return getRegistryValueByName(BuiltInRegistries.BLOCK, name)

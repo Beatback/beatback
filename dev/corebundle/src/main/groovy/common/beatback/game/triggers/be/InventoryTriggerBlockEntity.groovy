@@ -184,7 +184,7 @@ class InventoryTriggerBlockEntity extends AbstractTriggerBlockEntity implements 
             def yo = (this.height - this.imageHeight) / 2
             graphics.blit(
                 RenderPipelines.GUI_TEXTURED,
-                Common.id(HelperFunctions.BUNDLE_ID, "textures/gui/inventory_trigger_gui.png"),
+                HelperFunctions.id("textures/gui/inventory_trigger_gui.png"),
                 (int) xo,
                 (int) yo,
                 0.0F,

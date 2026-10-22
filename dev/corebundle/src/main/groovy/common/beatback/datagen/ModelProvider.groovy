@@ -26,15 +26,15 @@ class ModelProvider extends BundleModelProvider {
 
     private static final Closure<TextureMapping> CUSTOM_PARTICLE_MAPPING = { String c ->
         new TextureMapping()
-            .put(TextureSlot.PARTICLE, new Material(Common.id(HelperFunctions.BUNDLE_ID, "block/${c}")))
+            .put(TextureSlot.PARTICLE, new Material(HelperFunctions.id("block/${c}")))
     }
     private static final Closure<TextureMapping> CUSTOM_TEXTURE_MAPPING = { String c ->
         CUSTOM_PARTICLE_MAPPING(c)
-            .put(ZERO_SLOT, new Material(Common.id(HelperFunctions.BUNDLE_ID, "block/${c}")))
+            .put(ZERO_SLOT, new Material(HelperFunctions.id("block/${c}")))
     }
     private static final Closure<ModelTemplate> INHERIT_PARENT_MODEL = { String parent ->
         new ModelTemplate(
-            Optional.of(Common.id(HelperFunctions.BUNDLE_ID, "block/${parent}")),
+            Optional.of(HelperFunctions.id("block/${parent}")),
             Optional.empty(),
             ZERO_SLOT,
             TextureSlot.PARTICLE
@@ -48,7 +48,7 @@ class ModelProvider extends BundleModelProvider {
             TextureSlot.PARTICLE
         ).extend()
             .customLoader(ObjModelBuilder::new, {
-                it.modelLocation(Common.id(HelperFunctions.BUNDLE_ID, "models/block/${parent}.obj"))
+                it.modelLocation(HelperFunctions.id("models/block/${parent}.obj"))
             })
         .build()
     }
@@ -108,7 +108,7 @@ class ModelProvider extends BundleModelProvider {
     @Override
     protected void generate(BlockModelGenerators blockModels, ItemModelGenerators itemModels) {
         BlockAndItemRegistry.COLORS.forEach { c ->
-            def colorMaterial = new Material(Common.id(HelperFunctions.BUNDLE_ID, "block/${c}"))
+            def colorMaterial = new Material(HelperFunctions.id("block/${c}"))
             def colorMapping = CUSTOM_TEXTURE_MAPPING(c)
 
             def colorBlock = HelperFunctions.getBlockByName("${c}_block")
@@ -211,7 +211,7 @@ class ModelProvider extends BundleModelProvider {
                 ItemModelUtils.plainModel(
                     ModelTemplates.FLAT_ITEM.create(
                         trigger.asItem(),
-                        TextureMapping.layer0(new Material(Common.id(HelperFunctions.BUNDLE_ID, "block/${triggerTexture}"))),
+                        TextureMapping.layer0(new Material(HelperFunctions.id("block/${triggerTexture}"))),
                         itemModels.modelOutput
                     )
                 )
