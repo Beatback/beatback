@@ -10,6 +10,7 @@
 
 /FoundryEngine/.cache/icons
 /config/fancymenu/user_variables.db
-/config/fancymenu/assets/selected_level
+/config/fancymenu/assets/selected_level/*
+!/config/fancymenu/assets/selected_level/.gitkeep
 /dev/corebundle/bin
 *.bak

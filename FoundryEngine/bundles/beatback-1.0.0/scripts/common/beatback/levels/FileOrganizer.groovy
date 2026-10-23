@@ -133,26 +133,11 @@ class FileOrganizer implements BundleEntrypoint {
 
     static TrackInfo extractCoverAndTrackInfo(Path coverPath, Path songPath, String ext) {
         byte[] trackFile = FileIO.readBytes(songPath)
+
         TrackInfo info = extractTrackInfo(trackFile, ext)
+        byte[] cover = extractTrackCover(trackFile, ext)
 
-        byte[] cover = null
-        switch (ext) {
-            case "mp3":
-                cover = ID3v2Extractor.extractFrontCover(trackFile)
-                break
-        }
-
-        // Convert to png
-        def pngCover = new ByteArrayOutputStream()
-        ImageIO.write(
-            ImageIO.read(new ByteArrayInputStream(cover ?: FileIO.readBytes(DEFAULT_COVER_PATH))),
-            "png",
-            pngCover
-        )
-        FileIO.writeBytes( // TODO: fix ai slop code to write pngs properly and fix adding image
-            coverPath,
-            pngCover.toByteArray()
-        )
+        saveTrackCoverAsPNG(coverPath, cover)
 
         return info
     }
@@ -164,5 +149,27 @@ class FileOrganizer implements BundleEntrypoint {
             default:
                 return new TrackInfo("???", "???", "")
         }
+    }
+    static byte[] extractTrackCover(@Nullable byte[] trackFile, @Nullable String ext) {
+        if (trackFile == null) ext = null
+        switch (ext) {
+            case "mp3":
+                return ID3v2Extractor.extractFrontCover(trackFile)
+                break
+        }
+        return null
+    }
+    static void saveTrackCoverAsPNG(Path coverPath, byte[] cover) {
+        // Convert to png
+        def pngCover = new ByteArrayOutputStream()
+        ImageIO.write(
+            ImageIO.read(new ByteArrayInputStream(cover ?: FileIO.readBytes(DEFAULT_COVER_PATH))),
+            "png",
+            pngCover
+        )
+        FileIO.writeBytes( // TODO: fix ai slop code to write pngs properly and fix adding image
+            coverPath,
+            pngCover.toByteArray()
+        )
     }
 }
