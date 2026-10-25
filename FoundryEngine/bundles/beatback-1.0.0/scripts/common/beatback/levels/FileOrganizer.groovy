@@ -167,6 +167,7 @@ class FileOrganizer implements BundleEntrypoint {
             "png",
             pngCover
         )
+        if (FileIO.exists(coverPath)) FileIO.delete(coverPath)
         FileIO.writeBytes( // TODO: fix ai slop code to write pngs properly and fix adding image
             coverPath,
             pngCover.toByteArray()

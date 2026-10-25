@@ -17,6 +17,7 @@ import java.nio.file.Paths
 
 class SongSelector implements BundleEntrypoint {
     static final def FM_OPEN_SONG_SELECTOR_VARIABLE_NAME = "open_song_selector"
+    static final def FM_NEW_LEVEL_SONG_FORMATTED_VARIABLE_NAME = "new_level_song_formatted"
 
     @Override
     void onLoad() {
@@ -25,11 +26,20 @@ class SongSelector implements BundleEntrypoint {
             VariableHandler.removeVariable(FM_OPEN_SONG_SELECTOR_VARIABLE_NAME)
 
             def ogPath = retrievePathFromSongSelector()
+            if (ogPath == null) return
+
             def pathExt = ogPath.fileName.toString().split("\\.", 2)[1]
             def copyPath = FileOrganizer.DEFAULT_SUBDIRS["cache"].resolve("__new_level_song.${pathExt}")
 
+            if (FileIO.exists(copyPath)) FileIO.delete(copyPath)
             Files.copy(ogPath, copyPath)
-            FileOrganizer.saveTrackCoverAsPNG(FileOrganizer.DEFAULT_SUBDIRS["cache"].resolve("__new_level_song.png"), FileOrganizer.extractTrackCover(FileIO.readBytes(copyPath), pathExt))
+
+            def trackInfo = FileOrganizer.extractCoverAndTrackInfo(
+                FileOrganizer.DEFAULT_SUBDIRS["config/fancymenu/assets/selected_level"].resolve("__new_level_song.png"),
+                copyPath,
+                pathExt
+            )
+            VariableHandler.setVariable(FM_NEW_LEVEL_SONG_FORMATTED_VARIABLE_NAME, "${trackInfo.format()} (${ogPath.fileName.toString()})")
 
             ScreenCustomization.reloadFancyMenu()
         }
