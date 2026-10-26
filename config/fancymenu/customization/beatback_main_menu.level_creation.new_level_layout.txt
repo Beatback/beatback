@@ -3,13 +3,13 @@ type = fancymenu_layout
 layout-meta {
   identifier = main_menu.level_creation.new_level
   render_custom_elements_behind_vanilla = false
-  last_edited_time = 1792944381293
+  last_edited_time = 1793041257599
   is_enabled = true
   randommode = false
   randomgroup = 1
   randomonlyfirsttime = false
   layout_index = 0
-  [loading_requirement_container_meta:d79eda3f-f34c-400e-9678-45d3e50d2aee-1792944345617] = [groups:][instances:]
+  [loading_requirement_container_meta:a24fdc2e-7dad-422b-899d-f0369dd245fc-1793041209908] = [groups:][instances:]
 }
 
 menu_background {
@@ -350,7 +350,14 @@ layout_action_executable_blocks {
   [executable_action_instance:ece81316-4cdf-4dbe-8674-fd734b8ded94-1792693863937][action_type:set_variable] = new_level_name:
   [executable_action_instance:10e0faab-3d1b-4d09-92a1-92f60e1447c7-1792693854788][action_type:set_variable] = new_level_description:
   [executable_action_instance:15c4ba2b-4949-4e65-8cc6-3935c3511b31-1792795435982][action_type:delete_file_in_game_dir] = /cache/__new_level_song.mp3
-  [executable_block:f07ed32e-2d38-4c1c-bc97-3e6e3174ca25-1792940133898][type:if] = [executables:15c4ba2b-4949-4e65-8cc6-3935c3511b31-1792795435982;]
+  [executable_block:17d3b1d8-f228-4c67-8dd6-01a44fb8be9b-1793040999600][type:if] = [executables:15c4ba2b-4949-4e65-8cc6-3935c3511b31-1792795435982;][appended:22e1967d-e9f9-46e8-8cec-8c59c258488a-1793041005916]
+  [executable_action_instance:d3c4e225-cc25-49dd-8517-79a2ed77f942-1793041009176][action_type:set_variable] = dont_delete_song:0
+  [executable_block:22e1967d-e9f9-46e8-8cec-8c59c258488a-1793041005916][type:else] = [executables:d3c4e225-cc25-49dd-8517-79a2ed77f942-1793041009176;]
+  [if_executable_block_body:17d3b1d8-f228-4c67-8dd6-01a44fb8be9b-1793040999600] = 408c479e-860e-4188-821c-87274b49df86-1793040986992
+  [loading_requirement_container_meta:408c479e-860e-4188-821c-87274b49df86-1793040986992] = [groups:][instances:1ef1f719-2222-45f9-8c1a-b7fa1575e7a1-1793040988756;]
+  [loading_requirement:fancymenu_visibility_requirement_is_variable_value][requirement_mode:if_not][req_id:1ef1f719-2222-45f9-8c1a-b7fa1575e7a1-1793040988756] = dont_delete_song:1
+  [if_executable_block_collapsed:17d3b1d8-f228-4c67-8dd6-01a44fb8be9b-1793040999600] = false
+  [executable_block:f07ed32e-2d38-4c1c-bc97-3e6e3174ca25-1792940133898][type:if] = [executables:17d3b1d8-f228-4c67-8dd6-01a44fb8be9b-1793040999600;]
   [if_executable_block_body:f07ed32e-2d38-4c1c-bc97-3e6e3174ca25-1792940133898] = 53fca4b5-ee0b-466f-9a14-6cc8e8a715b3-1792940041817
   [loading_requirement_container_meta:53fca4b5-ee0b-466f-9a14-6cc8e8a715b3-1792940041817] = [groups:][instances:08217090-3608-4e09-a0c1-703cfc7ccb08-1792940043117;]
   [loading_requirement:fancymenu_loading_requirement_file_exists][requirement_mode:if][req_id:08217090-3608-4e09-a0c1-703cfc7ccb08-1792940043117] = cache/__new_level_song.mp3
@@ -1144,8 +1151,9 @@ element {
 
 element {
   button_element_executable_block_identifier = c0ddbb20-e1f3-4c07-8cec-f87c8932da47-1792519598232
+  [executable_action_instance:71848ce8-61ce-4ccf-9219-00b09ca07ebe-1793041038124][action_type:set_variable] = dont_delete_song:1
   [executable_action_instance:67f3b46c-3902-45d4-bddc-2b49a13cef4f-1792693729199][action_type:set_variable] = create_new_level:1
-  [executable_block:c0ddbb20-e1f3-4c07-8cec-f87c8932da47-1792519598232][type:generic] = [executables:67f3b46c-3902-45d4-bddc-2b49a13cef4f-1792693729199;]
+  [executable_block:c0ddbb20-e1f3-4c07-8cec-f87c8932da47-1792519598232][type:generic] = [executables:71848ce8-61ce-4ccf-9219-00b09ca07ebe-1793041038124;67f3b46c-3902-45d4-bddc-2b49a13cef4f-1792693729199;]
   backgroundnormal = [source:local]/config/fancymenu/assets/button_bg.png
   backgroundhovered = [source:local]/config/fancymenu/assets/button_bg_active.png
   background_texture_inactive = [source:local]/config/fancymenu/assets/button_bg.png

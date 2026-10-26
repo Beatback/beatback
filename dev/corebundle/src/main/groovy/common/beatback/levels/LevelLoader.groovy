@@ -116,26 +116,11 @@ class LevelLoader implements BundleEntrypoint {
         def mapPath = FileOrganizer.DEFAULT_SUBDIRS["cache"].resolve("${levelId}")
         if (FileIO.exists(mapPath)) FileIO.delete(mapPath)
 
-//        FileIO.saveZipEntry(
-//            FileOrganizer.DEFAULT_SUBDIRS["levels"].resolve("${levelId}.bbmap"),
-//            "level/",
-//            mapPath
-//        )
-        // TODO: uncomment the non-cursed implementation above once the bug is fixed in FE
-        FileIO.extractZip(
-            FileIO.gameDir().resolve("levels/${levelId}.bbmap"),
-            FileIO.gameDir().resolve("cache/${levelId}_temp/")
+        FileIO.saveZipEntry(
+            FileOrganizer.DEFAULT_SUBDIRS["levels"].resolve("${levelId}.bbmap"),
+            "level/",
+            mapPath
         )
-        FileIO.createZip(
-            FileIO.gameDir().resolve("cache/${levelId}_temp/level"),
-            FileIO.gameDir().resolve("cache/${levelId}_temp.zip")
-        )
-        FileIO.extractZip(
-            FileIO.gameDir().resolve("cache/${levelId}_temp.zip"),
-            FileIO.gameDir().resolve("cache/${levelId}")
-        )
-        FileIO.deleteDirectory(FileIO.gameDir().resolve("cache/${levelId}_temp/"))
-        FileIO.delete(FileIO.gameDir().resolve("cache/${levelId}_temp.zip"))
 
         StorageSourceManager.ensureInstanced(instanceLevelId, StorageSourceManager.resolveWorldPath(FileOrganizer.DEFAULT_SUBDIRS["cache"], levelId))
         return instanceLevelId

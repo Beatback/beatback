@@ -16,6 +16,7 @@ import java.nio.file.Path
 import java.nio.file.Paths
 
 class SongSelector implements BundleEntrypoint {
+    static final def NEW_LEVEL_SONG_FILENAME = "__new_level_song"
     static final def FM_OPEN_SONG_SELECTOR_VARIABLE_NAME = "open_song_selector"
     static final def FM_NEW_LEVEL_SONG_FORMATTED_VARIABLE_NAME = "new_level_song_formatted"
 
@@ -29,13 +30,13 @@ class SongSelector implements BundleEntrypoint {
             if (ogPath == null) return
 
             def pathExt = ogPath.fileName.toString().split("\\.", 2)[1]
-            def copyPath = FileOrganizer.DEFAULT_SUBDIRS["cache"].resolve("__new_level_song.${pathExt}")
+            def copyPath = FileOrganizer.DEFAULT_SUBDIRS["cache"].resolve("${NEW_LEVEL_SONG_FILENAME}.${pathExt}")
 
             if (FileIO.exists(copyPath)) FileIO.delete(copyPath)
             Files.copy(ogPath, copyPath)
 
             def trackInfo = FileOrganizer.extractCoverAndTrackInfo(
-                FileOrganizer.DEFAULT_SUBDIRS["config/fancymenu/assets/selected_level"].resolve("__new_level_song.png"),
+                FileOrganizer.DEFAULT_SUBDIRS["config/fancymenu/assets/selected_level"].resolve("${NEW_LEVEL_SONG_FILENAME}.png"),
                 copyPath,
                 pathExt
             )

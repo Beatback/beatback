@@ -120,12 +120,7 @@ class FileOrganizer implements BundleEntrypoint {
                 }
                 else if (fExtension == "json") {
                     JsonObject json = JsonParser.parseString(FileIO.readText(cachedPath)).getAsJsonObject()
-                    LevelLoader.levelIdToInfo[levelId] = new LevelInfo(
-                        json.getAsJsonPrimitive("name").getAsString(),
-                        json.getAsJsonPrimitive("author").getAsString(),
-                        json.getAsJsonPrimitive("description").getAsString(),
-                        json.getAsJsonPrimitive("protocol_version").getAsInt()
-                    )
+                    LevelLoader.levelIdToInfo[levelId] = LevelInfo.fromJSON(json)
                 }
             }
         }
