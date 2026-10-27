@@ -61,7 +61,6 @@ class LevelLoader implements BundleEntrypoint {
         }
 
         PlayerEvents.loggedIn {
-            println(currentlyOpenedInstance)
             if (currentlyOpenedInstance == null || !(it.entity instanceof ServerPlayer)) return
 
             // TODO: remove hunger from hud as well
