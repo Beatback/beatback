@@ -1,7 +1,9 @@
 package common.beatback.lib
 
-
+import com.google.gson.Gson
+import com.google.gson.GsonBuilder
 import de.luckymcdev.foundryengine.common.Common
+import net.minecraft.client.Minecraft
 import net.minecraft.core.Registry
 import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.core.registries.Registries
@@ -14,15 +16,18 @@ import net.minecraft.world.item.Item
 import net.minecraft.world.level.block.Block
 import net.minecraft.world.level.block.entity.BlockEntityType
 import net.minecraft.world.level.portal.TeleportTransition
+import net.minecraft.world.level.storage.LevelResource
 import net.minecraft.world.phys.Vec3
 
 import java.net.http.HttpClient
+import java.nio.file.Path
 
 class HelperFunctions {
     static final String BUNDLE_ID = "beatback"
     static final Integer CURRENT_PROTOCOL_VERSION = 1
 
     static final HttpClient HTTP_CLIENT = HttpClient.newHttpClient()
+    static final Gson GSON = new GsonBuilder().setPrettyPrinting().create()
     static def triggerGuiOpenLock = false
 
     static Identifier id(String path) {
@@ -55,6 +60,9 @@ class HelperFunctions {
     }
     static Item getItemByName(String name) {
         return getRegistryValueByName(BuiltInRegistries.ITEM, name)
+    }
+    static Path getCurrentWorldDirectory() {
+        return Minecraft.getInstance().singleplayerServer.getWorldPath(LevelResource.ROOT)
     }
 
     static void openFmGui(ServerPlayer player, String gui) {

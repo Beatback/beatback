@@ -54,7 +54,7 @@ class LevelCreator implements BundleEntrypoint {
             def player = (ServerPlayer)it.entity
             HelperFunctions.teleportToLevelDim(player)
 
-            def savePath = Minecraft.getInstance().singleplayerServer.getWorldPath(LevelResource.ROOT)
+            def savePath = HelperFunctions.getCurrentWorldDirectory()
             for (def i in FileIO.list(FileOrganizer.DEFAULT_SUBDIRS["cache"])) {
                 def fName = i.fileName.toString()
                 def fExt = fName.split("\\.", 2)[1]
@@ -70,8 +70,7 @@ class LevelCreator implements BundleEntrypoint {
                 break
             }
 
-            def gson = new GsonBuilder().setPrettyPrinting().create()
-            FileIO.writeText(savePath.resolve("info.json"), gson.toJson(new LevelInfo(
+            FileIO.writeText(savePath.resolve("info.json"), HelperFunctions.GSON.toJson(new LevelInfo(
                 currentName,
                 currentDescription,
                 "", // TODO

@@ -6,6 +6,7 @@ import common.beatback.levels.info.TrackInfo
 import common.beatback.lib.HelperFunctions
 import common.beatback.session.BeatbackData
 import de.keksuccino.fancymenu.customization.action.actions.level.EnterWorldAction
+import de.keksuccino.fancymenu.customization.customgui.CustomGuiBaseScreen
 import de.keksuccino.melody.resources.audio.openal.ALAudioBuffer
 import de.keksuccino.melody.resources.audio.openal.ALAudioClip
 import de.luckymcdev.foundryengine.client.sound.Mp3AudioStream
@@ -35,6 +36,7 @@ import net.neoforged.neoforge.client.event.ScreenEvent
 class LevelLoader implements BundleEntrypoint {
     static final def FM_LEVEL_VARIABLE_NAME = "level_to_open"
     static final def FM_RESTART_VARIABLE_NAME = "restart_level"
+    static final def FM_ENABLE_DEATH_SCREEN_VARIABLE_NAME = "enable_death_screen"
 
     static String currentlyOpenedLevel
     static String currentlyOpenedInstance
@@ -49,7 +51,7 @@ class LevelLoader implements BundleEntrypoint {
         ClientEvents.tick {
             if (VariableHandler.variableExists(FM_RESTART_VARIABLE_NAME)) {
                 VariableHandler.removeVariable(FM_RESTART_VARIABLE_NAME)
-                openLevel(currentlyOpenedLevel)
+                restartLevel()
                 return
             }
 
@@ -81,7 +83,7 @@ class LevelLoader implements BundleEntrypoint {
             if (
                 currentlyOpenedInstance == null ||
                 !(it.getNewScreen() instanceof DeathScreen) ||
-                VariableHandler.getVariable("enable_death_screen").value == "1"
+                (!VariableHandler.variableExists(FM_ENABLE_DEATH_SCREEN_VARIABLE_NAME) || VariableHandler.getVariable(FM_ENABLE_DEATH_SCREEN_VARIABLE_NAME).value == "1")
             ) return
             it.setCanceled(true)
 
@@ -91,7 +93,10 @@ class LevelLoader implements BundleEntrypoint {
             if (currentlyPlayingSong == null) return
 
             Screen screen = it.getScreen()
-            if (screen.isPauseScreen()) currentlyPlayingSong.pause()
+            if (
+                screen.isPauseScreen()
+//                || (screen instanceof CustomGuiBaseScreen && FM_PAUSE_SCREEN_IDS.contains(((CustomGuiBaseScreen)screen).identifier))
+            ) currentlyPlayingSong.pause()
             else if (screen instanceof DeathScreen) stopLevelSong()
         })
         BundleEvents.custom(ScreenEvent.Closing.class, {
@@ -141,6 +146,7 @@ class LevelLoader implements BundleEntrypoint {
         new EnterWorldAction().execute(currentlyOpenedInstance) // TODO: figure out why it's not launching the world
     }
     static void restartLevel() {
+        stopLevelSong()
         openLevel(currentlyOpenedLevel)
     }
 
