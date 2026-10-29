@@ -25,6 +25,8 @@ import net.minecraft.world.level.levelgen.presets.WorldPresets
 import net.minecraft.world.level.storage.LevelResource
 
 class LevelCreator implements BundleEntrypoint {
+    static final def SAVE_PATH_SUBDIR = "beatback_data"
+
     static final def FM_NEW_LEVEL_CREATE_VARIABLE_NAME = "create_new_level"
     static final def FM_NEW_LEVEL_NAME_VARIABLE_NAME = "new_level_name"
     static final def FM_NEW_LEVEL_DESCRIPTION_VARIABLE_NAME = "new_level_description"
@@ -54,7 +56,9 @@ class LevelCreator implements BundleEntrypoint {
             def player = (ServerPlayer)it.entity
             HelperFunctions.teleportToLevelDim(player)
 
-            def savePath = HelperFunctions.getCurrentWorldDirectory()
+            def savePath = HelperFunctions.getCurrentWorldDirectory().resolve(SAVE_PATH_SUBDIR)
+            FileIO.mkdirs(savePath)
+
             for (def i in FileIO.list(FileOrganizer.DEFAULT_SUBDIRS["cache"])) {
                 def fName = i.fileName.toString()
                 def fExt = fName.split("\\.", 2)[1]
@@ -72,10 +76,10 @@ class LevelCreator implements BundleEntrypoint {
 
             FileIO.writeText(savePath.resolve("info.json"), HelperFunctions.GSON.toJson(new LevelInfo(
                 currentName,
-                currentDescription,
                 "", // TODO
+                currentDescription,
                 HelperFunctions.CURRENT_PROTOCOL_VERSION
-            )))
+            ).toJSON()))
             currentName = null
             currentDescription = null
         }

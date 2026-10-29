@@ -1,8 +1,11 @@
 package common.beatback.lib
 
+import com.google.gson.FieldNamingPolicy
 import com.google.gson.Gson
 import com.google.gson.GsonBuilder
+import common.beatback.levels.FileOrganizer
 import de.luckymcdev.foundryengine.common.Common
+import de.luckymcdev.foundryengine.common.util.FileIO
 import net.minecraft.client.Minecraft
 import net.minecraft.core.Registry
 import net.minecraft.core.registries.BuiltInRegistries
@@ -19,6 +22,7 @@ import net.minecraft.world.level.portal.TeleportTransition
 import net.minecraft.world.level.storage.LevelResource
 import net.minecraft.world.phys.Vec3
 
+import org.jspecify.annotations.Nullable
 import java.net.http.HttpClient
 import java.nio.file.Path
 
@@ -63,6 +67,18 @@ class HelperFunctions {
     }
     static Path getCurrentWorldDirectory() {
         return Minecraft.getInstance().singleplayerServer.getWorldPath(LevelResource.ROOT)
+    }
+
+    static Path findSongInSubdir(Path subdir) {
+        return findSongInSubdir(subdir, null)
+    }
+    static Path findSongInSubdir(Path subdir, @Nullable String fileName) {
+        return FileIO.list(subdir).find({
+            FileOrganizer.SONG_EXTS.collect({ ext -> (
+                it.fileName.toString().split("\\.", 2)[1] == ext &&
+                (fileName == null || it.fileName.toString().split("\\.")[0] == fileName)
+            )}).contains(true)
+        })
     }
 
     static void openFmGui(ServerPlayer player, String gui) {

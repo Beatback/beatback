@@ -2,8 +2,11 @@ package common.beatback.levels.gui
 
 import com.google.gson.JsonObject
 import com.google.gson.JsonParser
+import common.beatback.levels.FileOrganizer
 import common.beatback.levels.LevelCreator
+import common.beatback.levels.SongSelector
 import common.beatback.levels.info.LevelInfo
+import common.beatback.levels.info.TrackInfo
 import common.beatback.lib.HelperFunctions
 import common.beatback.session.BeatbackData
 import de.keksuccino.fancymenu.customization.customgui.CustomGuiBaseScreen
@@ -18,12 +21,15 @@ import net.neoforged.neoforge.client.event.ScreenEvent
 
 import java.nio.file.Path
 
-class LevelEditingScreen implements BundleEntrypoint { // TODO: test
+class LevelEditingScreen implements BundleEntrypoint {
     final static def LEVEL_EDITING_SCREEN_IDENTIFIER = "pause_screen.build_mode.level_edit"
     final static def FM_SAVE_NEW_LEVEL_DATA_VARIABLE_NAME = "save_new_level_data"
 
+    static Path savePath
     static Path infoJsonFile
     static LevelInfo levelInfo
+    static Path trackFile
+    static TrackInfo trackInfo
 
     @Override
     void onLoad() {
@@ -34,14 +40,24 @@ class LevelEditingScreen implements BundleEntrypoint { // TODO: test
                 ((CustomGuiBaseScreen)screen).identifier != LEVEL_EDITING_SCREEN_IDENTIFIER
             ) return
 
-            infoJsonFile = FileIO.list(HelperFunctions.getCurrentWorldDirectory()).find({it.endsWith(".json")})
+            savePath = HelperFunctions.getCurrentWorldDirectory().resolve(LevelCreator.SAVE_PATH_SUBDIR)
+            infoJsonFile = FileIO.list(savePath).find({it.toString().endsWith(".json")})
             levelInfo = LevelInfo.fromJSON(
                 JsonParser.parseString(FileIO.readText(infoJsonFile)).getAsJsonObject()
             )
 
+            trackFile = HelperFunctions.findSongInSubdir(savePath)
+            def coverPath = FileOrganizer.DEFAULT_SUBDIRS["config/fancymenu/assets/selected_level"].resolve("${SongSelector.NEW_LEVEL_SONG_FILENAME}.png")
+            trackInfo = trackFile != null ? FileOrganizer.extractCoverAndTrackInfo(
+                coverPath,
+                trackFile,
+                trackFile.fileName.toString().split("\\.", 2)[1]
+            ) : TrackInfo.DEFAULT
+            if (trackFile == null) FileIO.copy(FileOrganizer.DEFAULT_COVER_PATH, coverPath)
+
             VariableHandler.setVariable(LevelCreator.FM_NEW_LEVEL_NAME_VARIABLE_NAME, levelInfo.name())
             VariableHandler.setVariable(LevelCreator.FM_NEW_LEVEL_DESCRIPTION_VARIABLE_NAME, levelInfo.description())
-            // TODO: song stuff
+            VariableHandler.setVariable(SongSelector.FM_NEW_LEVEL_SONG_FORMATTED_VARIABLE_NAME, trackInfo.format())
         })
         ClientEvents.tick {
             if (
@@ -56,9 +72,19 @@ class LevelEditingScreen implements BundleEntrypoint { // TODO: test
                 VariableHandler.getVariable(LevelCreator.FM_NEW_LEVEL_DESCRIPTION_VARIABLE_NAME).getValue(),
                 HelperFunctions.CURRENT_PROTOCOL_VERSION
             ).toJSON()))
-            // TODO: show toast
+
+            def newTrackFile = HelperFunctions.findSongInSubdir(FileOrganizer.DEFAULT_SUBDIRS["cache"], SongSelector.NEW_LEVEL_SONG_FILENAME)
+            println(savePath.resolve("song.${newTrackFile.fileName.toString().split("\\.", 2)[1]}"))
+            if (newTrackFile == null) return
+
+            def oldTrackFile = HelperFunctions.findSongInSubdir(savePath)
+            if (oldTrackFile != null) FileIO.delete(oldTrackFile)
+            FileIO.copy(
+                newTrackFile,
+                oldTrackFile ?: savePath.resolve("song.${newTrackFile.fileName.toString().split("\\.", 2)[1]}")
+            )
         }
-    }
+    } // TODO: export button functionality
     @Override
     void onUnload() {}
 }

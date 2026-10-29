@@ -79,7 +79,7 @@ class FileOrganizer implements BundleEntrypoint {
     }
     static void generateCaches() {
         Path levels = (Path)DEFAULT_SUBDIRS["levels"]
-        Path cache = (Path)DEFAULT_SUBDIRS["cache"] // TODO: ??? (Method calls not allowed on [java.nio.file.Path])
+        Path cache = (Path)DEFAULT_SUBDIRS["cache"]
 
         FileIO.list(levels).forEach {
             def fileName = it.fileName.toString()
@@ -97,14 +97,12 @@ class FileOrganizer implements BundleEntrypoint {
                 if (!CACHED_FILES.contains(fName)) return
 
                 def fExtension = fName.split("\\.", 2)[1]
-//                def cachedPath = cache.resolve("${levelId}.${fExtension}")
-                def cachedPath = DEFAULT_SUBDIRS["cache"].resolve("${levelId}.${fExtension}")
+                def cachedPath = cache.resolve("${levelId}.${fExtension}")
                 if (FileIO.exists(cachedPath)) FileIO.delete(cachedPath)
                 FileIO.saveZipEntry(it, f, cachedPath)
 
                 if (SONG_EXTS.contains(fExtension)) {
-//                    def coverPath = cache.resolve("${levelId}.png")
-                    def coverPath = DEFAULT_SUBDIRS["cache"].resolve("${levelId}.png")
+                    def coverPath = cache.resolve("${levelId}.png")
                     if (FileIO.exists(coverPath)) FileIO.delete(coverPath)
 
                     def info = extractCoverAndTrackInfo(coverPath, cachedPath, fExtension)
@@ -142,7 +140,7 @@ class FileOrganizer implements BundleEntrypoint {
             case "mp3":
                 return ID3v2Extractor.extractTrackInfo(trackFile)
             default:
-                return new TrackInfo("???", "???", "")
+                return TrackInfo.DEFAULT
         }
     }
     static byte[] extractTrackCover(@Nullable byte[] trackFile, @Nullable String ext) {
