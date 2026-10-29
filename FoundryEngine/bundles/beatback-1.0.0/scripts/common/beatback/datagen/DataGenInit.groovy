@@ -1,7 +1,7 @@
 package common.beatback.datagen
 
-import de.luckymcdev.foundryengine.common.event.BundleEvents
-import de.luckymcdev.foundryengine.common.script.BundleEntrypoint
+import de.luckymcdev.foundryengine.event.common.BundleEvents
+import de.luckymcdev.foundryengine.script.common.BundleEntrypoint
 
 class DataGenInit implements BundleEntrypoint {
     @Override

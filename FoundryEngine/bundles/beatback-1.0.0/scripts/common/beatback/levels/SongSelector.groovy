@@ -1,12 +1,10 @@
 package common.beatback.levels
 
-import de.keksuccino.fancymenu.FancyMenu
 import de.keksuccino.fancymenu.customization.ScreenCustomization
-import de.keksuccino.fancymenu.customization.action.actions.other.ReloadFancyMenuAction
 import de.keksuccino.fancymenu.customization.variables.VariableHandler
-import de.luckymcdev.foundryengine.common.event.ClientEvents
-import de.luckymcdev.foundryengine.common.script.BundleEntrypoint
-import de.luckymcdev.foundryengine.common.util.FileIO
+import de.luckymcdev.foundryengine.event.common.ClientEvents
+import de.luckymcdev.foundryengine.script.common.BundleEntrypoint
+import de.luckymcdev.foundryengine.util.common.FileIO
 import org.lwjgl.PointerBuffer
 import org.lwjgl.system.MemoryStack
 import org.lwjgl.util.tinyfd.TinyFileDialogs

@@ -1,9 +1,9 @@
 package common.beatback.registry
 
 import common.beatback.lib.HelperFunctions
-import de.luckymcdev.foundryengine.common.builder.sound.SoundBuilder
-import de.luckymcdev.foundryengine.common.event.BundleEvents
-import de.luckymcdev.foundryengine.common.script.BundleEntrypoint
+import de.luckymcdev.foundryengine.builder.common.sound.SoundBuilder
+import de.luckymcdev.foundryengine.event.common.BundleEvents
+import de.luckymcdev.foundryengine.script.common.BundleEntrypoint
 
 class SoundRegistry implements BundleEntrypoint {
     static def TEST_MAP_ID = HelperFunctions.id("music.beatback_test_map")
@@ -17,9 +17,6 @@ class SoundRegistry implements BundleEntrypoint {
             it.sounds(TEST_MAP)
         }
     }
-
     @Override
-    void onUnload() {
-
-    }
+    void onUnload() {}
 }

@@ -1,9 +1,9 @@
 package common.beatback.game
 
 import common.beatback.session.BeatbackData
-import de.luckymcdev.foundryengine.common.event.BundleEvents
-import de.luckymcdev.foundryengine.common.event.EntityEvents
-import de.luckymcdev.foundryengine.common.script.BundleEntrypoint
+import de.luckymcdev.foundryengine.event.common.BundleEvents
+import de.luckymcdev.foundryengine.event.common.EntityEvents
+import de.luckymcdev.foundryengine.script.common.BundleEntrypoint
 import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.server.level.ServerLevel
 import net.minecraft.world.InteractionHand

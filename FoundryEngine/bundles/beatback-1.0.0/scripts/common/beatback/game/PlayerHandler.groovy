@@ -3,12 +3,11 @@ package common.beatback.game
 import common.beatback.lib.HelperFunctions
 import common.beatback.lib.Tweened
 import common.beatback.session.BeatbackData
-import de.keksuccino.fancymenu.customization.variables.VariableHandler
-import de.luckymcdev.foundryengine.common.event.BlockEvents
-import de.luckymcdev.foundryengine.common.event.BundleEvents
-import de.luckymcdev.foundryengine.common.event.PlayerEvents
-import de.luckymcdev.foundryengine.common.script.BundleEntrypoint
-import de.luckymcdev.foundryengine.common.util.ReflectionHelper
+import de.luckymcdev.foundryengine.event.common.BlockEvents
+import de.luckymcdev.foundryengine.event.common.BundleEvents
+import de.luckymcdev.foundryengine.event.common.PlayerEvents
+import de.luckymcdev.foundryengine.script.common.BundleEntrypoint
+import de.luckymcdev.foundryengine.util.common.ReflectionHelper
 import net.minecraft.client.Minecraft
 import net.minecraft.core.BlockPos
 import net.minecraft.core.Direction

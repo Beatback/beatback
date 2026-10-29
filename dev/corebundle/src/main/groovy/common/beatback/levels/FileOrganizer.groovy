@@ -6,9 +6,9 @@ import common.beatback.levels.info.LevelInfo
 import common.beatback.levels.info.TrackInfo
 import common.beatback.lib.LevelIconTexture
 import common.beatback.lib.audiofiles.ID3v2Extractor
-import de.luckymcdev.foundryengine.FoundryEngineMod
-import de.luckymcdev.foundryengine.common.script.BundleEntrypoint
-import de.luckymcdev.foundryengine.common.util.FileIO
+import de.luckymcdev.foundryengine.EngineMod
+import de.luckymcdev.foundryengine.script.common.BundleEntrypoint
+import de.luckymcdev.foundryengine.util.common.FileIO
 import net.minecraft.client.Minecraft
 import net.neoforged.bus.api.SubscribeEvent
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent
@@ -38,11 +38,11 @@ class FileOrganizer implements BundleEntrypoint {
 
     @Override
     void onLoad() {
-        FoundryEngineMod.modBus.register(this)
+        EngineMod.modBus.register(this)
     }
     @Override
     void onUnload() {
-        FoundryEngineMod.modBus.unregister(this)
+        EngineMod.modBus.unregister(this)
     }
 
     @SubscribeEvent

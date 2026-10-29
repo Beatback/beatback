@@ -2,8 +2,8 @@ package common.beatback.levels.gui
 
 import common.beatback.lib.HelperFunctions
 import common.beatback.session.BeatbackData
-import de.luckymcdev.foundryengine.common.event.BundleEvents
-import de.luckymcdev.foundryengine.common.script.BundleEntrypoint
+import de.luckymcdev.foundryengine.event.common.BundleEvents
+import de.luckymcdev.foundryengine.script.common.BundleEntrypoint
 import net.minecraft.client.Minecraft
 import net.minecraft.client.gui.screens.PauseScreen
 import net.neoforged.neoforge.client.event.ScreenEvent

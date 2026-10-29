@@ -3,9 +3,9 @@ package common.beatback.game.triggers
 import common.beatback.lib.HelperFunctions
 import common.beatback.session.BeatbackData
 import de.keksuccino.fancymenu.customization.variables.VariableHandler
-import de.luckymcdev.foundryengine.common.event.BlockEvents
-import de.luckymcdev.foundryengine.common.event.ServerEvents
-import de.luckymcdev.foundryengine.common.script.BundleEntrypoint
+import de.luckymcdev.foundryengine.event.common.BlockEvents
+import de.luckymcdev.foundryengine.event.common.ServerEvents
+import de.luckymcdev.foundryengine.script.common.BundleEntrypoint
 import net.minecraft.core.BlockPos
 import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.core.registries.Registries

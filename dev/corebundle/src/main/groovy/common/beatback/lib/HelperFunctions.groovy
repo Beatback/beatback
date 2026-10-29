@@ -4,8 +4,8 @@ import com.google.gson.FieldNamingPolicy
 import com.google.gson.Gson
 import com.google.gson.GsonBuilder
 import common.beatback.levels.FileOrganizer
-import de.luckymcdev.foundryengine.common.Common
-import de.luckymcdev.foundryengine.common.util.FileIO
+import de.luckymcdev.foundryengine.Common
+import de.luckymcdev.foundryengine.util.common.FileIO
 import net.minecraft.client.Minecraft
 import net.minecraft.core.Registry
 import net.minecraft.core.registries.BuiltInRegistries

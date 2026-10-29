@@ -2,8 +2,8 @@ package common.beatback.game.triggers
 
 import common.beatback.game.triggers.be.AbstractTriggerBlockEntity
 import common.beatback.session.BeatbackData
-import de.luckymcdev.foundryengine.common.event.PlayerEvents
-import de.luckymcdev.foundryengine.common.script.BundleEntrypoint
+import de.luckymcdev.foundryengine.event.common.PlayerEvents
+import de.luckymcdev.foundryengine.script.common.BundleEntrypoint
 import net.minecraft.core.BlockPos
 import net.minecraft.nbt.ListTag
 import net.minecraft.server.level.ServerPlayer

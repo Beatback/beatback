@@ -1,7 +1,7 @@
 package common.beatback.session
 
 import common.beatback.lib.HelperFunctions
-import de.luckymcdev.foundryengine.common.game.GameData
+import de.luckymcdev.foundryengine.game.common.GameData
 import net.minecraft.nbt.ListTag
 
 class BeatbackData extends GameData {

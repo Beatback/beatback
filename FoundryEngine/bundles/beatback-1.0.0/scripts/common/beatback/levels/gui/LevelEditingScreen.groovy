@@ -1,6 +1,6 @@
 package common.beatback.levels.gui
 
-import com.google.gson.JsonObject
+
 import com.google.gson.JsonParser
 import common.beatback.levels.FileOrganizer
 import common.beatback.levels.LevelCreator
@@ -8,15 +8,12 @@ import common.beatback.levels.SongSelector
 import common.beatback.levels.info.LevelInfo
 import common.beatback.levels.info.TrackInfo
 import common.beatback.lib.HelperFunctions
-import common.beatback.session.BeatbackData
 import de.keksuccino.fancymenu.customization.customgui.CustomGuiBaseScreen
 import de.keksuccino.fancymenu.customization.variables.VariableHandler
-import de.luckymcdev.foundryengine.common.event.BundleEvents
-import de.luckymcdev.foundryengine.common.event.ClientEvents
-import de.luckymcdev.foundryengine.common.script.BundleEntrypoint
-import de.luckymcdev.foundryengine.common.util.FileIO
-import net.minecraft.client.Minecraft
-import net.minecraft.client.gui.screens.PauseScreen
+import de.luckymcdev.foundryengine.event.common.BundleEvents
+import de.luckymcdev.foundryengine.event.common.ClientEvents
+import de.luckymcdev.foundryengine.script.common.BundleEntrypoint
+import de.luckymcdev.foundryengine.util.common.FileIO
 import net.neoforged.neoforge.client.event.ScreenEvent
 
 import java.nio.file.Path

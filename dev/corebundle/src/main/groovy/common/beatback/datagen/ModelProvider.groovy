@@ -2,8 +2,7 @@ package common.beatback.datagen
 
 import common.beatback.lib.HelperFunctions
 import common.beatback.registry.BlockAndItemRegistry
-import de.luckymcdev.foundryengine.client.data.providers.BundleModelProvider
-import de.luckymcdev.foundryengine.common.Common
+import de.luckymcdev.foundryengine.data.client.provider.BundleModelProvider
 import net.minecraft.client.data.models.BlockModelGenerators
 import net.minecraft.client.data.models.ItemModelGenerators
 import net.minecraft.client.data.models.blockstates.MultiVariantGenerator

@@ -1,7 +1,7 @@
 package common.beatback.session
 
 import common.beatback.lib.HelperFunctions
-import de.luckymcdev.foundryengine.common.game.GameSession
+import de.luckymcdev.foundryengine.game.common.GameSession
 
 class BeatbackSession extends GameSession {
     BeatbackSession() {

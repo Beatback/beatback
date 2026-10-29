@@ -2,10 +2,9 @@ package common.beatback.registry
 
 import common.beatback.game.triggers.be.InventoryTriggerBlockEntity
 import common.beatback.lib.HelperFunctions
-import de.luckymcdev.foundryengine.common.Common
-import de.luckymcdev.foundryengine.common.builder.menu.MenuBuilder
-import de.luckymcdev.foundryengine.common.event.BundleEvents
-import de.luckymcdev.foundryengine.common.script.BundleEntrypoint
+import de.luckymcdev.foundryengine.builder.common.menu.MenuBuilder
+import de.luckymcdev.foundryengine.event.common.BundleEvents
+import de.luckymcdev.foundryengine.script.common.BundleEntrypoint
 
 class MenuAndScreenRegistry implements BundleEntrypoint {
 

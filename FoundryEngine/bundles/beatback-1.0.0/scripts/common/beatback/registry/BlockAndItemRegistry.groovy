@@ -8,15 +8,15 @@ import common.beatback.game.triggers.be.WinTriggerBlockEntity
 import common.beatback.lib.HelperFunctions
 import common.beatback.lib.RotatableHalfBlock
 import common.beatback.session.BeatbackData
-import de.luckymcdev.foundryengine.FoundryEngineMod
-import de.luckymcdev.foundryengine.common.Common
-import de.luckymcdev.foundryengine.common.builder.block.BlockBuilder
-import de.luckymcdev.foundryengine.common.builder.blockentity.BlockEntityBuilder
-import de.luckymcdev.foundryengine.common.builder.item.ItemBuilder
-import de.luckymcdev.foundryengine.common.builder.tag.TagBuilder
-import de.luckymcdev.foundryengine.common.event.BundleEvents
-import de.luckymcdev.foundryengine.common.script.BundleEntrypoint
-import de.luckymcdev.foundryengine.common.util.ReflectionHelper
+import de.luckymcdev.foundryengine.Common
+import de.luckymcdev.foundryengine.EngineMod
+import de.luckymcdev.foundryengine.builder.common.block.BlockBuilder
+import de.luckymcdev.foundryengine.builder.common.blockentity.BlockEntityBuilder
+import de.luckymcdev.foundryengine.builder.common.item.ItemBuilder
+import de.luckymcdev.foundryengine.builder.common.tag.TagBuilder
+import de.luckymcdev.foundryengine.event.common.BundleEvents
+import de.luckymcdev.foundryengine.script.common.BundleEntrypoint
+import de.luckymcdev.foundryengine.util.common.ReflectionHelper
 import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.core.registries.Registries
 import net.minecraft.resources.Identifier
@@ -102,7 +102,7 @@ class BlockAndItemRegistry implements BundleEntrypoint {
 
     static final def TRIGGER_TYPES = [
         "log":
-            BlockEntityBuilder.create(HelperFunctions.id("log_trigger_entity"))
+                BlockEntityBuilder.create(HelperFunctions.id("log_trigger_entity"))
                 .factory {pos, state -> new LogTriggerBlockEntity(pos, state)},
         "speed":
             BlockEntityBuilder.create(HelperFunctions.id("speed_trigger_entity"))
@@ -192,11 +192,11 @@ class BlockAndItemRegistry implements BundleEntrypoint {
             tags.forEach {t -> it.tags(t)}
         }
 
-        FoundryEngineMod.modBus.register(this)
+        EngineMod.modBus.register(this)
     }
     @Override
     void onUnload() {
-        FoundryEngineMod.modBus.unregister(this)
+        EngineMod.modBus.unregister(this)
     }
 
     @SubscribeEvent

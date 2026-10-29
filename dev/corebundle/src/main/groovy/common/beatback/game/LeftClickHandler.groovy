@@ -1,10 +1,10 @@
 package common.beatback.game
 
 import common.beatback.session.BeatbackData
-import de.luckymcdev.foundryengine.common.Common
-import de.luckymcdev.foundryengine.common.event.BlockEvents
-import de.luckymcdev.foundryengine.common.event.ClientEvents
-import de.luckymcdev.foundryengine.common.script.BundleEntrypoint
+import de.luckymcdev.foundryengine.Common
+import de.luckymcdev.foundryengine.event.common.BlockEvents
+import de.luckymcdev.foundryengine.event.common.ClientEvents
+import de.luckymcdev.foundryengine.script.common.BundleEntrypoint
 import net.minecraft.client.Minecraft
 import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.core.registries.Registries

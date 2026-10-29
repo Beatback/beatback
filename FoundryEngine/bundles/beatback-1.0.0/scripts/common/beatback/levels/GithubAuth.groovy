@@ -5,8 +5,8 @@ import com.google.gson.JsonParser
 import com.sun.net.httpserver.HttpServer
 import common.beatback.lib.HelperFunctions
 import de.keksuccino.fancymenu.customization.variables.VariableHandler
-import de.luckymcdev.foundryengine.common.event.BundleEvents
-import de.luckymcdev.foundryengine.common.script.BundleEntrypoint
+import de.luckymcdev.foundryengine.event.common.BundleEvents
+import de.luckymcdev.foundryengine.script.common.BundleEntrypoint
 import net.minecraft.client.gui.screens.DeathScreen
 import net.minecraft.client.gui.screens.TitleScreen
 import net.neoforged.neoforge.client.event.ScreenEvent

@@ -3,8 +3,8 @@ package common.beatback.registry
 import com.mojang.brigadier.arguments.DoubleArgumentType
 import common.beatback.lib.HelperFunctions
 import common.beatback.session.BeatbackData
-import de.luckymcdev.foundryengine.common.event.CommandEvents
-import de.luckymcdev.foundryengine.common.script.BundleEntrypoint
+import de.luckymcdev.foundryengine.event.common.CommandEvents
+import de.luckymcdev.foundryengine.script.common.BundleEntrypoint
 import net.minecraft.commands.Commands
 import net.minecraft.core.BlockPos
 import net.minecraft.core.registries.Registries
@@ -73,7 +73,7 @@ class CommandRegistry implements BundleEntrypoint {
     @Override
     void onUnload() {}
 
-    public static void startTestMap(ServerPlayer player) {
+    static void startTestMap(ServerPlayer player) {
         def server = player.level().server
 
         player.setGameMode(GameType.SURVIVAL)

@@ -2,7 +2,6 @@ package common.beatback.game.triggers.be
 
 
 import common.beatback.lib.HelperFunctions
-import de.luckymcdev.foundryengine.common.Common
 import net.minecraft.client.gui.GuiGraphicsExtractor
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen
 import net.minecraft.client.renderer.RenderPipelines
