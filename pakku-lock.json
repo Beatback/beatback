@@ -4,7 +4,7 @@
         "26.1.2"
     ],
     "loaders": {
-        "neoforge": "26.1.2.84"
+        "neoforge": "26.1.2.126"
     },
     "projects": [
         {
@@ -89,7 +89,7 @@
             ]
         },
         {
-            "pakku_id": "5y3fzm3NZDTXisom",
+            "pakku_id": "TXRJwSO92FgA0s7m",
             "type": "MOD",
             "slug": {
                 "github": "LuckyMcDev/FoundryEngine"
@@ -103,16 +103,16 @@
             "files": [
                 {
                     "type": "github",
-                    "file_name": "foundryengine-26.1-0.2.0-alpha.jar",
+                    "file_name": "foundryengine-26.1-0.2.1-alpha.jar",
                     "release_type": "release",
-                    "url": "https://github.com/LuckyMcDev/FoundryEngine/releases/download/v0.2.0-26.1/foundryengine-26.1-0.2.0-alpha.jar",
-                    "id": "688564425",
+                    "url": "https://github.com/LuckyMcDev/FoundryEngine/releases/download/v0.2.1-26.1/foundryengine-26.1-0.2.1-alpha.jar",
+                    "id": "702445683",
                     "parent_id": "1177065895",
                     "hashes": {
-                        "sha256": "8122c30d687731e4fe962851344b38869d1e9bb4b338b889b6b42ca37ab81d80"
+                        "sha256": "b18cb0da12eec4dfa655ea650320eb084b632773dcb040735d02f61c35ce01c9"
                     },
-                    "size": 25019920,
-                    "date_published": "2026-10-29T12:56:06Z"
+                    "size": 25019906,
+                    "date_published": "2026-11-02T16:43:56Z"
                 }
             ]
         },
