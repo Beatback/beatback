@@ -13,4 +13,5 @@
 /config/fancymenu/assets/selected_level/*
 !/config/fancymenu/assets/selected_level/.gitkeep
 /dev/corebundle/bin
+/dev/corebundle/.foundryengine
 *.bak
