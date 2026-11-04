@@ -2,10 +2,9 @@ package common.beatback.levels.gui
 
 import com.mojang.blaze3d.platform.NativeImage
 import common.beatback.levels.FileOrganizer
+import common.beatback.levels.LevelCreator
 import common.beatback.levels.info.LevelInfo
 import common.beatback.lib.HelperFunctions
-import common.beatback.session.BeatbackData
-import de.keksuccino.fancymenu.customization.action.actions.level.EnterWorldAction
 import de.keksuccino.fancymenu.customization.customgui.CustomGuiBaseScreen
 import de.keksuccino.fancymenu.customization.variables.VariableHandler
 import de.luckymcdev.foundryengine.event.common.BundleEvents
@@ -17,17 +16,6 @@ import net.minecraft.client.gui.GuiGraphicsExtractor
 import net.minecraft.client.gui.components.SelectableEntry
 import net.minecraft.client.gui.screens.FaviconTexture
 import net.minecraft.client.renderer.RenderPipelines
-import net.minecraft.core.registries.Registries
-import net.minecraft.world.level.GameType
-import net.minecraft.world.level.LevelSettings
-import net.minecraft.world.level.WorldDataConfiguration
-import net.minecraft.world.level.biome.Biomes
-import net.minecraft.world.level.dimension.LevelStem
-import net.minecraft.world.level.levelgen.FlatLevelSource
-import net.minecraft.world.level.levelgen.WorldDimensions
-import net.minecraft.world.level.levelgen.WorldOptions
-import net.minecraft.world.level.levelgen.flat.FlatLevelGeneratorSettings
-import net.minecraft.world.level.levelgen.presets.WorldPresets
 import net.minecraft.world.level.storage.LevelSummary
 import net.neoforged.neoforge.client.event.ScreenEvent
 
@@ -114,15 +102,17 @@ class LevelCreationScreen implements BundleEntrypoint {
                 )
 
                 String ext = null
-                FileIO.list(FileIO.gameDir().resolve("saves/${levelId}")).forEach {
+                FileIO.list(FileIO.gameDir().resolve("saves/${levelId}/${LevelCreator.SAVE_PATH_SUBDIR}")).forEach {
                     def fileName = it.fileName.toString()
-                    if (!fileName.contains(".")) return // TODO: test
+                    if (!fileName.contains(".")) return
 
                     def tryExt = fileName.split("\\.", 2)[1]
                     if (FileOrganizer.SONG_EXTS.contains(tryExt)) {
                         this.songFile = it
                         ext = tryExt
                     }
+                    println(this.levelId)
+                    println(this.songFile)
                 }
                 this.trackInfo = FileOrganizer.extractTrackInfo(this.songFile != null ? FileIO.readBytes(this.songFile) : null, ext)
 
