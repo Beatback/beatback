@@ -102,7 +102,8 @@ class LevelCreationScreen implements BundleEntrypoint {
                 )
 
                 String ext = null
-                FileIO.list(FileIO.gameDir().resolve("saves/${levelId}/${LevelCreator.SAVE_PATH_SUBDIR}")).forEach {
+                def dataPath = FileIO.gameDir().resolve("saves/${levelId}/${LevelCreator.SAVE_PATH_SUBDIR}")
+                if (FileIO.exists(dataPath)) FileIO.list(dataPath).forEach {
                     def fileName = it.fileName.toString()
                     if (!fileName.contains(".")) return
 
@@ -111,8 +112,6 @@ class LevelCreationScreen implements BundleEntrypoint {
                         this.songFile = it
                         ext = tryExt
                     }
-                    println(this.levelId)
-                    println(this.songFile)
                 }
                 this.trackInfo = FileOrganizer.extractTrackInfo(this.songFile != null ? FileIO.readBytes(this.songFile) : null, ext)
 
