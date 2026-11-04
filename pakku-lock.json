@@ -89,7 +89,7 @@
             ]
         },
         {
-            "pakku_id": "TXRJwSO92FgA0s7m",
+            "pakku_id": "AphTO6zvhSTtiIvF",
             "type": "MOD",
             "slug": {
                 "github": "LuckyMcDev/FoundryEngine"
@@ -103,16 +103,16 @@
             "files": [
                 {
                     "type": "github",
-                    "file_name": "foundryengine-26.1-0.2.1-alpha.jar",
+                    "file_name": "foundryengine-26.1-0.2.2-alpha.jar",
                     "release_type": "release",
-                    "url": "https://github.com/LuckyMcDev/FoundryEngine/releases/download/v0.2.1-26.1/foundryengine-26.1-0.2.1-alpha.jar",
-                    "id": "702445683",
+                    "url": "https://github.com/LuckyMcDev/FoundryEngine/releases/download/v0.2.2-26.1/foundryengine-26.1-0.2.2-alpha.jar",
+                    "id": "710766145",
                     "parent_id": "1177065895",
                     "hashes": {
-                        "sha256": "b18cb0da12eec4dfa655ea650320eb084b632773dcb040735d02f61c35ce01c9"
+                        "sha256": "5118dbae8926f49dd48f99bc727f9a19117d70b258d12f52047ae2d85040c59f"
                     },
-                    "size": 25019906,
-                    "date_published": "2026-11-02T16:43:56Z"
+                    "size": 25014536,
+                    "date_published": "2026-11-04T20:08:22Z"
                 }
             ]
         },
