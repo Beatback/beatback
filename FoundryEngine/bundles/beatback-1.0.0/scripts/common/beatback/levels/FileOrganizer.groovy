@@ -60,7 +60,7 @@ class FileOrganizer implements BundleEntrypoint {
     }
 
     static void createDefaultSubdirs() {
-        DEFAULT_SUBDIRS.forEach {
+        DEFAULT_SUBDIRS.keySet().forEach {
             def path = FileIO.gameDir().resolve(it)
             if (!FileIO.exists(path)) FileIO.mkdirs(path)
 

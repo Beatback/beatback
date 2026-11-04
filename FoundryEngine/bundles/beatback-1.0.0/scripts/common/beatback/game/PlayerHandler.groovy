@@ -5,6 +5,7 @@ import common.beatback.lib.Tweened
 import common.beatback.session.BeatbackData
 import de.luckymcdev.foundryengine.event.common.BlockEvents
 import de.luckymcdev.foundryengine.event.common.BundleEvents
+import de.luckymcdev.foundryengine.event.common.EntityEvents
 import de.luckymcdev.foundryengine.event.common.PlayerEvents
 import de.luckymcdev.foundryengine.script.common.BundleEntrypoint
 import de.luckymcdev.foundryengine.util.common.ReflectionHelper
@@ -200,6 +201,12 @@ class PlayerHandler implements BundleEntrypoint { // TODO: disable drop damage i
             it.setRoll((float) angle.val)
             if (!BeatbackData.INSTANCE.buildMode) it.setYaw(Math.clamp(it.yaw, -MAX_TURN_ANGLE, MAX_TURN_ANGLE))
         })
+        EntityEvents.death {
+            if (!(it.entity instanceof Player) || !BeatbackData.INSTANCE.buildMode) return
+
+            it.entity.health = it.entity.maxHealth
+            it.setCanceled(true)
+        }
     }
     @Override
     void onUnload() {}

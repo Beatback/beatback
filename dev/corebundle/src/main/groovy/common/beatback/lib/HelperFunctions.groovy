@@ -6,7 +6,9 @@ import com.google.gson.GsonBuilder
 import common.beatback.levels.FileOrganizer
 import de.luckymcdev.foundryengine.Common
 import de.luckymcdev.foundryengine.util.common.FileIO
+import de.luckymcdev.foundryengine.util.common.ReflectionHelper
 import net.minecraft.client.Minecraft
+import net.minecraft.client.server.IntegratedServer
 import net.minecraft.core.Registry
 import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.core.registries.Registries
@@ -15,11 +17,13 @@ import net.minecraft.resources.ResourceKey
 import net.minecraft.server.MinecraftServer
 import net.minecraft.server.level.ServerLevel
 import net.minecraft.server.level.ServerPlayer
+import net.minecraft.world.entity.player.Player
 import net.minecraft.world.item.Item
 import net.minecraft.world.level.block.Block
 import net.minecraft.world.level.block.entity.BlockEntityType
 import net.minecraft.world.level.portal.TeleportTransition
 import net.minecraft.world.level.storage.LevelResource
+import net.minecraft.world.level.storage.LevelStorageSource
 import net.minecraft.world.phys.Vec3
 
 import org.jspecify.annotations.Nullable
@@ -65,8 +69,15 @@ class HelperFunctions {
     static Item getItemByName(String name) {
         return getRegistryValueByName(BuiltInRegistries.ITEM, name)
     }
+
+    static IntegratedServer getSingleplayerServer() {
+        return Minecraft.getInstance().singleplayerServer
+    }
     static Path getCurrentWorldDirectory() {
-        return Minecraft.getInstance().singleplayerServer.getWorldPath(LevelResource.ROOT)
+        return getSingleplayerServer().getWorldPath(LevelResource.ROOT)
+    }
+    static ServerPlayer getSingleplayerServerPlayer() {
+        return getSingleplayerServer().playerList.players[0]
     }
 
     static Path findSongInSubdir(Path subdir) {

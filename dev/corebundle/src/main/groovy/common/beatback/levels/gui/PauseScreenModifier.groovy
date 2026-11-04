@@ -12,10 +12,10 @@ class PauseScreenModifier implements BundleEntrypoint { // TODO: settings button
     @Override
     void onLoad() {
         BundleEvents.custom(ScreenEvent.Opening.class, {
-            if (!(it.getNewScreen() instanceof PauseScreen)) return
+            if (!(it.getNewScreen() instanceof PauseScreen) || Minecraft.getInstance().level == null) return
             it.setCanceled(true)
 
-            def player = Minecraft.getInstance().singleplayerServer.playerList.getPlayers()[0]
+            def player = HelperFunctions.getSingleplayerServerPlayer()
             def guiName = "pause_screen.${BeatbackData.INSTANCE.buildMode ? "build" : "play"}_mode"
 
             if (HelperFunctions.triggerGuiOpenLock) {

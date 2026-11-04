@@ -2,6 +2,7 @@ package common.beatback.levels.gui
 
 
 import com.google.gson.JsonParser
+import com.mojang.serialization.Lifecycle
 import common.beatback.levels.FileOrganizer
 import common.beatback.levels.LevelCreator
 import common.beatback.levels.SongSelector
@@ -14,6 +15,13 @@ import de.luckymcdev.foundryengine.event.common.BundleEvents
 import de.luckymcdev.foundryengine.event.common.ClientEvents
 import de.luckymcdev.foundryengine.script.common.BundleEntrypoint
 import de.luckymcdev.foundryengine.util.common.FileIO
+import de.luckymcdev.foundryengine.util.common.ReflectionHelper
+import net.minecraft.client.Minecraft
+import net.minecraft.world.level.GameType
+import net.minecraft.world.level.LevelSettings
+import net.minecraft.world.level.storage.LevelStorageSource
+import net.minecraft.world.level.storage.PrimaryLevelData
+import net.minecraft.world.level.storage.WorldData
 import net.neoforged.neoforge.client.event.ScreenEvent
 
 import java.nio.file.Path
@@ -63,15 +71,18 @@ class LevelEditingScreen implements BundleEntrypoint {
             ) return
             VariableHandler.removeVariable(FM_SAVE_NEW_LEVEL_DATA_VARIABLE_NAME)
 
+            def newLevelName = VariableHandler.getVariable(LevelCreator.FM_NEW_LEVEL_NAME_VARIABLE_NAME).getValue()
+            def newLevelDescription = VariableHandler.getVariable(LevelCreator.FM_NEW_LEVEL_DESCRIPTION_VARIABLE_NAME).getValue()
+
             FileIO.writeText(infoJsonFile, HelperFunctions.GSON.toJson(new LevelInfo(
-                VariableHandler.getVariable(LevelCreator.FM_NEW_LEVEL_NAME_VARIABLE_NAME).getValue(),
+                newLevelName,
                 levelInfo.author(), // TODO
-                VariableHandler.getVariable(LevelCreator.FM_NEW_LEVEL_DESCRIPTION_VARIABLE_NAME).getValue(),
+                newLevelDescription,
                 HelperFunctions.CURRENT_PROTOCOL_VERSION
             ).toJSON()))
+            renameCurrentWorld(newLevelName)
 
             def newTrackFile = HelperFunctions.findSongInSubdir(FileOrganizer.DEFAULT_SUBDIRS["cache"], SongSelector.NEW_LEVEL_SONG_FILENAME)
-            println(savePath.resolve("song.${newTrackFile.fileName.toString().split("\\.", 2)[1]}"))
             if (newTrackFile == null) return
 
             def oldTrackFile = HelperFunctions.findSongInSubdir(savePath)
@@ -84,4 +95,31 @@ class LevelEditingScreen implements BundleEntrypoint {
     } // TODO: export button functionality
     @Override
     void onUnload() {}
+
+    static void renameCurrentWorld(String newName) {
+        def server = HelperFunctions.getSingleplayerServer()
+
+        def storageSource = (LevelStorageSource.LevelStorageAccess)ReflectionHelper.getFieldValue(server, "storageSource")
+        storageSource.renameLevel(newName)
+
+        def worldData = (WorldData)ReflectionHelper.getFieldValue(server, "worldData")
+        if (!(worldData instanceof PrimaryLevelData)) {
+            println("!!!")
+            return
+        }
+        def primaryLevelData = (PrimaryLevelData)worldData
+
+        ReflectionHelper.setFieldValue(
+            ReflectionHelper.getDeclaredField(primaryLevelData.class, "settings"),
+            primaryLevelData,
+            new LevelSettings(
+                newName,
+                worldData.levelSettings.gameType(),
+                worldData.levelSettings.difficultySettings(),
+                worldData.levelSettings.allowCommands(),
+                worldData.levelSettings.dataConfiguration(),
+                worldData.levelSettings.lifecycle()
+            )
+        )
+    }
 }
