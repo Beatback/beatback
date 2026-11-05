@@ -3,13 +3,13 @@ type = fancymenu_layout
 layout-meta {
   identifier = pause_screen.build_mode.level_edit
   render_custom_elements_behind_vanilla = true
-  last_edited_time = 1793233773132
+  last_edited_time = 1793834387085
   is_enabled = true
   randommode = false
   randomgroup = 1
   randomonlyfirsttime = false
   layout_index = 0
-  [loading_requirement_container_meta:521a3831-6df2-4532-97d7-c36dc26939d7-1793233763708] = [groups:][instances:]
+  [loading_requirement_container_meta:1098fa9e-b5e4-4335-9e8c-0094763166d2-1793833123458] = [groups:][instances:]
 }
 
 menu_background {
@@ -1147,8 +1147,8 @@ element {
 
 element {
   button_element_executable_block_identifier = c0ddbb20-e1f3-4c07-8cec-f87c8932da47-1792519598232
-  [executable_action_instance:e8e8f302-1fff-40a2-828d-367c0e36e999-1793218941546][action_type:set_variable] = save_new_level_data:1
-  [executable_block:c0ddbb20-e1f3-4c07-8cec-f87c8932da47-1792519598232][type:generic] = [executables:e8e8f302-1fff-40a2-828d-367c0e36e999-1793218941546;]
+  [executable_action_instance:0811b01b-ee76-4c23-a744-c6c1423034c3-1793833151077][action_type:set_variable] = export_level:1
+  [executable_block:c0ddbb20-e1f3-4c07-8cec-f87c8932da47-1792519598232][type:generic] = [executables:0811b01b-ee76-4c23-a744-c6c1423034c3-1793833151077;]
   backgroundnormal = [source:local]/config/fancymenu/assets/button_bg.png
   backgroundhovered = [source:local]/config/fancymenu/assets/button_bg_active.png
   background_texture_inactive = [source:local]/config/fancymenu/assets/button_bg.png

@@ -96,7 +96,7 @@ class LevelCreationScreen implements BundleEntrypoint {
                 this.levelId = level.levelId
                 this.levelInfo = new LevelInfo(
                     level.levelName,
-                    "", // GithubAuth.githubName ?: minecraft.player.name.string
+                    HelperFunctions.getSelfLevelAuthor(),
                     "",
                     HelperFunctions.CURRENT_PROTOCOL_VERSION
                 )

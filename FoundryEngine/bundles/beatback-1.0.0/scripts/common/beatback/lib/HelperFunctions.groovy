@@ -4,6 +4,7 @@ import com.google.gson.FieldNamingPolicy
 import com.google.gson.Gson
 import com.google.gson.GsonBuilder
 import common.beatback.levels.FileOrganizer
+import common.beatback.levels.GithubAuth
 import de.luckymcdev.foundryengine.Common
 import de.luckymcdev.foundryengine.util.common.FileIO
 import de.luckymcdev.foundryengine.util.common.ReflectionHelper
@@ -90,6 +91,10 @@ class HelperFunctions {
                 (fileName == null || it.fileName.toString().split("\\.")[0] == fileName)
             )}).contains(true)
         })
+    }
+
+    static String getSelfLevelAuthor() {
+        return GithubAuth.githubName ?: Minecraft.getInstance().user.name
     }
 
     static void openFmGui(ServerPlayer player, String gui) {
