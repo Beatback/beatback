@@ -50,7 +50,7 @@ custom_gui {
 custom_gui {
   identifier = pause_screen.build_mode.level_edit
   title = 
-  allow_esc = true
+  allow_esc = false
   transparent_world_background = true
   transparent_world_background_overlay = true
   pause_game = true

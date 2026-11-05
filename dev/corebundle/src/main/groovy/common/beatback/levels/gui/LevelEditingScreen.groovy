@@ -16,6 +16,9 @@ import de.luckymcdev.foundryengine.event.common.ClientEvents
 import de.luckymcdev.foundryengine.script.common.BundleEntrypoint
 import de.luckymcdev.foundryengine.util.common.FileIO
 import de.luckymcdev.foundryengine.util.common.ReflectionHelper
+import net.minecraft.client.Minecraft
+import net.minecraft.client.gui.components.toasts.SystemToast
+import net.minecraft.network.chat.Component
 import net.minecraft.util.Util
 import net.minecraft.world.level.LevelSettings
 import net.minecraft.world.level.storage.LevelStorageSource
@@ -31,6 +34,8 @@ class LevelEditingScreen implements BundleEntrypoint {
     final static def FM_SAVE_NEW_LEVEL_DATA_VARIABLE_NAME = "save_new_level_data"
     final static def FM_SAVE_EXPORT_LEVEL_VARIABLE_NAME = "export_level"
     final static def FM_SAVE_PUBLISH_LEVEL_VARIABLE_NAME = "publish_level"
+
+    final static FM_LEVEL_UPLOAD_BLOCKER_VARIABLE_NAME = "level_upload_blocker"
 
     static Path savePath
     static Path infoJsonFile
@@ -73,7 +78,18 @@ class LevelEditingScreen implements BundleEntrypoint {
                 saveLevelData()
                 def level = exportLevel(false)
 
-                GithubAuth.publishLevelToRepo(level)
+                new Thread({
+                    def success = GithubAuth.publishLevelToRepo(level) // TODO: error handling?
+
+                    VariableHandler.setVariable(FM_LEVEL_UPLOAD_BLOCKER_VARIABLE_NAME, "0")
+                    SystemToast.add(
+                        Minecraft.getInstance().toastManager,
+                        SystemToast.SystemToastId.WORLD_BACKUP,
+                        Component.literal(success ? "Level uploaded successfully!" : "Level upload failed!"),
+                        Component.literal(success ? "Check the page opened in your browser for more details" : "Try again later or check the log for more details")
+                    )
+
+                }).start()
             }
         }
     } // TODO: publish button functionality
@@ -104,12 +120,15 @@ class LevelEditingScreen implements BundleEntrypoint {
         def newLevelName = VariableHandler.getVariable(LevelCreator.FM_NEW_LEVEL_NAME_VARIABLE_NAME).getValue()
         def newLevelDescription = VariableHandler.getVariable(LevelCreator.FM_NEW_LEVEL_DESCRIPTION_VARIABLE_NAME).getValue()
 
-        FileIO.writeText(infoJsonFile, HelperFunctions.GSON.toJson(new LevelInfo(
+        def newLevelInfo = new LevelInfo(
             newLevelName,
             HelperFunctions.getSelfLevelAuthor(),
             newLevelDescription,
             HelperFunctions.CURRENT_PROTOCOL_VERSION
-        ).toJSON()))
+        )
+        levelInfo = newLevelInfo
+
+        FileIO.writeText(infoJsonFile, HelperFunctions.GSON.toJson(newLevelInfo.toJSON()))
         renameCurrentWorld(newLevelName)
 
         def newTrackFile = HelperFunctions.findSongInSubdir(FileOrganizer.DEFAULT_SUBDIRS["cache"], SongSelector.NEW_LEVEL_SONG_FILENAME)
@@ -122,7 +141,7 @@ class LevelEditingScreen implements BundleEntrypoint {
             oldTrackFile ?: savePath.resolve("song.${newTrackFile.fileName.toString().split("\\.", 2)[1]}")
         )
 
-        readLevelData()
+//        readLevelData()
     }
     static Path exportLevel(boolean showExportedLevel) {
         def exportedLevelId = "${levelInfo.author()}_${levelInfo.name()}".replace(" ", "_").toLowerCase()
@@ -137,14 +156,14 @@ class LevelEditingScreen implements BundleEntrypoint {
         def cacheZipPath = FileOrganizer.DEFAULT_SUBDIRS["cache"].resolve("_new_level_export.zip")
         FileIO.createZipFromFiles(FileIO.list(cachePath), cacheZipPath)
 
-        def finalZipPath = FileOrganizer.DEFAULT_SUBDIRS["levels"].resolve("${exportedLevelId}.zip")
-        FileIO.copy(cacheZipPath, finalZipPath)
+        def finalMapPath = FileOrganizer.DEFAULT_SUBDIRS["levels"].resolve("${exportedLevelId}.bbmap")
+        FileIO.copy(cacheZipPath, finalMapPath)
 
         FileIO.deleteDirectory(cachePath)
         FileIO.delete(cacheZipPath)
 
-        if (showExportedLevel) FileHighlighter.revealInFileExplorer(finalZipPath)
-        return finalZipPath
+        if (showExportedLevel) FileHighlighter.revealInFileExplorer(finalMapPath)
+        return finalMapPath
     }
 
     static void renameCurrentWorld(String newName) {

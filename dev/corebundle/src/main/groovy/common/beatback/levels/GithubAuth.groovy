@@ -7,8 +7,10 @@ import common.beatback.lib.HelperFunctions
 import de.keksuccino.fancymenu.customization.variables.VariableHandler
 import de.luckymcdev.foundryengine.event.common.BundleEvents
 import de.luckymcdev.foundryengine.script.common.BundleEntrypoint
+import de.luckymcdev.foundryengine.util.common.FileIO
 import net.minecraft.client.gui.screens.DeathScreen
 import net.minecraft.client.gui.screens.TitleScreen
+import net.minecraft.util.Util
 import net.neoforged.neoforge.client.event.ScreenEvent
 import org.jspecify.annotations.Nullable
 
@@ -120,13 +122,17 @@ class GithubAuth implements BundleEntrypoint {
 
         return JsonParser.parseString(response).getAsJsonObject()
     }
-    static JsonObject postToGithubApi(String endpoint, @Nullable String params) {
+    static JsonObject postToGithubApi(String endpoint, @Nullable String params, @Nullable Boolean put) {
         if (params == null) params = "{}"
+        if (put == null) put = false
 
-        HttpRequest request = HttpRequest.newBuilder(
+        def reqBuilder = HttpRequest.newBuilder(
             new URI("https://api.github.com/${endpoint}")
         )
-            .POST(HttpRequest.BodyPublishers.ofString(params))
+        if (put) reqBuilder = reqBuilder.PUT(HttpRequest.BodyPublishers.ofString(params))
+        else reqBuilder = reqBuilder.POST(HttpRequest.BodyPublishers.ofString(params))
+
+        HttpRequest request = reqBuilder
             .header("Accept", "application/json")
             .header("Authorization", "Bearer " + accessToken)
             .build()
@@ -134,10 +140,46 @@ class GithubAuth implements BundleEntrypoint {
 
         return JsonParser.parseString(response).getAsJsonObject()
     }
+    static JsonObject postToGithubApi(String endpoint, @Nullable String params) {
+        return postToGithubApi(endpoint, params, null)
+    }
+    static JsonObject postToGithubApi(String endpoint) {
+        return postToGithubApi(endpoint, null)
+    }
 
-    static void publishLevelToRepo(Path levelZip) {
-        if (!accessToken) return
+    static boolean publishLevelToRepo(Path levelZip) {
+        if (!accessToken) return false
 
-        println(postToGithubApi("repos/${LEVELS_REPO}/forks", null))
+        def levelId = levelZip.fileName.toString().split("\\.", 2)[0].replace('"', "'")
+        def levelContents = Base64.encoder.encodeToString(FileIO.readBytes(levelZip))
+        def levelPath = "levels/${levelZip.fileName.toString()}"
+
+        try {
+            def forkInfo = postToGithubApi("repos/${LEVELS_REPO}/forks")
+            def forkRepo = forkInfo.get("full_name").getAsString()
+
+            def forkDefaultBranch = forkInfo.get("default_branch").getAsString()
+            postToGithubApi("repos/${forkRepo}/merge-upstream", "{\"branch\": \"${forkDefaultBranch}\"}")
+            def mainSha = getGithubApiData("repos/${forkRepo}/branches/${forkDefaultBranch}").getAsJsonObject("commit").get("sha").getAsString()
+            postToGithubApi("repos/${forkRepo}/git/refs", "{\"ref\":\"refs/heads/${levelId}\",\"sha\":\"${mainSha}\"}")
+
+            def existingFileInfo = getGithubApiData("repos/${LEVELS_REPO}/contents/${levelPath}")
+            def updating = existingFileInfo.has("sha")
+
+            if (!updating)
+                postToGithubApi("repos/${forkRepo}/contents/${levelPath}", "{\"message\": \"level: add ${levelId}\", \"branch\": \"${levelId}\", \"content\": \"${levelContents}\"}", true)
+            else
+                postToGithubApi("repos/${forkRepo}/contents/${levelPath}", "{\"message\": \"level: update ${levelId}\", \"branch\": \"${levelId}\", \"sha\": \"${existingFileInfo.get("sha").getAsString()}\", \"content\": \"${levelContents}\"}", true)
+
+            def prBody = "" // TODO
+            def prInfo = postToGithubApi("repos/${LEVELS_REPO}/pulls", "{\"title\": \"[AUTOMATED] ${!updating ? "Add" : "Update"} level: ${levelId}\", \"head\": \"${githubName}:${levelId}\", \"base\": \"${forkDefaultBranch}\", \"body\": \"${prBody}\"")
+            def prUrl = prInfo.get("html_url").getAsString()
+
+            Util.platform.openUri(prUrl)
+            return true
+        } catch (NullPointerException e) {
+            e.printStackTrace()
+            return false
+        }
     }
 }
