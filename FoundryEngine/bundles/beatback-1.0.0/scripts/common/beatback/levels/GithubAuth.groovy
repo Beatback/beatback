@@ -13,6 +13,7 @@ import net.neoforged.neoforge.client.event.ScreenEvent
 
 import java.net.http.HttpRequest
 import java.net.http.HttpResponse
+import java.nio.file.Path
 
 class GithubAuth implements BundleEntrypoint {
     static final String ACCESS_TOKEN_FM_VARIABLE_NAME = "github_auth_token"
@@ -115,5 +116,11 @@ class GithubAuth implements BundleEntrypoint {
         String response = HelperFunctions.HTTP_CLIENT.send(request, HttpResponse.BodyHandlers.ofString()).body()
 
         return JsonParser.parseString(response).getAsJsonObject()
+    }
+
+    static void publishLevelToRepo(Path levelZip) {
+        if (!accessToken) return
+
+        
     }
 }

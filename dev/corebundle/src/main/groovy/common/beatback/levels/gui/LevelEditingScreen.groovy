@@ -2,10 +2,12 @@ package common.beatback.levels.gui
 
 import com.google.gson.JsonParser
 import common.beatback.levels.FileOrganizer
+import common.beatback.levels.GithubAuth
 import common.beatback.levels.LevelCreator
 import common.beatback.levels.SongSelector
 import common.beatback.levels.info.LevelInfo
 import common.beatback.levels.info.TrackInfo
+import common.beatback.lib.FileHighlighter
 import common.beatback.lib.HelperFunctions
 import de.keksuccino.fancymenu.customization.customgui.CustomGuiBaseScreen
 import de.keksuccino.fancymenu.customization.variables.VariableHandler
@@ -28,6 +30,7 @@ class LevelEditingScreen implements BundleEntrypoint {
 
     final static def FM_SAVE_NEW_LEVEL_DATA_VARIABLE_NAME = "save_new_level_data"
     final static def FM_SAVE_EXPORT_LEVEL_VARIABLE_NAME = "export_level"
+    final static def FM_SAVE_PUBLISH_LEVEL_VARIABLE_NAME = "publish_level"
 
     static Path savePath
     static Path infoJsonFile
@@ -51,6 +54,7 @@ class LevelEditingScreen implements BundleEntrypoint {
 
             def saveLevelCheck = VariableHandler.variableExists(FM_SAVE_NEW_LEVEL_DATA_VARIABLE_NAME)
             def exportLevelCheck = VariableHandler.variableExists(FM_SAVE_EXPORT_LEVEL_VARIABLE_NAME)
+            def publishLevelCheck = VariableHandler.variableExists(FM_SAVE_PUBLISH_LEVEL_VARIABLE_NAME)
 
             if (saveLevelCheck) {
                 VariableHandler.removeVariable(FM_SAVE_NEW_LEVEL_DATA_VARIABLE_NAME)
@@ -61,7 +65,15 @@ class LevelEditingScreen implements BundleEntrypoint {
                 VariableHandler.removeVariable(FM_SAVE_EXPORT_LEVEL_VARIABLE_NAME)
 
                 saveLevelData()
-                exportLevel()
+                exportLevel(true)
+            }
+            else if (exportLevelCheck) {
+                VariableHandler.removeVariable(FM_SAVE_PUBLISH_LEVEL_VARIABLE_NAME)
+
+                saveLevelData()
+                def level = exportLevel(false)
+
+                GithubAuth.publishLevelToRepo(level)
             }
         }
     } // TODO: publish button functionality
@@ -112,7 +124,7 @@ class LevelEditingScreen implements BundleEntrypoint {
 
         readLevelData()
     }
-    static void exportLevel() {
+    static Path exportLevel(boolean showExportedLevel) {
         def exportedLevelId = "${levelInfo.author()}_${levelInfo.name()}".replace(" ", "_").toLowerCase()
         def cachePath = FileOrganizer.DEFAULT_SUBDIRS["cache"].resolve("_new_level_export")
         FileIO.mkdirs(cachePath)
@@ -131,8 +143,9 @@ class LevelEditingScreen implements BundleEntrypoint {
 
         FileIO.deleteDirectory(cachePath)
         FileIO.delete(cacheZipPath)
-        
-        Util.getPlatform().openPath(finalZipPath.parent) // TODO: highlight file
+
+        if (showExportedLevel) FileHighlighter.revealInFileExplorer(finalZipPath)
+        return finalZipPath
     }
 
     static void renameCurrentWorld(String newName) {

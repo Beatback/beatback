@@ -1,46 +1,84 @@
 package common.beatback.lib
 
+import net.minecraft.util.Util
 import java.nio.file.Path
 
-// Stolen and modified from some guy on lwjgl forums: https://forum.lwjgl.org/index.php?topic=7179.0
+// Yoinked and modified from https://github.com/XFactHD/RedstoneControllerUnit/blob/26.3/src/main/java/io/github/xfacthd/rsctrlunit/client/util/Explorer.java
 final class FileHighlighter {
-    static boolean highlight(Path path) {
-        String os = System.getProperty("os.name").toLowerCase(Locale.ROOT)
-        String stringPath = path.toString()
+    private static final Util.OS PLATFORM = Util.getPlatform()
 
-        if (os.contains("win")) {
-            return (run("explorer", "%s", stringPath))
+    static boolean revealInFileExplorer(Path path) {
+        URI pathUri = path.toUri()
+        return switch (PLATFORM) {
+            case Util.OS.LINUX, Util.OS.SOLARIS -> revealOnLinux(path, pathUri)
+                // Windows Explorer is stupid and always returns exit code 1...
+            case Util.OS.WINDOWS -> {
+                exec("explorer", "/select," + pathUri)
+                yield true
+            }
+            case Util.OS.OSX -> exec("open", "-R", pathUri.toString())
+            case Util.OS.UNKNOWN -> throw new UnsupportedOperationException("Unknown platform")
         }
-        if (os.contains("mac")) {
-            return (run("open", "%s", stringPath))
-        }
-        return run("kde-open", "%s", stringPath) || run("gnome-open", "%s", stringPath) || run("xdg-open", "%s", stringPath)
     }
 
-    private static boolean run(String command, String arg, String file) {
-        String[] args = arg.split(" ")
-        String[] parts = new String[args.length + 1]
-        parts[0] = command
-        for (int i = 0; i < args.length; i++) {
-            parts[i + 1] = String.format(args[0], file).trim()
+    private static boolean revealOnLinux(Path path, URI pathUri) {
+        String uriString = getLinuxCompatibleUri(pathUri)
+        String[] gdbusParams = new String[] {
+            "gdbus",
+            "call",
+            "--session",
+            "--dest",
+            "org.freedesktop.FileManager1",
+            "--object-path",
+            "/org/freedesktop/FileManager1",
+            "--method",
+            "org.freedesktop.FileManager1.ShowItems",
+            "['${uriString}']",
+            ""
+        }
+        if (exec(gdbusParams)) {
+            return true
+        }
+        String[] dbusParams = new String[] {
+            "dbus-send",
+            "--session",
+            "--print-reply",
+            "--dest=org.freedesktop.FileManager1",
+            "--type=method_call",
+            "/org/freedesktop/FileManager1",
+            "org.freedesktop.FileManager1.ShowItems",
+            "array:string:\"" + uriString + "\"",
+            "string:\"\""
+        }
+        if (exec(dbusParams)) {
+            return true
         }
 
+        uriString = getLinuxCompatibleUri(path.getParent().toUri())
+        if (exec("xdg-open", uriString)) {
+            return true
+        }
+        if (exec("kde-open", uriString)) {
+            return true
+        }
+        return exec("gnome-open", uriString)
+    }
+    private static String getLinuxCompatibleUri(URI pathUri) {
+        String uriString = pathUri.toString()
+        if ("file" == pathUri.getScheme()) {
+            uriString = uriString.replace("file:", "file://")
+        }
+        return uriString
+    }
+    private static boolean exec(String... params) {
         try {
-            Process p = Runtime.getRuntime().exec(parts)
-            if (p == null)
-                return false
-
-            try {
-                if (p.exitValue() == 0)
-                    return true
-                return false
-            } catch (IllegalThreadStateException itse) {
-                return true
-            }
-        } catch (IOException e) {
-            e.printStackTrace()
+            Process process = Runtime.getRuntime().exec(params)
+            process.getInputStream().close()
+            process.getErrorStream().close()
+            process.getOutputStream().close()
+            return process.waitFor() == 0
+        } catch (IOException | InterruptedException e) {
             return false
         }
     }
-
 }
