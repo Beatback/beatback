@@ -135,8 +135,7 @@ class LevelEditingScreen implements BundleEntrypoint {
         }
 
         def cacheZipPath = FileOrganizer.DEFAULT_SUBDIRS["cache"].resolve("_new_level_export.zip")
-        FileIO.createZipFromFiles(FileIO.list(cachePath).toArray().findAll({Path it -> !FileIO.isDirectory(it)}).toList(), cacheZipPath)
-//        FileIO.createZipFromFiles(FileIO.list(cachePath), cacheZipPath) // TODO: uncomment when fixed in FE
+        FileIO.createZipFromFiles(FileIO.list(cachePath), cacheZipPath)
 
         def finalZipPath = FileOrganizer.DEFAULT_SUBDIRS["levels"].resolve("${exportedLevelId}.zip")
         FileIO.copy(cacheZipPath, finalZipPath)
