@@ -67,7 +67,7 @@ class LevelEditingScreen implements BundleEntrypoint {
                 saveLevelData()
                 exportLevel(true)
             }
-            else if (exportLevelCheck) {
+            else if (publishLevelCheck) {
                 VariableHandler.removeVariable(FM_SAVE_PUBLISH_LEVEL_VARIABLE_NAME)
 
                 saveLevelData()

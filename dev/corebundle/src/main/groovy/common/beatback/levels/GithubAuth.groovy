@@ -10,12 +10,15 @@ import de.luckymcdev.foundryengine.script.common.BundleEntrypoint
 import net.minecraft.client.gui.screens.DeathScreen
 import net.minecraft.client.gui.screens.TitleScreen
 import net.neoforged.neoforge.client.event.ScreenEvent
+import org.jspecify.annotations.Nullable
 
 import java.net.http.HttpRequest
 import java.net.http.HttpResponse
 import java.nio.file.Path
 
 class GithubAuth implements BundleEntrypoint {
+    static final String LEVELS_REPO = "Beatback/beatback-levels"
+
     static final String ACCESS_TOKEN_FM_VARIABLE_NAME = "github_auth_token"
     static final String GITHUB_LOGIN_FM_VARIABLE_NAME = "github_auth_login"
 
@@ -117,10 +120,24 @@ class GithubAuth implements BundleEntrypoint {
 
         return JsonParser.parseString(response).getAsJsonObject()
     }
+    static JsonObject postToGithubApi(String endpoint, @Nullable String params) {
+        if (params == null) params = "{}"
+
+        HttpRequest request = HttpRequest.newBuilder(
+            new URI("https://api.github.com/${endpoint}")
+        )
+            .POST(HttpRequest.BodyPublishers.ofString(params))
+            .header("Accept", "application/json")
+            .header("Authorization", "Bearer " + accessToken)
+            .build()
+        String response = HelperFunctions.HTTP_CLIENT.send(request, HttpResponse.BodyHandlers.ofString()).body()
+
+        return JsonParser.parseString(response).getAsJsonObject()
+    }
 
     static void publishLevelToRepo(Path levelZip) {
         if (!accessToken) return
 
-        
+        println(postToGithubApi("repos/${LEVELS_REPO}/forks", null))
     }
 }
