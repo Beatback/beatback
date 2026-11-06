@@ -170,6 +170,7 @@ class GithubAuth implements BundleEntrypoint {
             postToGithubApi("repos/${forkRepo}/merge-upstream", "{\"branch\": \"${forkDefaultBranch}\"}")
             def mainSha = getGithubApiData("repos/${forkRepo}/branches/${forkDefaultBranch}").getAsJsonObject("commit").get("sha").getAsString()
             postToGithubApi("repos/${forkRepo}/git/refs", "{\"ref\":\"refs/heads/${levelId}\",\"sha\":\"${mainSha}\"}")
+            postToGithubApi("repos/${forkRepo}/merge-upstream", "{\"branch\": \"${levelId}\"}")
 
             def existingFileInfo = getGithubApiData("repos/${LEVELS_REPO}/contents/${levelPath}")
             def updating = existingFileInfo.has("sha")
