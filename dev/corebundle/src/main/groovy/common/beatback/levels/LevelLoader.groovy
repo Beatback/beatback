@@ -146,8 +146,9 @@ class LevelLoader implements BundleEntrypoint {
     static void startLevel(ServerPlayer player) {
         def server = player.level().server
 
-        player.setGameMode(GameType.SURVIVAL) // TODO: add inventory set trigger
+        player.setGameMode(GameType.SURVIVAL)
         player.inventory.selectedSlot = 0
+        player.inventory.clearContent()
         player.connection.send(new ClientboundSetHeldSlotPacket(0))
         HelperFunctions.teleportToLevelDim(player)
         BeatbackData.INSTANCE.speed = 0
