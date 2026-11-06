@@ -2,12 +2,14 @@ package common.beatback.levels.info
 
 import com.google.gson.JsonObject
 
-record LevelInfo(String name, String author, String description, Integer protocolVersion) {
+record LevelInfo(String name, String author, String description, Long createdTimestamp, Long editedTimestamp, Integer protocolVersion) {
     static LevelInfo fromJSON(JsonObject json) {
         new LevelInfo(
             json.getAsJsonPrimitive("name").getAsString(),
             json.getAsJsonPrimitive("author").getAsString(),
             json.getAsJsonPrimitive("description").getAsString(),
+            json.getAsJsonPrimitive("created_timestamp").getAsLong(),
+            json.getAsJsonPrimitive("edited_timestamp").getAsLong(),
             json.getAsJsonPrimitive("protocol_version").getAsInt()
         )
     }
@@ -16,6 +18,8 @@ record LevelInfo(String name, String author, String description, Integer protoco
         obj.addProperty("name", name())
         obj.addProperty("author", author())
         obj.addProperty("description", description())
+        obj.addProperty("created_timestamp", createdTimestamp())
+        obj.addProperty("edited_timestamp", editedTimestamp())
         obj.addProperty("protocol_version", protocolVersion())
         return obj
     }

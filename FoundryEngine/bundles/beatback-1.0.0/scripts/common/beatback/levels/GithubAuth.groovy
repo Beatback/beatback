@@ -40,6 +40,8 @@ class GithubAuth implements BundleEntrypoint {
 """
     static final String DEFAULT_RESPONSE_PAGE = """<script>window.onload = () => {window.open(\"\", \"_self\", \"\"); window.close()}</script>"""
 
+    static final String EXTENDED_JSON_CACHE_FILENAME = "__extended_json_generation"
+
     static boolean sessionInitiated = false
     static HttpServer server
     static String accessToken
@@ -147,6 +149,7 @@ class GithubAuth implements BundleEntrypoint {
         return postToGithubApi(endpoint, null)
     }
 
+
     static boolean publishLevelToRepo(Path levelZip) {
         if (!accessToken) return false
 
@@ -166,10 +169,12 @@ class GithubAuth implements BundleEntrypoint {
             def existingFileInfo = getGithubApiData("repos/${LEVELS_REPO}/contents/${levelPath}")
             def updating = existingFileInfo.has("sha")
 
-            if (!updating)
+            if (!updating) {
                 postToGithubApi("repos/${forkRepo}/contents/${levelPath}", "{\"message\": \"level: add ${levelId}\", \"branch\": \"${levelId}\", \"content\": \"${levelContents}\"}", true)
-            else
+            }
+            else {
                 postToGithubApi("repos/${forkRepo}/contents/${levelPath}", "{\"message\": \"level: update ${levelId}\", \"branch\": \"${levelId}\", \"sha\": \"${existingFileInfo.get("sha").getAsString()}\", \"content\": \"${levelContents}\"}", true)
+            }
 
             def prBody = "" // TODO
             def prInfo = postToGithubApi("repos/${LEVELS_REPO}/pulls", "{\"title\": \"[AUTOMATED] ${!updating ? "Add" : "Update"} level: ${levelId}\", \"head\": \"${githubName}:${levelId}\", \"base\": \"${forkDefaultBranch}\", \"body\": \"${prBody}\"")
@@ -180,6 +185,12 @@ class GithubAuth implements BundleEntrypoint {
         } catch (NullPointerException e) {
             e.printStackTrace()
             return false
+        }
+    }
+    static JsonObject getExtendedLevelInfo(Path bbmap) {
+        def info = FileOrganizer.getLevelAndTrackInfoFromBBMap(bbmap, EXTENDED_JSON_CACHE_FILENAME)
+        FileIO.list(FileOrganizer.DEFAULT_SUBDIRS["cache"]).findAll({it.fileName.toString().split("\\.", 2)[0] == EXTENDED_JSON_CACHE_FILENAME}).forEach {
+            FileIO.delete(it)
         }
     }
 }

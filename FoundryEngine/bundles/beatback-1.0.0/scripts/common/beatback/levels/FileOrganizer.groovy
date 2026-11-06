@@ -13,6 +13,7 @@ import net.minecraft.client.Minecraft
 import net.neoforged.bus.api.SubscribeEvent
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent
 import org.jspecify.annotations.Nullable
+import oshi.util.tuples.Pair
 
 import javax.imageio.ImageIO
 import java.nio.file.Path
@@ -78,10 +79,7 @@ class FileOrganizer implements BundleEntrypoint {
         LevelLoader.levelIdToTrackInfo = []
     }
     static void generateCaches() {
-        Path levels = (Path)DEFAULT_SUBDIRS["levels"]
-        Path cache = (Path)DEFAULT_SUBDIRS["cache"]
-
-        FileIO.list(levels).forEach {
+        FileIO.list(DEFAULT_SUBDIRS["levels"]).forEach {
             def fileName = it.fileName.toString()
 
             if (
@@ -92,36 +90,46 @@ class FileOrganizer implements BundleEntrypoint {
             def levelId = fileName.split("\\.")[0]
             LevelLoader.levelIds.push(levelId)
 
-            FileIO.listZip(it).forEach {f ->
-                def fName = f.split("/")[0]
-                if (!CACHED_FILES.contains(fName)) return
+            def levelAndTrackInfo = getLevelAndTrackInfoFromBBMap(it, levelId)
+            LevelLoader.levelIdToInfo[levelId] = levelAndTrackInfo.getA()
+            LevelLoader.levelIdToTrackInfo[levelId] = levelAndTrackInfo.getB()
+        }
+    }
 
-                def fExtension = fName.split("\\.", 2)[1]
-                def cachedPath = cache.resolve("${levelId}.${fExtension}")
-                if (FileIO.exists(cachedPath)) FileIO.delete(cachedPath)
-                FileIO.saveZipEntry(it, f, cachedPath)
+    static Pair<LevelInfo, TrackInfo> getLevelAndTrackInfoFromBBMap(Path map, String cacheName) {
+        LevelInfo levelInfo = null
+        TrackInfo trackInfo = null
 
-                if (SONG_EXTS.contains(fExtension)) {
-                    def coverPath = cache.resolve("${levelId}.png")
-                    if (FileIO.exists(coverPath)) FileIO.delete(coverPath)
+        FileIO.listZip(map).forEach {f ->
+            def fName = f.split("/")[0]
+            if (!CACHED_FILES.contains(fName)) return
 
-                    def info = extractCoverAndTrackInfo(coverPath, cachedPath, fExtension)
-                    LevelLoader.levelIdToTrackInfo[levelId] = info
+            def fExtension = fName.split("\\.", 2)[1]
+            def cachedPath = DEFAULT_SUBDIRS["cache"].resolve("${cacheName}.${fExtension}")
+            if (FileIO.exists(cachedPath)) FileIO.delete(cachedPath)
+            FileIO.saveZipEntry(map, f, cachedPath)
 
-                    def mc = Minecraft.getInstance()
-                    if (mc == null) return
+            if (SONG_EXTS.contains(fExtension)) {
+                def coverPath = DEFAULT_SUBDIRS["cache"].resolve("${cacheName}.png")
+                if (FileIO.exists(coverPath)) FileIO.delete(coverPath)
 
-                    def icon = new LevelIconTexture(levelId)
-                    mc.execute {
-                        mc.textureManager.registerAndLoad(icon.resourceId(), icon)
-                    }
-                }
-                else if (fExtension == "json") {
-                    JsonObject json = JsonParser.parseString(FileIO.readText(cachedPath)).getAsJsonObject()
-                    LevelLoader.levelIdToInfo[levelId] = LevelInfo.fromJSON(json)
+                def info = extractCoverAndTrackInfo(coverPath, cachedPath, fExtension)
+                trackInfo = info
+
+                def mc = Minecraft.getInstance()
+                if (mc == null) return
+
+                def icon = new LevelIconTexture(cacheName)
+                mc.execute {
+                    mc.textureManager.registerAndLoad(icon.resourceId(), icon)
                 }
             }
+            else if (fExtension == "json") {
+                JsonObject json = JsonParser.parseString(FileIO.readText(cachedPath)).getAsJsonObject()
+                levelInfo = LevelInfo.fromJSON(json)
+            }
         }
+        return new Pair<LevelInfo, TrackInfo>(levelInfo, trackInfo)
     }
 
     static TrackInfo extractCoverAndTrackInfo(Path coverPath, Path songPath, String ext) {

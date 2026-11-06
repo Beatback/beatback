@@ -98,6 +98,8 @@ class LevelCreationScreen implements BundleEntrypoint {
                     level.levelName,
                     HelperFunctions.getSelfLevelAuthor(),
                     "",
+                    0,
+                    0,
                     HelperFunctions.CURRENT_PROTOCOL_VERSION
                 )
 

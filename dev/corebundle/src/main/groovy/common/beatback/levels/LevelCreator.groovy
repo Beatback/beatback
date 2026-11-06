@@ -74,8 +74,10 @@ class LevelCreator implements BundleEntrypoint {
 
             FileIO.writeText(savePath.resolve("info.json"), HelperFunctions.GSON.toJson(new LevelInfo(
                 currentName,
-                "", // TODO
+                HelperFunctions.getSelfLevelAuthor(),
                 currentDescription,
+                System.currentTimeSeconds(),
+                System.currentTimeSeconds(),
                 HelperFunctions.CURRENT_PROTOCOL_VERSION
             ).toJSON()))
             currentName = null

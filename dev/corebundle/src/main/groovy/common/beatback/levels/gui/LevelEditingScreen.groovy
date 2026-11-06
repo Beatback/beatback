@@ -79,7 +79,7 @@ class LevelEditingScreen implements BundleEntrypoint {
                 def level = exportLevel(false)
 
                 new Thread({
-                    def success = GithubAuth.publishLevelToRepo(level) // TODO: error handling?
+                    def success = GithubAuth.publishLevelToRepo(level)
 
                     VariableHandler.setVariable(FM_LEVEL_UPLOAD_BLOCKER_VARIABLE_NAME, "0")
                     SystemToast.add(
@@ -124,6 +124,8 @@ class LevelEditingScreen implements BundleEntrypoint {
             newLevelName,
             HelperFunctions.getSelfLevelAuthor(),
             newLevelDescription,
+            levelInfo.createdTimestamp(),
+            System.currentTimeSeconds(),
             HelperFunctions.CURRENT_PROTOCOL_VERSION
         )
         levelInfo = newLevelInfo
@@ -161,7 +163,7 @@ class LevelEditingScreen implements BundleEntrypoint {
 
         FileIO.deleteDirectory(cachePath)
         FileIO.delete(cacheZipPath)
-
+        
         if (showExportedLevel) FileHighlighter.revealInFileExplorer(finalMapPath)
         return finalMapPath
     }
