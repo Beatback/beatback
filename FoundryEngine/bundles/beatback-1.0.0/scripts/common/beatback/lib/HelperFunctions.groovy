@@ -37,6 +37,7 @@ class HelperFunctions {
 
     static final HttpClient HTTP_CLIENT = HttpClient.newHttpClient()
     static final Gson GSON = new GsonBuilder().setPrettyPrinting().create()
+    static final Gson UNPRETTY_GSON = new GsonBuilder().create()
     static def triggerGuiOpenLock = false
 
     static Identifier id(String path) {

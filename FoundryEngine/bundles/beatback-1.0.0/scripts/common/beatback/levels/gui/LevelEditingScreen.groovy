@@ -163,7 +163,7 @@ class LevelEditingScreen implements BundleEntrypoint {
 
         FileIO.deleteDirectory(cachePath)
         FileIO.delete(cacheZipPath)
-        
+
         if (showExportedLevel) FileHighlighter.revealInFileExplorer(finalMapPath)
         return finalMapPath
     }

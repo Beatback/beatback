@@ -16,6 +16,7 @@ import org.jspecify.annotations.Nullable
 
 import java.net.http.HttpRequest
 import java.net.http.HttpResponse
+import java.nio.charset.StandardCharsets
 import java.nio.file.Path
 
 class GithubAuth implements BundleEntrypoint {
@@ -157,6 +158,10 @@ class GithubAuth implements BundleEntrypoint {
         def levelContents = Base64.encoder.encodeToString(FileIO.readBytes(levelZip))
         def levelPath = "levels/${levelZip.fileName.toString()}"
 
+        def extendedInfo = HelperFunctions.UNPRETTY_GSON.toJson(getExtendedLevelInfo(levelZip))
+        def encodedInfo = Base64.encoder.encodeToString(extendedInfo.getBytes(StandardCharsets.UTF_8))
+        def infoPath = "info/${levelZip.fileName.toString().replace("bbmap", "json")}"
+
         try {
             def forkInfo = postToGithubApi("repos/${LEVELS_REPO}/forks")
             def forkRepo = forkInfo.get("full_name").getAsString()
@@ -171,9 +176,13 @@ class GithubAuth implements BundleEntrypoint {
 
             if (!updating) {
                 postToGithubApi("repos/${forkRepo}/contents/${levelPath}", "{\"message\": \"level: add ${levelId}\", \"branch\": \"${levelId}\", \"content\": \"${levelContents}\"}", true)
+                postToGithubApi("repos/${forkRepo}/contents/${infoPath}", "{\"message\": \"level: add info for ${levelId}\", \"branch\": \"${levelId}\", \"content\": \"${encodedInfo}\"}", true)
             }
             else {
                 postToGithubApi("repos/${forkRepo}/contents/${levelPath}", "{\"message\": \"level: update ${levelId}\", \"branch\": \"${levelId}\", \"sha\": \"${existingFileInfo.get("sha").getAsString()}\", \"content\": \"${levelContents}\"}", true)
+
+                def existingInfoSha = getGithubApiData("repos/${LEVELS_REPO}/contents/${infoPath}").get("sha").getAsString()
+                postToGithubApi("repos/${forkRepo}/contents/${infoPath}", "{\"message\": \"level: update info for ${levelId}\", \"branch\": \"${levelId}\", \"sha\": \"${existingInfoSha}\", \"content\": \"${encodedInfo}\"}", true)
             }
 
             def prBody = "" // TODO
@@ -188,9 +197,15 @@ class GithubAuth implements BundleEntrypoint {
         }
     }
     static JsonObject getExtendedLevelInfo(Path bbmap) {
-        def info = FileOrganizer.getLevelAndTrackInfoFromBBMap(bbmap, EXTENDED_JSON_CACHE_FILENAME)
+        def info = FileOrganizer.getLevelAndTrackInfoFromBBMap(bbmap, EXTENDED_JSON_CACHE_FILENAME, false)
+
+        def extendedInfo = info.getA().toJSON()
+        extendedInfo.addProperty("track", info.getB().format())
+        extendedInfo.addProperty("icon", Base64.encoder.encodeToString(FileIO.readBytes(FileOrganizer.DEFAULT_SUBDIRS["cache"].resolve("${EXTENDED_JSON_CACHE_FILENAME}.png"))))
+
         FileIO.list(FileOrganizer.DEFAULT_SUBDIRS["cache"]).findAll({it.fileName.toString().split("\\.", 2)[0] == EXTENDED_JSON_CACHE_FILENAME}).forEach {
             FileIO.delete(it)
         }
+        return extendedInfo
     }
 }

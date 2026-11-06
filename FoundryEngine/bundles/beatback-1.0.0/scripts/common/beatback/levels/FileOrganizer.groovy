@@ -96,7 +96,9 @@ class FileOrganizer implements BundleEntrypoint {
         }
     }
 
-    static Pair<LevelInfo, TrackInfo> getLevelAndTrackInfoFromBBMap(Path map, String cacheName) {
+    static Pair<LevelInfo, TrackInfo> getLevelAndTrackInfoFromBBMap(Path map, String cacheName, @Nullable Boolean loadTexture) {
+        if (loadTexture == null) loadTexture = true
+
         LevelInfo levelInfo = null
         TrackInfo trackInfo = null
 
@@ -116,12 +118,14 @@ class FileOrganizer implements BundleEntrypoint {
                 def info = extractCoverAndTrackInfo(coverPath, cachedPath, fExtension)
                 trackInfo = info
 
-                def mc = Minecraft.getInstance()
-                if (mc == null) return
+                if (loadTexture) {
+                    def mc = Minecraft.getInstance()
+                    if (mc == null) return
 
-                def icon = new LevelIconTexture(cacheName)
-                mc.execute {
-                    mc.textureManager.registerAndLoad(icon.resourceId(), icon)
+                    def icon = new LevelIconTexture(cacheName)
+                    mc.execute {
+                        mc.textureManager.registerAndLoad(icon.resourceId(), icon)
+                    }
                 }
             }
             else if (fExtension == "json") {
@@ -130,6 +134,9 @@ class FileOrganizer implements BundleEntrypoint {
             }
         }
         return new Pair<LevelInfo, TrackInfo>(levelInfo, trackInfo)
+    }
+    static Pair<LevelInfo, TrackInfo> getLevelAndTrackInfoFromBBMap(Path map, String cacheName) {
+        return getLevelAndTrackInfoFromBBMap(map, cacheName, null)
     }
 
     static TrackInfo extractCoverAndTrackInfo(Path coverPath, Path songPath, String ext) {
