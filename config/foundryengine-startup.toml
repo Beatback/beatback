@@ -29,4 +29,4 @@ MAVEN_LIBRARIES_ENABLED = true
 #Reject libraries whose .bundles.toml entry has no sha256. Strongly recommended for public servers.
 MAVEN_REQUIRE_SHA256 = false
 #Whitelisted Maven repositories, tried in order. Only https:// URLs are accepted.
-MAVEN_REPOSITORIES = ["https://repo1.maven.org/maven2/"]
+MAVEN_REPOSITORIES = ["https://jitpack.io"]

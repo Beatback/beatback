@@ -7,3 +7,6 @@ description = "A bundle that contains code for the Beatback modpack"
 dependencies = [
     "mod:fancymenu@3.9.8"
 ]
+libraries = [
+    "com.github.RouHim:jaudiotagger:2.0.40"
+]

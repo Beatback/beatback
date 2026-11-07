@@ -8,6 +8,7 @@
 !/LICENSE
 
 /FoundryEngine/.cache/icons
+/FoundryEngine/.cache/libraries
 /config/fancymenu/user_variables.db
 /config/fancymenu/assets/selected_level
 /dev/corebundle/bin
