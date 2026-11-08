@@ -5,13 +5,15 @@ import com.google.gson.JsonParser
 import common.beatback.levels.info.LevelInfo
 import common.beatback.levels.info.TrackInfo
 import common.beatback.lib.LevelIconTexture
-import common.beatback.lib.audiofiles.ID3v2Extractor
 import de.luckymcdev.foundryengine.EngineMod
 import de.luckymcdev.foundryengine.script.common.BundleEntrypoint
 import de.luckymcdev.foundryengine.util.common.FileIO
 import net.minecraft.client.Minecraft
 import net.neoforged.bus.api.SubscribeEvent
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent
+import org.jaudiotagger.audio.AudioFileIO
+import org.jaudiotagger.tag.FieldKey
+import org.jaudiotagger.tag.Tag
 import org.jspecify.annotations.Nullable
 import oshi.util.tuples.Pair
 
@@ -140,32 +142,35 @@ class FileOrganizer implements BundleEntrypoint {
     }
 
     static TrackInfo extractCoverAndTrackInfo(Path coverPath, Path songPath, String ext) {
-        byte[] trackFile = FileIO.readBytes(songPath)
-
-        TrackInfo info = extractTrackInfo(trackFile, ext)
-        byte[] cover = extractTrackCover(trackFile, ext)
+        TrackInfo info = extractTrackInfo(songPath)
+        byte[] cover = extractTrackCover(songPath)
 
         saveTrackCoverAsPNG(coverPath, cover)
 
         return info
     }
-    static TrackInfo extractTrackInfo(@Nullable byte[] trackFile, @Nullable String ext) {
-        if (trackFile == null) ext = null
-        switch (ext) {
-            case "mp3":
-                return ID3v2Extractor.extractTrackInfo(trackFile)
-            default:
-                return TrackInfo.DEFAULT
-        }
+    static TrackInfo extractTrackInfo(@Nullable Path trackFile) {
+        if (
+            trackFile == null ||
+            !trackFile.fileName.toString().contains(".")
+        ) return TrackInfo.DEFAULT
+
+        Tag tag = AudioFileIO.read(trackFile.toFile()).tag
+        if (tag == null) return TrackInfo.DEFAULT
+
+        return new TrackInfo(
+            tag.hasField(FieldKey.TITLE) ? tag.getFirst(FieldKey.TITLE) : "???",
+            tag.hasField(FieldKey.ARTIST) ? tag.getFirst(FieldKey.ARTIST) : "???",
+            trackFile.fileName.toString().split("\\.", 2)[1]
+        )
     }
-    static byte[] extractTrackCover(@Nullable byte[] trackFile, @Nullable String ext) {
-        if (trackFile == null) ext = null
-        switch (ext) {
-            case "mp3":
-                return ID3v2Extractor.extractFrontCover(trackFile)
-                break
-        }
-        return null
+    static byte[] extractTrackCover(@Nullable Path trackFile) {
+        if (trackFile == null) return null
+
+        Tag tag = AudioFileIO.read(trackFile.toFile()).tag
+        if (tag == null) return null
+
+        return tag.hasField(FieldKey.COVER_ART) ? tag.getFirstArtwork().getBinaryData() : null
     }
     static void saveTrackCoverAsPNG(Path coverPath, byte[] cover) {
         // Convert to png

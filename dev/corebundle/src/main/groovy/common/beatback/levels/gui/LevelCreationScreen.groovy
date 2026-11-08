@@ -115,7 +115,7 @@ class LevelCreationScreen implements BundleEntrypoint {
                         ext = tryExt
                     }
                 }
-                this.trackInfo = FileOrganizer.extractTrackInfo(this.songFile != null ? FileIO.readBytes(this.songFile) : null, ext)
+                this.trackInfo = FileOrganizer.extractTrackInfo(this.songFile)
 
                 this.iconFile = FileIO.gameDir().resolve("saves/${levelId}/icon.png")
                 this.icon = FaviconTexture.forWorld(Minecraft.getInstance().textureManager, levelId)
