@@ -4,11 +4,11 @@ import com.google.gson.JsonObject
 import com.google.gson.JsonParser
 import com.sun.net.httpserver.HttpServer
 import common.beatback.lib.HelperFunctions
+
 import de.keksuccino.fancymenu.customization.variables.VariableHandler
 import de.luckymcdev.foundryengine.event.common.BundleEvents
 import de.luckymcdev.foundryengine.script.common.BundleEntrypoint
 import de.luckymcdev.foundryengine.util.common.FileIO
-import net.minecraft.client.gui.screens.DeathScreen
 import net.minecraft.client.gui.screens.TitleScreen
 import net.minecraft.util.Util
 import net.neoforged.neoforge.client.event.ScreenEvent
@@ -125,17 +125,16 @@ class GithubAuth implements BundleEntrypoint {
 
         return JsonParser.parseString(response).getAsJsonObject()
     }
-    static JsonObject postToGithubApi(String endpoint, @Nullable String params, @Nullable Boolean put) {
+    static JsonObject postToGithubApi(String endpoint, @Nullable String params, @Nullable String method) {
         if (params == null) params = "{}"
-        if (put == null) put = false
+        if (method == null) method = "POST"
 
         def reqBuilder = HttpRequest.newBuilder(
             new URI("https://api.github.com/${endpoint}")
         )
-        if (put) reqBuilder = reqBuilder.PUT(HttpRequest.BodyPublishers.ofString(params))
-        else reqBuilder = reqBuilder.POST(HttpRequest.BodyPublishers.ofString(params))
 
         HttpRequest request = reqBuilder
+            .method(method.toUpperCase(), HttpRequest.BodyPublishers.ofString(params))
             .header("Accept", "application/json")
             .header("Authorization", "Bearer " + accessToken)
             .build()
@@ -151,15 +150,15 @@ class GithubAuth implements BundleEntrypoint {
     }
 
 
-    static boolean publishLevelToRepo(Path levelZip) {
+    static boolean publishLevelToRepo(Path levelZip, boolean remove) {
         if (!accessToken) return false
 
         def levelId = levelZip.fileName.toString().split("\\.", 2)[0].replace('"', "'")
-        def levelContents = Base64.encoder.encodeToString(FileIO.readBytes(levelZip))
+        def levelContents = !remove ? Base64.encoder.encodeToString(FileIO.readBytes(levelZip)) : null
         def levelPath = "levels/${levelZip.fileName.toString()}"
 
         def extendedInfo = HelperFunctions.UNPRETTY_GSON.toJson(getExtendedLevelInfo(levelZip))
-        def encodedInfo = Base64.encoder.encodeToString(extendedInfo.getBytes(StandardCharsets.UTF_8))
+        def encodedInfo = !remove ? Base64.encoder.encodeToString(extendedInfo.getBytes(StandardCharsets.UTF_8)) : null
         def infoPath = "info/${levelZip.fileName.toString().replace("bbmap", "json")}"
 
         try {
@@ -173,21 +172,27 @@ class GithubAuth implements BundleEntrypoint {
             postToGithubApi("repos/${forkRepo}/merge-upstream", "{\"branch\": \"${levelId}\"}")
 
             def existingFileInfo = getGithubApiData("repos/${LEVELS_REPO}/contents/${levelPath}")
-            def updating = existingFileInfo.has("sha")
+            def updating = remove || existingFileInfo.has("sha")
 
             if (!updating) {
-                postToGithubApi("repos/${forkRepo}/contents/${levelPath}", "{\"message\": \"level: add ${levelId}\", \"branch\": \"${levelId}\", \"content\": \"${levelContents}\"}", true)
-                postToGithubApi("repos/${forkRepo}/contents/${infoPath}", "{\"message\": \"level: add info for ${levelId}\", \"branch\": \"${levelId}\", \"content\": \"${encodedInfo}\"}", true)
+                postToGithubApi("repos/${forkRepo}/contents/${levelPath}", "{\"message\": \"level: add ${levelId}\", \"branch\": \"${levelId}\", \"content\": \"${levelContents}\"}", "PUT")
+                postToGithubApi("repos/${forkRepo}/contents/${infoPath}", "{\"message\": \"level: add info for ${levelId}\", \"branch\": \"${levelId}\", \"content\": \"${encodedInfo}\"}", "PUT")
             }
             else {
-                postToGithubApi("repos/${forkRepo}/contents/${levelPath}", "{\"message\": \"level: update ${levelId}\", \"branch\": \"${levelId}\", \"sha\": \"${existingFileInfo.get("sha").getAsString()}\", \"content\": \"${levelContents}\"}", true)
-
                 def existingInfoSha = getGithubApiData("repos/${LEVELS_REPO}/contents/${infoPath}").get("sha").getAsString()
-                postToGithubApi("repos/${forkRepo}/contents/${infoPath}", "{\"message\": \"level: update info for ${levelId}\", \"branch\": \"${levelId}\", \"sha\": \"${existingInfoSha}\", \"content\": \"${encodedInfo}\"}", true)
+
+                if (!remove) {
+                    postToGithubApi("repos/${forkRepo}/contents/${levelPath}", "{\"message\": \"level: update ${levelId}\", \"branch\": \"${levelId}\", \"sha\": \"${existingFileInfo.get("sha").getAsString()}\", \"content\": \"${levelContents}\"}", "PUT")
+                    postToGithubApi("repos/${forkRepo}/contents/${infoPath}", "{\"message\": \"level: update info for ${levelId}\", \"branch\": \"${levelId}\", \"sha\": \"${existingInfoSha}\", \"content\": \"${encodedInfo}\"}", "PUT")
+                }
+                else {
+                    postToGithubApi("repos/${forkRepo}/contents/${levelPath}", "{\"message\": \"level: remove ${levelId}\", \"branch\": \"${levelId}\", \"sha\": \"${existingFileInfo.get("sha").getAsString()}\"}", "DELETE")
+                    postToGithubApi("repos/${forkRepo}/contents/${infoPath}", "{\"message\": \"level: remove info for ${levelId}\", \"branch\": \"${levelId}\", \"sha\": \"${existingInfoSha}\"}", "DELETE")
+                }
             }
 
             def prBody = "" // TODO
-            def prInfo = postToGithubApi("repos/${LEVELS_REPO}/pulls", "{\"title\": \"[AUTOMATED] ${!updating ? "Add" : "Update"} level: ${levelId}\", \"head\": \"${githubName}:${levelId}\", \"base\": \"${forkDefaultBranch}\", \"body\": \"${prBody}\"")
+            def prInfo = postToGithubApi("repos/${LEVELS_REPO}/pulls", "{\"title\": \"[AUTOMATED] ${!updating ? "Add" : (!remove ? "Update" : "Remove")} level: ${levelId}\", \"head\": \"${githubName}:${levelId}\", \"base\": \"${forkDefaultBranch}\", \"body\": \"${prBody}\"")
             def prUrl = prInfo.get("html_url").getAsString()
 
             Util.platform.openUri(prUrl)

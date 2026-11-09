@@ -78,4 +78,11 @@ class BeatbackData extends GameData {
     void setPrevSetBPM(double v) {
         putDouble("prevSetBPM", v)
     }
+
+    boolean getLevelPublished() {
+        data().getBoolean("levelPublished").orElse(false)
+    }
+    void setLevelPublished(boolean v) {
+        putBoolean("levelPublished", v)
+    }
 }

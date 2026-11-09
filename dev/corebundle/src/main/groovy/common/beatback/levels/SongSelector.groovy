@@ -55,12 +55,13 @@ class SongSelector implements BundleEntrypoint {
         }
         aFilterPatterns.flip()
 
-        return Paths.get(TinyFileDialogs.tinyfd_openFileDialog(
+        def f = TinyFileDialogs.tinyfd_openFileDialog(
             "Select Song",
             "",
             aFilterPatterns,
             "Audio Files (${FileOrganizer.SONG_EXTS.join(", ")})",
             false
-        ))
+        )
+        return f != null ? Paths.get(f) : null
     }
 }
