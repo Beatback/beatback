@@ -1,0 +1,40 @@
+#Editor and text editing settings.
+[editor]
+	#The currently selected ImGui theme. Available themes: Bess Dark, Catpuccin Mocha, Modern Dark, Dark, Cherry, VidLib, Veil
+	#Allowed Values: BESS_DARK, CATPUCCIN_MOCHA, MODERN_DARK, DARK, CHERRY, VIDLIB, VEIL
+	SELECTED_THEME = "BESS_DARK"
+	#The currently selected ImGui Text Editor theme. Available themes: dark, monokai, light, dracula, nord, solarizedDark, solarizedLight, oneDark, githubLight
+	TEXT_EDITOR_THEME = "dark"
+	#What should happen with fonts.
+	#Can be: [MINIMAL, NORMAL, DISABLED]
+	#
+	#Allowed Values: MINIMAL, NORMAL, DISABLED
+	FONT_OPTION = "NORMAL"
+
+#Client rendering settings.
+[rendering]
+	#A Funny Offhand rendering technique. It makes it be rendered the same way the main hand is.
+	RENDER_OFFHAND = false
+	#If slot tooltips are shown
+	SHOW_SLOT_TOOLTIP = true
+	#From how far away block entities are rendered.
+	#There are 3 modes. full, half, vanilla
+	#full -> Uses your render distance.
+	#half -> Uses half your render distance
+	#vanilla -> Uses the vanilla 64 blocks
+	BLOCK_ENTITY_RENDER_DISTANCE = "vanilla"
+
+#Icon exporter settings.
+[icon_exporter]
+	#Automatically run the icon exporter on login when the registry has changed or no export exists yet.
+	AUTO_EXPORT = true
+	#How large the icons of the icon exporter should be, default is 64.
+	#If they are larger, the game takes longer to create them.
+	# Default: 64
+	# Range: 16 ~ 256
+	ICON_SIZE = 64
+
+#Custom skybox settings.
+[skybox]
+	#If the custom skybox rendering is used
+	CUSTOM_SKYBOX = false
