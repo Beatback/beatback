@@ -3,14 +3,14 @@ type = fancymenu_layout
 layout-meta {
   identifier = %fancymenu:universal_layout%
   render_custom_elements_behind_vanilla = false
-  last_edited_time = 1793217630070
+  last_edited_time = 1794336408049
   is_enabled = true
   randommode = false
   randomgroup = 1
   randomonlyfirsttime = false
   layout_index = 0
-  universal_layout_whitelist = title_screen;pause_screen.build_mode.level_edit;
-  [loading_requirement_container_meta:82ad459e-477d-4da9-a3dd-191d51534629-1793217622048] = [groups:][instances:]
+  universal_layout_whitelist = title_screen;pause_screen.build_mode.level_edit;main_menu.level_selection;
+  [loading_requirement_container_meta:c5bee484-6736-44f9-8bb2-c91146f6e8fb-1794336398259] = [groups:][instances:]
 }
 
 menu_background {

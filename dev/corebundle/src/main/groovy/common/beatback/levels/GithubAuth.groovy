@@ -1,5 +1,6 @@
 package common.beatback.levels
 
+import com.google.gson.JsonArray
 import com.google.gson.JsonObject
 import com.google.gson.JsonParser
 import com.sun.net.httpserver.HttpServer
@@ -13,11 +14,13 @@ import net.minecraft.client.gui.screens.TitleScreen
 import net.minecraft.util.Util
 import net.neoforged.neoforge.client.event.ScreenEvent
 import org.jspecify.annotations.Nullable
+import oshi.util.tuples.Pair
 
 import java.net.http.HttpRequest
 import java.net.http.HttpResponse
 import java.nio.charset.StandardCharsets
 import java.nio.file.Path
+import java.util.function.Function
 
 class GithubAuth implements BundleEntrypoint {
     static final String LEVELS_REPO = "Beatback/beatback-levels"
@@ -57,7 +60,10 @@ class GithubAuth implements BundleEntrypoint {
 
             if (!VariableHandler.variableExists(ACCESS_TOKEN_FM_VARIABLE_NAME)) VariableHandler.setVariable(ACCESS_TOKEN_FM_VARIABLE_NAME, "")
             accessToken = VariableHandler.getVariable(ACCESS_TOKEN_FM_VARIABLE_NAME).value
-            updateGithubData()
+
+            new Thread({
+                updateGithubData()
+            }).start()
         })
 
         server = HttpServer.create(new InetSocketAddress(LOGIN_SERVER_PORT), 0)
@@ -113,7 +119,7 @@ class GithubAuth implements BundleEntrypoint {
         githubName = getGithubApiData("user").get("login").getAsString()
         VariableHandler.setVariable(GITHUB_LOGIN_FM_VARIABLE_NAME, githubName)
     }
-    static JsonObject getGithubApiData(String endpoint) {
+    static String requestGithubApiData(String endpoint) {
         HttpRequest request = HttpRequest.newBuilder(
             new URI("https://api.github.com/${endpoint}")
         )
@@ -121,9 +127,13 @@ class GithubAuth implements BundleEntrypoint {
             .header("Accept", "application/json")
             .header("Authorization", "Bearer " + accessToken)
             .build()
-        String response = HelperFunctions.HTTP_CLIENT.send(request, HttpResponse.BodyHandlers.ofString()).body()
-
-        return JsonParser.parseString(response).getAsJsonObject()
+        return HelperFunctions.HTTP_CLIENT.send(request, HttpResponse.BodyHandlers.ofString()).body()
+    }
+    static JsonObject getGithubApiData(String endpoint) {
+        return JsonParser.parseString(requestGithubApiData(endpoint)).getAsJsonObject()
+    }
+    static JsonArray getGithubApiDataArray(String endpoint) {
+        return JsonParser.parseString(requestGithubApiData(endpoint)).getAsJsonArray()
     }
     static JsonObject postToGithubApi(String endpoint, @Nullable String params, @Nullable String method) {
         if (params == null) params = "{}"
@@ -149,7 +159,35 @@ class GithubAuth implements BundleEntrypoint {
         return postToGithubApi(endpoint, null)
     }
 
+    static ArrayList<Pair<String, JsonObject>> retrieveOnlineLevels(@Nullable Function<JsonObject, Boolean> filter, @Nullable Integer max) {
+        ArrayList<Pair<String, JsonObject>> levels = []
 
+        def i = 0
+        getGithubApiDataArray("repos/${LEVELS_REPO}/contents/info").forEach {
+            it = it.getAsJsonObject()
+            def fName = it.get("name").getAsString()
+
+            if (
+                i > max ||
+                !filter.apply(it) ||
+                !fName.endsWith(".json")
+            ) return
+            i++
+
+            def id = fName.split("\\.", 2)[0]
+            def level = JsonParser.parseString(
+                getGithubApiData("repos/${LEVELS_REPO}/contents/${it.get("path")}"
+            ).get("content").getAsString()).getAsJsonObject()
+            levels.push(new Pair(id, level))
+        }
+        return levels
+    }
+    static ArrayList<Pair<String, JsonObject>> retrieveOnlineLevels(@Nullable Function<JsonObject, Boolean> filter) {
+        return retrieveOnlineLevels(filter, null)
+    }
+    static ArrayList<Pair<String, JsonObject>> retrieveOnlineLevels() {
+        return retrieveOnlineLevels(null, null)
+    }
     static boolean publishLevelToRepo(Path levelZip, boolean remove) {
         if (!accessToken) return false
 

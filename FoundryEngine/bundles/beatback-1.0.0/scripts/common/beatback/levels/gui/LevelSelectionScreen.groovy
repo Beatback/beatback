@@ -1,7 +1,10 @@
 package common.beatback.levels.gui
 
 import common.beatback.levels.FileOrganizer
+import common.beatback.levels.GithubAuth
 import common.beatback.levels.LevelLoader
+import common.beatback.levels.info.LevelInfo
+import common.beatback.levels.info.TrackInfo
 import common.beatback.lib.HelperFunctions
 import de.keksuccino.fancymenu.customization.customgui.CustomGuiBaseScreen
 import de.keksuccino.fancymenu.customization.variables.VariableHandler
@@ -28,6 +31,8 @@ class LevelSelectionScreen implements BundleEntrypoint {
 
     static LevelSelectionList levelList
     static Integer prevTab
+
+    static LinkedHashMap<String, LevelSelectionList.Entry> retrievedOnlineLevelEntries = []
 
     @Override
     void onLoad() {
@@ -95,12 +100,33 @@ class LevelSelectionScreen implements BundleEntrypoint {
     }
     static void renderSavedTab(LevelSelectionList levelList, Screen screen) {
         LevelLoader.levelIds.forEach {
-            def entry = new LevelSelectionList.Entry(it)
+            def entry = new LocalEntry(it)
             levelList.addOriginalEntry(entry)
         }
     }
     static void renderSearchTab(LevelSelectionList levelList, Screen screen) {
+        if (!retrievedOnlineLevelEntries) generateOnlineLevels()
 
+        retrievedOnlineLevelEntries.values().forEach {
+            levelList.addOriginalEntry(it)
+        }
+    }
+    static void generateOnlineLevels() {
+        def levelJsons = GithubAuth.retrieveOnlineLevels({
+            return !retrievedOnlineLevelEntries.keySet().contains(it.get("name").getAsString())
+        })
+        levelJsons.forEach {
+            def id = it.getA()
+            def info = it.getB()
+
+            FileIO.writeBytes(FileOrganizer.DEFAULT_SUBDIRS["cache"].resolve("${id}.png"), Base64.decoder.decode(info.get("icon").getAsString()))
+
+            retrievedOnlineLevelEntries.put(id, new LevelSelectionList.Entry(
+                id,
+                LevelInfo.fromJSON(info),
+                TrackInfo.fromFormat(info.get("track").getAsString())
+            ))
+        }
     }
 
     static class LevelSelectionList extends LevelListWidget<Entry> {
@@ -118,10 +144,10 @@ class LevelSelectionScreen implements BundleEntrypoint {
             static def AUTHOR_WIDGET_SIZE = 1.5
             static def DESC_WIDGET_SIZE = 1
 
-            Entry(String levelId) { // TODO: builder for online levels
+            Entry(String levelId, LevelInfo levelInfo, TrackInfo trackInfo) {
                 this.levelId = levelId
-                this.levelInfo = LevelLoader.levelIdToInfo[levelId]
-                this.trackInfo = LevelLoader.levelIdToTrackInfo[levelId]
+                this.levelInfo = levelInfo
+                this.trackInfo = trackInfo
             }
 
             @Override
@@ -168,6 +194,11 @@ class LevelSelectionScreen implements BundleEntrypoint {
                     ICON_SIZE, ICON_SIZE
                 )
             }
+        }
+    }
+    static class LocalEntry extends LevelSelectionList.Entry {
+        LocalEntry(String levelId) {
+            super(levelId, LevelLoader.levelIdToInfo[levelId], LevelLoader.levelIdToTrackInfo[levelId])
         }
     }
 }

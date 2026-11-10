@@ -71,7 +71,7 @@ class FileOrganizer implements BundleEntrypoint {
         }
     }
     static void cleanCaches() {
-        FileIO.list((Path)DEFAULT_SUBDIRS["cache"]).forEach {
+        FileIO.list(DEFAULT_SUBDIRS["cache"]).forEach {
             if (FileIO.isDirectory(it)) FileIO.deleteDirectory(it)
             else FileIO.delete(it)
         }
