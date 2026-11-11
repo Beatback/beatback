@@ -175,7 +175,7 @@ class GithubAuth implements BundleEntrypoint {
         ArrayList<Pair<String, JsonObject>> levels = []
 
         def infoFiles = getLevelsInfoTree().get("tree").getAsJsonArray()
-        for (def i = 0; i < Math.min(infoFiles.size(), max ?: infoFiles.size()); i++) {
+        for (def i = 0; i < Math.min(infoFiles.size(), max != null ? max + 1 : infoFiles.size()); i++) {
             def fInfo = infoFiles.get(i).getAsJsonObject()
             def fName = fInfo.get("path").getAsString()
             def id = fName.split("\\.", 2)[0]

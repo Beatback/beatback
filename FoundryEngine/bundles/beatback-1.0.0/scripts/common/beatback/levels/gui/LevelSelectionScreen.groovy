@@ -11,13 +11,16 @@ import de.keksuccino.fancymenu.customization.variables.VariableHandler
 import de.luckymcdev.foundryengine.event.common.BundleEvents
 import de.luckymcdev.foundryengine.event.common.ClientEvents
 import de.luckymcdev.foundryengine.script.common.BundleEntrypoint
+import de.luckymcdev.foundryengine.ui.client.widget.MinecraftButtonWidget
 import de.luckymcdev.foundryengine.util.common.FileIO
 import net.minecraft.ChatFormatting
 import net.minecraft.client.Minecraft
 import net.minecraft.client.gui.GuiGraphicsExtractor
+import net.minecraft.client.gui.components.Button
 import net.minecraft.client.gui.components.SelectableEntry
 import net.minecraft.client.gui.components.StringWidget
 import net.minecraft.client.gui.screens.Screen
+import net.minecraft.client.input.MouseButtonEvent
 import net.minecraft.client.renderer.RenderPipelines
 import net.minecraft.network.chat.Component
 import net.neoforged.neoforge.client.event.ScreenEvent
@@ -28,6 +31,8 @@ class LevelSelectionScreen implements BundleEntrypoint {
     static final def LEVEL_SELECTION_SCREEN_IDENTIFIER = "main_menu.level_selection"
     static final def LEVEL_SELECTION_TAB_VARIABLE = "level_selection_tab"
     static final def RELOAD_LEVELS_VARIABLE_NAME = "reload_levels"
+
+    static final def SEARCH_LOAD_COUNT_PER_EACH = 5
 
     static LevelSelectionList levelList
     static Integer prevTab
@@ -67,7 +72,7 @@ class LevelSelectionScreen implements BundleEntrypoint {
         ClientEvents.tick {
             if (!VariableHandler.variableExists(RELOAD_LEVELS_VARIABLE_NAME)) return
             VariableHandler.removeVariable(RELOAD_LEVELS_VARIABLE_NAME)
-            
+
             switch (prevTab) {
                 case 1:
                     FileOrganizer.regenerateCaches()
@@ -88,6 +93,7 @@ class LevelSelectionScreen implements BundleEntrypoint {
 
         levelList.clearEntries()
         levelList.originalEntries = []
+        levelList.setScrollAmount(0)
 
         switch (tab) {
             case 0:
@@ -118,11 +124,12 @@ class LevelSelectionScreen implements BundleEntrypoint {
         retrievedOnlineLevelEntries.values().forEach {
             levelList.addOriginalEntry(it)
         }
+        levelList.addEntry(new LevelSelectionList.LoadMoreEntry())
     }
     static void generateOnlineLevels() {
         def levelJsons = GithubAuth.retrieveOnlineLevels({
             return !retrievedOnlineLevelEntries.keySet().contains(it)
-        })
+        }, retrievedOnlineLevelEntries.size() + SEARCH_LOAD_COUNT_PER_EACH)
         levelJsons.forEach {
             def id = it.getA()
             def info = it.getB()
@@ -146,7 +153,7 @@ class LevelSelectionScreen implements BundleEntrypoint {
         @Override
         void setSelected(Entry selected) { // TODO: protocol version checking
             super.setSelected(selected)
-            if (selected != null) FileIO.copy(FileOrganizer.DEFAULT_SUBDIRS["cache"].resolve("${selected.levelId}.png"), FileOrganizer.DEFAULT_SUBDIRS["config/fancymenu/assets/selected_level"].resolve("${selected.levelId}.png"))
+            if (selected != null && !(selected instanceof LoadMoreEntry)) FileIO.copy(FileOrganizer.DEFAULT_SUBDIRS["cache"].resolve("${selected.levelId}.png"), FileOrganizer.DEFAULT_SUBDIRS["config/fancymenu/assets/selected_level"].resolve("${selected.levelId}.png"))
         }
 
         static class Entry extends LevelListWidget.Entry implements SelectableEntry {
@@ -207,6 +214,44 @@ class LevelSelectionScreen implements BundleEntrypoint {
         static class LocalEntry extends Entry {
             LocalEntry(String levelId) {
                 super(levelId, LevelLoader.levelIdToInfo[levelId], LevelLoader.levelIdToTrackInfo[levelId])
+            }
+        }
+        static class LoadMoreEntry extends Entry {
+            def button = Button.builder(Component.literal("Load more levels..."), {
+                generateOnlineLevels()
+
+                levelList.clearEntries()
+                levelList.originalEntries = []
+                renderSearchTab(levelList, Minecraft.getInstance().screen)
+            }).build()
+            LoadMoreEntry() {
+                super("", LevelInfo.EMPTY, TrackInfo.DEFAULT)
+            }
+
+            @Override
+            void extractContent(GuiGraphicsExtractor graphics, int mouseX, int mouseY, boolean hovering, float partialTicks) {
+                setHeight((Integer)(Math.floor(ITEM_HEIGHT / 2)))
+
+                button.shouldTakeFocusAfterInteraction()
+                button.setPosition(this.getContentX() - 2, this.getContentY() - 2)
+                button.setSize(width, height)
+                button.extractRenderState(
+                    graphics,
+                    mouseX,
+                    mouseY,
+                    partialTicks
+                )
+            }
+            @Override
+            void extractIcon(GuiGraphicsExtractor graphics, int mouseX, int mouseY, boolean hovering, float partialTicks) {}
+
+            @Override
+            boolean mouseClicked(MouseButtonEvent event, boolean doubleClick) {
+                return button.mouseClicked(event, doubleClick)
+            }
+            @Override
+            boolean mouseReleased(MouseButtonEvent event) {
+                return button.mouseReleased(event)
             }
         }
     }

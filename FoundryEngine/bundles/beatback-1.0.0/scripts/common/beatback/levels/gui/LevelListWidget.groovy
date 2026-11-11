@@ -88,7 +88,7 @@ class LevelListWidget<T extends Entry> extends ObjectSelectionList<T> {
 //                "name": "${info.name()}"
             VariableHandler.setVariable(FM_SELECTED_LEVELINFO_VARIABLE_NAME, "{\"name\": \"${info.name()}\", \"author\": \"${info.author()}\", \"description\": \"${info.description()}\", \"track\": \"${selected.trackInfo.format()}\", \"difficulty\": \"-\"}") // TODO: difficulty colors and info
         } else VariableHandler.setVariable(FM_SELECTED_LEVELINFO_VARIABLE_NAME, "{}")
-        VariableHandler.setVariable(FM_LEVEL_SELECTED_VARIABLE_NAME, (selected == null ? "0" : "1"))
+        VariableHandler.setVariable(FM_LEVEL_SELECTED_VARIABLE_NAME, (selected == null || !selected.levelId ? "0" : "1"))
 
         FileIO.list(FileOrganizer.DEFAULT_SUBDIRS["config/fancymenu/assets/selected_level"]).forEach {
             FileIO.delete(it)

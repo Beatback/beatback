@@ -3,6 +3,14 @@ package common.beatback.levels.info
 import com.google.gson.JsonObject
 
 record LevelInfo(String name, String author, String description, Long createdTimestamp, Long editedTimestamp, Integer protocolVersion) {
+    static final LevelInfo EMPTY = new LevelInfo(
+        "",
+        "",
+        "",
+        0,
+        0,
+        0
+    )
     static LevelInfo fromJSON(JsonObject json) {
         new LevelInfo(
             json.getAsJsonPrimitive("name").getAsString(),
