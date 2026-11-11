@@ -119,7 +119,7 @@ class GithubAuth implements BundleEntrypoint {
         githubName = getGithubApiData("user").get("login").getAsString()
         VariableHandler.setVariable(GITHUB_LOGIN_FM_VARIABLE_NAME, githubName)
     }
-    static String requestGithubApiData(String endpoint) {
+    static JsonObject getGithubApiData(String endpoint) {
         HttpRequest request = HttpRequest.newBuilder(
             new URI("https://api.github.com/${endpoint}")
         )
@@ -127,13 +127,18 @@ class GithubAuth implements BundleEntrypoint {
             .header("Accept", "application/json")
             .header("Authorization", "Bearer " + accessToken)
             .build()
+        String response = HelperFunctions.HTTP_CLIENT.send(request, HttpResponse.BodyHandlers.ofString()).body()
+
+        return JsonParser.parseString(response).getAsJsonObject()
+    }
+    static String getGithubRawFile(String endpoint) {
+        HttpRequest request = HttpRequest.newBuilder(
+            new URI("https://raw.githubusercontent.com/${endpoint}")
+        )
+            .GET()
+            .header("Authorization", "Bearer " + accessToken)
+            .build()
         return HelperFunctions.HTTP_CLIENT.send(request, HttpResponse.BodyHandlers.ofString()).body()
-    }
-    static JsonObject getGithubApiData(String endpoint) {
-        return JsonParser.parseString(requestGithubApiData(endpoint)).getAsJsonObject()
-    }
-    static JsonArray getGithubApiDataArray(String endpoint) {
-        return JsonParser.parseString(requestGithubApiData(endpoint)).getAsJsonArray()
     }
     static JsonObject postToGithubApi(String endpoint, @Nullable String params, @Nullable String method) {
         if (params == null) params = "{}"
@@ -159,30 +164,35 @@ class GithubAuth implements BundleEntrypoint {
         return postToGithubApi(endpoint, null)
     }
 
-    static ArrayList<Pair<String, JsonObject>> retrieveOnlineLevels(@Nullable Function<JsonObject, Boolean> filter, @Nullable Integer max) {
+    static JsonObject getLevelsInfoTree() {
+        def allFiles = getGithubApiData("repos/${LEVELS_REPO}/git/trees/main").get("tree").getAsJsonArray().toList()
+        def levelsTreeSha = allFiles.find({it.getAsJsonObject().get("path").getAsString() == "info"})
+            .getAsJsonObject().get("sha")
+            .getAsString()
+        return getGithubApiData("repos/${LEVELS_REPO}/git/trees/${levelsTreeSha}")
+    }
+    static ArrayList<Pair<String, JsonObject>> retrieveOnlineLevels(@Nullable Function<String, Boolean> filter, @Nullable Integer max) {
         ArrayList<Pair<String, JsonObject>> levels = []
 
-        def i = 0
-        getGithubApiDataArray("repos/${LEVELS_REPO}/contents/info").forEach {
-            it = it.getAsJsonObject()
-            def fName = it.get("name").getAsString()
+        def infoFiles = getLevelsInfoTree().get("tree").getAsJsonArray()
+        for (def i = 0; i < Math.min(infoFiles.size(), max ?: infoFiles.size()); i++) {
+            def fInfo = infoFiles.get(i).getAsJsonObject()
+            def fName = fInfo.get("path").getAsString()
+            def id = fName.split("\\.", 2)[0]
 
             if (
-                i > max ||
-                !filter.apply(it) ||
+                !filter.apply(id) ||
                 !fName.endsWith(".json")
-            ) return
-            i++
+            ) continue
 
-            def id = fName.split("\\.", 2)[0]
             def level = JsonParser.parseString(
-                getGithubApiData("repos/${LEVELS_REPO}/contents/${it.get("path")}"
-            ).get("content").getAsString()).getAsJsonObject()
+                getGithubRawFile("${LEVELS_REPO}/refs/heads/main/info/${fInfo.get("path").getAsString()}")
+            ).getAsJsonObject()
             levels.push(new Pair(id, level))
         }
         return levels
     }
-    static ArrayList<Pair<String, JsonObject>> retrieveOnlineLevels(@Nullable Function<JsonObject, Boolean> filter) {
+    static ArrayList<Pair<String, JsonObject>> retrieveOnlineLevels(@Nullable Function<String, Boolean> filter) {
         return retrieveOnlineLevels(filter, null)
     }
     static ArrayList<Pair<String, JsonObject>> retrieveOnlineLevels() {

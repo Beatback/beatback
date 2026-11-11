@@ -67,8 +67,16 @@ class LevelSelectionScreen implements BundleEntrypoint {
         ClientEvents.tick {
             if (!VariableHandler.variableExists(RELOAD_LEVELS_VARIABLE_NAME)) return
             VariableHandler.removeVariable(RELOAD_LEVELS_VARIABLE_NAME)
+            
+            switch (prevTab) {
+                case 1:
+                    FileOrganizer.regenerateCaches()
+                    break
+                case 2:
+                    retrievedOnlineLevelEntries = []
+                    break
+            }
 
-            FileOrganizer.regenerateCaches()
             if (prevTab != null) setListTab(prevTab, null)
         }
     }
@@ -100,7 +108,7 @@ class LevelSelectionScreen implements BundleEntrypoint {
     }
     static void renderSavedTab(LevelSelectionList levelList, Screen screen) {
         LevelLoader.levelIds.forEach {
-            def entry = new LocalEntry(it)
+            def entry = new LevelSelectionList.LocalEntry(it)
             levelList.addOriginalEntry(entry)
         }
     }
@@ -113,13 +121,14 @@ class LevelSelectionScreen implements BundleEntrypoint {
     }
     static void generateOnlineLevels() {
         def levelJsons = GithubAuth.retrieveOnlineLevels({
-            return !retrievedOnlineLevelEntries.keySet().contains(it.get("name").getAsString())
+            return !retrievedOnlineLevelEntries.keySet().contains(it)
         })
         levelJsons.forEach {
             def id = it.getA()
             def info = it.getB()
 
             FileIO.writeBytes(FileOrganizer.DEFAULT_SUBDIRS["cache"].resolve("${id}.png"), Base64.decoder.decode(info.get("icon").getAsString()))
+            FileOrganizer.loadTrackCoverAsTexture(id)
 
             retrievedOnlineLevelEntries.put(id, new LevelSelectionList.Entry(
                 id,
@@ -195,10 +204,11 @@ class LevelSelectionScreen implements BundleEntrypoint {
                 )
             }
         }
-    }
-    static class LocalEntry extends LevelSelectionList.Entry {
-        LocalEntry(String levelId) {
-            super(levelId, LevelLoader.levelIdToInfo[levelId], LevelLoader.levelIdToTrackInfo[levelId])
+        static class LocalEntry extends Entry {
+            LocalEntry(String levelId) {
+                super(levelId, LevelLoader.levelIdToInfo[levelId], LevelLoader.levelIdToTrackInfo[levelId])
+            }
         }
     }
+
 }

@@ -3,13 +3,13 @@ type = fancymenu_layout
 layout-meta {
   identifier = main_menu.level_selection
   render_custom_elements_behind_vanilla = true
-  last_edited_time = 1794336376414
+  last_edited_time = 1794421882008
   is_enabled = true
   randommode = false
   randomgroup = 1
   randomonlyfirsttime = false
   layout_index = 0
-  [loading_requirement_container_meta:caaddcb6-a752-44a2-9ff0-9eb871d6e2f1-1794336351671] = [groups:][instances:]
+  [loading_requirement_container_meta:e051701e-77de-489e-9af8-045dcb18853d-1794421860801] = [groups:][instances:]
 }
 
 customization {
@@ -755,13 +755,8 @@ element {
 
 element {
   button_element_executable_block_identifier = c228b7ef-6f2a-437c-97da-8e19041116b2-1792271153290
-  [executable_action_instance:a5fc356f-1ea5-44e3-b01c-42652187cf0b-1792271700029][action_type:set_variable] = reload_levels:1
-  [executable_block:f28bab4b-b905-4a03-9d66-e9143c8871ed-1792271691481][type:if] = [executables:a5fc356f-1ea5-44e3-b01c-42652187cf0b-1792271700029;]
-  [if_executable_block_body:f28bab4b-b905-4a03-9d66-e9143c8871ed-1792271691481] = c85ad9b3-b885-40e9-84f1-78cda1d3510b-1792271681906
-  [loading_requirement_container_meta:c85ad9b3-b885-40e9-84f1-78cda1d3510b-1792271681906] = [groups:][instances:c8407c97-0eb0-451e-878e-c453715bf4ff-1792271684473;]
-  [loading_requirement:fancymenu_visibility_requirement_is_variable_value][requirement_mode:if][req_id:c8407c97-0eb0-451e-878e-c453715bf4ff-1792271684473] = level_selection_tab:1
-  [if_executable_block_collapsed:f28bab4b-b905-4a03-9d66-e9143c8871ed-1792271691481] = false
-  [executable_block:c228b7ef-6f2a-437c-97da-8e19041116b2-1792271153290][type:generic] = [executables:f28bab4b-b905-4a03-9d66-e9143c8871ed-1792271691481;]
+  [executable_action_instance:10c7c421-1373-41c9-961f-c21956a87993-1794421875568][action_type:set_variable] = reload_levels:1
+  [executable_block:c228b7ef-6f2a-437c-97da-8e19041116b2-1792271153290][type:generic] = [executables:10c7c421-1373-41c9-961f-c21956a87993-1794421875568;]
   iconnormal = [source:local]/config/fancymenu/assets/reload_deactivated.png
   iconhovered = [source:local]/config/fancymenu/assets/reload.png
   underline_label_on_hover = false
@@ -1805,8 +1800,10 @@ element {
   height = 20
   stay_on_screen = true
   element_loading_requirement_container_identifier = 3024bcdb-c65d-4020-a059-db5714a494ea-1790376980315
-  [loading_requirement_container_meta:3024bcdb-c65d-4020-a059-db5714a494ea-1790376980315] = [groups:][instances:cccc3774-91ca-4d91-85a0-b1cd98cbce7c-1792706520039;]
-  [loading_requirement:fancymenu_visibility_requirement_is_variable_value][requirement_mode:if][req_id:cccc3774-91ca-4d91-85a0-b1cd98cbce7c-1792706520039] = level_selected:1
+  [loading_requirement_container_meta:3024bcdb-c65d-4020-a059-db5714a494ea-1790376980315] = [groups:group_1;][instances:]
+  [loading_requirement_group:group_1] = [group_mode:and]
+  [loading_requirement:fancymenu_visibility_requirement_is_variable_value][requirement_mode:if][group:group_1][req_id:92c0ff83-e1ce-4988-835c-5eec93e348c2-1794420764884] = level_selected:1
+  [loading_requirement:fancymenu_visibility_requirement_is_variable_value][requirement_mode:if][group:group_1][req_id:4003804d-ea23-4bc1-a2a8-6a6b7d731b8b-1794420771383] = level_selection_tab:1
   enable_parallax = false
   invert_parallax = false
   animated_offset_x = 0
@@ -1933,7 +1930,8 @@ element {
   button_element_executable_block_identifier = 7db8e60d-3554-4434-b48e-4a0b6c74b85d-1790087100589
   [executable_action_instance:cfeddf2e-143b-4649-aab7-9b85fa4fbc11-1790089651933][action_type:set_variable] = level_selection_tab:2
   [executable_action_instance:2ae3798f-aab1-41d9-b547-ad2eeba8bd25-1791906931298][action_type:set_variable] = level_searchbar:
-  [executable_block:7db8e60d-3554-4434-b48e-4a0b6c74b85d-1790087100589][type:generic] = [executables:cfeddf2e-143b-4649-aab7-9b85fa4fbc11-1790089651933;2ae3798f-aab1-41d9-b547-ad2eeba8bd25-1791906931298;]
+  [executable_action_instance:c6f16ed7-6119-421e-831a-dc73918a251b-1794421541065][action_type:set_variable] = level_selected:0
+  [executable_block:7db8e60d-3554-4434-b48e-4a0b6c74b85d-1790087100589][type:generic] = [executables:cfeddf2e-143b-4649-aab7-9b85fa4fbc11-1790089651933;2ae3798f-aab1-41d9-b547-ad2eeba8bd25-1791906931298;c6f16ed7-6119-421e-831a-dc73918a251b-1794421541065;]
   backgroundnormal = [source:local]/config/fancymenu/assets/tab_button_bg.png
   backgroundhovered = [source:local]/config/fancymenu/assets/tab_button_bg_active.png
   underline_label_on_hover = false
@@ -2191,7 +2189,8 @@ element {
   button_element_executable_block_identifier = 7db8e60d-3554-4434-b48e-4a0b6c74b85d-1790087100589
   [executable_action_instance:af7974be-e777-4a51-9ce4-9d1c4735772a-1790089633453][action_type:set_variable] = level_selection_tab:1
   [executable_action_instance:52897b61-a7b2-417a-a647-0a399776d75d-1791906950251][action_type:set_variable] = level_searchbar:
-  [executable_block:7db8e60d-3554-4434-b48e-4a0b6c74b85d-1790087100589][type:generic] = [executables:af7974be-e777-4a51-9ce4-9d1c4735772a-1790089633453;52897b61-a7b2-417a-a647-0a399776d75d-1791906950251;]
+  [executable_action_instance:171cc7ef-6980-46e7-88a3-323166386ddf-1794421486786][action_type:set_variable] = level_selected:0
+  [executable_block:7db8e60d-3554-4434-b48e-4a0b6c74b85d-1790087100589][type:generic] = [executables:af7974be-e777-4a51-9ce4-9d1c4735772a-1790089633453;52897b61-a7b2-417a-a647-0a399776d75d-1791906950251;171cc7ef-6980-46e7-88a3-323166386ddf-1794421486786;]
   backgroundnormal = [source:local]/config/fancymenu/assets/tab_button_bg.png
   backgroundhovered = [source:local]/config/fancymenu/assets/tab_button_bg_active.png
   underline_label_on_hover = false
@@ -2358,7 +2357,9 @@ element {
 element {
   button_element_executable_block_identifier = 7db8e60d-3554-4434-b48e-4a0b6c74b85d-1790087100589
   [executable_action_instance:79494a80-db67-454c-900b-39136ee699f8-1790089602866][action_type:set_variable] = level_selection_tab:0
-  [executable_block:7db8e60d-3554-4434-b48e-4a0b6c74b85d-1790087100589][type:generic] = [executables:79494a80-db67-454c-900b-39136ee699f8-1790089602866;]
+  [executable_action_instance:27334599-42a4-4a77-8801-45857f427b5e-1794421559268][action_type:set_variable] = level_searchbar:
+  [executable_action_instance:b326ac67-a712-4f6f-b502-c27f1023afeb-1794421515693][action_type:set_variable] = level_selected:0
+  [executable_block:7db8e60d-3554-4434-b48e-4a0b6c74b85d-1790087100589][type:generic] = [executables:79494a80-db67-454c-900b-39136ee699f8-1790089602866;27334599-42a4-4a77-8801-45857f427b5e-1794421559268;b326ac67-a712-4f6f-b502-c27f1023afeb-1794421515693;]
   backgroundnormal = [source:local]/config/fancymenu/assets/tab_button_bg.png
   backgroundhovered = [source:local]/config/fancymenu/assets/tab_button_bg_active.png
   underline_label_on_hover = false

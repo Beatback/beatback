@@ -121,13 +121,7 @@ class FileOrganizer implements BundleEntrypoint {
                 trackInfo = info
 
                 if (loadTexture) {
-                    def mc = Minecraft.getInstance()
-                    if (mc == null) return
-
-                    def icon = new LevelIconTexture(cacheName)
-                    mc.execute {
-                        mc.textureManager.registerAndLoad(icon.resourceId(), icon)
-                    }
+                    loadTrackCoverAsTexture(cacheName)
                 }
             }
             else if (fExtension == "json") {
@@ -185,5 +179,14 @@ class FileOrganizer implements BundleEntrypoint {
             coverPath,
             pngCover.toByteArray()
         )
+    }
+    static void loadTrackCoverAsTexture(String cacheName) {
+        def mc = Minecraft.getInstance()
+        if (mc == null) return
+
+        def icon = new LevelIconTexture(cacheName)
+        mc.execute {
+            mc.textureManager.registerAndLoad(icon.resourceId(), icon)
+        }
     }
 }
