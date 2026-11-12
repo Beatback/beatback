@@ -3,13 +3,13 @@ type = fancymenu_layout
 layout-meta {
   identifier = pause_screen.build_mode.level_edit
   render_custom_elements_behind_vanilla = true
-  last_edited_time = 1794245414825
+  last_edited_time = 1794511032101
   is_enabled = true
   randommode = false
   randomgroup = 1
   randomonlyfirsttime = false
   layout_index = 0
-  [loading_requirement_container_meta:42774e3c-0dfa-4c18-9715-62c1a2ee35b1-1794245315058] = [groups:][instances:]
+  [loading_requirement_container_meta:61d09dd9-befe-4559-a0ee-5922c0369326-1794511013557] = [groups:][instances:]
 }
 
 menu_background {
@@ -373,7 +373,7 @@ layer_group {
 
 layer_group {
   group_name = Blocker
-  element_ids = 41abc8d3-b178-45cf-b846-e2867dd35670-1793910728119;925bcb7d-4e61-4569-a52d-91abcc59d1e9-1793911034256;6901089b-23e8-4934-9b17-9322a6f529a6-1793910822338;
+  element_ids = 41abc8d3-b178-45cf-b846-e2867dd35670-1793910728119;925bcb7d-4e61-4569-a52d-91abcc59d1e9-1793911034256;c96d95bb-a7fc-4585-896e-b551a186f468-1794510558746;6901089b-23e8-4934-9b17-9322a6f529a6-1793910822338;
 }
 
 element {
@@ -1805,6 +1805,71 @@ element {
   table_line_thickness = 1.0
   table_cell_padding = 8.0
   table_margin = 4.0
+}
+
+element {
+  element_type = image
+  instance_identifier = c96d95bb-a7fc-4585-896e-b551a186f468-1794510558746
+  custom_element_layer_name = Blocker Loader
+  appearance_delay = no_delay
+  disappearance_delay = no_delay
+  fade_in_v2 = no_fading
+  fade_out = no_fading
+  auto_sizing = false
+  auto_sizing_base_screen_width = 1906
+  auto_sizing_base_screen_height = 1036
+  auto_sizing_base_gui_scale = 2
+  sticky_anchor = false
+  anchor_point = mid-centered
+  x = -576
+  y = -200
+  width = 140
+  height = 79
+  stay_on_screen = true
+  element_loading_requirement_container_identifier = 617e31ba-eef8-4b63-96a8-5c83d0fc1144-1794510558746
+  [loading_requirement_container_meta:617e31ba-eef8-4b63-96a8-5c83d0fc1144-1794510558746] = [groups:][instances:a50bd871-c244-442c-864b-9bd5cf77677f-1794510994251;]
+  [loading_requirement:fancymenu_visibility_requirement_is_variable_value][requirement_mode:if][req_id:a50bd871-c244-442c-864b-9bd5cf77677f-1794510994251] = level_upload_blocker:1
+  enable_parallax = false
+  invert_parallax = false
+  animated_offset_x = 0
+  animated_offset_y = 0
+  load_once_per_session = false
+  layer_hidden_in_editor = true
+  advanced_rotation_mode = false
+  advanced_vertical_tilt_mode = false
+  advanced_horizontal_tilt_mode = false
+  should_be_affected_by_decoration_overlays = false
+  in_editor_color = #FFC800FF
+  advanced_posx = {"placeholder":"calc","values":{"expression":"%!n!%%!s!%%!s!%%!s!%%!s!%({"placeholder":"guiwidth"} / 2) - ({"placeholder":"elementwidth","values":{"id":"c96d95bb-a7fc-4585-896e-b551a186f468-1794510558746"}} / 2)%!n!%","decimal":"true"}}
+  advanced_posy = {"placeholder":"calc","values":{"expression":"%!n!%%!s!%%!s!%%!s!%%!s!%({"placeholder":"guiheight"} / 2) - ({"placeholder":"elementheight","values":{"id":"c96d95bb-a7fc-4585-896e-b551a186f468-1794510558746"}} / 2)%!n!%","decimal":"true"}}
+  advanced_width = -2147483648
+  advanced_height = {"placeholder":"elementwidth","values":{"id":"c96d95bb-a7fc-4585-896e-b551a186f468-1794510558746"}}
+  stretch_x = false
+  stretch_y = false
+  appearance_delay_seconds = 1.0
+  disappearance_delay_seconds = 1.0
+  fade_in_speed = 1.0
+  fade_out_speed = 1.0
+  base_opacity = 1.0
+  parallax_intensity_x = 0.5
+  parallax_intensity_y = 0.5
+  rotation_degrees = 0.0
+  advanced_rotation_degrees = 0.0
+  vertical_tilt_degrees = 0.0
+  advanced_vertical_tilt_degrees = 0.0
+  horizontal_tilt_degrees = 0.0
+  advanced_horizontal_tilt_degrees = 0.0
+  source = [source:local]/config/fancymenu/assets/beatbackspinner.gif
+  repeat_texture = false
+  nine_slice_texture = false
+  nine_slice_texture_border_x = 5
+  nine_slice_texture_border_y = 5
+  restart_animated_on_menu_load = true
+  image_tint = #FFFFFF
+  rounding_radius_top_left = 0.0
+  rounding_radius_top_right = 0.0
+  rounding_radius_bottom_right = 0.0
+  rounding_radius_bottom_left = 0.0
 }
 
 element {

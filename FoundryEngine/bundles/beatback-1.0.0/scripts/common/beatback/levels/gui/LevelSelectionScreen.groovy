@@ -33,11 +33,13 @@ class LevelSelectionScreen implements BundleEntrypoint {
     static final def LEVEL_SELECTION_SCREEN_IDENTIFIER = "main_menu.level_selection"
     static final def LEVEL_SELECTION_TAB_VARIABLE = "level_selection_tab"
     static final def RELOAD_LEVELS_VARIABLE_NAME = "reload_levels"
+    static final def FIRST_ONLINE_LEVEL_LOAD_VARIABLE_NAME = "first_online_level_load"
 
     static final def SEARCH_LOAD_COUNT_PER_EACH = 5
 
     static LevelSelectionList levelList
     static Integer prevTab
+    static boolean loadingLevels = false
 
     static LinkedHashMap<String, LevelSelectionList.Entry> retrievedOnlineLevelEntries = []
 
@@ -121,12 +123,31 @@ class LevelSelectionScreen implements BundleEntrypoint {
         }
     }
     static void renderSearchTab(LevelSelectionList levelList, Screen screen) {
-        if (!retrievedOnlineLevelEntries) generateOnlineLevels()
+        if (!retrievedOnlineLevelEntries) {
+            queueOnlineLevelGeneration()
+            return
+        }
 
         retrievedOnlineLevelEntries.values().forEach {
             levelList.addOriginalEntry(it)
         }
         levelList.addEntry(new LevelSelectionList.LoadMoreEntry())
+    }
+    static void queueOnlineLevelGeneration() {
+        new Thread({
+            loadingLevels = true
+            if (!retrievedOnlineLevelEntries.size()) VariableHandler.setVariable(FIRST_ONLINE_LEVEL_LOAD_VARIABLE_NAME, "1")
+
+            generateOnlineLevels()
+
+            levelList.clearEntries()
+            levelList.originalEntries = []
+
+            VariableHandler.setVariable(FIRST_ONLINE_LEVEL_LOAD_VARIABLE_NAME, "0")
+            loadingLevels = false
+
+            renderSearchTab(levelList, Minecraft.getInstance().screen)
+        }).start()
     }
     static void generateOnlineLevels() {
         def levelJsons = GithubAuth.retrieveOnlineLevels({
@@ -219,13 +240,7 @@ class LevelSelectionScreen implements BundleEntrypoint {
             }
         }
         static class LoadMoreEntry extends Entry {
-            def button = new PrettyButton(Component.literal("Load more levels..."), {
-                generateOnlineLevels()
-
-                levelList.clearEntries()
-                levelList.originalEntries = []
-                renderSearchTab(levelList, Minecraft.getInstance().screen)
-            })
+            def button = new PrettyButton(Component.literal("Load more levels"), Component.literal("Loading..."), {queueOnlineLevelGeneration()})
             LoadMoreEntry() {
                 super("", LevelInfo.EMPTY, TrackInfo.DEFAULT)
             }
@@ -234,9 +249,11 @@ class LevelSelectionScreen implements BundleEntrypoint {
             void extractContent(GuiGraphicsExtractor graphics, int mouseX, int mouseY, boolean hovering, float partialTicks) {
                 setHeight((Integer)(Math.floor(ITEM_HEIGHT / 2)))
 
-                button.shouldTakeFocusAfterInteraction()
                 button.setPosition(this.getContentX() - 2, this.getContentY() - 2)
                 button.setSize(width, height)
+                button.getMessage()
+
+                button.active = !loadingLevels
                 button.extractRenderState(
                     graphics,
                     mouseX,
