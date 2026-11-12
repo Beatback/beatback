@@ -2,6 +2,7 @@ package common.beatback.levels
 
 import com.google.gson.JsonObject
 import com.google.gson.JsonParser
+import common.beatback.levels.gui.LevelSelectionScreen
 import common.beatback.levels.info.LevelInfo
 import common.beatback.levels.info.TrackInfo
 import common.beatback.lib.LevelIconTexture
@@ -72,6 +73,8 @@ class FileOrganizer implements BundleEntrypoint {
     }
     static void cleanCaches() {
         FileIO.list(DEFAULT_SUBDIRS["cache"]).forEach {
+            if (LevelSelectionScreen.retrievedOnlineLevelEntries.keySet().contains(it.fileName.toString().split("\\.")[0])) return
+
             if (FileIO.isDirectory(it)) FileIO.deleteDirectory(it)
             else FileIO.delete(it)
         }

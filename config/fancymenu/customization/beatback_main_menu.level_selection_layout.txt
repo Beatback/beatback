@@ -3,13 +3,13 @@ type = fancymenu_layout
 layout-meta {
   identifier = main_menu.level_selection
   render_custom_elements_behind_vanilla = true
-  last_edited_time = 1794512477132
+  last_edited_time = 1794513963980
   is_enabled = true
   randommode = false
   randomgroup = 1
   randomonlyfirsttime = false
   layout_index = 0
-  [loading_requirement_container_meta:1d909f17-e68f-4201-9dc5-6042c57f47ad-1794511389343] = [groups:][instances:]
+  [loading_requirement_container_meta:2eb8a4fa-28cd-447e-9b9c-ba7d48b73c70-1794513792876] = [groups:][instances:]
 }
 
 customization {
@@ -779,8 +779,10 @@ element {
   height = 100
   stay_on_screen = true
   element_loading_requirement_container_identifier = 9befbc35-9b3f-4e46-a573-60e4f942696a-1794511430048
-  [loading_requirement_container_meta:9befbc35-9b3f-4e46-a573-60e4f942696a-1794511430048] = [groups:][instances:ca84bf1d-e4f6-4701-ad42-75fe8672eb4e-1794512451643;]
-  [loading_requirement:fancymenu_visibility_requirement_is_variable_value][requirement_mode:if][req_id:ca84bf1d-e4f6-4701-ad42-75fe8672eb4e-1794512451643] = first_online_level_load:1
+  [loading_requirement_container_meta:9befbc35-9b3f-4e46-a573-60e4f942696a-1794511430048] = [groups:group_1;][instances:]
+  [loading_requirement_group:group_1] = [group_mode:and]
+  [loading_requirement:fancymenu_visibility_requirement_is_variable_value][requirement_mode:if][group:group_1][req_id:94a0316d-48f6-43b6-96d9-065394597bed-1794513909206] = first_online_level_load:1
+  [loading_requirement:fancymenu_visibility_requirement_is_variable_value][requirement_mode:if][group:group_1][req_id:bab35a84-555c-48a9-8b7b-f379a98630de-1794513926213] = level_selection_tab:2
   enable_parallax = false
   invert_parallax = false
   animated_offset_x = 0
@@ -869,8 +871,10 @@ element {
   height = 23
   stay_on_screen = true
   element_loading_requirement_container_identifier = 285ff0ca-88bd-4cc6-adce-b31b9462d2a9-1794512079049
-  [loading_requirement_container_meta:285ff0ca-88bd-4cc6-adce-b31b9462d2a9-1794512079049] = [groups:][instances:cea3d8cc-57de-4b0a-83ef-65e5b1fea4a2-1794512471373;]
-  [loading_requirement:fancymenu_visibility_requirement_is_variable_value][requirement_mode:if][req_id:cea3d8cc-57de-4b0a-83ef-65e5b1fea4a2-1794512471373] = first_online_level_load:1
+  [loading_requirement_container_meta:285ff0ca-88bd-4cc6-adce-b31b9462d2a9-1794512079049] = [groups:group_1;][instances:]
+  [loading_requirement_group:group_1] = [group_mode:and]
+  [loading_requirement:fancymenu_visibility_requirement_is_variable_value][requirement_mode:if][group:group_1][req_id:3b5ff309-94db-479a-be08-87f441a22ea4-1794513945641] = first_online_level_load:1
+  [loading_requirement:fancymenu_visibility_requirement_is_variable_value][requirement_mode:if][group:group_1][req_id:c515286c-bf41-4e4b-97b3-77e5f9dd1b3a-1794513950844] = level_selection_tab:2
   enable_parallax = false
   invert_parallax = false
   animated_offset_x = 0
@@ -902,7 +906,7 @@ element {
   horizontal_tilt_degrees = 0.0
   advanced_horizontal_tilt_degrees = 0.0
   base_color = #FFFFFFFF
-  scale = 2
+  scale = 2.0
   text_border = 2
   line_spacing = 2
   quote_indent = 8

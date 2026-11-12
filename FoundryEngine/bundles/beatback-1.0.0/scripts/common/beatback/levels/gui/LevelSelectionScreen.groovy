@@ -140,13 +140,14 @@ class LevelSelectionScreen implements BundleEntrypoint {
 
             generateOnlineLevels()
 
-            levelList.clearEntries()
-            levelList.originalEntries = []
-
             VariableHandler.setVariable(FIRST_ONLINE_LEVEL_LOAD_VARIABLE_NAME, "0")
             loadingLevels = false
 
-            renderSearchTab(levelList, Minecraft.getInstance().screen)
+            if (prevTab == 2) {
+                levelList.clearEntries()
+                levelList.originalEntries = []
+                renderSearchTab(levelList, Minecraft.getInstance().screen)
+            }
         }).start()
     }
     static void generateOnlineLevels() {
