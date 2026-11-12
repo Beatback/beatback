@@ -6,6 +6,7 @@ import common.beatback.levels.LevelLoader
 import common.beatback.levels.info.LevelInfo
 import common.beatback.levels.info.TrackInfo
 import common.beatback.lib.HelperFunctions
+import common.beatback.lib.PrettyButton
 import de.keksuccino.fancymenu.customization.customgui.CustomGuiBaseScreen
 import de.keksuccino.fancymenu.customization.variables.VariableHandler
 import de.luckymcdev.foundryengine.event.common.BundleEvents
@@ -23,6 +24,7 @@ import net.minecraft.client.gui.screens.Screen
 import net.minecraft.client.input.MouseButtonEvent
 import net.minecraft.client.renderer.RenderPipelines
 import net.minecraft.network.chat.Component
+import net.minecraft.util.ARGB
 import net.neoforged.neoforge.client.event.ScreenEvent
 
 import org.jspecify.annotations.Nullable
@@ -217,13 +219,13 @@ class LevelSelectionScreen implements BundleEntrypoint {
             }
         }
         static class LoadMoreEntry extends Entry {
-            def button = Button.builder(Component.literal("Load more levels..."), {
+            def button = new PrettyButton(Component.literal("Load more levels..."), {
                 generateOnlineLevels()
 
                 levelList.clearEntries()
                 levelList.originalEntries = []
                 renderSearchTab(levelList, Minecraft.getInstance().screen)
-            }).build()
+            })
             LoadMoreEntry() {
                 super("", LevelInfo.EMPTY, TrackInfo.DEFAULT)
             }
