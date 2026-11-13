@@ -5,6 +5,7 @@ import com.google.gson.JsonElement
 import com.google.gson.JsonObject
 import com.google.gson.JsonParser
 import com.sun.net.httpserver.HttpServer
+import common.beatback.levels.gui.LevelSelectionScreen
 import common.beatback.lib.HelperFunctions
 
 import de.keksuccino.fancymenu.customization.variables.VariableHandler
@@ -140,6 +141,16 @@ class GithubAuth implements BundleEntrypoint {
             .header("Authorization", "Bearer " + accessToken)
             .build()
         return HelperFunctions.HTTP_CLIENT.send(request, HttpResponse.BodyHandlers.ofString()).body()
+    }
+    static void downloadLevelFromGithub(String levelId) {
+        new Thread({
+            def fName = "${levelId}.bbmap"
+            FileIO.download("https://raw.githubusercontent.com/${LEVELS_REPO}/refs/heads/main/levels/${fName}", FileOrganizer.DEFAULT_SUBDIRS["levels"].resolve(fName))
+
+            FileOrganizer.regenerateCaches()
+            if (LevelSelectionScreen.levelList.selected.levelId == levelId) VariableHandler.setVariable(LevelSelectionScreen.SELECTED_LEVEL_LOCAL_VARIABLE_NAME, "1")
+            VariableHandler.setVariable(LevelLoader.FM_DOWNLOADING_VARIABLE_NAME, "0")
+        }).start()
     }
     static JsonObject postToGithubApi(String endpoint, @Nullable String params, @Nullable String method) {
         if (params == null) params = "{}"

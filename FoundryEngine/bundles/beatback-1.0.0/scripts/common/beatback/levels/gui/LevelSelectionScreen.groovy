@@ -33,6 +33,7 @@ class LevelSelectionScreen implements BundleEntrypoint {
     static final def LEVEL_SELECTION_SCREEN_IDENTIFIER = "main_menu.level_selection"
     static final def LEVEL_SELECTION_TAB_VARIABLE = "level_selection_tab"
     static final def RELOAD_LEVELS_VARIABLE_NAME = "reload_levels"
+    static final def SELECTED_LEVEL_LOCAL_VARIABLE_NAME = "selected_level_local"
     static final def FIRST_ONLINE_LEVEL_LOAD_VARIABLE_NAME = "first_online_level_load"
 
     static final def SEARCH_LOAD_COUNT_PER_EACH = 5
@@ -191,7 +192,10 @@ class LevelSelectionScreen implements BundleEntrypoint {
         @Override
         void setSelected(Entry selected) { // TODO: protocol version checking
             super.setSelected(selected)
-            if (selected != null && !(selected instanceof LoadMoreEntry)) FileIO.copy(FileOrganizer.DEFAULT_SUBDIRS["cache"].resolve("${selected.levelId}.png"), FileOrganizer.DEFAULT_SUBDIRS["config/fancymenu/assets/selected_level"].resolve("${selected.levelId}.png"))
+            if (selected == null) return
+
+            VariableHandler.setVariable(SELECTED_LEVEL_LOCAL_VARIABLE_NAME, LevelLoader.levelIds.contains(selected.levelId) ? "1" : "0")
+            if (!(selected instanceof LoadMoreEntry)) FileIO.copy(FileOrganizer.DEFAULT_SUBDIRS["cache"].resolve("${selected.levelId}.png"), FileOrganizer.DEFAULT_SUBDIRS["config/fancymenu/assets/selected_level"].resolve("${selected.levelId}.png"))
         }
         @Override
         void onSearchBarUpdate() {

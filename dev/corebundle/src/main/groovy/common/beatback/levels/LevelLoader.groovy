@@ -28,6 +28,8 @@ import net.neoforged.neoforge.client.event.ScreenEvent
 
 class LevelLoader implements BundleEntrypoint {
     static final def FM_LEVEL_VARIABLE_NAME = "level_to_open"
+    static final def FM_DOWNLOAD_LEVEL_VARIABLE_NAME = "level_to_download"
+    static final def FM_DOWNLOADING_VARIABLE_NAME = "downloading_level"
     static final def FM_RESTART_VARIABLE_NAME = "restart_level"
     static final def FM_ENABLE_DEATH_SCREEN_VARIABLE_NAME = "enable_death_screen"
 
@@ -46,6 +48,13 @@ class LevelLoader implements BundleEntrypoint {
                 VariableHandler.removeVariable(FM_RESTART_VARIABLE_NAME)
                 restartLevel()
                 return
+            }
+            else if (VariableHandler.variableExists(FM_DOWNLOAD_LEVEL_VARIABLE_NAME)) {
+                def levelId = VariableHandler.getVariable(FM_DOWNLOAD_LEVEL_VARIABLE_NAME).getValue()
+                VariableHandler.setVariable(FM_DOWNLOADING_VARIABLE_NAME, "1")
+                VariableHandler.removeVariable(FM_DOWNLOAD_LEVEL_VARIABLE_NAME)
+
+                GithubAuth.downloadLevelFromGithub(levelId)
             }
 
             if (!VariableHandler.variableExists(FM_LEVEL_VARIABLE_NAME)) return
