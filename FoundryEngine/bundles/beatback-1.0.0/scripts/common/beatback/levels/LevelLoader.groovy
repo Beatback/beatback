@@ -1,9 +1,10 @@
 package common.beatback.levels
 
-import com.google.errorprone.annotations.Var
+
 import common.beatback.game.triggers.TriggerPlayHandler
 import common.beatback.levels.gui.LevelSelectionScreen
 import common.beatback.levels.info.LevelInfo
+import common.beatback.levels.info.LevelRating
 import common.beatback.levels.info.TrackInfo
 import common.beatback.lib.HelperFunctions
 import common.beatback.session.BeatbackData
@@ -42,6 +43,8 @@ class LevelLoader implements BundleEntrypoint {
     static ArrayList<String> levelIds = []
     static LinkedHashMap<String, LevelInfo> levelIdToInfo = []
     static LinkedHashMap<String, TrackInfo> levelIdToTrackInfo = []
+
+    static LinkedHashMap<String, LevelRating> levelRatings = []
 
     @Override
     void onLoad() {

@@ -4,6 +4,7 @@ import com.google.gson.JsonObject
 import com.google.gson.JsonParser
 import common.beatback.levels.gui.LevelSelectionScreen
 import common.beatback.levels.info.LevelInfo
+import common.beatback.levels.info.LevelRating
 import common.beatback.levels.info.TrackInfo
 import common.beatback.lib.LevelIconTexture
 import de.luckymcdev.foundryengine.EngineMod
@@ -99,6 +100,23 @@ class FileOrganizer implements BundleEntrypoint {
             LevelLoader.levelIdToInfo[levelId] = levelAndTrackInfo.getA()
             LevelLoader.levelIdToTrackInfo[levelId] = levelAndTrackInfo.getB()
         }
+        generateRatings()
+    }
+    static void generateRatings() {
+        new Thread({
+            LevelLoader.levelRatings = []
+            def rawRatings = JsonParser.parseString(GithubAuth.getGithubRawFile("${GithubAuth.LEVELS_REPO}/refs/heads/main/ratings.json")).getAsJsonObject()
+
+            rawRatings.keySet().forEach {
+                def ratingArr = rawRatings.get(it).getAsJsonArray()
+                def rating = new LevelRating(
+                    LevelRating.LevelDifficulty.values()[ratingArr.get(0).getAsInt() + 1],
+                    ratingArr.get(1).getAsBoolean()
+                )
+
+                LevelLoader.levelRatings.put(it, rating)
+            }
+        }).start()
     }
 
     static Pair<LevelInfo, TrackInfo> getLevelAndTrackInfoFromBBMap(Path map, String cacheName, @Nullable Boolean loadTexture) {

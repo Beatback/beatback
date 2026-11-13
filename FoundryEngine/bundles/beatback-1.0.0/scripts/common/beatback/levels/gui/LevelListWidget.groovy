@@ -1,7 +1,9 @@
 package common.beatback.levels.gui
 
 import common.beatback.levels.FileOrganizer
+import common.beatback.levels.LevelLoader
 import common.beatback.levels.info.LevelInfo
+import common.beatback.levels.info.LevelRating
 import common.beatback.levels.info.TrackInfo
 import de.keksuccino.fancymenu.customization.variables.VariableHandler
 import de.luckymcdev.foundryengine.util.common.FileIO
@@ -87,8 +89,9 @@ class LevelListWidget<T extends Entry> extends ObjectSelectionList<T> {
 
         if (selected != null) {
             def info = selected.levelInfo
+            def rating = LevelLoader.levelRatings.containsKey(selected.levelId) ? LevelLoader.levelRatings.get(selected.levelId) : LevelRating.DEFAULT
 //                "name": "${info.name()}"
-            VariableHandler.setVariable(FM_SELECTED_LEVELINFO_VARIABLE_NAME, "{\"name\": \"${info.name()}\", \"author\": \"${info.author()}\", \"description\": \"${info.description()}\", \"track\": \"${selected.trackInfo.format()}\", \"difficulty\": \"-\"}") // TODO: difficulty colors and info
+            VariableHandler.setVariable(FM_SELECTED_LEVELINFO_VARIABLE_NAME, "{\"name\": \"${info.name().replace('"', "'")}\", \"author\": \"${info.author().replace('"', "'")}\", \"description\": \"${info.description().replace('"', "'")}\", \"track\": \"${selected.trackInfo.format().replace('"', "'")}\", \"rating\": \"${rating.format()}\", \"rating_color\": \"${rating.difficulty().hexColor}\"}")
         } else VariableHandler.setVariable(FM_SELECTED_LEVELINFO_VARIABLE_NAME, "{}")
         VariableHandler.setVariable(FM_LEVEL_SELECTED_VARIABLE_NAME, (selected == null || !selected.levelId ? "0" : "1"))
 

@@ -134,13 +134,12 @@ class GithubAuth implements BundleEntrypoint {
         return JsonParser.parseString(response).getAsJsonObject()
     }
     static String getGithubRawFile(String endpoint) {
-        HttpRequest request = HttpRequest.newBuilder(
+        HttpRequest.Builder requestBuilder = HttpRequest.newBuilder(
             new URI("https://raw.githubusercontent.com/${endpoint}")
-        )
-            .GET()
-            .header("Authorization", "Bearer " + accessToken)
-            .build()
-        return HelperFunctions.HTTP_CLIENT.send(request, HttpResponse.BodyHandlers.ofString()).body()
+        ).GET()
+        if (accessToken) requestBuilder = requestBuilder.header("Authorization", "Bearer " + accessToken)
+
+        return HelperFunctions.HTTP_CLIENT.send(requestBuilder.build(), HttpResponse.BodyHandlers.ofString()).body()
     }
     static void downloadLevelFromGithub(String levelId) {
         new Thread({

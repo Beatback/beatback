@@ -3,13 +3,13 @@ type = fancymenu_layout
 layout-meta {
   identifier = main_menu.level_selection
   render_custom_elements_behind_vanilla = true
-  last_edited_time = 1794587118876
+  last_edited_time = 1794591796094
   is_enabled = true
   randommode = false
   randomgroup = 1
   randomonlyfirsttime = false
   layout_index = 0
-  [loading_requirement_container_meta:33b42d42-b3b9-4010-9d5e-ae2c5b572f15-1794587083005] = [groups:][instances:]
+  [loading_requirement_container_meta:d1cb20a4-159c-4bbe-8236-f562c1874dd6-1794591696132] = [groups:][instances:]
 }
 
 customization {
@@ -919,8 +919,9 @@ element {
 
 element {
   button_element_executable_block_identifier = c228b7ef-6f2a-437c-97da-8e19041116b2-1792271153290
+  [executable_action_instance:19486590-c198-46f3-9d89-75e0f36a2555-1794591156032][action_type:set_variable] = level_selected:0
   [executable_action_instance:10c7c421-1373-41c9-961f-c21956a87993-1794421875568][action_type:set_variable] = reload_levels:1
-  [executable_block:c228b7ef-6f2a-437c-97da-8e19041116b2-1792271153290][type:generic] = [executables:10c7c421-1373-41c9-961f-c21956a87993-1794421875568;]
+  [executable_block:c228b7ef-6f2a-437c-97da-8e19041116b2-1792271153290][type:generic] = [executables:19486590-c198-46f3-9d89-75e0f36a2555-1794591156032;10c7c421-1373-41c9-961f-c21956a87993-1794421875568;]
   iconnormal = [source:local]/config/fancymenu/assets/reload_deactivated.png
   iconhovered = [source:local]/config/fancymenu/assets/reload.png
   underline_label_on_hover = false
@@ -1410,7 +1411,7 @@ element {
 
 element {
   interactable = false
-  source = |||%n%\{"placeholder":"json","values":{"source":"{"placeholder":"getvariable","values":{"name":"selected_levelinfo"}}","json_path":"$.difficulty"}}     %n%|||
+  source = {"placeholder":"json","values":{"source":"{"placeholder":"getvariable","values":{"name":"selected_levelinfo"}}","json_path":"$.rating"}}     
   source_mode = direct
   shadow = true
   enable_scrolling = false
@@ -1426,7 +1427,7 @@ element {
   quote_color = #818181FF
   quote_italic = false
   bullet_list_dot_color = #A9A9A9FF
-  parse_markdown = true
+  parse_markdown = false
   table_show_header = true
   table_alternate_row_colors = true
   table_line_color = #787878FF
@@ -1449,7 +1450,7 @@ element {
   anchor_point_element = 885527e7-c176-4e67-811c-6a018cb00b71-1789917533689
   x = 58
   y = 259
-  width = 117
+  width = 26
   height = 14
   stay_on_screen = true
   element_loading_requirement_container_identifier = c4e0fe2d-b6ce-4dbb-bace-6b72da7b22a8-1790363514476
@@ -1468,7 +1469,7 @@ element {
   in_editor_color = #FFC800FF
   advanced_posx = {"placeholder":"calc","values":{"expression":"%!n!%%!s!%%!s!%%!s!%%!s!%{"placeholder":"elementposx","values":{"id":"f7ffd270-db88-4eed-b0f4-c06b55576b5a-1790365176986"}} + {"placeholder":"elementwidth","values":{"id":"f7ffd270-db88-4eed-b0f4-c06b55576b5a-1790365176986"}} - {"placeholder":"elementwidth","values":{"id":"2018b98f-2303-49c4-9a6c-f544a46aca6e-1790374518709"}} + 2 + ({"placeholder":"elementwidth","values":{"id":"48289d6c-3fa8-4646-ad43-1269f06a07d0-1794585847115"}} + (2 * {"placeholder":"getvariable","values":{"name":"selected_level_update_available"}}))%!n!%","decimal":"true"}}
   advanced_posy = {"placeholder":"calc","values":{"expression":"%!n!%%!s!%%!s!%%!s!%%!s!%{"placeholder":"elementposy","values":{"id":"f7ffd270-db88-4eed-b0f4-c06b55576b5a-1790365176986"}} - {"placeholder":"elementheight","values":{"id":"6e60e048-d56a-486c-b1d1-b4fbb26144bc-1790366493574"}} - 2%!n!%","decimal":"true"}}
-  advanced_width = {"placeholder":"calc","values":{"expression":"%!n!%%!s!%%!s!%%!s!%%!s!%({"placeholder":"elementwidth","values":{"id":"f7ffd270-db88-4eed-b0f4-c06b55576b5a-1790365176986"}} / 2) - 3%!n!%","decimal":"true"}}
+  advanced_width = -2147483648
   advanced_height = -2147483648
   stretch_x = false
   stretch_y = false
@@ -1485,7 +1486,7 @@ element {
   advanced_vertical_tilt_degrees = 0.0
   horizontal_tilt_degrees = 0.0
   advanced_horizontal_tilt_degrees = 0.0
-  base_color = #cdcdcd
+  base_color = #{"placeholder":"json","values":{"source":"{"placeholder":"getvariable","values":{"name":"selected_levelinfo"}}","json_path":"$.rating_color"}}
   scale = 0.75
   text_border = 2
   line_spacing = 2
@@ -1555,7 +1556,7 @@ element {
   advanced_horizontal_tilt_mode = false
   should_be_affected_by_decoration_overlays = false
   in_editor_color = #FFC800FF
-  advanced_posx = {"placeholder":"calc","values":{"expression":"%!n!%%!s!%%!s!%%!s!%%!s!%{"placeholder":"elementposx","values":{"id":"2018b98f-2303-49c4-9a6c-f544a46aca6e-1790374518709"}} %!n!%","decimal":"true"}}
+  advanced_posx = {"placeholder":"calc","values":{"expression":"%!n!%%!s!%%!s!%%!s!%%!s!%{"placeholder":"elementposx","values":{"id":"2018b98f-2303-49c4-9a6c-f544a46aca6e-1790374518709"}} + {"placeholder":"elementwidth","values":{"id":"2018b98f-2303-49c4-9a6c-f544a46aca6e-1790374518709"}} - {"placeholder":"elementwidth","values":{"id":"64d909fe-6b1e-4487-8db0-db13fd0c0e39-1790374329958"}}%!n!%","decimal":"true"}}
   advanced_posy = {"placeholder":"calc","values":{"expression":"%!n!%%!s!%%!s!%%!s!%%!s!%{"placeholder":"elementposy","values":{"id":"6e60e048-d56a-486c-b1d1-b4fbb26144bc-1790366493574"}} - {"placeholder":"elementheight","values":{"id":"64d909fe-6b1e-4487-8db0-db13fd0c0e39-1790374329958"}} %!n!%","decimal":"true"}}
   advanced_width = {"placeholder":"calc","values":{"expression":"%!n!%%!s!%%!s!%%!s!%%!s!%({"placeholder":"elementwidth","values":{"id":"f7ffd270-db88-4eed-b0f4-c06b55576b5a-1790365176986"}} / 2) - 3%!n!%","decimal":"true"}}
   advanced_height = -2147483648
