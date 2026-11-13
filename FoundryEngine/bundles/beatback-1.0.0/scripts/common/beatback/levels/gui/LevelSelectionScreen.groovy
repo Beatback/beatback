@@ -42,6 +42,7 @@ class LevelSelectionScreen implements BundleEntrypoint {
     static boolean loadingLevels = false
 
     static LinkedHashMap<String, LevelSelectionList.Entry> retrievedOnlineLevelEntries = []
+    static Thread updatingOnlineLevelsThread = null
 
     @Override
     void onLoad() {
@@ -129,16 +130,24 @@ class LevelSelectionScreen implements BundleEntrypoint {
         }
 
         retrievedOnlineLevelEntries.values().forEach {
-            levelList.addOriginalEntry(it)
+            if (levelList.searchBarCheck(it)) levelList.addOriginalEntry(it)
         }
         levelList.addEntry(new LevelSelectionList.LoadMoreEntry())
     }
     static void queueOnlineLevelGeneration() {
-        new Thread({
+        if (updatingOnlineLevelsThread != null) {
+            updatingOnlineLevelsThread.interrupt()
+            updatingOnlineLevelsThread = null
+        }
+
+        updatingOnlineLevelsThread = new Thread({
             loadingLevels = true
             if (!retrievedOnlineLevelEntries.size()) VariableHandler.setVariable(FIRST_ONLINE_LEVEL_LOAD_VARIABLE_NAME, "1")
 
-            generateOnlineLevels()
+            try {
+                generateOnlineLevels()
+                if (Thread.currentThread().isInterrupted()) return
+            } catch (InterruptedException e) {}
 
             VariableHandler.setVariable(FIRST_ONLINE_LEVEL_LOAD_VARIABLE_NAME, "0")
             loadingLevels = false
@@ -148,11 +157,16 @@ class LevelSelectionScreen implements BundleEntrypoint {
                 levelList.originalEntries = []
                 renderSearchTab(levelList, Minecraft.getInstance().screen)
             }
-        }).start()
+            updatingOnlineLevelsThread = null
+        })
+        updatingOnlineLevelsThread.start()
     }
     static void generateOnlineLevels() {
         def levelJsons = GithubAuth.retrieveOnlineLevels({
-            return !retrievedOnlineLevelEntries.keySet().contains(it)
+            return (
+                !retrievedOnlineLevelEntries.keySet().contains(it) &&
+                (!levelList.searchBar || it.toLowerCase().contains(levelList.searchBar.toLowerCase()))
+            )
         }, retrievedOnlineLevelEntries.size() + SEARCH_LOAD_COUNT_PER_EACH)
         levelJsons.forEach {
             def id = it.getA()
@@ -178,6 +192,10 @@ class LevelSelectionScreen implements BundleEntrypoint {
         void setSelected(Entry selected) { // TODO: protocol version checking
             super.setSelected(selected)
             if (selected != null && !(selected instanceof LoadMoreEntry)) FileIO.copy(FileOrganizer.DEFAULT_SUBDIRS["cache"].resolve("${selected.levelId}.png"), FileOrganizer.DEFAULT_SUBDIRS["config/fancymenu/assets/selected_level"].resolve("${selected.levelId}.png"))
+        }
+        @Override
+        void onSearchBarUpdate() {
+            if (prevTab == 2) queueOnlineLevelGeneration()
         }
 
         static class Entry extends LevelListWidget.Entry implements SelectableEntry {

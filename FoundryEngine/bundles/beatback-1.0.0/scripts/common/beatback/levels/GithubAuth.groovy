@@ -1,6 +1,7 @@
 package common.beatback.levels
 
 import com.google.gson.JsonArray
+import com.google.gson.JsonElement
 import com.google.gson.JsonObject
 import com.google.gson.JsonParser
 import com.sun.net.httpserver.HttpServer
@@ -174,19 +175,22 @@ class GithubAuth implements BundleEntrypoint {
     static ArrayList<Pair<String, JsonObject>> retrieveOnlineLevels(@Nullable Function<String, Boolean> filter, @Nullable Integer max) {
         ArrayList<Pair<String, JsonObject>> levels = []
 
-        def infoFiles = getLevelsInfoTree().get("tree").getAsJsonArray()
-        for (def i = 0; i < Math.min(infoFiles.size(), max != null ? max + 1 : infoFiles.size()); i++) {
-            def fInfo = infoFiles.get(i).getAsJsonObject()
+        def infoFiles = getLevelsInfoTree().get("tree").getAsJsonArray().toList()
+        ArrayList<JsonElement> filteredInfoFiles = infoFiles.reversed().findAll {
+            def fName = it.getAsJsonObject().get("path").getAsString()
+            return (
+                fName.endsWith(".json") &&
+                filter.apply(fName.split("\\.")[0])
+            )
+        }
+
+        for (def i = 0; i < Math.min(filteredInfoFiles.size(), max ?: filteredInfoFiles.size()); i++) {
+            def fInfo = filteredInfoFiles.get(i).getAsJsonObject()
             def fName = fInfo.get("path").getAsString()
             def id = fName.split("\\.", 2)[0]
 
-            if (
-                !filter.apply(id) ||
-                !fName.endsWith(".json")
-            ) continue
-
             def level = JsonParser.parseString(
-                getGithubRawFile("${LEVELS_REPO}/refs/heads/main/info/${fInfo.get("path").getAsString()}")
+                getGithubRawFile("${LEVELS_REPO}/refs/heads/main/info/${fName}")
             ).getAsJsonObject()
             levels.push(new Pair(id, level))
         }

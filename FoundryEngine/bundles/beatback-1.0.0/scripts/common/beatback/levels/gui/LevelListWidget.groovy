@@ -43,23 +43,25 @@ class LevelListWidget<T extends Entry> extends ObjectSelectionList<T> {
 
         def newSearchbar = VariableHandler.variableExists(FM_LEVEL_SEARCHBAR_VARIABLE_NAME) ? VariableHandler.getVariable(FM_LEVEL_SEARCHBAR_VARIABLE_NAME).value : ""
         if (newSearchbar == searchBar) return
-
         searchBar = newSearchbar
-        def lowerSearchBar = searchBar.toLowerCase()
 
         removeEntries(originalEntries)
         originalEntries.forEach {
-            if (
-                !searchBar || (
-                    it.levelId.toLowerCase().contains(lowerSearchBar) ||
-                    it.levelInfo.name().toLowerCase().contains(lowerSearchBar) ||
-                    it.levelInfo.author().toLowerCase().contains(lowerSearchBar) ||
-                    it.levelInfo.description().toLowerCase().contains(lowerSearchBar) ||
-                    it.trackInfo.format().toLowerCase().contains(lowerSearchBar)
-                )
-            ) addEntry(it)
+            if (searchBarCheck(it)) addEntry(it)
         }
+        onSearchBarUpdate()
     }
+    Boolean searchBarCheck(T entry) {
+        def lowerSearchBar = this.searchBar.toLowerCase()
+        return (!lowerSearchBar || (
+            entry.levelId.toLowerCase().contains(lowerSearchBar) ||
+            entry.levelInfo.name().toLowerCase().contains(lowerSearchBar) ||
+            entry.levelInfo.author().toLowerCase().contains(lowerSearchBar) ||
+            entry.levelInfo.description().toLowerCase().contains(lowerSearchBar) ||
+            entry.trackInfo.format().toLowerCase().contains(lowerSearchBar)
+        ))
+    }
+    void onSearchBarUpdate() {}
 
     @Override
     int getRowLeft() {
