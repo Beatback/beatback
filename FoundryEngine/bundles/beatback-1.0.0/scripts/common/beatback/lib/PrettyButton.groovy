@@ -21,7 +21,7 @@ class PrettyButton extends Button {
 
     @Override
     protected void extractContents(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
-        graphics.blitSprite(RenderPipelines.GUI_TEXTURED, (HelperFunctions.id("widget/button_bg${this.isHovered() ? "_active" : ""}")), this.getX(), this.getY(), this.getWidth(), this.getHeight(), ARGB.white(this.alpha))
+        graphics.blitSprite(RenderPipelines.GUI_TEXTURED, HelperFunctions.id("widget/button_bg${this.isHovered() ? "_active" : ""}"), this.getX(), this.getY(), this.getWidth(), this.getHeight(), ARGB.white(this.alpha))
 
         this.setMessage(this.active ? this.activeMessage : this.disabledMessage)
         this.extractDefaultLabel(graphics.textRendererForWidget(this, GuiGraphicsExtractor.HoveredTextEffects.NONE))

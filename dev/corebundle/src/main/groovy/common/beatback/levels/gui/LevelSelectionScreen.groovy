@@ -4,6 +4,7 @@ import common.beatback.levels.FileOrganizer
 import common.beatback.levels.GithubAuth
 import common.beatback.levels.LevelLoader
 import common.beatback.levels.info.LevelInfo
+import common.beatback.levels.info.LevelRating
 import common.beatback.levels.info.TrackInfo
 import common.beatback.lib.HelperFunctions
 import common.beatback.lib.PrettyButton
@@ -12,12 +13,10 @@ import de.keksuccino.fancymenu.customization.variables.VariableHandler
 import de.luckymcdev.foundryengine.event.common.BundleEvents
 import de.luckymcdev.foundryengine.event.common.ClientEvents
 import de.luckymcdev.foundryengine.script.common.BundleEntrypoint
-import de.luckymcdev.foundryengine.ui.client.widget.MinecraftButtonWidget
 import de.luckymcdev.foundryengine.util.common.FileIO
 import net.minecraft.ChatFormatting
 import net.minecraft.client.Minecraft
 import net.minecraft.client.gui.GuiGraphicsExtractor
-import net.minecraft.client.gui.components.Button
 import net.minecraft.client.gui.components.SelectableEntry
 import net.minecraft.client.gui.components.StringWidget
 import net.minecraft.client.gui.screens.Screen
@@ -26,7 +25,6 @@ import net.minecraft.client.renderer.RenderPipelines
 import net.minecraft.network.chat.Component
 import net.minecraft.util.ARGB
 import net.neoforged.neoforge.client.event.ScreenEvent
-
 import org.jspecify.annotations.Nullable
 
 class LevelSelectionScreen implements BundleEntrypoint {
@@ -216,10 +214,14 @@ class LevelSelectionScreen implements BundleEntrypoint {
             static def AUTHOR_WIDGET_SIZE = 1.5
             static def DESC_WIDGET_SIZE = 1
 
+            LevelRating rating
+
             Entry(String levelId, LevelInfo levelInfo, TrackInfo trackInfo) {
                 this.levelId = levelId
                 this.levelInfo = levelInfo
                 this.trackInfo = trackInfo
+
+                this.rating = LevelLoader.levelRatings.containsKey(levelId) ? LevelLoader.levelRatings.get(levelId) : LevelRating.DEFAULT
             }
 
             @Override
@@ -252,6 +254,20 @@ class LevelSelectionScreen implements BundleEntrypoint {
                     mouseX,
                     mouseY,
                     partialTicks
+                )
+
+                // Difficulty marker
+                def markerHeight = this.getHeight() - 2
+                def markerWidth = (int)(Math.floor(markerHeight * (860 / 512)))
+                graphics.blit(
+                    RenderPipelines.GUI_TEXTURED,
+                    HelperFunctions.id("textures/gui/difficulty_markings/${this.rating.difficulty().ordinal()}.png"),
+                    this.getContentX() + this.width - markerWidth,
+                    this.getContentY() - 1,
+                    0.0F, 0.0F,
+                    markerWidth, markerHeight,
+                    markerWidth, markerHeight,
+                    (int)0x55FFFFFF
                 )
             }
             @Override
