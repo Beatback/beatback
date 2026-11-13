@@ -1,6 +1,8 @@
 package common.beatback.levels
 
+import com.google.errorprone.annotations.Var
 import common.beatback.game.triggers.TriggerPlayHandler
+import common.beatback.levels.gui.LevelSelectionScreen
 import common.beatback.levels.info.LevelInfo
 import common.beatback.levels.info.TrackInfo
 import common.beatback.lib.HelperFunctions
@@ -51,6 +53,10 @@ class LevelLoader implements BundleEntrypoint {
             }
             else if (VariableHandler.variableExists(FM_DOWNLOAD_LEVEL_VARIABLE_NAME)) {
                 def levelId = VariableHandler.getVariable(FM_DOWNLOAD_LEVEL_VARIABLE_NAME).getValue()
+
+                VariableHandler.setVariable(LevelSelectionScreen.SELECTED_LEVEL_UPDATE_AVAILABLE_VARIABLE_NAME, "0")
+                VariableHandler.setVariable(LevelSelectionScreen.SELECTED_LEVEL_LOCAL_VARIABLE_NAME, "0")
+
                 VariableHandler.setVariable(FM_DOWNLOADING_VARIABLE_NAME, "1")
                 VariableHandler.removeVariable(FM_DOWNLOAD_LEVEL_VARIABLE_NAME)
 

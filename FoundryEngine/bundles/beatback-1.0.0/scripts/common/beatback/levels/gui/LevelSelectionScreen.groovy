@@ -34,6 +34,7 @@ class LevelSelectionScreen implements BundleEntrypoint {
     static final def LEVEL_SELECTION_TAB_VARIABLE = "level_selection_tab"
     static final def RELOAD_LEVELS_VARIABLE_NAME = "reload_levels"
     static final def SELECTED_LEVEL_LOCAL_VARIABLE_NAME = "selected_level_local"
+    static final def SELECTED_LEVEL_UPDATE_AVAILABLE_VARIABLE_NAME = "selected_level_update_available"
     static final def FIRST_ONLINE_LEVEL_LOAD_VARIABLE_NAME = "first_online_level_load"
 
     static final def SEARCH_LOAD_COUNT_PER_EACH = 5
@@ -194,7 +195,15 @@ class LevelSelectionScreen implements BundleEntrypoint {
             super.setSelected(selected)
             if (selected == null) return
 
-            VariableHandler.setVariable(SELECTED_LEVEL_LOCAL_VARIABLE_NAME, LevelLoader.levelIds.contains(selected.levelId) ? "1" : "0")
+            def localLevel = LevelLoader.levelIds.contains(selected.levelId)
+            VariableHandler.setVariable(SELECTED_LEVEL_LOCAL_VARIABLE_NAME, localLevel ? "1" : "0")
+            VariableHandler.setVariable(SELECTED_LEVEL_UPDATE_AVAILABLE_VARIABLE_NAME, (
+                prevTab == 2 &&
+                localLevel &&
+                retrievedOnlineLevelEntries.containsKey(selected.levelId) &&
+                retrievedOnlineLevelEntries.get(selected.levelId).levelInfo.editedTimestamp() > selected.levelInfo.editedTimestamp()
+//                retrievedOnlineLevelEntries.get(selected.levelId).levelInfo.editedTimestamp() >= selected.levelInfo.editedTimestamp() // ! TEST
+            ) ? "1" : "0")
             if (!(selected instanceof LoadMoreEntry)) FileIO.copy(FileOrganizer.DEFAULT_SUBDIRS["cache"].resolve("${selected.levelId}.png"), FileOrganizer.DEFAULT_SUBDIRS["config/fancymenu/assets/selected_level"].resolve("${selected.levelId}.png"))
         }
         @Override

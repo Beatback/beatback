@@ -145,7 +145,10 @@ class GithubAuth implements BundleEntrypoint {
     static void downloadLevelFromGithub(String levelId) {
         new Thread({
             def fName = "${levelId}.bbmap"
-            FileIO.download("https://raw.githubusercontent.com/${LEVELS_REPO}/refs/heads/main/levels/${fName}", FileOrganizer.DEFAULT_SUBDIRS["levels"].resolve(fName))
+            def levelsPath = FileOrganizer.DEFAULT_SUBDIRS["levels"].resolve(fName)
+
+            if (FileIO.exists(levelsPath)) FileIO.delete(levelsPath)
+            FileIO.download("https://raw.githubusercontent.com/${LEVELS_REPO}/refs/heads/main/levels/${fName}", levelsPath)
 
             FileOrganizer.regenerateCaches()
             if (LevelSelectionScreen.levelList.selected.levelId == levelId) VariableHandler.setVariable(LevelSelectionScreen.SELECTED_LEVEL_LOCAL_VARIABLE_NAME, "1")
