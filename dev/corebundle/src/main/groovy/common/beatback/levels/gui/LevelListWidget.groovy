@@ -5,6 +5,7 @@ import common.beatback.levels.LevelLoader
 import common.beatback.levels.info.LevelInfo
 import common.beatback.levels.info.LevelRating
 import common.beatback.levels.info.TrackInfo
+import common.beatback.lib.HelperFunctions
 import de.keksuccino.fancymenu.customization.variables.VariableHandler
 import de.luckymcdev.foundryengine.util.common.FileIO
 import net.minecraft.ChatFormatting
@@ -21,6 +22,7 @@ class LevelListWidget<T extends Entry> extends ObjectSelectionList<T> {
     static def FM_LEVEL_SEARCHBAR_VARIABLE_NAME = "level_searchbar"
     static def FM_SELECTED_LEVELINFO_VARIABLE_NAME = "selected_levelinfo"
     static def FM_LEVEL_SELECTED_VARIABLE_NAME = "level_selected"
+    static def FM_SELECTED_LEVEL_INCOMPAT_VARIABLE_NAME = "selected_level_incompatible_protocol"
 
     static def HORIZONTAL_MARGIN = 5
     static def ITEM_HEIGHT = 80
@@ -93,6 +95,8 @@ class LevelListWidget<T extends Entry> extends ObjectSelectionList<T> {
 //                "name": "${info.name()}"
             VariableHandler.setVariable(FM_SELECTED_LEVELINFO_VARIABLE_NAME, "{\"name\": \"${info.name().replace('"', "'")}\", \"author\": \"${info.author().replace('"', "'")}\", \"description\": \"${info.description().replace('"', "'")}\", \"track\": \"${selected.trackInfo.format().replace('"', "'")}\", \"rating\": \"${rating.format()}\", \"rating_color\": \"${rating.difficulty().hexColor}\"}")
         } else VariableHandler.setVariable(FM_SELECTED_LEVELINFO_VARIABLE_NAME, "{}")
+
+        VariableHandler.setVariable(FM_SELECTED_LEVEL_INCOMPAT_VARIABLE_NAME, (selected != null && !selected.levelInfo.isCompatible()) ? "1" : "0") // TODO: add disabled overlay on the cards for higher visibility
         VariableHandler.setVariable(FM_LEVEL_SELECTED_VARIABLE_NAME, (selected == null || !selected.levelId ? "0" : "1"))
 
         FileIO.list(FileOrganizer.DEFAULT_SUBDIRS["config/fancymenu/assets/selected_level"]).forEach {

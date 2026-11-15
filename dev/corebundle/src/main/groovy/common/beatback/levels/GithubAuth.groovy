@@ -5,6 +5,7 @@ import com.google.gson.JsonElement
 import com.google.gson.JsonObject
 import com.google.gson.JsonParser
 import com.sun.net.httpserver.HttpServer
+import common.beatback.levels.gui.LevelListWidget
 import common.beatback.levels.gui.LevelSelectionScreen
 import common.beatback.lib.HelperFunctions
 
@@ -150,7 +151,10 @@ class GithubAuth implements BundleEntrypoint {
             FileIO.download("https://raw.githubusercontent.com/${LEVELS_REPO}/refs/heads/main/levels/${fName}", levelsPath)
 
             FileOrganizer.regenerateCaches()
-            if (LevelSelectionScreen.levelList.selected.levelId == levelId) VariableHandler.setVariable(LevelSelectionScreen.SELECTED_LEVEL_LOCAL_VARIABLE_NAME, "1")
+            if (LevelSelectionScreen.levelList.selected.levelId == levelId) {
+                VariableHandler.setVariable(LevelSelectionScreen.SELECTED_LEVEL_LOCAL_VARIABLE_NAME, "1")
+                VariableHandler.setVariable(LevelListWidget.FM_SELECTED_LEVEL_INCOMPAT_VARIABLE_NAME, !LevelLoader.levelIdToInfo[levelId].isCompatible() ? "1" : "0")
+            }
             VariableHandler.setVariable(LevelLoader.FM_DOWNLOADING_VARIABLE_NAME, "0")
         }).start()
     }

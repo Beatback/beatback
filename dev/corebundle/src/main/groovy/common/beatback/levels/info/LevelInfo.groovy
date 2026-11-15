@@ -1,6 +1,7 @@
 package common.beatback.levels.info
 
 import com.google.gson.JsonObject
+import common.beatback.lib.HelperFunctions
 
 record LevelInfo(String name, String author, String description, Long createdTimestamp, Long editedTimestamp, Integer protocolVersion) {
     static final LevelInfo EMPTY = new LevelInfo(
@@ -30,5 +31,9 @@ record LevelInfo(String name, String author, String description, Long createdTim
         obj.addProperty("edited_timestamp", editedTimestamp())
         obj.addProperty("protocol_version", protocolVersion())
         return obj
+    }
+
+    Boolean isCompatible() {
+        return HelperFunctions.CURRENT_PROTOCOL_VERSION >= protocolVersion()
     }
 }
