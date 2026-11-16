@@ -5,17 +5,16 @@ import common.beatback.levels.LevelLoader
 import common.beatback.levels.info.LevelInfo
 import common.beatback.levels.info.LevelRating
 import common.beatback.levels.info.TrackInfo
-import common.beatback.lib.HelperFunctions
 import de.keksuccino.fancymenu.customization.variables.VariableHandler
 import de.luckymcdev.foundryengine.util.common.FileIO
 import net.minecraft.ChatFormatting
 import net.minecraft.client.Minecraft
 import net.minecraft.client.gui.Font
 import net.minecraft.client.gui.GuiGraphicsExtractor
-import net.minecraft.client.gui.components.ObjectSelectionList
-import net.minecraft.client.gui.components.SelectableEntry
-import net.minecraft.client.gui.components.StringWidget
+import net.minecraft.client.gui.components.*
+import net.minecraft.client.gui.navigation.ScreenRectangle
 import net.minecraft.network.chat.Component
+import net.minecraft.network.chat.Style
 
 class LevelListWidget<T extends Entry> extends ObjectSelectionList<T> {
     static def FM_SELECTED_LEVELID_VARIABLE_NAME = "selected_levelid"
@@ -85,7 +84,7 @@ class LevelListWidget<T extends Entry> extends ObjectSelectionList<T> {
     }
 
     @Override
-    void setSelected(T selected) { // TODO: protocol version checking
+    void setSelected(T selected) {
         super.setSelected(selected)
         VariableHandler.setVariable(FM_SELECTED_LEVELID_VARIABLE_NAME, selected == null ? "" : selected.levelId)
 
@@ -96,7 +95,7 @@ class LevelListWidget<T extends Entry> extends ObjectSelectionList<T> {
             VariableHandler.setVariable(FM_SELECTED_LEVELINFO_VARIABLE_NAME, "{\"name\": \"${info.name().replace('"', "'")}\", \"author\": \"${info.author().replace('"', "'")}\", \"description\": \"${info.description().replace('"', "'")}\", \"track\": \"${selected.trackInfo.format().replace('"', "'")}\", \"rating\": \"${rating.format()}\", \"rating_color\": \"${rating.difficulty().hexColor}\"}")
         } else VariableHandler.setVariable(FM_SELECTED_LEVELINFO_VARIABLE_NAME, "{}")
 
-        VariableHandler.setVariable(FM_SELECTED_LEVEL_INCOMPAT_VARIABLE_NAME, (selected != null && !selected.levelInfo.isCompatible()) ? "1" : "0") // TODO: add disabled overlay on the cards for higher visibility
+        VariableHandler.setVariable(FM_SELECTED_LEVEL_INCOMPAT_VARIABLE_NAME, (selected != null && !selected.levelInfo.isCompatible()) ? "1" : "0")
         VariableHandler.setVariable(FM_LEVEL_SELECTED_VARIABLE_NAME, (selected == null || !selected.levelId ? "0" : "1"))
 
         FileIO.list(FileOrganizer.DEFAULT_SUBDIRS["config/fancymenu/assets/selected_level"]).forEach {
@@ -110,6 +109,21 @@ class LevelListWidget<T extends Entry> extends ObjectSelectionList<T> {
 
         static def NAME_WIDGET_SIZE = 2.5
         static def TRACK_WIDGET_SIZE = 1
+
+        static WidgetTooltipHolder incompatTooltipHolder = new WidgetTooltipHolder()
+        static {
+            incompatTooltipHolder.set(
+                Tooltip.create(Component.empty()
+                    .append(
+                        Component.literal("This level was made in a newer version of Beatback.")
+                            .withStyle(ChatFormatting.BOLD)
+                    )
+                    .append(
+                        Component.literal(" Please update the modpack in order to access it!")
+                    )
+                )
+            )
+        }
 
         StringWidget nameWidget
 
@@ -152,8 +166,16 @@ class LevelListWidget<T extends Entry> extends ObjectSelectionList<T> {
                 mouseY,
                 partialTicks
             )
+
+            extractExtraContent(graphics, mouseX, mouseY, hovering, partialTicks)
+
+            // Incompatible overlay
+            if (levelInfo.isCompatible()) return
+            incompatTooltipHolder.refreshTooltipForNextRenderPass(graphics, mouseX, mouseY, hovering, focused, getRectangle())
+            graphics.fill(this.getContentX() - 1, this.getContentY() - 1, this.getContentRight() + 1, this.getContentBottom() + 1, (int)(0x77010101))
         }
         abstract void extractIcon(GuiGraphicsExtractor graphics, int mouseX, int mouseY, boolean hovering, float partialTicks)
+        void extractExtraContent(GuiGraphicsExtractor graphics, int mouseX, int mouseY, boolean hovering, float partialTicks) {}
         @Override
         Component getNarration() {
             return Component.empty()

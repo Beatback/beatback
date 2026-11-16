@@ -217,7 +217,7 @@ class GithubAuth implements BundleEntrypoint {
         return retrieveOnlineLevels(filter, null)
     }
     static ArrayList<Pair<String, JsonObject>> retrieveOnlineLevels() {
-        return retrieveOnlineLevels(null, null)
+        return retrieveOnlineLevels(null)
     }
     static boolean publishLevelToRepo(Path levelZip, boolean remove) {
         if (!accessToken) return false

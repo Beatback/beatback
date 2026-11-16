@@ -225,9 +225,7 @@ class LevelSelectionScreen implements BundleEntrypoint {
             }
 
             @Override
-            void extractContent(GuiGraphicsExtractor graphics, int mouseX, int mouseY, boolean hovering, float partialTicks) {
-                super.extractContent(graphics, mouseX, mouseY, hovering, partialTicks)
-
+            void extractExtraContent(GuiGraphicsExtractor graphics, int mouseX, int mouseY, boolean hovering, float partialTicks) {
                 def authorWidget = new StringWidget(Component.literal("by ${levelInfo.author()}").withStyle(ChatFormatting.ITALIC).withStyle(ChatFormatting.DARK_GRAY), font)
                 authorWidget.setPosition(
                     (int)((this.getContentX() + INNER_MARGIN + ICON_SIZE + ((8 + nameWidget.width) * NAME_WIDGET_SIZE) - 4) / AUTHOR_WIDGET_SIZE),
