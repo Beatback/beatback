@@ -12,9 +12,7 @@ import net.minecraft.client.Minecraft
 import net.minecraft.client.gui.Font
 import net.minecraft.client.gui.GuiGraphicsExtractor
 import net.minecraft.client.gui.components.*
-import net.minecraft.client.gui.navigation.ScreenRectangle
 import net.minecraft.network.chat.Component
-import net.minecraft.network.chat.Style
 
 class LevelListWidget<T extends Entry> extends ObjectSelectionList<T> {
     static def FM_SELECTED_LEVELID_VARIABLE_NAME = "selected_levelid"

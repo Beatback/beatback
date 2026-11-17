@@ -3,13 +3,13 @@ type = fancymenu_layout
 layout-meta {
   identifier = pause_screen.build_mode
   render_custom_elements_behind_vanilla = false
-  last_edited_time = 1793216342940
+  last_edited_time = 1794939162092
   is_enabled = true
   randommode = false
   randomgroup = 1
   randomonlyfirsttime = false
   layout_index = 0
-  [loading_requirement_container_meta:9b3c01c2-7496-4dad-8ad3-ada6d8f5052e-1793216213927] = [groups:][instances:]
+  [loading_requirement_container_meta:d5295382-1a7a-42e8-a468-ab1b9501f4a6-1794939149010] = [groups:][instances:]
 }
 
 menu_background {
@@ -423,7 +423,8 @@ element {
 
 element {
   button_element_executable_block_identifier = 982b7315-68e1-48e3-b503-d6b3592dddc1-1793125338024
-  [executable_block:982b7315-68e1-48e3-b503-d6b3592dddc1-1793125338024][type:generic] = [executables:]
+  [executable_action_instance:f86c5328-deb1-4067-af54-9f51f5e94af4-1794939155798][action_type:opengui] = settings_menu
+  [executable_block:982b7315-68e1-48e3-b503-d6b3592dddc1-1793125338024][type:generic] = [executables:f86c5328-deb1-4067-af54-9f51f5e94af4-1794939155798;]
   underline_label_on_hover = false
   transparent_background = false
   restartbackgroundanimations = true
