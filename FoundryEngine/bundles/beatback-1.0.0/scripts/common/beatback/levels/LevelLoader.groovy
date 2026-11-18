@@ -24,10 +24,15 @@ import net.minecraft.client.gui.screens.DeathScreen
 import net.minecraft.client.gui.screens.Screen
 import net.minecraft.client.gui.screens.TitleScreen
 import net.minecraft.client.sounds.AudioStream
+import net.minecraft.client.sounds.JOrbisAudioStream
 import net.minecraft.network.protocol.game.ClientboundSetHeldSlotPacket
 import net.minecraft.server.level.ServerPlayer
+import net.minecraft.sounds.SoundSource
 import net.minecraft.world.level.GameType
 import net.neoforged.neoforge.client.event.ScreenEvent
+import org.jspecify.annotations.Nullable
+
+import javax.sound.sampled.AudioSystem
 
 class LevelLoader implements BundleEntrypoint {
     static final def FM_LEVEL_VARIABLE_NAME = "level_to_open"
@@ -36,9 +41,9 @@ class LevelLoader implements BundleEntrypoint {
     static final def FM_RESTART_VARIABLE_NAME = "restart_level"
     static final def FM_ENABLE_DEATH_SCREEN_VARIABLE_NAME = "enable_death_screen"
 
-    static String currentlyOpenedLevel
-    static String currentlyOpenedInstance
-    static ALAudioClip currentlyPlayingSong
+    static @Nullable String currentlyOpenedLevel
+    static @Nullable String currentlyOpenedInstance
+    static @Nullable ALAudioClip currentlyPlayingSong
 
     static ArrayList<String> levelIds = []
     static LinkedHashMap<String, LevelInfo> levelIdToInfo = []
@@ -194,6 +199,11 @@ class LevelLoader implements BundleEntrypoint {
                     new ByteArrayInputStream(FileIO.readBytes(songPath))
                 )
                 break
+            case "ogg":
+                stream = new JOrbisAudioStream(
+                    new ByteArrayInputStream(FileIO.readBytes(songPath))
+                )
+                break
             default:
                 return
         }
@@ -202,6 +212,7 @@ class LevelLoader implements BundleEntrypoint {
             new ALAudioBuffer(stream.readAll(), stream.getFormat())
         )
         currentlyPlayingSong = clip
+        currentlyPlayingSong.setVolume(Minecraft.getInstance().options.getSoundSourceVolume(SoundSource.MUSIC)) // TODO: replace main menu music
         currentlyPlayingSong.play()
     }
     static void stopLevelSong() {

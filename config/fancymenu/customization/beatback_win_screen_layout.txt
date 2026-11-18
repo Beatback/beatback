@@ -3,13 +3,13 @@ type = fancymenu_layout
 layout-meta {
   identifier = win_screen
   render_custom_elements_behind_vanilla = true
-  last_edited_time = 1789913693466
+  last_edited_time = 1795019616522
   is_enabled = true
   randommode = false
   randomgroup = 1
   randomonlyfirsttime = false
   layout_index = 0
-  [loading_requirement_container_meta:83eeabe2-b2e0-4b80-b2a8-04bfc3553550-1789913504453] = [groups:][instances:]
+  [loading_requirement_container_meta:b8866539-b866-4d9f-baf2-c3da3d0f2894-1795019592456] = [groups:][instances:]
 }
 
 menu_background {
@@ -511,7 +511,8 @@ element {
   height = 15
   stay_on_screen = true
   element_loading_requirement_container_identifier = 04fac8a7-e3cf-4449-ba57-3f25b25b4e24-1789238193260
-  [loading_requirement_container_meta:04fac8a7-e3cf-4449-ba57-3f25b25b4e24-1789238193260] = [groups:][instances:]
+  [loading_requirement_container_meta:04fac8a7-e3cf-4449-ba57-3f25b25b4e24-1789238193260] = [groups:][instances:7e0a1c8e-0cd3-48f2-b8fe-d80a180a039f-1795019599087;]
+  [loading_requirement:fancymenu_visibility_requirement_is_variable_value][requirement_mode:if_not][req_id:7e0a1c8e-0cd3-48f2-b8fe-d80a180a039f-1795019599087] = no_fun_allowed:1
   enable_parallax = false
   invert_parallax = false
   animated_offset_x = 0

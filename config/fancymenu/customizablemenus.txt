@@ -1,8 +1,5 @@
 type = customizablemenus
 
-net.minecraft.client.gui.screens.TitleScreen {
-}
-
 net.minecraft.client.gui.screens.DeathScreen {
 }
 
@@ -19,5 +16,11 @@ net.minecraft.client.gui.screens.GenericMessageScreen {
 }
 
 net.minecraft.client.gui.screens.PauseScreen {
+}
+
+net.minecraft.client.gui.screens.TitleScreen {
+}
+
+net.minecraft.client.gui.screens.options.controls.KeyBindsScreen {
 }
 

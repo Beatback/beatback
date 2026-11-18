@@ -1,29 +1,50 @@
 package common.beatback.levels.gui
 
+import common.beatback.levels.LevelLoader
 import de.keksuccino.fancymenu.customization.variables.VariableHandler
+import de.luckymcdev.foundryengine.EngineMod
 import de.luckymcdev.foundryengine.event.common.ClientEvents
 import de.luckymcdev.foundryengine.script.common.BundleEntrypoint
 import net.minecraft.client.Minecraft
+import net.minecraft.client.sounds.SoundPreviewHandler
 import net.minecraft.sounds.SoundSource
+import net.neoforged.bus.api.SubscribeEvent
+import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent
 
 import java.util.function.Consumer
 
-class SettingsSetter implements BundleEntrypoint { // TODO: change slider texture
-    static LinkedHashMap<String, Consumer<String>> settingsSetters = [ // TODO: polish
+class SettingsSetter implements BundleEntrypoint {
+    static LinkedHashMap<String, Consumer<String>> settingsSetters = [
         "music_volume": {String it ->
-            Minecraft.getInstance().options.getSoundSourceOptionInstance(SoundSource.MUSIC).set(Double.valueOf(it) / 100)
+            def mc = Minecraft.getInstance()
+            def volume = Double.valueOf(it) / 100
+            def prevVolume = mc.options.getSoundSourceOptionInstance(SoundSource.MUSIC).get()
+
+            if (volume == prevVolume) return
+
+            mc.options.getSoundSourceOptionInstance(SoundSource.MUSIC).set(volume)
+            mc.soundManager.refreshCategoryVolume(SoundSource.MUSIC)
+            mc.options.getSoundSourceOptionInstance(SoundSource.BLOCKS).set(volume)
+            mc.soundManager.refreshCategoryVolume(SoundSource.BLOCKS)
+            if (LevelLoader.currentlyPlayingSong != null) LevelLoader.currentlyPlayingSong.setVolume((float)volume)
+
+            SoundPreviewHandler.preview(mc.soundManager, SoundSource.MUSIC, (float)volume)
         },
         "ui_volume": {String it ->
-            Minecraft.getInstance().options.getSoundSourceOptionInstance(SoundSource.UI).set(Double.valueOf(it) / 100) // TODO: implement
+            def mc = Minecraft.getInstance()
+            def volume = Double.valueOf(it) / 100
+            def prevVolume = mc.options.getSoundSourceOptionInstance(SoundSource.UI).get()
+
+            if (volume == prevVolume) return
+
+            mc.options.getSoundSourceOptionInstance(SoundSource.UI).set(volume)
+            mc.soundManager.refreshCategoryVolume(SoundSource.UI)
+            SoundPreviewHandler.preview(mc.soundManager, SoundSource.UI, (float)volume)
         }
     ]
-    static LinkedHashMap<String, Closure<String>> settingsGetters = [ // TODO: more settings
-        "music_volume": () -> {
-            return Minecraft.getInstance().options.getSoundSourceOptionInstance(SoundSource.MUSIC).get().toString()
-        },
-        "ui_volume": () -> {
-            return Minecraft.getInstance().options.getSoundSourceOptionInstance(SoundSource.UI).get().toString()
-        }
+    static LinkedHashMap<String, String> defaultSettings = [ // TODO: remove most keybinds?
+         "music_volume": "1.0",
+         "ui_volume": "1.0"
     ]
 
     @Override
@@ -31,16 +52,24 @@ class SettingsSetter implements BundleEntrypoint { // TODO: change slider textur
         ClientEvents.tick {
             settingsSetters.keySet().forEach {
                 def varName = "settings_${it}"
-                if (!VariableHandler.variableExists(varName)) return
+                if (!VariableHandler.variableExists(varName)) VariableHandler.setVariable(varName, defaultSettings.get(it))
 
                 settingsSetters.get(it)(VariableHandler.getVariable(varName).getValue())
             }
-            settingsGetters.keySet().forEach {
-                def varName = "settings_${it}"
-                VariableHandler.setVariable(varName, settingsGetters.get(it)())
-            }
         }
+
+        EngineMod.modBus.register(this)
     }
     @Override
-    void onUnload() {}
+    void onUnload() {
+        EngineMod.modBus.unregister(this)
+    }
+
+    @SubscribeEvent
+    void onFMLClientSetupEvent(FMLClientSetupEvent it) {
+        for (final def source in SoundSource.values()) {
+            if (source == SoundSource.MASTER) return
+            Minecraft.getInstance().options.getSoundSourceOptionInstance(source).set(0)
+        }
+    }
 }
