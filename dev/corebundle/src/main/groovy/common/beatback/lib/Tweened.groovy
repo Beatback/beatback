@@ -5,7 +5,7 @@ class Tweened {
     double oldVal
     double newVal
 
-    int tick = 0
+    int tick = -1
     int duration
     Closure easing
 
@@ -25,7 +25,13 @@ class Tweened {
         this.duration = duration
     }
     void tick() {
-        if (tick == duration) return
+        if (tick < 0 || tick > duration) return
+        else if (tick == duration) {
+            val = newVal
+            tick++
+            return
+        }
+
         val = oldVal + ((newVal - oldVal) * easing(tick / duration))
         tick++
     }

@@ -54,7 +54,7 @@ class HelperFunctions {
     static void teleportToLevelDim(ServerPlayer player) {
         player.teleport(new TeleportTransition(
             player.level().server.getLevel(ResourceKey.create(Registries.DIMENSION, id("level_dim"))),
-            new Vec3(0, 1, 0), Vec3.ZERO,
+            new Vec3(0.5, 1, 0.5), Vec3.ZERO,
             0, 0, TeleportTransition.DO_NOTHING
         ))
     }

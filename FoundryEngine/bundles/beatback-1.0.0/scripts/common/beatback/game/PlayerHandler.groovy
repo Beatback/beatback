@@ -1,5 +1,6 @@
 package common.beatback.game
 
+import common.beatback.levels.LevelLoader
 import common.beatback.lib.HelperFunctions
 import common.beatback.lib.Tweened
 import common.beatback.session.BeatbackData
@@ -10,6 +11,8 @@ import de.luckymcdev.foundryengine.event.common.PlayerEvents
 import de.luckymcdev.foundryengine.script.common.BundleEntrypoint
 import de.luckymcdev.foundryengine.util.common.ReflectionHelper
 import net.minecraft.client.Minecraft
+import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen
+import net.minecraft.client.gui.screens.inventory.InventoryScreen
 import net.minecraft.core.BlockPos
 import net.minecraft.core.Direction
 import net.minecraft.core.registries.BuiltInRegistries
@@ -20,7 +23,9 @@ import net.minecraft.tags.TagKey
 import net.minecraft.world.entity.ai.attributes.Attributes
 import net.minecraft.world.entity.decoration.ArmorStand
 import net.minecraft.world.entity.player.Input
+import net.minecraft.world.entity.player.Inventory
 import net.minecraft.world.entity.player.Player
+import net.minecraft.world.item.ItemStack
 import net.minecraft.world.level.block.SlabBlock
 import net.minecraft.world.level.block.StairBlock
 import net.minecraft.world.level.block.state.BlockState
@@ -29,6 +34,7 @@ import net.minecraft.world.phys.AABB
 import net.minecraft.world.phys.Vec2
 import net.minecraft.world.phys.Vec3
 import net.neoforged.neoforge.client.event.MovementInputUpdateEvent
+import net.neoforged.neoforge.client.event.ScreenEvent
 import net.neoforged.neoforge.client.event.ViewportEvent
 import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent
 
@@ -50,6 +56,9 @@ class PlayerHandler implements BundleEntrypoint { // TODO: disable drop damage i
         "yellow": 1,
         "red": 2
     ]
+
+    static ArrayList<ItemStack> prevItems = []
+    static boolean inventorySwapTriggered = false
 
     @Override
     void onLoad() {
@@ -132,6 +141,11 @@ class PlayerHandler implements BundleEntrypoint { // TODO: disable drop damage i
 
 //            it.entity.setYHeadRot(0)
             it.entity.setYRot(Math.clamp(it.entity.yRotO, -MAX_TURN_ANGLE, MAX_TURN_ANGLE))
+
+            ArrayList<ItemStack> newItems = []
+            it.entity.inventory.nonEquipmentItems.forEach {newItems.push(it.copy())}
+            if (newItems != prevItems) onPlayerInventoryUpdate(it.entity.inventory)
+            prevItems = newItems
         }
         BlockEvents.placed {
             if (BeatbackData.INSTANCE.buildMode) return
@@ -207,9 +221,29 @@ class PlayerHandler implements BundleEntrypoint { // TODO: disable drop damage i
             it.entity.health = it.entity.maxHealth
             it.setCanceled(true)
         }
+
+        BundleEvents.custom(ScreenEvent.Opening.class, {
+            if (
+                LevelLoader.currentlyOpenedInstance == null ||
+                BeatbackData.INSTANCE.buildMode ||
+                !(it.getNewScreen() instanceof InventoryScreen)
+            ) return
+            it.setCanceled(true)
+        })
     }
     @Override
     void onUnload() {}
+
+    static void onPlayerInventoryUpdate(Inventory newInventory) {
+        if (!newInventory.getItem(40).empty && !inventorySwapTriggered) setInventory(newInventory, prevItems)
+    }
+    static void setInventory(Inventory inv, ArrayList<ItemStack> items) {
+        inventorySwapTriggered = true
+        for (def i = 0; i < items.size(); i++) {
+            inv.setItem(i, items.get(i))
+        }
+        inventorySwapTriggered = false
+    }
 
     static boolean isSpike(BlockState state) {
         return state.is(TagKey.create(Registries.BLOCK, HelperFunctions.id("spike_blocks")))

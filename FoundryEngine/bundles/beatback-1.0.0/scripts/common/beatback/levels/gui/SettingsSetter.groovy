@@ -43,7 +43,7 @@ class SettingsSetter implements BundleEntrypoint {
         }
     ]
     static LinkedHashMap<String, String> defaultSettings = [ // TODO: remove most keybinds?
-         "music_volume": "1.0",
+         "music_volume": "1.0", // TODO: get default settings from mc?
          "ui_volume": "1.0"
     ]
 
