@@ -22,6 +22,7 @@ import de.luckymcdev.foundryengine.util.common.ReflectionHelper
 import de.luckymcdev.foundryengine.world.common.StorageSourceManager
 import net.minecraft.client.Minecraft
 import net.minecraft.client.gui.screens.DeathScreen
+import net.minecraft.client.gui.screens.LevelLoadingScreen
 import net.minecraft.client.gui.screens.Screen
 import net.minecraft.client.gui.screens.TitleScreen
 import net.minecraft.client.server.IntegratedServer
@@ -84,13 +85,23 @@ class LevelLoader implements BundleEntrypoint {
             openLevel(levelId)
         }
 
-        PlayerEvents.loggedIn {
-            if (currentlyOpenedInstance == null || !(it.entity instanceof ServerPlayer)) return
+        ClientEvents.loggedIn {
+            if (currentlyOpenedInstance == null) return
 
             // TODO: remove hunger from hud as well
             // CommandRegistry.startTestMap((ServerPlayer)it.entity) // TEST
-            startLevel((ServerPlayer)it.entity) // TODO: add some delay?
+            startLevel() // TODO: add some delay?
         }
+        BundleEvents.custom(ScreenEvent.Closing.class, { // TODO: fix sync
+            if (
+                !(it.screen instanceof LevelLoadingScreen) ||
+                currentlyOpenedInstance == null
+            ) return
+
+            new Thread({
+                playLevelSong()
+            }).start()
+        })
         PlayerEvents.loggedOut {
             if (currentlyOpenedInstance == null) return
 
@@ -172,7 +183,8 @@ class LevelLoader implements BundleEntrypoint {
         openLevel(currentlyOpenedLevel)
     }
 
-    static void startLevel(ServerPlayer player) {
+    static void startLevel() {
+        def player = HelperFunctions.getSingleplayerServerPlayer()
         def server = player.level().server
 
         HelperFunctions.setEnabledWorldCommands(server, false)
@@ -188,10 +200,10 @@ class LevelLoader implements BundleEntrypoint {
         BeatbackData.INSTANCE.buildMode = false
         BeatbackData.INSTANCE.won = false
 
-        playLevelSong(currentlyOpenedLevel, levelIdToTrackInfo[currentlyOpenedLevel].ext())
+        calculateLevelSong(currentlyOpenedLevel, levelIdToTrackInfo[currentlyOpenedLevel].ext())
     }
 
-    static void playLevelSong(String levelId, String ext) {
+    static void calculateLevelSong(String levelId, String ext) {
         def songPath = FileOrganizer.DEFAULT_SUBDIRS["cache"].resolve("${levelId}.${ext}")
 
         ALAudioClip clip = ALAudioClip.create()
@@ -216,6 +228,10 @@ class LevelLoader implements BundleEntrypoint {
             new ALAudioBuffer(stream.readAll(), stream.getFormat())
         )
         currentlyPlayingSong = clip
+    }
+    static void playLevelSong() {
+        if (currentlyPlayingSong == null) return
+
         currentlyPlayingSong.setVolume(Minecraft.getInstance().options.getSoundSourceVolume(SoundSource.MUSIC)) // TODO: replace main menu music
         currentlyPlayingSong.play()
     }

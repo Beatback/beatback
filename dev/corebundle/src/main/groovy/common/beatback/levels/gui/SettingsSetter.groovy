@@ -24,8 +24,8 @@ class SettingsSetter implements BundleEntrypoint {
 
             mc.options.getSoundSourceOptionInstance(SoundSource.MUSIC).set(volume)
             mc.soundManager.refreshCategoryVolume(SoundSource.MUSIC)
-            mc.options.getSoundSourceOptionInstance(SoundSource.BLOCKS).set(volume)
-            mc.soundManager.refreshCategoryVolume(SoundSource.BLOCKS)
+//            mc.options.getSoundSourceOptionInstance(SoundSource.BLOCKS).set(volume)
+//            mc.soundManager.refreshCategoryVolume(SoundSource.BLOCKS)
             if (LevelLoader.currentlyPlayingSong != null) LevelLoader.currentlyPlayingSong.setVolume((float)volume)
 
             SoundPreviewHandler.preview(mc.soundManager, SoundSource.MUSIC, (float)volume)
