@@ -1,6 +1,5 @@
 package common.beatback.lib
 
-import com.google.gson.FieldNamingPolicy
 import com.google.gson.Gson
 import com.google.gson.GsonBuilder
 import common.beatback.levels.FileOrganizer
@@ -18,16 +17,17 @@ import net.minecraft.resources.ResourceKey
 import net.minecraft.server.MinecraftServer
 import net.minecraft.server.level.ServerLevel
 import net.minecraft.server.level.ServerPlayer
-import net.minecraft.world.entity.player.Player
 import net.minecraft.world.item.Item
+import net.minecraft.world.level.LevelSettings
 import net.minecraft.world.level.block.Block
 import net.minecraft.world.level.block.entity.BlockEntityType
 import net.minecraft.world.level.portal.TeleportTransition
 import net.minecraft.world.level.storage.LevelResource
-import net.minecraft.world.level.storage.LevelStorageSource
+import net.minecraft.world.level.storage.PrimaryLevelData
+import net.minecraft.world.level.storage.WorldData
 import net.minecraft.world.phys.Vec3
-
 import org.jspecify.annotations.Nullable
+
 import java.net.http.HttpClient
 import java.nio.file.Path
 
@@ -57,6 +57,24 @@ class HelperFunctions {
             new Vec3(0.5, 1, 0.5), Vec3.ZERO,
             0, 0, TeleportTransition.DO_NOTHING
         ))
+    }
+    static void setEnabledWorldCommands(MinecraftServer server, Boolean enabled) {
+        def worldData = (WorldData) ReflectionHelper.getFieldValue(server, "worldData")
+        if (!(worldData instanceof PrimaryLevelData)) return
+        def primaryLevelData = (PrimaryLevelData)worldData
+
+        ReflectionHelper.setFieldValue(
+            ReflectionHelper.getDeclaredField(primaryLevelData.class, "settings"),
+            primaryLevelData,
+            new LevelSettings(
+                worldData.levelSettings.levelName(),
+                worldData.levelSettings.gameType(),
+                worldData.levelSettings.difficultySettings(),
+                enabled,
+                worldData.levelSettings.dataConfiguration(),
+                worldData.levelSettings.lifecycle()
+            )
+        )
     }
 
     static <T> T getRegistryValueByName(Registry<T> registry, String name) {

@@ -18,17 +18,23 @@ import de.luckymcdev.foundryengine.event.common.PlayerEvents
 import de.luckymcdev.foundryengine.script.common.BundleEntrypoint
 import de.luckymcdev.foundryengine.sound.client.Mp3AudioStream
 import de.luckymcdev.foundryengine.util.common.FileIO
+import de.luckymcdev.foundryengine.util.common.ReflectionHelper
 import de.luckymcdev.foundryengine.world.common.StorageSourceManager
 import net.minecraft.client.Minecraft
 import net.minecraft.client.gui.screens.DeathScreen
 import net.minecraft.client.gui.screens.Screen
 import net.minecraft.client.gui.screens.TitleScreen
+import net.minecraft.client.server.IntegratedServer
 import net.minecraft.client.sounds.AudioStream
 import net.minecraft.client.sounds.JOrbisAudioStream
 import net.minecraft.network.protocol.game.ClientboundSetHeldSlotPacket
+import net.minecraft.server.commands.StopSoundCommand
 import net.minecraft.server.level.ServerPlayer
 import net.minecraft.sounds.SoundSource
 import net.minecraft.world.level.GameType
+import net.minecraft.world.level.LevelSettings
+import net.minecraft.world.level.storage.PrimaryLevelData
+import net.minecraft.world.level.storage.WorldData
 import net.neoforged.neoforge.client.event.ScreenEvent
 import org.jspecify.annotations.Nullable
 
@@ -159,7 +165,7 @@ class LevelLoader implements BundleEntrypoint {
         BeatbackData.INSTANCE.tiltingLeft = false
         BeatbackData.INSTANCE.breakingBlocks = false
 
-        new EnterWorldAction().execute(currentlyOpenedInstance) // TODO: figure out why it's not launching the world
+        new EnterWorldAction().execute(currentlyOpenedInstance)
     }
     static void restartLevel() {
         stopLevelSong()
@@ -169,6 +175,7 @@ class LevelLoader implements BundleEntrypoint {
     static void startLevel(ServerPlayer player) {
         def server = player.level().server
 
+        HelperFunctions.setEnabledWorldCommands(server, false)
         player.setGameMode(GameType.SURVIVAL)
         player.inventory.selectedSlot = 0
         player.inventory.clearContent()
@@ -177,10 +184,7 @@ class LevelLoader implements BundleEntrypoint {
         BeatbackData.INSTANCE.speed = 0
 
         TriggerPlayHandler.calculateSortedTriggers()
-        server.commands.performPrefixedCommand(
-            player.createCommandSourceStack(),
-            "stopsound ${player.name.string}"
-        )
+        Minecraft.getInstance().soundManager.stop()
         BeatbackData.INSTANCE.buildMode = false
         BeatbackData.INSTANCE.won = false
 
