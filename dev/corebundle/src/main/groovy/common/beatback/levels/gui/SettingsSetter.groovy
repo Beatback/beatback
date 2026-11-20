@@ -69,10 +69,10 @@ class SettingsSetter implements BundleEntrypoint {
     void onFMLClientSetupEvent(FMLClientSetupEvent it) {
         Minecraft.getInstance().options.guiScale().set(2)
         for (final def source in SoundSource.values()) {
-            if (source == SoundSource.MASTER) return
+            if (source == SoundSource.MASTER) continue
 
             def mc = Minecraft.getInstance()
-            mc.options.getSoundSourceOptionInstance(source).set(0)
+            mc.options.getSoundSourceOptionInstance(source).set(0.0D)
             mc.soundManager.refreshCategoryVolume(source)
         }
     }
