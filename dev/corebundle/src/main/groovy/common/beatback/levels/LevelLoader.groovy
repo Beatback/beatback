@@ -12,6 +12,7 @@ import de.keksuccino.fancymenu.customization.action.actions.level.EnterWorldActi
 import de.keksuccino.fancymenu.customization.variables.VariableHandler
 import de.keksuccino.melody.resources.audio.openal.ALAudioBuffer
 import de.keksuccino.melody.resources.audio.openal.ALAudioClip
+import de.keksuccino.spiffyhud.customization.SpiffyOverlayScreen
 import de.luckymcdev.foundryengine.event.common.BundleEvents
 import de.luckymcdev.foundryengine.event.common.ClientEvents
 import de.luckymcdev.foundryengine.event.common.PlayerEvents
@@ -127,7 +128,8 @@ class LevelLoader implements BundleEntrypoint {
 
             Screen screen = it.getScreen()
             if (
-                screen.isPauseScreen()
+                screen.isPauseScreen() &&
+                !(screen instanceof SpiffyOverlayScreen)
 //                || (screen instanceof CustomGuiBaseScreen && FM_PAUSE_SCREEN_IDS.contains(((CustomGuiBaseScreen)screen).identifier))
             ) currentlyPlayingSong.pause()
             else if (screen instanceof DeathScreen) stopLevelSong()

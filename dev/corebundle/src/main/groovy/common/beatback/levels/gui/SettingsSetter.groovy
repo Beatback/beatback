@@ -70,7 +70,10 @@ class SettingsSetter implements BundleEntrypoint {
         Minecraft.getInstance().options.guiScale().set(2)
         for (final def source in SoundSource.values()) {
             if (source == SoundSource.MASTER) return
-            Minecraft.getInstance().options.getSoundSourceOptionInstance(source).set(0)
+
+            def mc = Minecraft.getInstance()
+            mc.options.getSoundSourceOptionInstance(source).set(0)
+            mc.soundManager.refreshCategoryVolume(source)
         }
     }
 }
