@@ -15,5 +15,6 @@ class WinTriggerBlockEntity extends AbstractTriggerBlockEntity {
     void trigger(ServerPlayer player) {
         BeatbackData.INSTANCE.won = true
         HelperFunctions.openFmGui(player, "win_screen")
+        HelperFunctions.openFmGui(null, "win_screen")
     }
 }
