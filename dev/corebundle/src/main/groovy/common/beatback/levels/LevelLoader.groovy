@@ -200,7 +200,8 @@ class LevelLoader implements BundleEntrypoint {
         BeatbackData.INSTANCE.buildMode = false
         BeatbackData.INSTANCE.won = false
 
-        calculateLevelSong(currentlyOpenedLevel, levelIdToTrackInfo[currentlyOpenedLevel].ext())
+        def trackInfo = levelIdToTrackInfo[currentlyOpenedLevel]
+        calculateLevelSong(currentlyOpenedLevel, trackInfo != null ? trackInfo.ext() : "")
     }
 
     static void calculateLevelSong(String levelId, String ext) {

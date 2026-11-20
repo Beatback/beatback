@@ -125,6 +125,9 @@ class FileOrganizer implements BundleEntrypoint {
         LevelInfo levelInfo = null
         TrackInfo trackInfo = null
 
+        def coverPath = DEFAULT_SUBDIRS["cache"].resolve("${cacheName}.png")
+        def foundSong = false
+
         FileIO.listZip(map).forEach {f ->
             def fName = f.split("/")[0]
             if (!CACHED_FILES.contains(fName)) return
@@ -135,7 +138,7 @@ class FileOrganizer implements BundleEntrypoint {
             FileIO.saveZipEntry(map, f, cachedPath)
 
             if (SONG_EXTS.contains(fExtension)) {
-                def coverPath = DEFAULT_SUBDIRS["cache"].resolve("${cacheName}.png")
+                foundSong = true
                 if (FileIO.exists(coverPath)) FileIO.delete(coverPath)
 
                 def info = extractCoverAndTrackInfo(coverPath, cachedPath, fExtension)
@@ -149,6 +152,12 @@ class FileOrganizer implements BundleEntrypoint {
                 JsonObject json = JsonParser.parseString(FileIO.readText(cachedPath)).getAsJsonObject()
                 levelInfo = LevelInfo.fromJSON(json)
             }
+        }
+        if (!foundSong) {
+            trackInfo = TrackInfo.DEFAULT
+
+            FileIO.copy(DEFAULT_COVER_PATH, coverPath)
+            if (loadTexture) loadTrackCoverAsTexture(cacheName)
         }
         return new Pair<LevelInfo, TrackInfo>(levelInfo, trackInfo)
     }
@@ -187,7 +196,7 @@ class FileOrganizer implements BundleEntrypoint {
 
         return tag.hasField(FieldKey.COVER_ART) ? tag.getFirstArtwork().getBinaryData() : null
     }
-    static void saveTrackCoverAsPNG(Path coverPath, byte[] cover) {
+    static void saveTrackCoverAsPNG(Path coverPath, @Nullable byte[] cover) {
         // Convert to png
         def pngCover = new ByteArrayOutputStream()
         ImageIO.write(
@@ -196,7 +205,7 @@ class FileOrganizer implements BundleEntrypoint {
             pngCover
         )
         if (FileIO.exists(coverPath)) FileIO.delete(coverPath)
-        FileIO.writeBytes( // TODO: fix ai slop code to write pngs properly and fix adding image
+        FileIO.writeBytes(
             coverPath,
             pngCover.toByteArray()
         )
