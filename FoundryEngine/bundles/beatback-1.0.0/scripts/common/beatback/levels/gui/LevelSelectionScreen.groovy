@@ -219,7 +219,7 @@ class LevelSelectionScreen implements BundleEntrypoint {
             Entry(String levelId, LevelInfo levelInfo, TrackInfo trackInfo) {
                 this.levelId = levelId
                 this.levelInfo = levelInfo
-                this.trackInfo = trackInfo ?: TrackInfo.DEFAULT
+                this.trackInfo = trackInfo
 
                 this.rating = LevelLoader.levelRatings.containsKey(levelId) ? LevelLoader.levelRatings.get(levelId) : LevelRating.DEFAULT
             }

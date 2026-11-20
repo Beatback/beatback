@@ -119,7 +119,7 @@ class BlockAndItemRegistry implements BundleEntrypoint {
             .blockEntity(TRIGGER_TYPES.get(b))
             .ghost((player, state) -> BeatbackData.INSTANCE.buildMode)
 //            .tag(Common.id("beatback", "trigger_blocks"))
-            .use {state, level, pos, player ->
+            .use {state, level, pos, player, result ->
                 if (
                     b != "inventory" ||
                     !BeatbackData.INSTANCE.buildMode ||
