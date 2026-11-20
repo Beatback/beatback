@@ -147,10 +147,6 @@ class PlayerHandler implements BundleEntrypoint { // TODO: disable drop damage i
             if (newItems != prevItems) onPlayerInventoryUpdate(it.entity.inventory)
             prevItems = newItems
         }
-        BlockEvents.placed {
-            if (BeatbackData.INSTANCE.buildMode) return
-            Minecraft.getInstance().options.keyUse.setDown(false)
-        }
         BundleEvents.custom(LivingIncomingDamageEvent.class, {
             if (it.source != it.entity.damageSources().fall()) return
             it.setCanceled(true)

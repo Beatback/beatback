@@ -104,6 +104,9 @@ class InventoryTriggerBlockEntity extends AbstractTriggerBlockEntity implements 
         items.clear()
     }
 
+    @Override
+    void preRemoveSideEffects(BlockPos pos, BlockState state) {}
+
     static class InventoryTriggerMenu extends AbstractContainerMenu {
         InventoryTriggerBlockEntity blockEntity
         Level level

@@ -3,6 +3,7 @@ package common.beatback.game
 import common.beatback.lib.HelperFunctions
 import de.luckymcdev.foundryengine.event.common.BlockEvents
 import de.luckymcdev.foundryengine.script.common.BundleEntrypoint
+import net.minecraft.client.Minecraft
 import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.core.registries.Registries
 import net.minecraft.tags.TagKey
@@ -36,6 +37,7 @@ class PlaceHandler implements BundleEntrypoint {
             else return
 
             it.entity.swing(it.hand)
+            Minecraft.getInstance().options.keyUse.setDown(false)
         }
     }
 
