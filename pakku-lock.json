@@ -346,6 +346,50 @@
             ]
         },
         {
+            "pakku_id": "YItd8emosDvKJjHS",
+            "pakku_links": [
+                "iJEkaQfIafYp3P3q",
+                "5v0ulnDUV7cmQLVA"
+            ],
+            "type": "MOD",
+            "slug": {
+                "curseforge": "spiffyhud"
+            },
+            "name": {
+                "curseforge": "SpiffyHUD"
+            },
+            "id": {
+                "curseforge": "483885"
+            },
+            "files": [
+                {
+                    "type": "curseforge",
+                    "file_name": "spiffyhud_neoforge_3.1.2_MC_26.1.1-26.1.2.jar",
+                    "mc_versions": [
+                        "26.1.1",
+                        "26.1.2"
+                    ],
+                    "loaders": [
+                        "neoforge"
+                    ],
+                    "release_type": "release",
+                    "url": "https://edge.forgecdn.net/files/8032/860/spiffyhud_neoforge_3.1.2_MC_26.1.1-26.1.2.jar",
+                    "id": "8032860",
+                    "parent_id": "483885",
+                    "hashes": {
+                        "sha1": "5a80f9b958b391dd5aa244693e0da024283221ba",
+                        "md5": "2d2b990049199f16939b7af80e8c8a32"
+                    },
+                    "required_dependencies": [
+                        "410295",
+                        "367706"
+                    ],
+                    "size": 660595,
+                    "date_published": "2026-05-03T15:04:51.880Z"
+                }
+            ]
+        },
+        {
             "pakku_id": "1I3kuxjBfFLrKoKI",
             "type": "MOD",
             "slug": {
