@@ -1,6 +1,7 @@
 package common.beatback.levels.gui
 
 import common.beatback.levels.LevelLoader
+import common.beatback.session.BeatbackData
 import de.keksuccino.fancymenu.customization.customgui.CustomGuiBaseScreen
 import de.keksuccino.fancymenu.customization.variables.VariableHandler
 import de.luckymcdev.foundryengine.EngineMod
@@ -46,11 +47,23 @@ class SettingsSetter implements BundleEntrypoint {
 
             if (mc.screen instanceof CustomGuiBaseScreen && ((CustomGuiBaseScreen)mc.screen).identifier == SETTINGS_CUSTOM_GUI_ID)
                 SoundPreviewHandler.preview(mc.soundManager, SoundSource.UI, (float)volume)
-        }
+        },
+
+        "mouse_sensitivity": {String it ->
+            def mc = Minecraft.getInstance()
+            def sensitivity = Double.valueOf(it) / 100
+
+            mc.options.sensitivity().set(sensitivity)
+        },
+
+        "editor_fov": {}
     ]
     static LinkedHashMap<String, String> defaultSettings = [ // TODO: remove most keybinds?
-         "music_volume": "1.0", // TODO: get default settings from mc?
-         "ui_volume": "1.0"
+        "music_volume": "1.0", // TODO: get default settings from mc?
+        "ui_volume": "1.0",
+
+        "mouse_sensitivity": "0.5",
+        "editor_fov": String.valueOf(LevelLoader.DEFAULT_PLAY_FOV)
     ]
 
     @Override
@@ -62,6 +75,8 @@ class SettingsSetter implements BundleEntrypoint {
 
                 settingsSetters.get(it)(VariableHandler.getVariable(varName).getValue())
             }
+
+            if (BeatbackData.INSTANCE.buildMode) Minecraft.getInstance().options.fov().set(Integer.valueOf(VariableHandler.getVariable("settings_editor_fov").value))
         }
 
         EngineMod.modBus.register(this)

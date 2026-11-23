@@ -20,28 +20,19 @@ import de.luckymcdev.foundryengine.event.common.PlayerEvents
 import de.luckymcdev.foundryengine.script.common.BundleEntrypoint
 import de.luckymcdev.foundryengine.sound.client.Mp3AudioStream
 import de.luckymcdev.foundryengine.util.common.FileIO
-import de.luckymcdev.foundryengine.util.common.ReflectionHelper
 import de.luckymcdev.foundryengine.world.common.StorageSourceManager
 import net.minecraft.client.Minecraft
 import net.minecraft.client.gui.screens.DeathScreen
 import net.minecraft.client.gui.screens.LevelLoadingScreen
 import net.minecraft.client.gui.screens.Screen
 import net.minecraft.client.gui.screens.TitleScreen
-import net.minecraft.client.server.IntegratedServer
 import net.minecraft.client.sounds.AudioStream
 import net.minecraft.client.sounds.JOrbisAudioStream
 import net.minecraft.network.protocol.game.ClientboundSetHeldSlotPacket
-import net.minecraft.server.commands.StopSoundCommand
-import net.minecraft.server.level.ServerPlayer
 import net.minecraft.sounds.SoundSource
 import net.minecraft.world.level.GameType
-import net.minecraft.world.level.LevelSettings
-import net.minecraft.world.level.storage.PrimaryLevelData
-import net.minecraft.world.level.storage.WorldData
 import net.neoforged.neoforge.client.event.ScreenEvent
 import org.jspecify.annotations.Nullable
-
-import javax.sound.sampled.AudioSystem
 
 class LevelLoader implements BundleEntrypoint {
     static final def FM_LEVEL_VARIABLE_NAME = "level_to_open"
@@ -49,6 +40,8 @@ class LevelLoader implements BundleEntrypoint {
     static final def FM_DOWNLOADING_VARIABLE_NAME = "downloading_level"
     static final def FM_RESTART_VARIABLE_NAME = "restart_level"
     static final def FM_ENABLE_DEATH_SCREEN_VARIABLE_NAME = "enable_death_screen"
+
+    static final def DEFAULT_PLAY_FOV = 95
 
     static @Nullable String currentlyOpenedLevel
     static @Nullable String currentlyOpenedInstance
@@ -205,6 +198,7 @@ class LevelLoader implements BundleEntrypoint {
         BeatbackData.INSTANCE.buildMode = false
         BeatbackData.INSTANCE.won = false
 
+        Minecraft.getInstance().options.fov().set(DEFAULT_PLAY_FOV)
         calculateLevelSong(currentlyOpenedLevel, levelIdToTrackInfo[currentlyOpenedLevel].ext())
     }
 
