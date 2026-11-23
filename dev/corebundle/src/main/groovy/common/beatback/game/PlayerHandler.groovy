@@ -51,6 +51,8 @@ class PlayerHandler implements BundleEntrypoint { // TODO: disable drop damage i
     final static def MOVE_SPEED = 0.15
     static def xPos = new Tweened(0.5, 0, HelperFunctions::easeOutSine)
 
+    static def tick = 0
+
     final static def PAD_MOMENTUMS = [ // TODO: fix pad and slope underside texture
         "green": .4,
         "yellow": 1,
@@ -146,6 +148,8 @@ class PlayerHandler implements BundleEntrypoint { // TODO: disable drop damage i
             it.entity.inventory.nonEquipmentItems.forEach {newItems.push(it.copy())}
             if (newItems != prevItems) onPlayerInventoryUpdate(it.entity.inventory)
             prevItems = newItems
+
+            tick++
         }
         BundleEvents.custom(LivingIncomingDamageEvent.class, {
             if (it.source != it.entity.damageSources().fall()) return

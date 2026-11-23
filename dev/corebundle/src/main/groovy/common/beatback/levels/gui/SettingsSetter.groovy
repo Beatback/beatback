@@ -1,6 +1,7 @@
 package common.beatback.levels.gui
 
 import common.beatback.levels.LevelLoader
+import de.keksuccino.fancymenu.customization.customgui.CustomGuiBaseScreen
 import de.keksuccino.fancymenu.customization.variables.VariableHandler
 import de.luckymcdev.foundryengine.EngineMod
 import de.luckymcdev.foundryengine.event.common.ClientEvents
@@ -14,6 +15,8 @@ import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent
 import java.util.function.Consumer
 
 class SettingsSetter implements BundleEntrypoint {
+    static final def SETTINGS_CUSTOM_GUI_ID = "settings_menu"
+
     static LinkedHashMap<String, Consumer<String>> settingsSetters = [
         "music_volume": {String it ->
             def mc = Minecraft.getInstance()
@@ -28,7 +31,8 @@ class SettingsSetter implements BundleEntrypoint {
 //            mc.soundManager.refreshCategoryVolume(SoundSource.BLOCKS)
             if (LevelLoader.currentlyPlayingSong != null) LevelLoader.currentlyPlayingSong.setVolume((float)volume)
 
-            SoundPreviewHandler.preview(mc.soundManager, SoundSource.MUSIC, (float)volume)
+            if (mc.screen instanceof CustomGuiBaseScreen && ((CustomGuiBaseScreen)mc.screen).identifier == SETTINGS_CUSTOM_GUI_ID)
+                SoundPreviewHandler.preview(mc.soundManager, SoundSource.MUSIC, (float)volume)
         },
         "ui_volume": {String it ->
             def mc = Minecraft.getInstance()
@@ -39,7 +43,9 @@ class SettingsSetter implements BundleEntrypoint {
 
             mc.options.getSoundSourceOptionInstance(SoundSource.UI).set(volume)
             mc.soundManager.refreshCategoryVolume(SoundSource.UI)
-            SoundPreviewHandler.preview(mc.soundManager, SoundSource.UI, (float)volume)
+
+            if (mc.screen instanceof CustomGuiBaseScreen && ((CustomGuiBaseScreen)mc.screen).identifier == SETTINGS_CUSTOM_GUI_ID)
+                SoundPreviewHandler.preview(mc.soundManager, SoundSource.UI, (float)volume)
         }
     ]
     static LinkedHashMap<String, String> defaultSettings = [ // TODO: remove most keybinds?

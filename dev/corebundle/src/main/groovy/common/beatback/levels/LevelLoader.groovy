@@ -1,6 +1,7 @@
 package common.beatback.levels
 
-
+import common.beatback.game.PercentageHandler
+import common.beatback.game.PlayerHandler
 import common.beatback.game.triggers.TriggerPlayHandler
 import common.beatback.levels.gui.LevelSelectionScreen
 import common.beatback.levels.info.LevelInfo
@@ -198,7 +199,9 @@ class LevelLoader implements BundleEntrypoint {
         BeatbackData.INSTANCE.speed = 0
 
         TriggerPlayHandler.calculateSortedTriggers()
+        PercentageHandler.calculateLevelTime()
         Minecraft.getInstance().soundManager.stop()
+        PlayerHandler.tick = 0
         BeatbackData.INSTANCE.buildMode = false
         BeatbackData.INSTANCE.won = false
 

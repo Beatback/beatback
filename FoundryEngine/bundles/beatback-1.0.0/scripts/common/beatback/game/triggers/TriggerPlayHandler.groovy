@@ -10,6 +10,7 @@ import net.minecraft.server.level.ServerPlayer
 
 class TriggerPlayHandler implements BundleEntrypoint {
     static LinkedHashMap<Integer, ArrayList<ArrayList<BlockPos>>> sortedTriggers = [:]
+    static LinkedHashMap<Integer, ArrayList<ArrayList<BlockPos>>> originalSortedTriggers = [:]
 
     @Override
     void onLoad() {
@@ -64,5 +65,7 @@ class TriggerPlayHandler implements BundleEntrypoint {
             sortedTriggers.put(z, new ArrayList<ArrayList<BlockPos>>((new TreeMap<Integer, ArrayList<BlockPos>>(xTriggers)).values().toList().reversed()))
         }}
 //        println(sortedTriggers) // TEST
+
+        originalSortedTriggers = (LinkedHashMap<Integer, ArrayList<ArrayList<BlockPos>>>)sortedTriggers.clone()
     }
 }
