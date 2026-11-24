@@ -1,8 +1,10 @@
 package common.beatback.registry
 
 import common.beatback.game.EntityHandler
+import common.beatback.game.triggers.be.FovTriggerBlockEntity
 import common.beatback.game.triggers.be.InventoryTriggerBlockEntity
 import common.beatback.game.triggers.be.LogTriggerBlockEntity
+import common.beatback.game.triggers.be.RenderDistTriggerBlockEntity
 import common.beatback.game.triggers.be.SpeedTriggerBlockEntity
 import common.beatback.game.triggers.be.WinTriggerBlockEntity
 import common.beatback.lib.HelperFunctions
@@ -101,22 +103,30 @@ class BlockAndItemRegistry implements BundleEntrypoint {
     }
 
     static final def TRIGGER_TYPES = [
+        "win":
+            BlockEntityBuilder.create(HelperFunctions.id("win_trigger_entity"))
+                .factory {pos, state -> new WinTriggerBlockEntity(pos, state)},
+        "startpos": null,
         "log":
-                BlockEntityBuilder.create(HelperFunctions.id("log_trigger_entity"))
+            BlockEntityBuilder.create(HelperFunctions.id("log_trigger_entity"))
                 .factory {pos, state -> new LogTriggerBlockEntity(pos, state)},
+
         "speed":
             BlockEntityBuilder.create(HelperFunctions.id("speed_trigger_entity"))
                 .factory {pos, state -> new SpeedTriggerBlockEntity(pos, state)},
         "inventory":
             BlockEntityBuilder.create(HelperFunctions.id("inventory_trigger_entity"))
                 .factory {pos, state -> new InventoryTriggerBlockEntity(pos, state)},
-        "win":
-            BlockEntityBuilder.create(HelperFunctions.id("win_trigger_entity"))
-                .factory {pos, state -> new WinTriggerBlockEntity(pos, state)}
+
+        "fov":
+            BlockEntityBuilder.create(HelperFunctions.id("fov_trigger_entity"))
+                .factory {pos, state -> new FovTriggerBlockEntity(pos, state)},
+        "render_distance":
+            BlockEntityBuilder.create(HelperFunctions.id("render_distance_trigger_entity"))
+                .factory {pos, state -> new RenderDistTriggerBlockEntity(pos, state)}
     ]
     static def trigger_blocks = TRIGGER_TYPES.keySet().collect {b ->
-        BlockBuilder.create(HelperFunctions.id("${b}_trigger"))
-            .blockEntity(TRIGGER_TYPES.get(b))
+        def builder = BlockBuilder.create(HelperFunctions.id("${b}_trigger"))
             .ghost((player, state) -> BeatbackData.INSTANCE.buildMode)
 //            .tag(Common.id("beatback", "trigger_blocks"))
             .use {state, level, pos, player, result ->
@@ -132,6 +142,11 @@ class BlockAndItemRegistry implements BundleEntrypoint {
 
                 return InteractionResult.SUCCESS
             }
+
+        def entity = TRIGGER_TYPES.get(b)
+        if (entity != null) builder.blockEntity(entity)
+
+        return builder
     }
 
     static def tags = [
@@ -155,7 +170,9 @@ class BlockAndItemRegistry implements BundleEntrypoint {
         color_spike_blocks.forEach {b -> tags[5].addOptional(ResourceKey.create(Registries.BLOCK, b.id))}
         color_block_items.forEach {b -> tags[6].addOptional(ResourceKey.create(Registries.ITEM, b.id))}
         pads.forEach {b -> tags[7].addOptional(ResourceKey.create(Registries.BLOCK, b.id))}
-        trigger_blocks.forEach {b -> tags[8].addOptional(ResourceKey.create(Registries.BLOCK, b.id))}
+        trigger_blocks.forEach {b ->
+            if (!b.id.path.startsWith("startpos_")) tags[8].addOptional(ResourceKey.create(Registries.BLOCK, b.id))
+        }
 
         [
             "inventory",

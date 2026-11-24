@@ -3,13 +3,13 @@ type = fancymenu_layout
 layout-meta {
   identifier = trigger_edit.speed
   render_custom_elements_behind_vanilla = false
-  last_edited_time = 1785514200033
+  last_edited_time = 1795536558364
   is_enabled = true
   randommode = false
   randomgroup = 1
   randomonlyfirsttime = false
   layout_index = 0
-  [loading_requirement_container_meta:a708a434-becf-460e-9892-8396a084cbf5-1785513896205] = [groups:][instances:]
+  [loading_requirement_container_meta:61040f34-6892-48c0-b826-ac50bd0aa882-1795536530350] = [groups:][instances:]
 }
 
 menu_background {
@@ -59,8 +59,8 @@ menu_background {
 }
 
 menu_background {
-  instance_identifier = 02c15dea-c27e-4f79-b7c2-5fc06dfba397-1785424582046
-  background_type = video_mcef
+  instance_identifier = a1705c03-1c46-4872-9423-ca095ff2bcf3-1795535808517
+  background_type = video_rinku
   show_background = false
   loop = false
   volume = 1.0
@@ -344,6 +344,22 @@ layout_action_executable_blocks {
   [executable_block:5c4db33b-92fa-4fa1-a48d-1f178df16e4c-1785438450290][type:generic] = [executables:3cc6dfea-13f8-4c30-9723-e58c4d5417f1-1785438453490;]
 }
 
+layer_group {
+  group_name = Closing Buttons
+  collapsed = true
+  element_ids = 54a26f27-e9fe-4aa3-a1e8-dad2aff0b6a5-1785424596746;530247e2-3567-41aa-9b8a-93600351a650-1785425465952;
+}
+
+layer_group {
+  group_name = Note
+  element_ids = 8524ca9e-2393-4410-9e1e-2bc91eaa2039-1785514008144;c50d1b62-f06f-4a97-9b06-a4d9c83607d2-1785514008146;
+}
+
+layer_group {
+  group_name = BPM
+  element_ids = ed1ee3eb-e992-4858-9397-6dde51a4d1e2-1785424719996;02115977-9ccb-4889-80ae-fc590ff5303e-1785425072837;
+}
+
 element {
   button_element_executable_block_identifier = a49f92a2-c4c2-4acb-964c-d00c57cfa87f-1785424596746
   [executable_action_instance:2cf606f4-a1b9-4399-aa0d-bea33d6c0e6f-1785438607643][action_type:set_variable] = blockentityvalue_bpm:{"placeholder":"getvariable","values":{"name":"prevblockentityvalue_bpm"}}
@@ -398,7 +414,7 @@ element {
   advanced_horizontal_tilt_mode = false
   should_be_affected_by_decoration_overlays = true
   in_editor_color = #FFC800FF
-  advanced_posx = -2147483648
+  advanced_posx = {"placeholder":"calc","values":{"expression":"%!n!%%!s!%%!s!%%!s!%%!s!%({"placeholder":"guiwidth"} / 2) + 10%!n!%","decimal":"true"}}
   advanced_posy = {"placeholder":"calc","values":{"expression":"{"placeholder":"guiheight"}-{"placeholder":"elementheight","values":{"id":"54a26f27-e9fe-4aa3-a1e8-dad2aff0b6a5-1785424596746"}}-10","decimal":"true"}}
   advanced_width = -2147483648
   advanced_height = -2147483648
@@ -423,154 +439,6 @@ element {
   nine_slice_border_y = 5
   nine_slice_slider_handle_border_x = 5
   nine_slice_slider_handle_border_y = 5
-}
-
-element {
-  linked_variable = blockentityvalue_bpm
-  input_field_type = decimal
-  navigatable = true
-  element_type = fancymenu_customization_item_input_field
-  instance_identifier = ed1ee3eb-e992-4858-9397-6dde51a4d1e2-1785424719996
-  appearance_delay = no_delay
-  disappearance_delay = no_delay
-  fade_in_v2 = no_fading
-  fade_out = no_fading
-  auto_sizing = false
-  auto_sizing_base_screen_width = 1906
-  auto_sizing_base_screen_height = 1036
-  auto_sizing_base_gui_scale = 2
-  sticky_anchor = false
-  anchor_point = top-left
-  x = 16
-  y = 34
-  width = 865
-  height = 20
-  stay_on_screen = true
-  element_loading_requirement_container_identifier = 877a27d1-47c4-46d8-92c1-52707b6f816b-1785424719996
-  [loading_requirement_container_meta:877a27d1-47c4-46d8-92c1-52707b6f816b-1785424719996] = [groups:][instances:]
-  enable_parallax = false
-  invert_parallax = false
-  animated_offset_x = 0
-  animated_offset_y = 0
-  load_once_per_session = false
-  layer_hidden_in_editor = false
-  advanced_rotation_mode = false
-  advanced_vertical_tilt_mode = false
-  advanced_horizontal_tilt_mode = false
-  should_be_affected_by_decoration_overlays = true
-  in_editor_color = #FFC800FF
-  advanced_posx = -2147483648
-  advanced_posy = -2147483648
-  advanced_width = {"placeholder":"calc","values":{"expression":"{"placeholder":"guiwidth"}-32","decimal":"false"}}
-  advanced_height = -2147483648
-  stretch_x = false
-  stretch_y = false
-  appearance_delay_seconds = 1.0
-  disappearance_delay_seconds = 1.0
-  fade_in_speed = 1.0
-  fade_out_speed = 1.0
-  base_opacity = 1.0
-  parallax_intensity_x = 0.5
-  parallax_intensity_y = 0.5
-  rotation_degrees = 0.0
-  advanced_rotation_degrees = 0.0
-  vertical_tilt_degrees = 0.0
-  advanced_vertical_tilt_degrees = 0.0
-  horizontal_tilt_degrees = 0.0
-  advanced_horizontal_tilt_degrees = 0.0
-  max_text_length = 10000
-  background_color = #000000FF
-  border_color = #A0A0A0FF
-  border_color_focused = #FFFFFFFF
-  border_rounding_radius = 0.0
-  text_color = #E0E0E0FF
-  hint_text = 
-}
-
-element {
-  interactable = true
-  source = BPM
-  source_mode = direct
-  shadow = true
-  enable_scrolling = true
-  auto_line_wrapping = true
-  remove_html_breaks = true
-  code_block_single_color = #737373FF
-  code_block_multi_color = #565656FF
-  headline_line_color = #A9A9A9FF
-  separation_line_color = #A9A9A9FF
-  hyperlink_color = #0771FCFF
-  click_event_color = #0771FCFF
-  hover_event_color = #0771FCFF
-  quote_color = #818181FF
-  quote_italic = false
-  bullet_list_dot_color = #A9A9A9FF
-  parse_markdown = true
-  table_show_header = true
-  table_alternate_row_colors = true
-  table_line_color = #787878FF
-  table_header_background_color = #323232FF
-  table_row_background_color = #282828FF
-  table_alternate_row_color = #3C3C3CFF
-  element_type = text_v2
-  instance_identifier = 02115977-9ccb-4889-80ae-fc590ff5303e-1785425072837
-  appearance_delay = no_delay
-  disappearance_delay = no_delay
-  fade_in_v2 = no_fading
-  fade_out = no_fading
-  auto_sizing = false
-  auto_sizing_base_screen_width = 1906
-  auto_sizing_base_screen_height = 1036
-  auto_sizing_base_gui_scale = 2
-  sticky_anchor = false
-  anchor_point = top-left
-  x = 14
-  y = 16
-  width = 68
-  height = 20
-  stay_on_screen = true
-  element_loading_requirement_container_identifier = 88d479fb-4b19-4be0-92bc-7b65d326e1d9-1785425072837
-  [loading_requirement_container_meta:88d479fb-4b19-4be0-92bc-7b65d326e1d9-1785425072837] = [groups:][instances:]
-  enable_parallax = false
-  invert_parallax = false
-  animated_offset_x = 0
-  animated_offset_y = 0
-  load_once_per_session = false
-  layer_hidden_in_editor = false
-  advanced_rotation_mode = false
-  advanced_vertical_tilt_mode = false
-  advanced_horizontal_tilt_mode = false
-  should_be_affected_by_decoration_overlays = false
-  in_editor_color = #FFC800FF
-  advanced_posx = -2147483648
-  advanced_posy = -2147483648
-  advanced_width = -2147483648
-  advanced_height = -2147483648
-  stretch_x = false
-  stretch_y = false
-  appearance_delay_seconds = 1.0
-  disappearance_delay_seconds = 1.0
-  fade_in_speed = 1.0
-  fade_out_speed = 1.0
-  base_opacity = 1.0
-  parallax_intensity_x = 0.5
-  parallax_intensity_y = 0.5
-  rotation_degrees = 0.0
-  advanced_rotation_degrees = 0.0
-  vertical_tilt_degrees = 0.0
-  advanced_vertical_tilt_degrees = 0.0
-  horizontal_tilt_degrees = 0.0
-  advanced_horizontal_tilt_degrees = 0.0
-  base_color = #AAAAAA
-  scale = 1.0
-  text_border = 2
-  line_spacing = 2
-  quote_indent = 8
-  bullet_list_indent = 8
-  bullet_list_spacing = 3
-  table_line_thickness = 1.0
-  table_cell_padding = 8.0
-  table_margin = 4.0
 }
 
 element {
@@ -625,7 +493,7 @@ element {
   advanced_horizontal_tilt_mode = false
   should_be_affected_by_decoration_overlays = true
   in_editor_color = #FFC800FF
-  advanced_posx = -2147483648
+  advanced_posx = {"placeholder":"calc","values":{"expression":"%!n!%%!s!%%!s!%%!s!%%!s!%({"placeholder":"guiwidth"} / 2) - {"placeholder":"elementwidth","values":{"id":"530247e2-3567-41aa-9b8a-93600351a650-1785425465952"}} - 10%!n!%","decimal":"true"}}
   advanced_posy = {"placeholder":"calc","values":{"expression":"{"placeholder":"guiheight"}-{"placeholder":"elementheight","values":{"id":"530247e2-3567-41aa-9b8a-93600351a650-1785425465952"}}-10","decimal":"true"}}
   advanced_width = -2147483648
   advanced_height = -2147483648
@@ -658,6 +526,7 @@ element {
   navigatable = true
   element_type = fancymenu_customization_item_input_field
   instance_identifier = 8524ca9e-2393-4410-9e1e-2bc91eaa2039-1785514008144
+  custom_element_layer_name = Note Input
   appearance_delay = no_delay
   disappearance_delay = no_delay
   fade_in_v2 = no_fading
@@ -668,8 +537,8 @@ element {
   auto_sizing_base_gui_scale = 2
   sticky_anchor = false
   anchor_point = top-left
-  x = 16
-  y = 80
+  x = 15
+  y = 84
   width = 865
   height = 20
   stay_on_screen = true
@@ -686,9 +555,9 @@ element {
   advanced_horizontal_tilt_mode = false
   should_be_affected_by_decoration_overlays = true
   in_editor_color = #FFC800FF
-  advanced_posx = -2147483648
+  advanced_posx = {"placeholder":"calc","values":{"expression":"%!n!%%!s!%%!s!%%!s!%%!s!%({"placeholder":"guiwidth"} / 2) - ({"placeholder":"elementwidth","values":{"id":"8524ca9e-2393-4410-9e1e-2bc91eaa2039-1785514008144"}} / 2)%!n!%","decimal":"true"}}
   advanced_posy = -2147483648
-  advanced_width = {"placeholder":"calc","values":{"expression":"{"placeholder":"guiwidth"}-32","decimal":"false"}}
+  advanced_width = {"placeholder":"calc","values":{"expression":"{"placeholder":"guiwidth"} * (51/53)","decimal":"false"}}
   advanced_height = -2147483648
   stretch_x = false
   stretch_y = false
@@ -719,7 +588,7 @@ element {
   source = Xth note
   source_mode = direct
   shadow = true
-  enable_scrolling = true
+  enable_scrolling = false
   auto_line_wrapping = true
   remove_html_breaks = true
   code_block_single_color = #737373FF
@@ -741,6 +610,7 @@ element {
   table_alternate_row_color = #3C3C3CFF
   element_type = text_v2
   instance_identifier = c50d1b62-f06f-4a97-9b06-a4d9c83607d2-1785514008146
+  custom_element_layer_name = Note Text
   appearance_delay = no_delay
   disappearance_delay = no_delay
   fade_in_v2 = no_fading
@@ -769,8 +639,158 @@ element {
   advanced_horizontal_tilt_mode = false
   should_be_affected_by_decoration_overlays = false
   in_editor_color = #FFC800FF
-  advanced_posx = -2147483648
+  advanced_posx = {"placeholder":"calc","values":{"expression":"%!n!%%!s!%%!s!%%!s!%%!s!%{"placeholder":"elementposx","values":{"id":"8524ca9e-2393-4410-9e1e-2bc91eaa2039-1785514008144"}} - 2%!n!%","decimal":"true"}}
+  advanced_posy = {"placeholder":"calc","values":{"expression":"%!n!%%!s!%%!s!%%!s!%%!s!%{"placeholder":"elementposy","values":{"id":"8524ca9e-2393-4410-9e1e-2bc91eaa2039-1785514008144"}} - {"placeholder":"elementheight","values":{"id":"c50d1b62-f06f-4a97-9b06-a4d9c83607d2-1785514008146"}}%!n!%","decimal":"true"}}
+  advanced_width = -2147483648
+  advanced_height = -2147483648
+  stretch_x = false
+  stretch_y = false
+  appearance_delay_seconds = 1.0
+  disappearance_delay_seconds = 1.0
+  fade_in_speed = 1.0
+  fade_out_speed = 1.0
+  base_opacity = 1.0
+  parallax_intensity_x = 0.5
+  parallax_intensity_y = 0.5
+  rotation_degrees = 0.0
+  advanced_rotation_degrees = 0.0
+  vertical_tilt_degrees = 0.0
+  advanced_vertical_tilt_degrees = 0.0
+  horizontal_tilt_degrees = 0.0
+  advanced_horizontal_tilt_degrees = 0.0
+  base_color = #AAAAAA
+  scale = 1.0
+  text_border = 2
+  line_spacing = 2
+  quote_indent = 8
+  bullet_list_indent = 8
+  bullet_list_spacing = 3
+  table_line_thickness = 1.0
+  table_cell_padding = 8.0
+  table_margin = 4.0
+}
+
+element {
+  linked_variable = blockentityvalue_bpm
+  input_field_type = decimal
+  navigatable = true
+  element_type = fancymenu_customization_item_input_field
+  instance_identifier = ed1ee3eb-e992-4858-9397-6dde51a4d1e2-1785424719996
+  custom_element_layer_name = BPM Input
+  appearance_delay = no_delay
+  disappearance_delay = no_delay
+  fade_in_v2 = no_fading
+  fade_out = no_fading
+  auto_sizing = false
+  auto_sizing_base_screen_width = 1906
+  auto_sizing_base_screen_height = 1036
+  auto_sizing_base_gui_scale = 2
+  sticky_anchor = false
+  anchor_point = top-left
+  x = 16
+  y = 34
+  width = 865
+  height = 20
+  stay_on_screen = true
+  element_loading_requirement_container_identifier = 877a27d1-47c4-46d8-92c1-52707b6f816b-1785424719996
+  [loading_requirement_container_meta:877a27d1-47c4-46d8-92c1-52707b6f816b-1785424719996] = [groups:][instances:]
+  enable_parallax = false
+  invert_parallax = false
+  animated_offset_x = 0
+  animated_offset_y = 0
+  load_once_per_session = false
+  layer_hidden_in_editor = false
+  advanced_rotation_mode = false
+  advanced_vertical_tilt_mode = false
+  advanced_horizontal_tilt_mode = false
+  should_be_affected_by_decoration_overlays = true
+  in_editor_color = #FFC800FF
+  advanced_posx = {"placeholder":"calc","values":{"expression":"%!n!%%!s!%%!s!%%!s!%%!s!%({"placeholder":"guiwidth"} / 2) - ({"placeholder":"elementwidth","values":{"id":"ed1ee3eb-e992-4858-9397-6dde51a4d1e2-1785424719996"}} / 2)%!n!%","decimal":"true"}}
   advanced_posy = -2147483648
+  advanced_width = {"placeholder":"calc","values":{"expression":"{"placeholder":"guiwidth"} * (51/53)","decimal":"false"}}
+  advanced_height = -2147483648
+  stretch_x = false
+  stretch_y = false
+  appearance_delay_seconds = 1.0
+  disappearance_delay_seconds = 1.0
+  fade_in_speed = 1.0
+  fade_out_speed = 1.0
+  base_opacity = 1.0
+  parallax_intensity_x = 0.5
+  parallax_intensity_y = 0.5
+  rotation_degrees = 0.0
+  advanced_rotation_degrees = 0.0
+  vertical_tilt_degrees = 0.0
+  advanced_vertical_tilt_degrees = 0.0
+  horizontal_tilt_degrees = 0.0
+  advanced_horizontal_tilt_degrees = 0.0
+  max_text_length = 10000
+  background_color = #000000FF
+  border_color = #A0A0A0FF
+  border_color_focused = #FFFFFFFF
+  border_rounding_radius = 0.0
+  text_color = #E0E0E0FF
+  hint_text = 
+}
+
+element {
+  interactable = true
+  source = BPM
+  source_mode = direct
+  shadow = true
+  enable_scrolling = false
+  auto_line_wrapping = true
+  remove_html_breaks = true
+  code_block_single_color = #737373FF
+  code_block_multi_color = #565656FF
+  headline_line_color = #A9A9A9FF
+  separation_line_color = #A9A9A9FF
+  hyperlink_color = #0771FCFF
+  click_event_color = #0771FCFF
+  hover_event_color = #0771FCFF
+  quote_color = #818181FF
+  quote_italic = false
+  bullet_list_dot_color = #A9A9A9FF
+  parse_markdown = true
+  table_show_header = true
+  table_alternate_row_colors = true
+  table_line_color = #787878FF
+  table_header_background_color = #323232FF
+  table_row_background_color = #282828FF
+  table_alternate_row_color = #3C3C3CFF
+  element_type = text_v2
+  instance_identifier = 02115977-9ccb-4889-80ae-fc590ff5303e-1785425072837
+  custom_element_layer_name = BPM Text
+  appearance_delay = no_delay
+  disappearance_delay = no_delay
+  fade_in_v2 = no_fading
+  fade_out = no_fading
+  auto_sizing = false
+  auto_sizing_base_screen_width = 1906
+  auto_sizing_base_screen_height = 1036
+  auto_sizing_base_gui_scale = 2
+  sticky_anchor = false
+  anchor_point = top-left
+  x = 14
+  y = 16
+  width = 68
+  height = 20
+  stay_on_screen = true
+  element_loading_requirement_container_identifier = 88d479fb-4b19-4be0-92bc-7b65d326e1d9-1785425072837
+  [loading_requirement_container_meta:88d479fb-4b19-4be0-92bc-7b65d326e1d9-1785425072837] = [groups:][instances:]
+  enable_parallax = false
+  invert_parallax = false
+  animated_offset_x = 0
+  animated_offset_y = 0
+  load_once_per_session = false
+  layer_hidden_in_editor = false
+  advanced_rotation_mode = false
+  advanced_vertical_tilt_mode = false
+  advanced_horizontal_tilt_mode = false
+  should_be_affected_by_decoration_overlays = false
+  in_editor_color = #FFC800FF
+  advanced_posx = {"placeholder":"calc","values":{"expression":"%!n!%%!s!%%!s!%%!s!%%!s!%{"placeholder":"elementposx","values":{"id":"ed1ee3eb-e992-4858-9397-6dde51a4d1e2-1785424719996"}} - 2%!n!%","decimal":"true"}}
+  advanced_posy = {"placeholder":"calc","values":{"expression":"%!n!%%!s!%%!s!%%!s!%%!s!%{"placeholder":"elementposy","values":{"id":"ed1ee3eb-e992-4858-9397-6dde51a4d1e2-1785424719996"}} - {"placeholder":"elementheight","values":{"id":"02115977-9ccb-4889-80ae-fc590ff5303e-1785425072837"}}%!n!%","decimal":"true"}}
   advanced_width = -2147483648
   advanced_height = -2147483648
   stretch_x = false

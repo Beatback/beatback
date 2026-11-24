@@ -21,6 +21,7 @@ import net.minecraft.world.item.Items
 import net.minecraft.world.level.block.state.BlockState
 
 class TriggerBuildHandler implements BundleEntrypoint {
+    static final def STARTPOS_TRIGGER_NAME = "startpos_trigger"
     static final def TRIGGER_BLOCK_TAG = TagKey.create(Registries.BLOCK, HelperFunctions.id("trigger_blocks"))
     static final def NO_FM_UI_TRIGGER_BLOCK_TAG = TagKey.create(Registries.BLOCK, HelperFunctions.id("trigger_blocks/no_fm_ui"))
 
@@ -31,7 +32,9 @@ class TriggerBuildHandler implements BundleEntrypoint {
     @Override
     void onLoad() {
         BlockEvents.placed {
+            def isStartpos = it.placedBlock.block == HelperFunctions.getBlockByName(STARTPOS_TRIGGER_NAME)
             if (
+                !isStartpos &&
                 !it.placedBlock.is(TRIGGER_BLOCK_TAG)
             ) return
 
@@ -45,9 +48,11 @@ class TriggerBuildHandler implements BundleEntrypoint {
             newPos.add(IntTag.valueOf(it.pos.y))
             newPos.add(IntTag.valueOf(it.pos.z))
 
-            def newTriggers = BeatbackData.INSTANCE.triggersInLevel
+            def newTriggers = !isStartpos ? BeatbackData.INSTANCE.triggersInLevel : BeatbackData.INSTANCE.startposesInLevel
             newTriggers.add(newPos)
-            BeatbackData.INSTANCE.triggersInLevel = newTriggers
+
+            if (!isStartpos) BeatbackData.INSTANCE.triggersInLevel = newTriggers
+            else BeatbackData.INSTANCE.startposesInLevel = newTriggers
 
             // println(BeatbackData.INSTANCE.triggersInLevel) // TEST
         }
@@ -68,7 +73,23 @@ class TriggerBuildHandler implements BundleEntrypoint {
 
                 // println(BeatbackData.INSTANCE.triggersInLevel) // TEST
 
-                break
+                return
+            }
+            for (int i = 0; i < BeatbackData.INSTANCE.startposesInLevel.size(); i++) {
+                ListTag p = (ListTag)BeatbackData.INSTANCE.startposesInLevel.get(i)
+                if (
+                    p.getInt(0).get() != it.pos.x ||
+                    p.getInt(1).get() != it.pos.y ||
+                    p.getInt(2).get() != it.pos.z
+                ) continue
+
+                def newTriggers = BeatbackData.INSTANCE.startposesInLevel
+                newTriggers.removeAt(i)
+                BeatbackData.INSTANCE.startposesInLevel = newTriggers
+
+//                println(BeatbackData.INSTANCE.startposesInLevel) // TEST
+
+                return
             }
         }
         BlockEvents.rightClicked {

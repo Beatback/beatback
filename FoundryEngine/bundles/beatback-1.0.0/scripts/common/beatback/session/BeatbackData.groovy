@@ -65,6 +65,12 @@ class BeatbackData extends GameData {
     void setTriggersInLevel(ListTag v) {
         data().put("triggersInLevel", v)
     }
+    ListTag getStartposesInLevel() {
+        data().getList("startposesInLevel").orElse(new ListTag(0))
+    }
+    void setStartposesInLevel(ListTag v) {
+        data().put("startposesInLevel", v)
+    }
 
     ListTag getEditingTrigger() {
         data().getList("editingTrigger").orElse(new ListTag(0))

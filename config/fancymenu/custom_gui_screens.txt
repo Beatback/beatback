@@ -4,28 +4,6 @@ overridden_screens {
 }
 
 custom_gui {
-  identifier = main_menu.level_selection.difficulty_tooltip
-  title = 
-  allow_esc = true
-  transparent_world_background = true
-  transparent_world_background_overlay = false
-  pause_game = true
-  popup_mode = true
-  popup_mode_background_overlay = false
-}
-
-custom_gui {
-  identifier = trigger_edit.log
-  title = 
-  allow_esc = true
-  transparent_world_background = true
-  transparent_world_background_overlay = true
-  pause_game = true
-  popup_mode = false
-  popup_mode_background_overlay = true
-}
-
-custom_gui {
   identifier = settings_menu
   title = 
   allow_esc = true
@@ -48,31 +26,9 @@ custom_gui {
 }
 
 custom_gui {
-  identifier = pause_screen.play_mode
-  title = 
-  allow_esc = true
-  transparent_world_background = true
-  transparent_world_background_overlay = true
-  pause_game = true
-  popup_mode = false
-  popup_mode_background_overlay = true
-}
-
-custom_gui {
   identifier = pause_screen.build_mode.level_edit
   title = 
   allow_esc = false
-  transparent_world_background = true
-  transparent_world_background_overlay = true
-  pause_game = true
-  popup_mode = false
-  popup_mode_background_overlay = true
-}
-
-custom_gui {
-  identifier = main_menu.level_creation.new_level
-  title = 
-  allow_esc = true
   transparent_world_background = true
   transparent_world_background_overlay = true
   pause_game = true
@@ -103,7 +59,73 @@ custom_gui {
 }
 
 custom_gui {
+  identifier = trigger_edit.fov
+  title = 
+  allow_esc = true
+  transparent_world_background = true
+  transparent_world_background_overlay = true
+  pause_game = true
+  popup_mode = false
+  popup_mode_background_overlay = true
+}
+
+custom_gui {
   identifier = trigger_edit.speed
+  title = 
+  allow_esc = true
+  transparent_world_background = true
+  transparent_world_background_overlay = true
+  pause_game = true
+  popup_mode = false
+  popup_mode_background_overlay = true
+}
+
+custom_gui {
+  identifier = main_menu.level_selection
+  title = 
+  allow_esc = true
+  transparent_world_background = true
+  transparent_world_background_overlay = true
+  pause_game = true
+  popup_mode = false
+  popup_mode_background_overlay = true
+}
+
+custom_gui {
+  identifier = main_menu.level_selection.difficulty_tooltip
+  title = 
+  allow_esc = true
+  transparent_world_background = true
+  transparent_world_background_overlay = false
+  pause_game = true
+  popup_mode = true
+  popup_mode_background_overlay = false
+}
+
+custom_gui {
+  identifier = trigger_edit.log
+  title = 
+  allow_esc = true
+  transparent_world_background = true
+  transparent_world_background_overlay = true
+  pause_game = true
+  popup_mode = false
+  popup_mode_background_overlay = true
+}
+
+custom_gui {
+  identifier = pause_screen.play_mode
+  title = 
+  allow_esc = true
+  transparent_world_background = true
+  transparent_world_background_overlay = true
+  pause_game = true
+  popup_mode = false
+  popup_mode_background_overlay = true
+}
+
+custom_gui {
+  identifier = main_menu.level_creation.new_level
   title = 
   allow_esc = true
   transparent_world_background = true
@@ -125,7 +147,7 @@ custom_gui {
 }
 
 custom_gui {
-  identifier = main_menu.level_selection
+  identifier = trigger_edit.render_distance
   title = 
   allow_esc = true
   transparent_world_background = true

@@ -40,8 +40,8 @@ class LevelLoader implements BundleEntrypoint {
     static final def FM_DOWNLOADING_VARIABLE_NAME = "downloading_level"
     static final def FM_RESTART_VARIABLE_NAME = "restart_level"
     static final def FM_ENABLE_DEATH_SCREEN_VARIABLE_NAME = "enable_death_screen"
-
-    static final def DEFAULT_PLAY_FOV = 95
+    
+    static final def DEFAULT_PLAY_RENDER_DIST = 16
 
     static @Nullable String currentlyOpenedLevel
     static @Nullable String currentlyOpenedInstance
@@ -198,7 +198,7 @@ class LevelLoader implements BundleEntrypoint {
         BeatbackData.INSTANCE.buildMode = false
         BeatbackData.INSTANCE.won = false
 
-        Minecraft.getInstance().options.fov().set(DEFAULT_PLAY_FOV)
+        Minecraft.getInstance().options.renderDistance().set(DEFAULT_PLAY_RENDER_DIST)
         calculateLevelSong(currentlyOpenedLevel, levelIdToTrackInfo[currentlyOpenedLevel].ext())
     }
 

@@ -1,5 +1,6 @@
 package common.beatback.levels.gui
 
+import common.beatback.game.PlayerHandler
 import common.beatback.levels.LevelLoader
 import common.beatback.session.BeatbackData
 import de.keksuccino.fancymenu.customization.customgui.CustomGuiBaseScreen
@@ -17,6 +18,7 @@ import java.util.function.Consumer
 
 class SettingsSetter implements BundleEntrypoint {
     static final def SETTINGS_CUSTOM_GUI_ID = "settings_menu"
+    static final def BUILD_RENDER_DIST = 16
 
     static LinkedHashMap<String, Consumer<String>> settingsSetters = [
         "music_volume": {String it ->
@@ -63,7 +65,7 @@ class SettingsSetter implements BundleEntrypoint {
         "ui_volume": "1.0",
 
         "mouse_sensitivity": "0.5",
-        "editor_fov": String.valueOf(LevelLoader.DEFAULT_PLAY_FOV)
+        "editor_fov": String.valueOf(PlayerHandler.DEFAULT_PLAY_FOV)
     ]
 
     @Override
@@ -76,7 +78,10 @@ class SettingsSetter implements BundleEntrypoint {
                 settingsSetters.get(it)(VariableHandler.getVariable(varName).getValue())
             }
 
-            if (BeatbackData.INSTANCE.buildMode) Minecraft.getInstance().options.fov().set(Integer.valueOf(VariableHandler.getVariable("settings_editor_fov").value))
+            if (BeatbackData.INSTANCE.buildMode) {
+                Minecraft.getInstance().options.fov().set(Integer.valueOf(VariableHandler.getVariable("settings_editor_fov").value))
+                Minecraft.getInstance().options.renderDistance().set(BUILD_RENDER_DIST)
+            }
         }
 
         EngineMod.modBus.register(this)

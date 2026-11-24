@@ -47,6 +47,9 @@ class HelperFunctions {
     static double easeOutSine(double x) {
         return Math.sin((Math.PI / 2) * x)
     }
+    static double easeOutCubic(double x) {
+        return 1 - Math.pow(1 - x, 3)
+    }
 
     static ServerLevel getLevelDim(MinecraftServer server) {
         return server.getLevel(ResourceKey.create(Registries.DIMENSION, id("level_dim")))

@@ -51,6 +51,10 @@ class PlayerHandler implements BundleEntrypoint { // TODO: disable drop damage i
     final static def MOVE_SPEED = 0.15
     static def xPos = new Tweened(0.5, 0, HelperFunctions::easeOutSine)
 
+    final static def DEFAULT_PLAY_FOV = 95
+    final static def FOV_SPEED = 3
+    static def fov = new Tweened(DEFAULT_PLAY_FOV, 0, HelperFunctions::easeOutCubic)
+
     static def tick = 0
 
     final static def PAD_MOMENTUMS = [ // TODO: fix pad and slope underside texture
@@ -209,10 +213,15 @@ class PlayerHandler implements BundleEntrypoint { // TODO: disable drop damage i
         PlayerEvents.loggedIn {
             angle.val = 0
             xPos.val = 0.5
+            fov.val = DEFAULT_PLAY_FOV
         }
         BundleEvents.custom(ViewportEvent.ComputeCameraAngles.class, {
             angle.tick()
             it.setRoll((float) angle.val)
+
+            fov.tick()
+            Minecraft.getInstance().options.fov().set((Integer)fov.val)
+
             if (!BeatbackData.INSTANCE.buildMode) it.setYaw(Math.clamp(it.yaw, -MAX_TURN_ANGLE, MAX_TURN_ANGLE))
         })
         EntityEvents.death {
