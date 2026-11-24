@@ -4,11 +4,13 @@ import com.google.gson.Gson
 import com.google.gson.GsonBuilder
 import common.beatback.levels.FileOrganizer
 import common.beatback.levels.GithubAuth
+import common.beatback.session.BeatbackData
 import de.luckymcdev.foundryengine.Common
 import de.luckymcdev.foundryengine.util.common.FileIO
 import de.luckymcdev.foundryengine.util.common.ReflectionHelper
 import net.minecraft.client.Minecraft
 import net.minecraft.client.server.IntegratedServer
+import net.minecraft.core.BlockPos
 import net.minecraft.core.Registry
 import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.core.registries.Registries
@@ -55,11 +57,23 @@ class HelperFunctions {
         return server.getLevel(ResourceKey.create(Registries.DIMENSION, id("level_dim")))
     }
     static void teleportToLevelDim(ServerPlayer player) {
+        def levelDim = getLevelDim(player.level().server)
         player.teleport(new TeleportTransition(
-            player.level().server.getLevel(ResourceKey.create(Registries.DIMENSION, id("level_dim"))),
-            new Vec3(0.5, 1, 0), Vec3.ZERO,
+            levelDim,
+            new Vec3(0.5, findGroundAt(levelDim, 0, 0), 0), Vec3.ZERO,
             0, 0, TeleportTransition.DO_NOTHING
         ))
+    }
+    static Integer findGroundAt(ServerLevel level, Integer x, Integer z) {
+        def ground = level.height + 1
+        for (int y = level.height; y >= -64; y--) {
+            def pos = new BlockPos(x, y, z)
+            def state = level.getBlockState(pos)
+
+            if (!state.getCollisionShape(level, pos).isEmpty()) break
+            ground = y
+        }
+        return ground
     }
     static void setEnabledWorldCommands(MinecraftServer server, Boolean enabled) {
         def worldData = (WorldData) ReflectionHelper.getFieldValue(server, "worldData")

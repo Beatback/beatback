@@ -127,6 +127,7 @@ class BlockAndItemRegistry implements BundleEntrypoint {
     ]
     static def trigger_blocks = TRIGGER_TYPES.keySet().collect {b ->
         def builder = BlockBuilder.create(HelperFunctions.id("${b}_trigger"))
+            .properties {it.noCollision()}
             .ghost((player, state) -> BeatbackData.INSTANCE.buildMode)
 //            .tag(Common.id("beatback", "trigger_blocks"))
             .use {state, level, pos, player, result ->

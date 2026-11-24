@@ -2,6 +2,7 @@ package common.beatback.levels
 
 import common.beatback.game.PercentageHandler
 import common.beatback.game.PlayerHandler
+import common.beatback.game.StartposHandler
 import common.beatback.game.triggers.TriggerPlayHandler
 import common.beatback.levels.gui.LevelSelectionScreen
 import common.beatback.levels.info.LevelInfo
@@ -40,8 +41,10 @@ class LevelLoader implements BundleEntrypoint {
     static final def FM_DOWNLOADING_VARIABLE_NAME = "downloading_level"
     static final def FM_RESTART_VARIABLE_NAME = "restart_level"
     static final def FM_ENABLE_DEATH_SCREEN_VARIABLE_NAME = "enable_death_screen"
-    
+
     static final def DEFAULT_PLAY_RENDER_DIST = 16
+
+    static Boolean restartingLevel = false
 
     static @Nullable String currentlyOpenedLevel
     static @Nullable String currentlyOpenedInstance
@@ -176,6 +179,8 @@ class LevelLoader implements BundleEntrypoint {
     }
     static void restartLevel() {
         stopLevelSong()
+
+        restartingLevel = true
         openLevel(currentlyOpenedLevel)
     }
 
@@ -191,6 +196,10 @@ class LevelLoader implements BundleEntrypoint {
         HelperFunctions.teleportToLevelDim(player)
         BeatbackData.INSTANCE.speed = 0
 
+        if (!restartingLevel) StartposHandler.currentStartPos = 0
+        StartposHandler.calculateSortedStartPosZs()
+        if (StartposHandler.currentStartPos > 0) StartposHandler.tpToCurrentStartpos()
+
         TriggerPlayHandler.calculateSortedTriggers()
         PercentageHandler.calculateLevelTime()
         Minecraft.getInstance().soundManager.stop()
@@ -200,6 +209,8 @@ class LevelLoader implements BundleEntrypoint {
 
         Minecraft.getInstance().options.renderDistance().set(DEFAULT_PLAY_RENDER_DIST)
         calculateLevelSong(currentlyOpenedLevel, levelIdToTrackInfo[currentlyOpenedLevel].ext())
+
+        restartingLevel = false
     }
 
     static void calculateLevelSong(String levelId, String ext) {

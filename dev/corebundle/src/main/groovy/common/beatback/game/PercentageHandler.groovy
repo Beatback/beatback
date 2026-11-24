@@ -75,7 +75,7 @@ class PercentageHandler implements BundleEntrypoint { // TODO: test with speed c
             it.forEach {
                 lastTrigger = it.reversed().find {dim.getBlockState(it).block == block}
             }
-            if (lastTrigger != null) foundTriggers.push(lastTrigger)
+            if (lastTrigger != null) foundTriggers.add(lastTrigger)
         }
 
         return foundTriggers

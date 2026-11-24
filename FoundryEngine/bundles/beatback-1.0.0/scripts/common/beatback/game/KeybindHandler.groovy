@@ -10,7 +10,8 @@ import net.neoforged.neoforge.client.settings.KeyModifier
 
 class KeybindHandler implements BundleEntrypoint {
     final static def BLACKLISTED_KEYBINDS = [
-        "key.swapOffhand"
+        "key.swapOffhand",
+        "key.drop"
     ]
 
     @Override

@@ -43,6 +43,11 @@ class CommandRegistry implements BundleEntrypoint {
                         startTestMap(it.source.player)
                         return 1
                     })
+                    .then(Commands.literal("print_triggers").executes {
+                        println("Triggers: ${BeatbackData.INSTANCE.triggersInLevel}")
+                        println("Startposes: ${BeatbackData.INSTANCE.startposesInLevel}")
+                        return 1
+                    })
                     .then(Commands.literal("clear_trigger_locations").executes {
                         BeatbackData.INSTANCE.triggersInLevel.forEach {p ->
                             it.source.level.setBlock(new BlockPos(
@@ -54,8 +59,7 @@ class CommandRegistry implements BundleEntrypoint {
                         BeatbackData.INSTANCE.triggersInLevel = new ListTag(0)
 
                         return 1
-                    }
-                    )
+                    })
             )
         }
         // TODO: remove chat gui and most guis
