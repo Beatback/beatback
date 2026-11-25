@@ -5,6 +5,7 @@ import common.beatback.levels.LevelLoader
 import common.beatback.lib.HelperFunctions
 import common.beatback.registry.KeybindRegistry
 import common.beatback.session.BeatbackData
+import de.keksuccino.fancymenu.customization.variables.VariableHandler
 import de.luckymcdev.foundryengine.event.common.ClientEvents
 import de.luckymcdev.foundryengine.script.common.BundleEntrypoint
 import net.minecraft.client.Minecraft
@@ -13,13 +14,17 @@ import net.minecraft.nbt.ListTag
 import net.minecraft.world.phys.Vec3
 
 class StartposHandler implements BundleEntrypoint { // TODO: add song and percentage offsets
+    final static def SELECTED_STARTPOS_FM_VARIABLE_NAME = "selected_startpos"
+    final static def STARTPOS_AMOUNT_FM_VARIABLE_NAME = "startpos_amount"
+    final static def STARTPOS_CHANGED_FM_VARIABLE_NAME = "startpos_changed"
+
     static ArrayList<BlockPos> sortedStartPoses = [new BlockPos(0, 1, 0)]
     static Integer currentStartPos = 0
 
     @Override
     void onLoad() {
         ClientEvents.tick {
-            if (BeatbackData.INSTANCE.buildMode) return
+            if (BeatbackData.INSTANCE.buildMode || sortedStartPoses.size() < 2) return
 
             while (KeybindRegistry.INSTANCED_KEYBINDS.get("next_startpos").consumeClick()) {
                 currentStartPos = (currentStartPos + 1) % sortedStartPoses.size()
@@ -36,6 +41,7 @@ class StartposHandler implements BundleEntrypoint { // TODO: add song and percen
 
     static def onStartPosChange() {
 //        setStartposToCurrent() // TEST
+        VariableHandler.setVariable(STARTPOS_CHANGED_FM_VARIABLE_NAME, "1")
         LevelLoader.restartLevel()
     }
 
@@ -68,5 +74,6 @@ class StartposHandler implements BundleEntrypoint { // TODO: add song and percen
                 ((ListTag)it).getInt(2).get()
             ))
         }
+        VariableHandler.setVariable(STARTPOS_AMOUNT_FM_VARIABLE_NAME, String.valueOf(sortedStartPoses.size() - 1))
     }
 }

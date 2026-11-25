@@ -45,6 +45,7 @@ class LevelLoader implements BundleEntrypoint {
     static final def DEFAULT_PLAY_RENDER_DIST = 16
 
     static Boolean restartingLevel = false
+    static Integer lastChangedStartpos = null
 
     static @Nullable String currentlyOpenedLevel
     static @Nullable String currentlyOpenedInstance
@@ -90,7 +91,7 @@ class LevelLoader implements BundleEntrypoint {
             // CommandRegistry.startTestMap((ServerPlayer)it.entity) // TEST
             startLevel() // TODO: add some delay?
         }
-        BundleEvents.custom(ScreenEvent.Closing.class, { // TODO: fix sync
+        BundleEvents.custom(ScreenEvent.Closing.class, {
             if (
                 !(it.screen instanceof LevelLoadingScreen) ||
                 currentlyOpenedInstance == null
@@ -181,6 +182,12 @@ class LevelLoader implements BundleEntrypoint {
         stopLevelSong()
 
         restartingLevel = true
+        if (lastChangedStartpos == StartposHandler.currentStartPos) {
+            VariableHandler.removeVariable(StartposHandler.STARTPOS_CHANGED_FM_VARIABLE_NAME)
+            lastChangedStartpos = null
+        }
+        else if (VariableHandler.variableExists(StartposHandler.STARTPOS_CHANGED_FM_VARIABLE_NAME)) lastChangedStartpos = StartposHandler.currentStartPos
+
         openLevel(currentlyOpenedLevel)
     }
 
@@ -198,9 +205,7 @@ class LevelLoader implements BundleEntrypoint {
         Minecraft.getInstance().options.renderDistance().set(DEFAULT_PLAY_RENDER_DIST)
 
         TriggerPlayHandler.calculateSortedTriggers()
-        if (!restartingLevel) StartposHandler.currentStartPos = 0
-        StartposHandler.calculateSortedStartPoses()
-        if (StartposHandler.currentStartPos > 0) StartposHandler.setStartposToCurrent()
+        calculateAndSetStartposes()
         PercentageHandler.calculateLevelTime()
 
         Minecraft.getInstance().soundManager.stop()
@@ -210,6 +215,14 @@ class LevelLoader implements BundleEntrypoint {
 
         calculateLevelSong(currentlyOpenedLevel, levelIdToTrackInfo[currentlyOpenedLevel].ext())
         restartingLevel = false
+    }
+
+    static void calculateAndSetStartposes() {
+        if (!restartingLevel) StartposHandler.currentStartPos = 0
+        StartposHandler.calculateSortedStartPoses()
+        if (StartposHandler.currentStartPos > 0) StartposHandler.setStartposToCurrent()
+
+        VariableHandler.setVariable(StartposHandler.SELECTED_STARTPOS_FM_VARIABLE_NAME, String.valueOf(StartposHandler.currentStartPos))
     }
 
     static void calculateLevelSong(String levelId, String ext) {
