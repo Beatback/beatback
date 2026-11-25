@@ -49,6 +49,23 @@ class PercentageHandler implements BundleEntrypoint { // TODO: test with speed c
             levelTime += (nextZPos - pos.z) / speedTrigger.blocksPerTick
         }
     }
+    static Integer getLevelTimeOnZPos(Integer zPos) {
+        def time = 0
+        def dim = HelperFunctions.getLevelDim(Minecraft.getInstance().singleplayerServer)
+        def speedTriggers = getFinalTriggersOfName(SPEED_TRIGGER_NAME).findAll {
+            it.z <= zPos
+        }
+
+        if (speedTriggers.isEmpty() || speedTriggers[0].z != 0) return 0
+        for (int i = 0; i < speedTriggers.size(); i++) {
+            def nextZPos = (i == speedTriggers.size() - 1) ? zPos : speedTriggers[i + 1].z
+            def pos = speedTriggers.get(i)
+            def speedTrigger = (SpeedTriggerBlockEntity)dim.getChunkAt(pos).getBlockEntity(pos)
+
+            time += 2 * ((nextZPos - pos.z) / speedTrigger.blocksPerTick) // See below
+        }
+        return time
+    }
 //    static Double calculatePercentageAtZValue(Integer zValue) {
 //        return 0
 //    }

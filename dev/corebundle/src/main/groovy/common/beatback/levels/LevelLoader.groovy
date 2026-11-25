@@ -21,6 +21,7 @@ import de.luckymcdev.foundryengine.event.common.PlayerEvents
 import de.luckymcdev.foundryengine.script.common.BundleEntrypoint
 import de.luckymcdev.foundryengine.sound.client.Mp3AudioStream
 import de.luckymcdev.foundryengine.util.common.FileIO
+import de.luckymcdev.foundryengine.util.common.ReflectionHelper
 import de.luckymcdev.foundryengine.world.common.StorageSourceManager
 import net.minecraft.client.Minecraft
 import net.minecraft.client.gui.screens.DeathScreen
@@ -34,6 +35,7 @@ import net.minecraft.sounds.SoundSource
 import net.minecraft.world.level.GameType
 import net.neoforged.neoforge.client.event.ScreenEvent
 import org.jspecify.annotations.Nullable
+import org.lwjgl.openal.AL11
 
 class LevelLoader implements BundleEntrypoint {
     static final def FM_LEVEL_VARIABLE_NAME = "level_to_open"
@@ -43,6 +45,8 @@ class LevelLoader implements BundleEntrypoint {
     static final def FM_ENABLE_DEATH_SCREEN_VARIABLE_NAME = "enable_death_screen"
 
     static final def DEFAULT_PLAY_RENDER_DIST = 16
+
+    static Integer startingTick = 0
 
     static Boolean restartingLevel = false
     static Integer lastChangedStartpos = null
@@ -98,7 +102,7 @@ class LevelLoader implements BundleEntrypoint {
             ) return
 
             new Thread({
-                playLevelSong()
+                playLevelSong((Integer)(Math.floor(startingTick / 2)))
             }).start()
         })
         PlayerEvents.loggedOut {
@@ -209,7 +213,8 @@ class LevelLoader implements BundleEntrypoint {
         PercentageHandler.calculateLevelTime()
 
         Minecraft.getInstance().soundManager.stop()
-        PlayerHandler.tick = 0
+        startingTick = StartposHandler.currentStartPos == 0 ? 0 : PercentageHandler.getLevelTimeOnZPos(StartposHandler.getCurrentStartingBlockPosition().z)
+        PlayerHandler.tick = startingTick
         BeatbackData.INSTANCE.buildMode = false
         BeatbackData.INSTANCE.won = false
 
@@ -252,7 +257,14 @@ class LevelLoader implements BundleEntrypoint {
         currentlyPlayingSong = clip
     }
     static void playLevelSong() {
+        playLevelSong(0)
+    }
+    static void playLevelSong(Integer offsetInTicks) {
         if (currentlyPlayingSong == null) return
+        Float secondsOffset = offsetInTicks / 20 // TODO: account for TPS?? does this even need it
+
+        int source = ReflectionHelper.getFieldValue(currentlyPlayingSong, "source")
+        AL11.alSourcef(source, AL11.AL_SEC_OFFSET, secondsOffset)
 
         currentlyPlayingSong.setVolume(Minecraft.getInstance().options.getSoundSourceVolume(SoundSource.MUSIC)) // TODO: replace main menu music
         currentlyPlayingSong.play()

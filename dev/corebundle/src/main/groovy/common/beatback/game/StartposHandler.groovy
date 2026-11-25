@@ -60,8 +60,11 @@ class StartposHandler implements BundleEntrypoint { // TODO: add song and percen
         }
         player.teleportTo(currentStartingPos.x(), currentStartingPos.y(), currentStartingPos.z())
     }
+    static BlockPos getCurrentStartingBlockPosition() {
+        return sortedStartPoses.get(currentStartPos)
+    }
     static Vec3 getStartingPosition(Integer startpos) {
-        def currentStartPosition = sortedStartPoses.get(startpos)
+        def currentStartPosition = getCurrentStartingBlockPosition()
         return new Vec3(0.5, HelperFunctions.findGroundAt(HelperFunctions.getLevelDim(Minecraft.getInstance().singleplayerServer), 0, currentStartPosition.z, currentStartPosition.y), currentStartPosition.z)
     }
     static void calculateSortedStartPoses() {
