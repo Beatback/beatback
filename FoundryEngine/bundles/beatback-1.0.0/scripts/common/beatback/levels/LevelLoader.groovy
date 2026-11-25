@@ -195,21 +195,20 @@ class LevelLoader implements BundleEntrypoint {
         player.connection.send(new ClientboundSetHeldSlotPacket(0))
         HelperFunctions.teleportToLevelDim(player)
         BeatbackData.INSTANCE.speed = 0
-
-        if (!restartingLevel) StartposHandler.currentStartPos = 0
-        StartposHandler.calculateSortedStartPosZs()
-        if (StartposHandler.currentStartPos > 0) StartposHandler.tpToCurrentStartpos()
+        Minecraft.getInstance().options.renderDistance().set(DEFAULT_PLAY_RENDER_DIST)
 
         TriggerPlayHandler.calculateSortedTriggers()
+        if (!restartingLevel) StartposHandler.currentStartPos = 0
+        StartposHandler.calculateSortedStartPoses()
+        if (StartposHandler.currentStartPos > 0) StartposHandler.setStartposToCurrent()
         PercentageHandler.calculateLevelTime()
+
         Minecraft.getInstance().soundManager.stop()
         PlayerHandler.tick = 0
         BeatbackData.INSTANCE.buildMode = false
         BeatbackData.INSTANCE.won = false
 
-        Minecraft.getInstance().options.renderDistance().set(DEFAULT_PLAY_RENDER_DIST)
         calculateLevelSong(currentlyOpenedLevel, levelIdToTrackInfo[currentlyOpenedLevel].ext())
-
         restartingLevel = false
     }
 

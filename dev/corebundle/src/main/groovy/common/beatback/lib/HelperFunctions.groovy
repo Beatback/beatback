@@ -60,18 +60,38 @@ class HelperFunctions {
         def levelDim = getLevelDim(player.level().server)
         player.teleport(new TeleportTransition(
             levelDim,
-            new Vec3(0.5, findGroundAt(levelDim, 0, 0), 0), Vec3.ZERO,
+            new Vec3(0.5, findGroundFromBottomAt(levelDim, 0, 0, 1), 0), Vec3.ZERO,
             0, 0, TeleportTransition.DO_NOTHING
         ))
     }
     static Integer findGroundAt(ServerLevel level, Integer x, Integer z) {
-        def ground = level.height + 1
-        for (int y = level.height; y >= -64; y--) {
+        return findGroundAt(level, x, z, level.height)
+    }
+    static Integer findGroundAt(ServerLevel level, Integer x, Integer z, Integer maxHeight) {
+        def ground = maxHeight
+        for (int y = maxHeight - 1; y >= -64; y--) {
             def pos = new BlockPos(x, y, z)
             def state = level.getBlockState(pos)
 
             if (!state.getCollisionShape(level, pos).isEmpty()) break
             ground = y
+        }
+        return ground
+    }
+    static Integer findGroundFromBottomAt(ServerLevel level, Integer x, Integer z, Integer minHeight) {
+        def ground = level.height
+        for (int y = minHeight; y < level.height; y++) {
+            def pos = new BlockPos(x, y, z)
+            def state1 = level.getBlockState(pos)
+            def state2 = level.getBlockState(pos.above())
+
+            if (
+                !state1.getCollisionShape(level, pos).isEmpty() ||
+                !state2.getCollisionShape(level, pos).isEmpty()
+            ) continue
+
+            ground = y
+            break
         }
         return ground
     }
