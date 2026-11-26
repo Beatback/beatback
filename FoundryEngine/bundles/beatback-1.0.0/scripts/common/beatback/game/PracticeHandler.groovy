@@ -17,6 +17,7 @@ class PracticeHandler implements BundleEntrypoint {
     final static String SET_PRACTICE_MODE_FM_VARIABLE_NAME = "set_practice_mode"
     final static String IN_PRACTICE_MODE_FM_VARIABLE_NAME = "practice_mode"
     final static String IN_SAFE_MODE_FM_VARIABLE_NAME = "safe_mode"
+    final static String LAST_CHECKPOINT_FRACTION = "last_checkpoint_fraction"
 
     static boolean inPractice = false
     static ArrayList<Vec3> checkpoints = []
@@ -34,9 +35,13 @@ class PracticeHandler implements BundleEntrypoint {
             if (!LevelLoader.currentlyOpenedInstance || !inPractice) return
 
             def player = HelperFunctions.getSingleplayerServerPlayer()
-            while (KeybindRegistry.INSTANCED_KEYBINDS.get("add_checkpoint").consumeClick()) checkpoints.add(player.position())
+            while (KeybindRegistry.INSTANCED_KEYBINDS.get("add_checkpoint").consumeClick()) {
+                checkpoints.add(player.position())
+                recalculateLastCheckpointFraction()
+            }
             while (KeybindRegistry.INSTANCED_KEYBINDS.get("remove_checkpoint").consumeClick()) {
                 if (checkpoints.size() > 1) checkpoints.removeLast()
+                recalculateLastCheckpointFraction()
             }
         }
     }
@@ -49,7 +54,16 @@ class PracticeHandler implements BundleEntrypoint {
         inPractice = practiceMode
 
         if (!practiceMode) checkpoints = []
-        else checkpoints = [new Vec3(0.5, HelperFunctions.getLevelDimOriginGround(Minecraft.getInstance().singleplayerServer), 0)]
+        else {
+            checkpoints = [
+                (
+                    StartposHandler.currentStartPos > 0 ?
+                    StartposHandler.getCurrentStartingPosition() :
+                    new Vec3(0.5, HelperFunctions.getLevelDimOriginGround(Minecraft.getInstance().singleplayerServer), 0)
+                )
+            ]
+            recalculateLastCheckpointFraction()
+        }
     }
     static void teleportToLastCheckpoint() {
         def player = HelperFunctions.getSingleplayerServerPlayer()
@@ -61,5 +75,11 @@ class PracticeHandler implements BundleEntrypoint {
 
         player.teleportTo(practicePos.x(), practicePos.y(), practicePos.z())
         ClientHooks.onMovementInputUpdate(player, Minecraft.getInstance().player.input)
+    }
+    static Double recalculateLastCheckpointFraction() {
+        def fraction = PercentageHandler.calculatePercentageAtTick(PercentageHandler.getLevelTimeOnZPos(checkpoints.getLast().z())) / 100
+
+        VariableHandler.setVariable(LAST_CHECKPOINT_FRACTION, String.valueOf(fraction))
+        return fraction
     }
 }

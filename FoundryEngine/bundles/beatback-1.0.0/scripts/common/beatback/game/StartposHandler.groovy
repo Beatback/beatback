@@ -41,7 +41,10 @@ class StartposHandler implements BundleEntrypoint { // TODO: add song and percen
 
     static def onStartPosChange() {
         VariableHandler.setVariable(STARTPOS_CHANGED_FM_VARIABLE_NAME, "1")
-        if (PracticeHandler.inPractice) PracticeHandler.checkpoints = [getCurrentStartingPosition()]
+        if (PracticeHandler.inPractice) {
+            PracticeHandler.checkpoints = [getCurrentStartingPosition()]
+            PracticeHandler.recalculateLastCheckpointFraction()
+        }
 
 //        setStartposToCurrent() // TEST
         LevelLoader.restartLevel()

@@ -66,9 +66,9 @@ class PercentageHandler implements BundleEntrypoint { // TODO: test with speed c
         }
         return time
     }
-//    static Double calculatePercentageAtZValue(Integer zValue) {
-//        return 0
-//    }
+    static Double calculatePercentageAtTick(Integer tick) {
+        return Math.min(Math.floor(((tick / 2) / levelTime) * 1000) / 10, 100.0D) // About the /2 - idk man, it needs it fsr, maybe something gets activated twice because I'm doing everything in common
+    }
     static void setLevelPercentFmVariable() {
         if (levelTime == 0) {
             VariableHandler.setVariable(LEVEL_PERCENT_FM_VARIABLE, "0.0")
@@ -76,7 +76,7 @@ class PercentageHandler implements BundleEntrypoint { // TODO: test with speed c
         }
 
         VariableHandler.setVariable(LEVEL_PERCENT_FM_VARIABLE, String.valueOf(
-            Math.min(Math.floor((PlayerHandler.tick / 2) / levelTime * 1000) / 10, 100.0D) // About the /2 - idk man, it needs it fsr, maybe something gets activated twice because I'm doing everything in common
+            calculatePercentageAtTick(PlayerHandler.tick)
         ))
     }
 

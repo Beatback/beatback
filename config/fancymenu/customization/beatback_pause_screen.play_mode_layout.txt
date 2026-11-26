@@ -3,13 +3,13 @@ type = fancymenu_layout
 layout-meta {
   identifier = pause_screen.play_mode
   render_custom_elements_behind_vanilla = false
-  last_edited_time = 1795720531830
+  last_edited_time = 1795723390974
   is_enabled = true
   randommode = false
   randomgroup = 1
   randomonlyfirsttime = false
   layout_index = 0
-  [loading_requirement_container_meta:63fa8b19-b47a-499d-aba7-6390e012d7e8-1795720485236] = [groups:][instances:]
+  [loading_requirement_container_meta:cfe59a08-5ff8-4a7d-91ab-da491e74579f-1795723313028] = [groups:][instances:]
 }
 
 menu_background {
@@ -638,7 +638,7 @@ element {
   should_be_affected_by_decoration_overlays = true
   in_editor_color = #FFC800FF
   advanced_posx = {"placeholder":"calc","values":{"expression":"%!n!%%!s!%%!s!%%!s!%%!s!%({"placeholder":"guiwidth"} / 2) - (204 / 2)%!n!%","decimal":"true"}}
-  advanced_posy = {"placeholder":"calc","values":{"expression":"%!n!%%!s!%%!s!%%!s!%%!s!%({"placeholder":"guiheight"} / 2) - ({"placeholder":"elementheight","values":{"id":"b3864c4f-aa06-46b1-a57d-f1f6008cc8a1-1793125338024"}} / 2)%!n!%","decimal":"true"}}
+  advanced_posy = {"placeholder":"calc","values":{"expression":"%!n!%%!s!%%!s!%%!s!%%!s!%({"placeholder":"guiheight"} / 2) - ({"placeholder":"elementheight","values":{"id":"b3864c4f-aa06-46b1-a57d-f1f6008cc8a1-1793125338024"}} / 1)%!n!%","decimal":"true"}}
   advanced_width = 98
   advanced_height = -2147483648
   stretch_x = false
@@ -718,7 +718,7 @@ element {
   should_be_affected_by_decoration_overlays = true
   in_editor_color = #FFC800FF
   advanced_posx = {"placeholder":"calc","values":{"expression":"%!n!%%!s!%%!s!%%!s!%%!s!%({"placeholder":"guiwidth"} / 2) - (204 / 2) + 8 + {"placeholder":"elementwidth","values":{"id":"b3864c4f-aa06-46b1-a57d-f1f6008cc8a1-1793125338024"}}%!n!%","decimal":"true"}}
-  advanced_posy = {"placeholder":"calc","values":{"expression":"%!n!%%!s!%%!s!%%!s!%%!s!%({"placeholder":"guiheight"} / 2) - ({"placeholder":"elementheight","values":{"id":"b3864c4f-aa06-46b1-a57d-f1f6008cc8a1-1793125338024"}} / 2)%!n!%","decimal":"true"}}
+  advanced_posy = {"placeholder":"elementposy","values":{"id":"ccb9f206-8947-43ee-8557-3bdfb5e1d466-1793125754342"}}
   advanced_width = 98
   advanced_height = -2147483648
   stretch_x = false
