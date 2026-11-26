@@ -40,6 +40,14 @@ class TriggerPlayHandler implements BundleEntrypoint {
             ((AbstractTriggerBlockEntity)be).trigger(player)
         }
     }
+    static void activateTriggersBeforeZ(ServerPlayer player, Double z) {
+        sortedTriggers.keySet().forEach {
+            if (it >= z) return
+            sortedTriggers.get(it).forEach {
+                activateTriggerColumn(player, it)
+            }
+        }
+    }
     static void calculateSortedTriggers() {
         sortedTriggers = [:]
         LinkedHashMap<Integer, LinkedHashMap<Integer, ArrayList<BlockPos>>> ZXTriggers = [:]

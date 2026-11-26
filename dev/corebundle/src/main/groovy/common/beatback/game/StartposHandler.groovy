@@ -40,8 +40,10 @@ class StartposHandler implements BundleEntrypoint { // TODO: add song and percen
     void onUnload() {}
 
     static def onStartPosChange() {
-//        setStartposToCurrent() // TEST
         VariableHandler.setVariable(STARTPOS_CHANGED_FM_VARIABLE_NAME, "1")
+        if (PracticeHandler.inPractice) PracticeHandler.checkpoints = [getCurrentStartingPosition()]
+
+//        setStartposToCurrent() // TEST
         LevelLoader.restartLevel()
     }
 
@@ -52,20 +54,15 @@ class StartposHandler implements BundleEntrypoint { // TODO: add song and percen
         def currentStartingPos = getStartingPosition(startpos)
         def player = HelperFunctions.getSingleplayerServerPlayer()
 
-        TriggerPlayHandler.sortedTriggers.keySet().forEach {
-            if (it >= currentStartingPos.z()) return
-            TriggerPlayHandler.sortedTriggers.get(it).forEach {
-                TriggerPlayHandler.activateTriggerColumn(player, it)
-            }
-        }
+        TriggerPlayHandler.activateTriggersBeforeZ(player, currentStartingPos.z())
         player.teleportTo(currentStartingPos.x(), currentStartingPos.y(), currentStartingPos.z())
     }
-    static BlockPos getCurrentStartingBlockPosition() {
-        return sortedStartPoses.get(currentStartPos)
-    }
     static Vec3 getStartingPosition(Integer startpos) {
-        def currentStartPosition = getCurrentStartingBlockPosition()
+        def currentStartPosition = sortedStartPoses.get(startpos)
         return new Vec3(0.5, HelperFunctions.findGroundAt(HelperFunctions.getLevelDim(Minecraft.getInstance().singleplayerServer), 0, currentStartPosition.z, currentStartPosition.y), currentStartPosition.z)
+    }
+    static Vec3 getCurrentStartingPosition() {
+        return getStartingPosition(currentStartPos)
     }
     static void calculateSortedStartPoses() {
         sortedStartPoses = [new BlockPos(0, 1, 0)]

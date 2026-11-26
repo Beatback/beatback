@@ -12,7 +12,10 @@ import org.lwjgl.glfw.GLFW
 class KeybindRegistry implements BundleEntrypoint {
     static final LinkedHashMap<String, Integer> KEYBINDS = [
         "next_startpos": GLFW.GLFW_KEY_E,
-        "prev_startpos": GLFW.GLFW_KEY_Q
+        "prev_startpos": GLFW.GLFW_KEY_Q,
+
+        "add_checkpoint": GLFW.GLFW_KEY_Z,
+        "remove_checkpoint": GLFW.GLFW_KEY_X
     ]
     static final LinkedHashMap<String, KeyMapping> INSTANCED_KEYBINDS = []
 

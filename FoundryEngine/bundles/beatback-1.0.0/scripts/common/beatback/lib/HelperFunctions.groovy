@@ -60,7 +60,7 @@ class HelperFunctions {
         def levelDim = getLevelDim(player.level().server)
         player.teleport(new TeleportTransition(
             levelDim,
-            new Vec3(0.5, findGroundFromBottomAt(levelDim, 0, 0, 1), 0), Vec3.ZERO,
+            new Vec3(0.5, getDimOriginGround(levelDim), 0), Vec3.ZERO,
             0, 0, TeleportTransition.DO_NOTHING
         ))
     }
@@ -94,6 +94,12 @@ class HelperFunctions {
             break
         }
         return ground
+    }
+    static Integer getDimOriginGround(ServerLevel dim) {
+        return findGroundFromBottomAt(dim, 0, 0, 1)
+    }
+    static Integer getLevelDimOriginGround(MinecraftServer server) {
+        return findGroundFromBottomAt(getLevelDim(server), 0, 0, 1)
     }
     static void setEnabledWorldCommands(MinecraftServer server, Boolean enabled) {
         def worldData = (WorldData) ReflectionHelper.getFieldValue(server, "worldData")

@@ -2,6 +2,7 @@ package common.beatback.levels
 
 import common.beatback.game.PercentageHandler
 import common.beatback.game.PlayerHandler
+import common.beatback.game.PracticeHandler
 import common.beatback.game.StartposHandler
 import common.beatback.game.triggers.TriggerPlayHandler
 import common.beatback.levels.gui.LevelSelectionScreen
@@ -33,6 +34,7 @@ import net.minecraft.client.sounds.JOrbisAudioStream
 import net.minecraft.network.protocol.game.ClientboundSetHeldSlotPacket
 import net.minecraft.sounds.SoundSource
 import net.minecraft.world.level.GameType
+import net.minecraft.world.phys.Vec3
 import net.neoforged.neoforge.client.event.ScreenEvent
 import org.jspecify.annotations.Nullable
 import org.lwjgl.openal.AL11
@@ -183,6 +185,7 @@ class LevelLoader implements BundleEntrypoint {
         new EnterWorldAction().execute(currentlyOpenedInstance)
     }
     static void restartLevel() {
+        if (currentlyOpenedLevel == null) return
         stopLevelSong()
 
         restartingLevel = true
@@ -199,6 +202,8 @@ class LevelLoader implements BundleEntrypoint {
         def player = HelperFunctions.getSingleplayerServerPlayer()
         def server = player.level().server
 
+        if (!restartingLevel) PracticeHandler.setPracticeMode(false)
+
         HelperFunctions.setEnabledWorldCommands(server, false)
         player.setGameMode(GameType.SURVIVAL)
         player.inventory.selectedSlot = 0
@@ -210,10 +215,20 @@ class LevelLoader implements BundleEntrypoint {
 
         TriggerPlayHandler.calculateSortedTriggers()
         calculateAndSetStartposes()
+        if (PracticeHandler.inPractice) PracticeHandler.teleportToLastCheckpoint()
+        VariableHandler.setVariable(PracticeHandler.IN_SAFE_MODE_FM_VARIABLE_NAME, StartposHandler.currentStartPos > 0 || PracticeHandler.inPractice ? "1" : "0")
         PercentageHandler.calculateLevelTime()
 
         Minecraft.getInstance().soundManager.stop()
-        startingTick = StartposHandler.currentStartPos == 0 ? 0 : PercentageHandler.getLevelTimeOnZPos(StartposHandler.getCurrentStartingBlockPosition().z)
+        startingTick = (
+            PracticeHandler.inPractice ?
+            PercentageHandler.getLevelTimeOnZPos(PracticeHandler.checkpoints.getLast().z) :
+            (
+                StartposHandler.currentStartPos != 0 ?
+                PercentageHandler.getLevelTimeOnZPos(StartposHandler.getCurrentStartingPosition().z()) :
+                0
+            )
+        )
         PlayerHandler.tick = startingTick
         BeatbackData.INSTANCE.buildMode = false
         BeatbackData.INSTANCE.won = false
