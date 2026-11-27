@@ -58,11 +58,23 @@ class HelperFunctions {
     }
     static void teleportToLevelDim(ServerPlayer player) {
         def levelDim = getLevelDim(player.level().server)
+
+        levelDim.setChunkForced(0, 0, true)
         player.teleport(new TeleportTransition(
             levelDim,
             new Vec3(0.5, getDimOriginGround(levelDim), 0), Vec3.ZERO,
             0, 0, TeleportTransition.DO_NOTHING
         ))
+    }
+    static void teleportToAndForceLoad(ServerPlayer player, Double x, Double y, Double z) {
+        def chunk = player.level().getChunkAt(BlockPos.containing(
+            x,
+            y,
+            z
+        ))
+
+        player.level().setChunkForced(chunk.pos.x(), chunk.pos.z(), true)
+        player.teleportTo(x, y, z)
     }
     static Integer findGroundAt(ServerLevel level, Integer x, Integer z) {
         return findGroundAt(level, x, z, level.height)

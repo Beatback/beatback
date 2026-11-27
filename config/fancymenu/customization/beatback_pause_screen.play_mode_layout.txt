@@ -3,13 +3,13 @@ type = fancymenu_layout
 layout-meta {
   identifier = pause_screen.play_mode
   render_custom_elements_behind_vanilla = false
-  last_edited_time = 1795723390974
+  last_edited_time = 1795734058228
   is_enabled = true
   randommode = false
   randomgroup = 1
   randomonlyfirsttime = false
   layout_index = 0
-  [loading_requirement_container_meta:cfe59a08-5ff8-4a7d-91ab-da491e74579f-1795723313028] = [groups:][instances:]
+  [loading_requirement_container_meta:29987840-d60f-4163-a941-d1d59e405d5c-1795733967812] = [groups:][instances:]
 }
 
 menu_background {
@@ -429,6 +429,7 @@ element {
   transparent_background = false
   restartbackgroundanimations = true
   nine_slice_custom_background = false
+  description = Exiting practice mode will put you back at the start of the level
   label = Exit Practice Mode
   navigatable = true
   widget_active_state_requirement_container_identifier = a8b0f9bb-4c5a-4539-91c4-acd45917b34e-1793125338024
@@ -511,6 +512,7 @@ element {
   transparent_background = false
   restartbackgroundanimations = true
   nine_slice_custom_background = false
+  description = Practice mode allows you to leave checkpoints in the level by pressing the keybind you have set in the settings%n%%n%Practice mode completions will not be counted towards your percentage high score
   label = Enter Practice Mode
   navigatable = true
   widget_active_state_requirement_container_identifier = a8b0f9bb-4c5a-4539-91c4-acd45917b34e-1793125338024

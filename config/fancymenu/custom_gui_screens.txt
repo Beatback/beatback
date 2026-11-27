@@ -157,3 +157,14 @@ custom_gui {
   popup_mode_background_overlay = true
 }
 
+custom_gui {
+  identifier = win_screen.safe_mode
+  title = 
+  allow_esc = false
+  transparent_world_background = true
+  transparent_world_background_overlay = false
+  pause_game = false
+  popup_mode = false
+  popup_mode_background_overlay = true
+}
+

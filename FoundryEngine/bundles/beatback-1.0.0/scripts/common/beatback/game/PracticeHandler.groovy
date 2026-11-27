@@ -16,6 +16,7 @@ import net.neoforged.neoforge.client.ClientHooks
 class PracticeHandler implements BundleEntrypoint {
     final static String SET_PRACTICE_MODE_FM_VARIABLE_NAME = "set_practice_mode"
     final static String IN_PRACTICE_MODE_FM_VARIABLE_NAME = "practice_mode"
+    final static String REMOVE_SAFE_MODE_FM_VARIABLE_NAME = "remove_safe_mode"
     final static String IN_SAFE_MODE_FM_VARIABLE_NAME = "safe_mode"
     final static String LAST_CHECKPOINT_FRACTION = "last_checkpoint_fraction"
 
@@ -32,6 +33,13 @@ class PracticeHandler implements BundleEntrypoint {
                 setPracticeMode(practiceMode)
                 if (!practiceMode && LevelLoader.currentlyOpenedInstance != null) LevelLoader.restartLevel()
             }
+            else if (VariableHandler.variableExists(REMOVE_SAFE_MODE_FM_VARIABLE_NAME)) {
+                VariableHandler.removeVariable(REMOVE_SAFE_MODE_FM_VARIABLE_NAME)
+
+                setPracticeMode(false)
+                StartposHandler.currentStartPos = 0
+            }
+
             if (!LevelLoader.currentlyOpenedInstance || !inPractice) return
 
             def player = HelperFunctions.getSingleplayerServerPlayer()
@@ -73,7 +81,7 @@ class PracticeHandler implements BundleEntrypoint {
         if (practicePos.z() < 0.5) BeatbackData.INSTANCE.tiltingRight = true
         else if (practicePos.z() > 0.5) BeatbackData.INSTANCE.tiltingLeft = true
 
-        player.teleportTo(practicePos.x(), practicePos.y(), practicePos.z())
+        HelperFunctions.teleportToAndForceLoad(player, practicePos.x(), practicePos.y(), practicePos.z())
         ClientHooks.onMovementInputUpdate(player, Minecraft.getInstance().player.input)
     }
     static Double recalculateLastCheckpointFraction() {

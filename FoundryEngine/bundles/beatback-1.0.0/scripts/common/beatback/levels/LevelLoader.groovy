@@ -106,6 +106,7 @@ class LevelLoader implements BundleEntrypoint {
             new Thread({
                 playLevelSong((Integer)(Math.floor(startingTick / 2)))
             }).start()
+            PlayerHandler.tick = startingTick
         })
         PlayerEvents.loggedOut {
             if (currentlyOpenedInstance == null) return
