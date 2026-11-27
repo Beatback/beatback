@@ -1,6 +1,8 @@
 package common.beatback.game.triggers.be
 
+import common.beatback.game.PercentageHandler
 import common.beatback.game.PracticeHandler
+import common.beatback.levels.LevelLoader
 import common.beatback.lib.HelperFunctions
 import common.beatback.session.BeatbackData
 import de.keksuccino.fancymenu.customization.variables.VariableHandler
@@ -20,5 +22,7 @@ class WinTriggerBlockEntity extends AbstractTriggerBlockEntity {
         def screen = "win_screen${VariableHandler.getVariable(PracticeHandler.IN_SAFE_MODE_FM_VARIABLE_NAME).value == "1" ? ".safe_mode" : ""}"
         HelperFunctions.openFmGui(player, screen)
         HelperFunctions.openFmGui(null, screen)
+
+        PercentageHandler.writePercentageRecord(LevelLoader.currentlyOpenedLevel, 100)
     }
 }

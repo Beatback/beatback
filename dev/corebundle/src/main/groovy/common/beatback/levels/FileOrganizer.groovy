@@ -40,6 +40,7 @@ class FileOrganizer implements BundleEntrypoint {
         SONG_EXTS.forEach {CACHED_FILES.push("song." + it)}
     }
     final static def DEFAULT_COVER_PATH = FileIO.gameDir().resolve("config/fancymenu/assets/default_cover.png")
+    final static def PROGRESS_JSON_PATH = FileIO.gameDir().resolve("level_progress.json")
 
     @Override
     void onLoad() {
@@ -57,6 +58,7 @@ class FileOrganizer implements BundleEntrypoint {
 
     static void organizeFiles() {
         createDefaultSubdirs()
+        createDefaultFiles()
         regenerateCaches()
     }
     static void regenerateCaches() {
@@ -71,6 +73,9 @@ class FileOrganizer implements BundleEntrypoint {
 
             DEFAULT_SUBDIRS[it] = path
         }
+    }
+    static void createDefaultFiles() {
+        if (!FileIO.exists(PROGRESS_JSON_PATH)) FileIO.writeText(PROGRESS_JSON_PATH, "{}")
     }
     static void cleanCaches() {
         FileIO.list(DEFAULT_SUBDIRS["cache"]).forEach {

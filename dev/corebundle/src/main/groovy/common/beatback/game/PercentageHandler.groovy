@@ -1,13 +1,18 @@
 package common.beatback.game
 
+import com.google.gson.JsonArray
+import com.google.gson.JsonObject
+import com.google.gson.JsonParser
 import common.beatback.game.triggers.TriggerPlayHandler
 import common.beatback.game.triggers.be.SpeedTriggerBlockEntity
+import common.beatback.levels.FileOrganizer
 import common.beatback.levels.LevelLoader
 import common.beatback.lib.HelperFunctions
 import common.beatback.session.BeatbackData
 import de.keksuccino.fancymenu.customization.variables.VariableHandler
 import de.luckymcdev.foundryengine.event.common.ClientEvents
 import de.luckymcdev.foundryengine.script.common.BundleEntrypoint
+import de.luckymcdev.foundryengine.util.common.FileIO
 import net.minecraft.client.Minecraft
 import net.minecraft.core.BlockPos
 import net.minecraft.nbt.ListTag
@@ -69,6 +74,9 @@ class PercentageHandler implements BundleEntrypoint { // TODO: test with speed c
     static Double calculatePercentageAtTick(Integer tick) {
         return Math.min(Math.floor(((tick / 2) / levelTime) * 1000) / 10, 100.0D) // About the /2 - idk man, it needs it fsr, maybe something gets activated twice because I'm doing everything in common
     }
+    static Double getCurrentPercentage() {
+        return calculatePercentageAtTick(PlayerHandler.tick)
+    }
     static void setLevelPercentFmVariable() {
         if (levelTime == 0) {
             VariableHandler.setVariable(LEVEL_PERCENT_FM_VARIABLE, "0.0")
@@ -76,7 +84,7 @@ class PercentageHandler implements BundleEntrypoint { // TODO: test with speed c
         }
 
         VariableHandler.setVariable(LEVEL_PERCENT_FM_VARIABLE, String.valueOf(
-            calculatePercentageAtTick(PlayerHandler.tick)
+            getCurrentPercentage()
         ))
     }
 
@@ -96,5 +104,41 @@ class PercentageHandler implements BundleEntrypoint { // TODO: test with speed c
         }
 
         return foundTriggers
+    }
+
+    static void writeProgressForLevel(String levelId, JsonArray newProgress) {
+        JsonObject progress = JsonParser.parseString(FileIO.readText(FileOrganizer.PROGRESS_JSON_PATH)).getAsJsonObject()
+        progress.add(levelId, newProgress)
+        FileIO.writeText(FileOrganizer.PROGRESS_JSON_PATH, HelperFunctions.GSON.toJson(progress))
+    }
+    static Double getPercentageForLevel(String levelId) {
+        JsonObject progress = JsonParser.parseString(FileIO.readText(FileOrganizer.PROGRESS_JSON_PATH)).getAsJsonObject()
+
+        if (!progress.has(levelId)) return 0
+        return progress.get(levelId).getAsJsonArray().get(0).getAsDouble()
+    }
+    static void writePercentageRecord(String levelId, Double percentage) {
+        if (
+            VariableHandler.getVariable(PracticeHandler.IN_SAFE_MODE_FM_VARIABLE_NAME).value == "1"
+        ) return
+
+        def newProgress = new JsonArray()
+        newProgress.add(Math.max(percentage, getPercentageForLevel(levelId)))
+        newProgress.add(getAttemptsForLevel(levelId))
+
+        writeProgressForLevel(levelId, newProgress)
+    }
+    static Integer getAttemptsForLevel(String levelId) {
+        JsonObject progress = JsonParser.parseString(FileIO.readText(FileOrganizer.PROGRESS_JSON_PATH)).getAsJsonObject()
+
+        if (!progress.has(levelId)) return 0
+        return progress.get(levelId).getAsJsonArray().get(1).getAsInt()
+    }
+    static void addAttempt(String levelId) {
+        def newProgress = new JsonArray()
+        newProgress.add(getPercentageForLevel(levelId))
+        newProgress.add(getAttemptsForLevel(levelId) + 1)
+
+        writeProgressForLevel(levelId, newProgress)
     }
 }

@@ -112,6 +112,7 @@ class LevelLoader implements BundleEntrypoint {
             if (currentlyOpenedInstance == null) return
 
             stopLevelSong()
+            PercentageHandler.writePercentageRecord(currentlyOpenedLevel, PercentageHandler.getCurrentPercentage())
             StorageSourceManager.deleteInstance(currentlyOpenedInstance)
             FileIO.deleteDirectory(FileOrganizer.DEFAULT_SUBDIRS["cache"].resolve("${currentlyOpenedLevel}"))
 
@@ -187,7 +188,9 @@ class LevelLoader implements BundleEntrypoint {
     }
     static void restartLevel() {
         if (currentlyOpenedLevel == null) return
+
         stopLevelSong()
+        PercentageHandler.writePercentageRecord(currentlyOpenedLevel, PercentageHandler.getCurrentPercentage())
 
         restartingLevel = true
         if (lastChangedStartpos == StartposHandler.currentStartPos) {
@@ -204,6 +207,7 @@ class LevelLoader implements BundleEntrypoint {
         def server = player.level().server
 
         if (!restartingLevel) PracticeHandler.setPracticeMode(false)
+        PercentageHandler.addAttempt(currentlyOpenedLevel)
 
         HelperFunctions.setEnabledWorldCommands(server, false)
         player.setGameMode(GameType.SURVIVAL)

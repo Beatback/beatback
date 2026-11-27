@@ -31,13 +31,17 @@ class PracticeHandler implements BundleEntrypoint {
                 VariableHandler.removeVariable(SET_PRACTICE_MODE_FM_VARIABLE_NAME)
 
                 setPracticeMode(practiceMode)
-                if (!practiceMode && LevelLoader.currentlyOpenedInstance != null) LevelLoader.restartLevel()
+                if (!practiceMode && LevelLoader.currentlyOpenedInstance != null) {
+                    PlayerHandler.tick = 0
+                    LevelLoader.restartLevel()
+                }
             }
             else if (VariableHandler.variableExists(REMOVE_SAFE_MODE_FM_VARIABLE_NAME)) {
                 VariableHandler.removeVariable(REMOVE_SAFE_MODE_FM_VARIABLE_NAME)
 
                 setPracticeMode(false)
                 StartposHandler.currentStartPos = 0
+                PlayerHandler.tick = 0
             }
 
             if (!LevelLoader.currentlyOpenedInstance || !inPractice) return
