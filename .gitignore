@@ -13,6 +13,7 @@
 /config/fancymenu/user_variables.db
 /config/fancymenu/assets/selected_level
 /config/fancymenu/layout_editor
+/config/drippyloadingscreen/early_window_reference.properties
 /dev/corebundle/bin
 /dev/corebundle/.foundryengine
 *.bak
