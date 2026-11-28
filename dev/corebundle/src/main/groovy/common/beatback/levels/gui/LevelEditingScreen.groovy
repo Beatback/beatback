@@ -37,6 +37,7 @@ class LevelEditingScreen implements BundleEntrypoint {
     final static def FM_REMOVE_LEVEL_VARIABLE_NAME = "remove_from_servers"
 
     final static FM_LEVEL_UPLOAD_BLOCKER_VARIABLE_NAME = "level_upload_blocker"
+    final static FM_LEVEL_EXPORT_BLOCKER_VARIABLE_NAME = "level_export_blocker"
     final static FM_LEVEL_UPLOADED_VARIABLE_NAME = "level_uploaded"
 
     static Path savePath
@@ -73,32 +74,33 @@ class LevelEditingScreen implements BundleEntrypoint {
                 VariableHandler.removeVariable(FM_EXPORT_LEVEL_VARIABLE_NAME)
 
                 saveLevelData()
-                exportLevel(true)
+                Minecraft.getInstance().singleplayerServer.execute {exportLevel(true)}
             }
             else if (publishLevelCheck) {
                 VariableHandler.removeVariable(FM_PUBLISH_LEVEL_VARIABLE_NAME)
                 if (removeLevelCheck) VariableHandler.removeVariable(FM_REMOVE_LEVEL_VARIABLE_NAME)
 
                 saveLevelData()
-                def level = exportLevel(false)
+                Minecraft.getInstance().singleplayerServer.execute {
+                    def level = exportLevel(false)
 
-                new Thread({
-                    def success = GithubAuth.publishLevelToRepo(level, removeLevelCheck)
+                    new Thread({
+                        def success = GithubAuth.publishLevelToRepo(level, removeLevelCheck)
 
-                    VariableHandler.setVariable(FM_LEVEL_UPLOAD_BLOCKER_VARIABLE_NAME, "0")
-                    if (success) {
-                        BeatbackData.INSTANCE.levelPublished = !removeLevelCheck
-                        VariableHandler.setVariable(FM_LEVEL_UPLOADED_VARIABLE_NAME, BeatbackData.INSTANCE.levelPublished ? "1" : "0")
-                    }
+                        VariableHandler.setVariable(FM_LEVEL_UPLOAD_BLOCKER_VARIABLE_NAME, "0")
+                        if (success) {
+                            BeatbackData.INSTANCE.levelPublished = !removeLevelCheck
+                            VariableHandler.setVariable(FM_LEVEL_UPLOADED_VARIABLE_NAME, BeatbackData.INSTANCE.levelPublished ? "1" : "0")
+                        }
 
-                    SystemToast.add(
-                        Minecraft.getInstance().toastManager,
-                        SystemToast.SystemToastId.WORLD_BACKUP,
-                        Component.literal(success ? "Level ${!removeLevelCheck ? "uploaded" : "removed"} successfully!" : "Level ${!removeLevelCheck ? "upload" : "remove"} failed!"),
-                        Component.literal(success ? "Check the page opened in your browser for more details" : "Try again later or check the log for more details")
-                    )
-
-                }).start()
+                        SystemToast.add(
+                            Minecraft.getInstance().toastManager,
+                            SystemToast.SystemToastId.WORLD_BACKUP,
+                            Component.literal(success ? "Level ${!removeLevelCheck ? "uploaded" : "removed"} successfully!" : "Level ${!removeLevelCheck ? "upload" : "remove"} failed!"),
+                            Component.literal(success ? "Check the page opened in your browser for more details" : "Try again later or check the log for more details")
+                        )
+                    }).start()
+                }
             }
         }
     } // TODO: publish button functionality
@@ -157,6 +159,10 @@ class LevelEditingScreen implements BundleEntrypoint {
 //        readLevelData()
     }
     static Path exportLevel(boolean showExportedLevel) {
+        def isPublished = BeatbackData.INSTANCE.levelPublished // TODO: figure out how to actually make copied levels not be published
+        BeatbackData.INSTANCE.levelPublished = false
+        Minecraft.getInstance().singleplayerServer.saveEverything(false, true, true)
+
         def exportedLevelId = "${levelInfo.author()}_${levelInfo.name()}".replace(" ", "_").toLowerCase()
         def cachePath = FileOrganizer.DEFAULT_SUBDIRS["cache"].resolve("_new_level_export")
         FileIO.mkdirs(cachePath)
@@ -174,6 +180,9 @@ class LevelEditingScreen implements BundleEntrypoint {
 
         FileIO.deleteDirectory(cachePath)
         FileIO.delete(cacheZipPath)
+
+        BeatbackData.INSTANCE.levelPublished = isPublished
+        VariableHandler.setVariable(FM_LEVEL_EXPORT_BLOCKER_VARIABLE_NAME, "0")
 
         if (showExportedLevel) FileHighlighter.revealInFileExplorer(finalMapPath)
         return finalMapPath

@@ -3,13 +3,13 @@ type = fancymenu_layout
 layout-meta {
   identifier = pause_screen.build_mode.level_edit
   render_custom_elements_behind_vanilla = true
-  last_edited_time = 1795541356560
+  last_edited_time = 1795899406080
   is_enabled = true
   randommode = false
   randomgroup = 1
   randomonlyfirsttime = false
   layout_index = 0
-  [loading_requirement_container_meta:83fc3e9d-56b3-4e81-8b7b-07f329d10aab-1795541342152] = [groups:][instances:]
+  [loading_requirement_container_meta:b958af5f-08b1-4cd4-8d24-ff88c3247006-1795899043131] = [groups:][instances:]
 }
 
 menu_background {
@@ -341,8 +341,9 @@ scroll_list_customization {
 layout_action_executable_blocks {
   open_screen_executable_block_identifier = 970035f5-0595-490d-971f-12a192b974f4-1792694043667
   [executable_action_instance:0e4c36fc-2de3-4eff-bb77-aec98d61c6b2-1793912658009][action_type:set_variable] = level_upload_blocker:0
+  [executable_action_instance:69ef9276-12e9-4175-a1c9-d579a03c3fd9-1795899397629][action_type:set_variable] = level_export_blocker:0
   [executable_action_instance:e38315fc-fdc1-40d0-8d0f-4b9a2033223b-1792795746538][action_type:reloadmenu] = 
-  [executable_block:970035f5-0595-490d-971f-12a192b974f4-1792694043667][type:generic] = [executables:0e4c36fc-2de3-4eff-bb77-aec98d61c6b2-1793912658009;e38315fc-fdc1-40d0-8d0f-4b9a2033223b-1792795746538;]
+  [executable_block:970035f5-0595-490d-971f-12a192b974f4-1792694043667][type:generic] = [executables:0e4c36fc-2de3-4eff-bb77-aec98d61c6b2-1793912658009;69ef9276-12e9-4175-a1c9-d579a03c3fd9-1795899397629;e38315fc-fdc1-40d0-8d0f-4b9a2033223b-1792795746538;]
   close_screen_executable_block_identifier = 637bed0a-c85c-41d5-8a98-f8e89a1f8acf-1792693852238
   [executable_action_instance:ece81316-4cdf-4dbe-8674-fd734b8ded94-1792693863937][action_type:set_variable] = new_level_name:
   [executable_action_instance:10e0faab-3d1b-4d09-92a1-92f60e1447c7-1792693854788][action_type:set_variable] = new_level_description:
@@ -373,7 +374,8 @@ layer_group {
 
 layer_group {
   group_name = Blocker
-  element_ids = 41abc8d3-b178-45cf-b846-e2867dd35670-1793910728119;925bcb7d-4e61-4569-a52d-91abcc59d1e9-1793911034256;c96d95bb-a7fc-4585-896e-b551a186f468-1794510558746;6901089b-23e8-4934-9b17-9322a6f529a6-1793910822338;
+  collapsed = true
+  element_ids = 41abc8d3-b178-45cf-b846-e2867dd35670-1793910728119;8ea96ff3-e772-4397-a4a3-187e4858c075-1795899055844;925bcb7d-4e61-4569-a52d-91abcc59d1e9-1793911034256;c96d95bb-a7fc-4585-896e-b551a186f468-1794510558746;6901089b-23e8-4934-9b17-9322a6f529a6-1793910822338;
 }
 
 element {
@@ -1245,8 +1247,9 @@ element {
 
 element {
   button_element_executable_block_identifier = c0ddbb20-e1f3-4c07-8cec-f87c8932da47-1792519598232
+  [executable_action_instance:fae4afdb-4ca0-491b-8fba-7720dec53775-1795899373170][action_type:set_variable] = level_export_blocker:1
   [executable_action_instance:0811b01b-ee76-4c23-a744-c6c1423034c3-1793833151077][action_type:set_variable] = export_level:1
-  [executable_block:c0ddbb20-e1f3-4c07-8cec-f87c8932da47-1792519598232][type:generic] = [executables:0811b01b-ee76-4c23-a744-c6c1423034c3-1793833151077;]
+  [executable_block:c0ddbb20-e1f3-4c07-8cec-f87c8932da47-1792519598232][type:generic] = [executables:fae4afdb-4ca0-491b-8fba-7720dec53775-1795899373170;0811b01b-ee76-4c23-a744-c6c1423034c3-1793833151077;]
   backgroundnormal = [source:local]/config/fancymenu/assets/button_bg.png
   backgroundhovered = [source:local]/config/fancymenu/assets/button_bg_active.png
   background_texture_inactive = [source:local]/config/fancymenu/assets/button_bg.png
@@ -1678,8 +1681,10 @@ element {
   height = 100
   stay_on_screen = true
   element_loading_requirement_container_identifier = c85cc5bd-2d90-4fd3-a52b-d4a557172e48-1793910728119
-  [loading_requirement_container_meta:c85cc5bd-2d90-4fd3-a52b-d4a557172e48-1793910728119] = [groups:][instances:208f01a9-57ab-4256-87bd-b3b9a35981ef-1793911017056;]
-  [loading_requirement:fancymenu_visibility_requirement_is_variable_value][requirement_mode:if][req_id:208f01a9-57ab-4256-87bd-b3b9a35981ef-1793911017056] = level_upload_blocker:1
+  [loading_requirement_container_meta:c85cc5bd-2d90-4fd3-a52b-d4a557172e48-1793910728119] = [groups:group_1;][instances:]
+  [loading_requirement_group:group_1] = [group_mode:or]
+  [loading_requirement:fancymenu_visibility_requirement_is_variable_value][requirement_mode:if][group:group_1][req_id:a974b571-f50a-4ef0-94bf-d3b05851a2f4-1795899231544] = level_upload_blocker:1
+  [loading_requirement:fancymenu_visibility_requirement_is_variable_value][requirement_mode:if][group:group_1][req_id:7afea679-3b51-4a88-ab5e-af5aefda197a-1795899239911] = level_export_blocker:1
   enable_parallax = false
   invert_parallax = false
   animated_offset_x = 0
@@ -1721,6 +1726,94 @@ element {
 
 element {
   interactable = true
+  source = ^^^%n%The level is being exported, please do not close the game...%n%^^^
+  source_mode = direct
+  shadow = true
+  enable_scrolling = true
+  auto_line_wrapping = true
+  remove_html_breaks = true
+  code_block_single_color = #737373FF
+  code_block_multi_color = #565656FF
+  headline_line_color = #A9A9A9FF
+  separation_line_color = #A9A9A9FF
+  hyperlink_color = #0771FCFF
+  click_event_color = #0771FCFF
+  hover_event_color = #0771FCFF
+  quote_color = #818181FF
+  quote_italic = false
+  bullet_list_dot_color = #A9A9A9FF
+  parse_markdown = true
+  table_show_header = true
+  table_alternate_row_colors = true
+  table_line_color = #787878FF
+  table_header_background_color = #323232FF
+  table_row_background_color = #282828FF
+  table_alternate_row_color = #3C3C3CFF
+  element_type = text_v2
+  instance_identifier = 8ea96ff3-e772-4397-a4a3-187e4858c075-1795899055844
+  custom_element_layer_name = Blocker Export Text
+  appearance_delay = no_delay
+  disappearance_delay = no_delay
+  fade_in_v2 = no_fading
+  fade_out = no_fading
+  auto_sizing = false
+  auto_sizing_base_screen_width = 1906
+  auto_sizing_base_screen_height = 1036
+  auto_sizing_base_gui_scale = 2
+  sticky_anchor = false
+  anchor_point = mid-centered
+  x = 0
+  y = 0
+  width = 200
+  height = 84
+  stay_on_screen = true
+  element_loading_requirement_container_identifier = 9eec9dd1-72f6-4782-b69f-8e35e0d56331-1793911034256
+  [loading_requirement_container_meta:9eec9dd1-72f6-4782-b69f-8e35e0d56331-1793911034256] = [groups:][instances:ad111e45-2aae-44bc-b237-15fbc5d5a579-1793911344956;]
+  [loading_requirement:fancymenu_visibility_requirement_is_variable_value][requirement_mode:if][req_id:ad111e45-2aae-44bc-b237-15fbc5d5a579-1793911344956] = level_export_blocker:1
+  enable_parallax = false
+  invert_parallax = false
+  animated_offset_x = 0
+  animated_offset_y = 0
+  load_once_per_session = false
+  layer_hidden_in_editor = true
+  advanced_rotation_mode = false
+  advanced_vertical_tilt_mode = false
+  advanced_horizontal_tilt_mode = false
+  should_be_affected_by_decoration_overlays = false
+  in_editor_color = #FFC800FF
+  advanced_posx = {"placeholder":"elementposx","values":{"id":"925bcb7d-4e61-4569-a52d-91abcc59d1e9-1793911034256"}}
+  advanced_posy = {"placeholder":"elementposy","values":{"id":"925bcb7d-4e61-4569-a52d-91abcc59d1e9-1793911034256"}}
+  advanced_width = {"placeholder":"elementwidth","values":{"id":"925bcb7d-4e61-4569-a52d-91abcc59d1e9-1793911034256"}}
+  advanced_height = {"placeholder":"elementheight","values":{"id":"925bcb7d-4e61-4569-a52d-91abcc59d1e9-1793911034256"}}
+  stretch_x = false
+  stretch_y = false
+  appearance_delay_seconds = 1.0
+  disappearance_delay_seconds = 1.0
+  fade_in_speed = 1.0
+  fade_out_speed = 1.0
+  base_opacity = 1.0
+  parallax_intensity_x = 0.5
+  parallax_intensity_y = 0.5
+  rotation_degrees = 0.0
+  advanced_rotation_degrees = 0.0
+  vertical_tilt_degrees = 0.0
+  advanced_vertical_tilt_degrees = 0.0
+  horizontal_tilt_degrees = 0.0
+  advanced_horizontal_tilt_degrees = 0.0
+  base_color = #FFFFFFFF
+  scale = 1.0
+  text_border = 2
+  line_spacing = 2
+  quote_indent = 8
+  bullet_list_indent = 8
+  bullet_list_spacing = 3
+  table_line_thickness = 1.0
+  table_cell_padding = 8.0
+  table_margin = 4.0
+}
+
+element {
+  interactable = true
   source = ^^^%n%The level is being uploaded, please do not close the game...%n%^^^
   source_mode = direct
   shadow = true
@@ -1746,7 +1839,7 @@ element {
   table_alternate_row_color = #3C3C3CFF
   element_type = text_v2
   instance_identifier = 925bcb7d-4e61-4569-a52d-91abcc59d1e9-1793911034256
-  custom_element_layer_name = Blocker Text
+  custom_element_layer_name = Blocker Upload Text
   appearance_delay = no_delay
   disappearance_delay = no_delay
   fade_in_v2 = no_fading
@@ -1827,8 +1920,10 @@ element {
   height = 79
   stay_on_screen = true
   element_loading_requirement_container_identifier = 617e31ba-eef8-4b63-96a8-5c83d0fc1144-1794510558746
-  [loading_requirement_container_meta:617e31ba-eef8-4b63-96a8-5c83d0fc1144-1794510558746] = [groups:][instances:a50bd871-c244-442c-864b-9bd5cf77677f-1794510994251;]
-  [loading_requirement:fancymenu_visibility_requirement_is_variable_value][requirement_mode:if][req_id:a50bd871-c244-442c-864b-9bd5cf77677f-1794510994251] = level_upload_blocker:1
+  [loading_requirement_container_meta:617e31ba-eef8-4b63-96a8-5c83d0fc1144-1794510558746] = [groups:group_1;][instances:]
+  [loading_requirement_group:group_1] = [group_mode:or]
+  [loading_requirement:fancymenu_visibility_requirement_is_variable_value][requirement_mode:if][group:group_1][req_id:321fdfa0-e00e-4076-bd27-255613eec404-1795899202094] = level_upload_blocker:1
+  [loading_requirement:fancymenu_visibility_requirement_is_variable_value][requirement_mode:if][group:group_1][req_id:aaea8ca4-8bef-41ce-84d9-5f7823c71296-1795899209161] = level_export_blocker:1
   enable_parallax = false
   invert_parallax = false
   animated_offset_x = 0
@@ -1930,7 +2025,7 @@ element {
   in_editor_color = #FFC800FF
   advanced_posx = 0
   advanced_posy = 0
-  advanced_width = {"placeholder":"calc","values":{"expression":"%!n!%%!s!%%!s!%%!s!%%!s!%{"placeholder":"guiwidth"} * {"placeholder":"getvariable","values":{"name":"level_upload_blocker"}}%!n!%","decimal":"true"}}
+  advanced_width = {"placeholder":"calc","values":{"expression":"%!n!%%!s!%%!s!%%!s!%%!s!%{"placeholder":"guiwidth"} * ({"placeholder":"getvariable","values":{"name":"level_upload_blocker"}} + {"placeholder":"getvariable","values":{"name":"level_export_blocker"}})%!n!%","decimal":"true"}}
   advanced_height = {"placeholder":"calc","values":{"expression":"%!n!%%!s!%%!s!%%!s!%%!s!%{"placeholder":"guiheight"} * {"placeholder":"getvariable","values":{"name":"level_upload_blocker"}}%!n!%","decimal":"true"}}
   stretch_x = false
   stretch_y = false

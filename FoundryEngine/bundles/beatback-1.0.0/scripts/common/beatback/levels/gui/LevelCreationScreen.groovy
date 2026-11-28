@@ -5,6 +5,7 @@ import common.beatback.levels.FileOrganizer
 import common.beatback.levels.LevelCreator
 import common.beatback.levels.info.LevelInfo
 import common.beatback.lib.HelperFunctions
+import de.keksuccino.fancymenu.customization.action.actions.screen.OpenScreenAction
 import de.keksuccino.fancymenu.customization.customgui.CustomGuiBaseScreen
 import de.keksuccino.fancymenu.customization.variables.VariableHandler
 import de.luckymcdev.foundryengine.event.common.BundleEvents
@@ -70,6 +71,14 @@ class LevelCreationScreen implements BundleEntrypoint {
             def entry = new LevelCreationList.Entry(it)
             levelList.addOriginalEntry(entry)
         }
+    }
+    static void showWorldInUI(String levelId) {
+        new OpenScreenAction().execute(LEVEL_CREATION_SCREEN_IDENTIFIER)
+
+        reloadListEntries()
+        levelList.setSelected(
+            levelList.originalEntries.find {it.levelId == levelId}
+        )
     }
 
     static class LevelCreationList extends LevelListWidget<Entry> {

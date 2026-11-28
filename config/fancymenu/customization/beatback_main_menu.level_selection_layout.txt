@@ -3,13 +3,13 @@ type = fancymenu_layout
 layout-meta {
   identifier = main_menu.level_selection
   render_custom_elements_behind_vanilla = true
-  last_edited_time = 1794942385846
+  last_edited_time = 1795895483140
   is_enabled = true
   randommode = false
   randomgroup = 1
   randomonlyfirsttime = false
   layout_index = 0
-  [loading_requirement_container_meta:23c01bff-be68-49a4-a487-307d20975f18-1794942357928] = [groups:][instances:]
+  [loading_requirement_container_meta:57994cff-007e-4428-8141-973cdd34670d-1795894714610] = [groups:][instances:]
 }
 
 customization {
@@ -383,7 +383,7 @@ layer_group {
 
 layer_group {
   group_name = Selected
-  element_ids = 885527e7-c176-4e67-811c-6a018cb00b71-1789917533689;48289d6c-3fa8-4646-ad43-1269f06a07d0-1794585847115;f7ffd270-db88-4eed-b0f4-c06b55576b5a-1790365176986;2aff3602-da93-4f10-af01-b49283155c8a-1794760357962;4b4a00e0-be2d-4c58-b9b5-eb47460ebfa1-1794582770215;a7182995-7e06-4951-af07-ea1c934b5278-1794583040724;2018b98f-2303-49c4-9a6c-f544a46aca6e-1790374518709;64d909fe-6b1e-4487-8db0-db13fd0c0e39-1790374329958;406c1b98-b31d-44b0-9742-4fcd93409aa7-1790375294660;6e60e048-d56a-486c-b1d1-b4fbb26144bc-1790366493574;1c47da35-f2d7-4143-ab6a-cae8525429d8-1790374680437;12f2dfb3-360e-498e-a211-7fea1de53739-1790366298879;517c8bc4-7c5c-4658-8610-d15a1d03af24-1790365345651;9c3e3a36-996e-4996-ba7c-85fe13de6980-1790363514476;36514291-fcb7-409c-a0be-d2537a97de57-1790362557415;f3004e2d-9659-428f-9bc5-ced0b4293b7b-1792706210034;
+  element_ids = 885527e7-c176-4e67-811c-6a018cb00b71-1789917533689;48289d6c-3fa8-4646-ad43-1269f06a07d0-1794585847115;f7ffd270-db88-4eed-b0f4-c06b55576b5a-1790365176986;2aff3602-da93-4f10-af01-b49283155c8a-1794760357962;4b4a00e0-be2d-4c58-b9b5-eb47460ebfa1-1794582770215;a7182995-7e06-4951-af07-ea1c934b5278-1794583040724;2018b98f-2303-49c4-9a6c-f544a46aca6e-1790374518709;64d909fe-6b1e-4487-8db0-db13fd0c0e39-1790374329958;406c1b98-b31d-44b0-9742-4fcd93409aa7-1790375294660;6e60e048-d56a-486c-b1d1-b4fbb26144bc-1790366493574;1c47da35-f2d7-4143-ab6a-cae8525429d8-1790374680437;12f2dfb3-360e-498e-a211-7fea1de53739-1790366298879;517c8bc4-7c5c-4658-8610-d15a1d03af24-1790365345651;9c3e3a36-996e-4996-ba7c-85fe13de6980-1790363514476;36514291-fcb7-409c-a0be-d2537a97de57-1790362557415;d409b378-1eea-4436-86c8-20fdb21ba6c8-1795894724328;f3004e2d-9659-428f-9bc5-ced0b4293b7b-1792706210034;
 }
 
 layer_group {
@@ -2268,6 +2268,93 @@ element {
   rounding_radius_top_right = 0.0
   rounding_radius_bottom_right = 0.0
   rounding_radius_bottom_left = 0.0
+}
+
+element {
+  button_element_executable_block_identifier = 7b63144e-1e6a-4d4f-b0d8-e4e03bd42792-1790376980315
+  [executable_action_instance:d6be1f23-a465-4e5e-b6e9-390fb0f1a02e-1795894943433][action_type:set_variable] = level_to_copy:{"placeholder":"getvariable","values":{"name":"selected_levelid"}}
+  [executable_block:7b63144e-1e6a-4d4f-b0d8-e4e03bd42792-1790376980315][type:generic] = [executables:d6be1f23-a465-4e5e-b6e9-390fb0f1a02e-1795894943433;]
+  iconnormal = [source:local]/config/fancymenu/assets/copy_deactivated.png
+  iconhovered = [source:local]/config/fancymenu/assets/copy.png
+  underline_label_on_hover = false
+  transparent_background = true
+  restartbackgroundanimations = true
+  nine_slice_custom_background = false
+  description = Copy level
+  label = 
+  navigatable = true
+  widget_active_state_requirement_container_identifier = 772eaf7f-4895-4d16-a569-335406b8d3bb-1790376980315
+  [loading_requirement_container_meta:772eaf7f-4895-4d16-a569-335406b8d3bb-1790376980315] = [groups:][instances:]
+  is_template = false
+  template_apply_width = false
+  template_apply_height = false
+  template_apply_posx = false
+  template_apply_posy = false
+  template_apply_opacity = false
+  template_apply_visibility = false
+  template_apply_label = false
+  template_share_with = buttons
+  nine_slice_slider_handle = false
+  element_type = custom_button
+  instance_identifier = d409b378-1eea-4436-86c8-20fdb21ba6c8-1795894724328
+  custom_element_layer_name = Copy Button
+  appearance_delay = no_delay
+  disappearance_delay = no_delay
+  fade_in_v2 = no_fading
+  fade_out = no_fading
+  auto_sizing = false
+  auto_sizing_base_screen_width = 1906
+  auto_sizing_base_screen_height = 1036
+  auto_sizing_base_gui_scale = 2
+  sticky_anchor = false
+  anchor_point = element
+  anchor_point_element = 885527e7-c176-4e67-811c-6a018cb00b71-1789917533689
+  x = 17
+  y = 19
+  width = 32
+  height = 20
+  stay_on_screen = true
+  element_loading_requirement_container_identifier = 3024bcdb-c65d-4020-a059-db5714a494ea-1790376980315
+  [loading_requirement_container_meta:3024bcdb-c65d-4020-a059-db5714a494ea-1790376980315] = [groups:group_1;][instances:]
+  [loading_requirement_group:group_1] = [group_mode:and]
+  [loading_requirement:fancymenu_visibility_requirement_is_variable_value][requirement_mode:if][group:group_1][req_id:92c0ff83-e1ce-4988-835c-5eec93e348c2-1794420764884] = level_selected:1
+  [loading_requirement:fancymenu_visibility_requirement_is_variable_value][requirement_mode:if][group:group_1][req_id:4003804d-ea23-4bc1-a2a8-6a6b7d731b8b-1794420771383] = level_selection_tab:1
+  enable_parallax = false
+  invert_parallax = false
+  animated_offset_x = 0
+  animated_offset_y = 0
+  load_once_per_session = false
+  layer_hidden_in_editor = false
+  advanced_rotation_mode = false
+  advanced_vertical_tilt_mode = false
+  advanced_horizontal_tilt_mode = false
+  should_be_affected_by_decoration_overlays = true
+  in_editor_color = #FFC800FF
+  advanced_posx = {"placeholder":"calc","values":{"expression":"%!n!%%!s!%%!s!%%!s!%%!s!%{"placeholder":"elementposx","values":{"id":"f3004e2d-9659-428f-9bc5-ced0b4293b7b-1792706210034"}} - {"placeholder":"elementwidth","values":{"id":"d409b378-1eea-4436-86c8-20fdb21ba6c8-1795894724328"}} - 4%!n!%","decimal":"true"}}
+  advanced_posy = {"placeholder":"elementposy","values":{"id":"f3004e2d-9659-428f-9bc5-ced0b4293b7b-1792706210034"}}
+  advanced_width = {"placeholder":"elementwidth","values":{"id":"f3004e2d-9659-428f-9bc5-ced0b4293b7b-1792706210034"}}
+  advanced_height = {"placeholder":"elementwidth","values":{"id":"d409b378-1eea-4436-86c8-20fdb21ba6c8-1795894724328"}}
+  stretch_x = false
+  stretch_y = false
+  appearance_delay_seconds = 1.0
+  disappearance_delay_seconds = 1.0
+  fade_in_speed = 1.0
+  fade_out_speed = 1.0
+  base_opacity = 1.0
+  parallax_intensity_x = 0.5
+  parallax_intensity_y = 0.5
+  rotation_degrees = 0.0
+  advanced_rotation_degrees = 0.0
+  vertical_tilt_degrees = 0.0
+  advanced_vertical_tilt_degrees = 0.0
+  horizontal_tilt_degrees = 0.0
+  advanced_horizontal_tilt_degrees = 0.0
+  label_scale = 1.0
+  label_shadow = true
+  nine_slice_border_x = 5
+  nine_slice_border_y = 5
+  nine_slice_slider_handle_border_x = 5
+  nine_slice_slider_handle_border_y = 5
 }
 
 element {

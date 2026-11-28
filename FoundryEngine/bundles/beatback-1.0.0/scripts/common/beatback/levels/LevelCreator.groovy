@@ -1,5 +1,6 @@
 package common.beatback.levels
 
+import common.beatback.levels.gui.LevelCreationScreen
 import common.beatback.levels.info.LevelInfo
 import common.beatback.lib.HelperFunctions
 import common.beatback.session.BeatbackData
@@ -29,6 +30,9 @@ class LevelCreator implements BundleEntrypoint {
     static final def FM_NEW_LEVEL_NAME_VARIABLE_NAME = "new_level_name"
     static final def FM_NEW_LEVEL_DESCRIPTION_VARIABLE_NAME = "new_level_description"
 
+    static final def FM_LEVEL_TO_COPY_VARIABLE_NAME = "level_to_copy"
+    static final def FM_WORLD_TO_COPY_VARIABLE_NAME = "world_to_copy"
+
     static def buildModeIndicator = false
 
     static String currentName
@@ -37,6 +41,29 @@ class LevelCreator implements BundleEntrypoint {
     @Override
     void onLoad() {
         ClientEvents.tick {
+            if (VariableHandler.variableExists(FM_LEVEL_TO_COPY_VARIABLE_NAME)) {
+                def levelId = VariableHandler.getVariable(FM_LEVEL_TO_COPY_VARIABLE_NAME).value
+                VariableHandler.removeVariable(FM_LEVEL_TO_COPY_VARIABLE_NAME)
+
+                def levelFile = FileOrganizer.DEFAULT_SUBDIRS["levels"].resolve("${levelId}.bbmap")
+                if (!FileIO.exists(levelFile)) return
+
+                def copiedLevelId = "${levelId}_${UUID.randomUUID().toString()}"
+                FileIO.saveZipEntry(levelFile, "level/", FileIO.gameDir().resolve("saves/${copiedLevelId}"))
+
+                LevelCreationScreen.showWorldInUI(copiedLevelId)
+            }
+            else if (VariableHandler.variableExists(FM_WORLD_TO_COPY_VARIABLE_NAME)) {
+                def levelId = VariableHandler.getVariable(FM_WORLD_TO_COPY_VARIABLE_NAME).value
+                VariableHandler.removeVariable(FM_WORLD_TO_COPY_VARIABLE_NAME)
+
+                def idParts = levelId.split("_")
+                def copiedLevelId = "${levelId.replace("_${idParts[idParts.length - 1]}", "")}_${UUID.randomUUID().toString()}"
+                FileIO.copy(FileIO.gameDir().resolve("saves/${levelId}"), FileIO.gameDir().resolve("saves/${copiedLevelId}"))
+
+                LevelCreationScreen.showWorldInUI(copiedLevelId)
+            }
+
             if (!VariableHandler.variableExists(FM_NEW_LEVEL_CREATE_VARIABLE_NAME)) return
             VariableHandler.removeVariable(FM_NEW_LEVEL_CREATE_VARIABLE_NAME)
 
