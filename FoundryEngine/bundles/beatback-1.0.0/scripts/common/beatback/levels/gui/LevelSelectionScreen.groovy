@@ -1,5 +1,6 @@
 package common.beatback.levels.gui
 
+import common.beatback.game.PercentageHandler
 import common.beatback.levels.FileOrganizer
 import common.beatback.levels.GithubAuth
 import common.beatback.levels.LevelLoader
@@ -10,6 +11,7 @@ import common.beatback.lib.HelperFunctions
 import common.beatback.lib.PrettyButton
 import de.keksuccino.fancymenu.customization.customgui.CustomGuiBaseScreen
 import de.keksuccino.fancymenu.customization.variables.VariableHandler
+import de.luckymcdev.foundryengine.Common
 import de.luckymcdev.foundryengine.event.common.BundleEvents
 import de.luckymcdev.foundryengine.event.common.ClientEvents
 import de.luckymcdev.foundryengine.script.common.BundleEntrypoint
@@ -213,6 +215,8 @@ class LevelSelectionScreen implements BundleEntrypoint {
         static class Entry extends LevelListWidget.Entry implements SelectableEntry {
             static def AUTHOR_WIDGET_SIZE = 1.5
             static def DESC_WIDGET_SIZE = 1
+            static def PERCENT_WIDGET_SIZE = 1.25
+            static def ATTEMPT_WIDGET_SIZE = 1
 
             LevelRating rating
 
@@ -266,6 +270,52 @@ class LevelSelectionScreen implements BundleEntrypoint {
                     markerWidth, markerHeight,
                     markerWidth, markerHeight,
                     (int)0x55FFFFFF
+                )
+
+                def attempts = PercentageHandler.getAttemptsForLevel(this.levelId)
+                if (attempts == 0) return
+                def percentage = PercentageHandler.getPercentageForLevel(this.levelId)
+
+                if (percentage < 100) {
+                    def percentWidget = new StringWidget(Component.literal("${(Integer) Math.floor(percentage)}%"), font)
+                    percentWidget.setPosition(
+                        (int)((this.getContentX() + this.contentWidth - INNER_MARGIN) / PERCENT_WIDGET_SIZE) - percentWidget.width,
+                        (int)((this.getContentY() + INNER_MARGIN + 1) / PERCENT_WIDGET_SIZE),
+                    )
+                    renderText(
+                        graphics,
+                        percentWidget,
+                        PERCENT_WIDGET_SIZE,
+                        mouseX,
+                        mouseY,
+                        partialTicks
+                    )
+                } else {
+                    def iconSize = 16
+                    graphics.blit(
+                        RenderPipelines.GUI_TEXTURED,
+                        Common.id("minecraft", "textures/gui/sprites/container/beacon/confirm.png"),
+                        this.getContentX() + this.contentWidth - iconSize - INNER_MARGIN,
+                        this.getContentY() + INNER_MARGIN - 1,
+                        0.0F, 0.0F,
+                        iconSize, iconSize,
+                        iconSize, iconSize,
+                        (int)0xFFFFFFFF
+                    )
+                }
+
+                def attemptsWidget = new StringWidget(Component.literal("${attempts} attempt${attempts > 1 ? "s" : ""}"), font)
+                attemptsWidget.setPosition(
+                    (int)((this.getContentX() + this.contentWidth - INNER_MARGIN) / ATTEMPT_WIDGET_SIZE) - attemptsWidget.width,
+                    (int)((this.getContentY() + this.contentHeight - INNER_MARGIN) / ATTEMPT_WIDGET_SIZE) - attemptsWidget.height
+                )
+                renderText(
+                    graphics,
+                    attemptsWidget,
+                    ATTEMPT_WIDGET_SIZE,
+                    mouseX,
+                    mouseY,
+                    partialTicks
                 )
             }
             @Override

@@ -34,7 +34,6 @@ import net.minecraft.client.sounds.JOrbisAudioStream
 import net.minecraft.network.protocol.game.ClientboundSetHeldSlotPacket
 import net.minecraft.sounds.SoundSource
 import net.minecraft.world.level.GameType
-import net.minecraft.world.phys.Vec3
 import net.neoforged.neoforge.client.event.ScreenEvent
 import org.jspecify.annotations.Nullable
 import org.lwjgl.openal.AL11
@@ -112,7 +111,7 @@ class LevelLoader implements BundleEntrypoint {
             if (currentlyOpenedInstance == null) return
 
             stopLevelSong()
-            PercentageHandler.writePercentageRecord(currentlyOpenedLevel, PercentageHandler.getCurrentPercentage())
+            PercentageHandler.writePercentageRecord(currentlyOpenedLevel, Math.min(PercentageHandler.getCurrentPercentage(), 99.9D))
             StorageSourceManager.deleteInstance(currentlyOpenedInstance)
             FileIO.deleteDirectory(FileOrganizer.DEFAULT_SUBDIRS["cache"].resolve("${currentlyOpenedLevel}"))
 
@@ -190,7 +189,7 @@ class LevelLoader implements BundleEntrypoint {
         if (currentlyOpenedLevel == null) return
 
         stopLevelSong()
-        PercentageHandler.writePercentageRecord(currentlyOpenedLevel, PercentageHandler.getCurrentPercentage())
+        PercentageHandler.writePercentageRecord(currentlyOpenedLevel, Math.min(PercentageHandler.getCurrentPercentage(), 99.9D))
 
         restartingLevel = true
         if (lastChangedStartpos == StartposHandler.currentStartPos) {
