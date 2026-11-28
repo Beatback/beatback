@@ -16,6 +16,7 @@ class LangProvider extends LanguageProvider {
     @Override
     protected void addTranslations() {
         this.add("itemGroup.${HelperFunctions.BUNDLE_ID}.beatback_creative_tab", "Beatback")
+        this.add("itemGroup.search", "Search Items §c(P.S. Blocks and items outside of the \"Beatback\" tab have not been tested)§r")
 
         BuiltInRegistries.BLOCK.findAll {BuiltInRegistries.BLOCK.getKey(it).namespace == HelperFunctions.BUNDLE_ID}.forEach { Block it ->
             this.add(it, prettify(BuiltInRegistries.BLOCK.getKey(it).path))

@@ -19,6 +19,7 @@ import net.minecraft.resources.ResourceKey
 import net.minecraft.server.MinecraftServer
 import net.minecraft.server.level.ServerLevel
 import net.minecraft.server.level.ServerPlayer
+import net.minecraft.util.FormattedCharSequence
 import net.minecraft.world.item.Item
 import net.minecraft.world.level.LevelSettings
 import net.minecraft.world.level.block.Block
@@ -154,6 +155,15 @@ class HelperFunctions {
     static ServerPlayer getSingleplayerServerPlayer() {
         return getSingleplayerServer().playerList.players[0]
     }
+
+//    static String formattedCharSeqToString(FormattedCharSequence seq) {
+//        def builder = new StringBuilder()
+//        seq.accept {index, style, codepoint ->
+//            builder.appendCodePoint(codepoint)
+//            return true
+//        }
+//        return builder.toString()
+//    }
 
     static Path findSongInSubdir(Path subdir) {
         return findSongInSubdir(subdir, null)

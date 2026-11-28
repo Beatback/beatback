@@ -1,12 +1,7 @@
 package common.beatback.registry
 
 import common.beatback.game.EntityHandler
-import common.beatback.game.triggers.be.FovTriggerBlockEntity
-import common.beatback.game.triggers.be.InventoryTriggerBlockEntity
-import common.beatback.game.triggers.be.LogTriggerBlockEntity
-import common.beatback.game.triggers.be.RenderDistTriggerBlockEntity
-import common.beatback.game.triggers.be.SpeedTriggerBlockEntity
-import common.beatback.game.triggers.be.WinTriggerBlockEntity
+import common.beatback.game.triggers.be.*
 import common.beatback.lib.HelperFunctions
 import common.beatback.lib.RotatableHalfBlock
 import common.beatback.session.BeatbackData
@@ -180,6 +175,8 @@ class BlockAndItemRegistry implements BundleEntrypoint {
             "win"
         ].forEach {t -> tags[9].addOptional(ResourceKey.create(Registries.BLOCK, HelperFunctions.id("${t}_trigger")))}
     }
+
+    static final def SEARCH_TAB_TEXT = "Search Items"
 
     @Override
     void onLoad() {
