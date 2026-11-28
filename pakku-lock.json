@@ -8,6 +8,92 @@
     },
     "projects": [
         {
+            "pakku_id": "dddJxZaWDWZ3Fe6z",
+            "pakku_links": [
+                "2613BhuyPzGRLJFo"
+            ],
+            "type": "MOD",
+            "slug": {
+                "curseforge": "drippy-early-loading-module"
+            },
+            "name": {
+                "curseforge": "Drippy Early Loading Module"
+            },
+            "id": {
+                "curseforge": "1390924"
+            },
+            "files": [
+                {
+                    "type": "curseforge",
+                    "file_name": "drippyloadingscreen-earlywindow_neoforge_3.1.5_MC_26.1.2.jar",
+                    "mc_versions": [
+                        "26.1.2"
+                    ],
+                    "loaders": [
+                        "neoforge"
+                    ],
+                    "release_type": "release",
+                    "url": "https://edge.forgecdn.net/files/8552/924/drippyloadingscreen-earlywindow_neoforge_3.1.5_MC_26.1.2.jar",
+                    "id": "8552924",
+                    "parent_id": "1390924",
+                    "hashes": {
+                        "sha1": "d91a4b796dbc4decc9fd337b534616b035533e12",
+                        "md5": "0122a08474d5284e9ac77d60494333c5"
+                    },
+                    "required_dependencies": [
+                        "511770"
+                    ],
+                    "size": 137706,
+                    "date_published": "2026-08-01T08:40:06.633Z"
+                }
+            ]
+        },
+        {
+            "pakku_id": "2613BhuyPzGRLJFo",
+            "pakku_links": [
+                "5v0ulnDUV7cmQLVA",
+                "uHrviCSCWPHFeK2f",
+                "iJEkaQfIafYp3P3q"
+            ],
+            "type": "MOD",
+            "slug": {
+                "curseforge": "drippy-loading-screen"
+            },
+            "name": {
+                "curseforge": "Drippy Loading Screen"
+            },
+            "id": {
+                "curseforge": "511770"
+            },
+            "files": [
+                {
+                    "type": "curseforge",
+                    "file_name": "drippyloadingscreen_neoforge_3.1.5_MC_26.1.2.jar",
+                    "mc_versions": [
+                        "26.1.2"
+                    ],
+                    "loaders": [
+                        "neoforge"
+                    ],
+                    "release_type": "release",
+                    "url": "https://edge.forgecdn.net/files/8552/922/drippyloadingscreen_neoforge_3.1.5_MC_26.1.2.jar",
+                    "id": "8552922",
+                    "parent_id": "511770",
+                    "hashes": {
+                        "sha1": "43f884203e0faf22a7571765d61074b317b8c714",
+                        "md5": "b70e9e43d2f23e3660f1d734136258bb"
+                    },
+                    "required_dependencies": [
+                        "367706",
+                        "938643",
+                        "410295"
+                    ],
+                    "size": 178612,
+                    "date_published": "2026-08-01T08:40:04.353Z"
+                }
+            ]
+        },
+        {
             "pakku_id": "5v0ulnDUV7cmQLVA",
             "pakku_links": [
                 "iJEkaQfIafYp3P3q",

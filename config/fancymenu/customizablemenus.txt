@@ -27,3 +27,6 @@ net.minecraft.client.gui.screens.options.controls.KeyBindsScreen {
 de.keksuccino.spiffyhud.customization.SpiffyOverlayScreen {
 }
 
+de.keksuccino.drippyloadingscreen.customization.DrippyOverlayScreen {
+}
+
