@@ -91,21 +91,24 @@ class FileOrganizer implements BundleEntrypoint {
     }
     static void generateCaches() {
         FileIO.list(DEFAULT_SUBDIRS["levels"]).forEach {
-            def fileName = it.fileName.toString()
-
-            if (
-                FileIO.isDirectory(it) ||
-                !fileName.endsWith(".${MAP_EXT}")
-            ) return
-
-            def levelId = fileName.split("\\.")[0]
-            LevelLoader.levelIds.push(levelId)
-
-            def levelAndTrackInfo = getLevelAndTrackInfoFromBBMap(it, levelId)
-            LevelLoader.levelIdToInfo[levelId] = levelAndTrackInfo.getA()
-            LevelLoader.levelIdToTrackInfo[levelId] = levelAndTrackInfo.getB()
+            generateCacheForLevel(it)
         }
         generateRatings()
+    }
+    static void generateCacheForLevel(Path levelPath) {
+        def fileName = levelPath.fileName.toString()
+
+        if (
+            FileIO.isDirectory(levelPath) ||
+            !fileName.endsWith(".${MAP_EXT}")
+        ) return
+
+        def levelId = fileName.split("\\.")[0]
+        if (!LevelLoader.levelIds.contains(levelId)) LevelLoader.levelIds.push(levelId)
+
+        def levelAndTrackInfo = getLevelAndTrackInfoFromBBMap(levelPath, levelId)
+        LevelLoader.levelIdToInfo[levelId] = levelAndTrackInfo.getA()
+        LevelLoader.levelIdToTrackInfo[levelId] = levelAndTrackInfo.getB()
     }
     static void generateRatings() {
         new Thread({

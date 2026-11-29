@@ -4,6 +4,7 @@ import com.google.gson.JsonParser
 import common.beatback.levels.FileOrganizer
 import common.beatback.levels.GithubAuth
 import common.beatback.levels.LevelCreator
+import common.beatback.levels.LevelLoader
 import common.beatback.levels.SongSelector
 import common.beatback.levels.info.LevelInfo
 import common.beatback.levels.info.TrackInfo
@@ -19,6 +20,7 @@ import de.luckymcdev.foundryengine.util.common.FileIO
 import de.luckymcdev.foundryengine.util.common.ReflectionHelper
 import net.minecraft.client.Minecraft
 import net.minecraft.client.gui.components.toasts.SystemToast
+import net.minecraft.client.gui.screens.GenericMessageScreen
 import net.minecraft.network.chat.Component
 import net.minecraft.world.level.LevelSettings
 import net.minecraft.world.level.storage.LevelStorageSource
@@ -35,6 +37,7 @@ class LevelEditingScreen implements BundleEntrypoint {
     final static def FM_EXPORT_LEVEL_VARIABLE_NAME = "export_level"
     final static def FM_PUBLISH_LEVEL_VARIABLE_NAME = "publish_level"
     final static def FM_REMOVE_LEVEL_VARIABLE_NAME = "remove_from_servers"
+    final static def FM_EXPORT_AND_PLAY_LEVEL_VARIABLE_NAME = "export_and_play_level"
 
     final static FM_LEVEL_UPLOAD_BLOCKER_VARIABLE_NAME = "level_upload_blocker"
     final static FM_LEVEL_EXPORT_BLOCKER_VARIABLE_NAME = "level_export_blocker"
@@ -58,7 +61,8 @@ class LevelEditingScreen implements BundleEntrypoint {
             readLevelData()
         })
         ClientEvents.tick {
-            if (levelInfo == null || infoJsonFile == null) return
+            def exportAndPlayLevelCheck = VariableHandler.variableExists(FM_EXPORT_AND_PLAY_LEVEL_VARIABLE_NAME)
+            if (!exportAndPlayLevelCheck && (levelInfo == null || infoJsonFile == null)) return
 
             def saveLevelCheck = VariableHandler.variableExists(FM_SAVE_NEW_LEVEL_DATA_VARIABLE_NAME)
             def exportLevelCheck = VariableHandler.variableExists(FM_EXPORT_LEVEL_VARIABLE_NAME)
@@ -80,8 +84,10 @@ class LevelEditingScreen implements BundleEntrypoint {
                 VariableHandler.removeVariable(FM_PUBLISH_LEVEL_VARIABLE_NAME)
                 if (removeLevelCheck) VariableHandler.removeVariable(FM_REMOVE_LEVEL_VARIABLE_NAME)
 
+                def mc = Minecraft.getInstance()
+
                 saveLevelData()
-                Minecraft.getInstance().singleplayerServer.execute {
+                mc.singleplayerServer.execute {
                     def level = exportLevel(false)
 
                     new Thread({
@@ -94,12 +100,27 @@ class LevelEditingScreen implements BundleEntrypoint {
                         }
 
                         SystemToast.add(
-                            Minecraft.getInstance().toastManager,
+                            mc.toastManager,
                             SystemToast.SystemToastId.WORLD_BACKUP,
                             Component.literal(success ? "Level ${!removeLevelCheck ? "uploaded" : "removed"} successfully!" : "Level ${!removeLevelCheck ? "upload" : "remove"} failed!"),
                             Component.literal(success ? "Check the page opened in your browser for more details" : "Try again later or check the log for more details")
                         )
                     }).start()
+                }
+            }
+            else if (exportAndPlayLevelCheck) {
+                VariableHandler.removeVariable(FM_EXPORT_AND_PLAY_LEVEL_VARIABLE_NAME)
+                
+                def mc = Minecraft.getInstance()
+                mc.setScreen(new GenericMessageScreen(Component.literal("Exporting level...")))
+
+                mc.singleplayerServer.execute {
+                    readLevelData()
+                    def exportedLevelPath = exportLevel(false)
+
+                    mc.execute {
+                        LevelLoader.openLevel(exportedLevelPath.fileName.toString().replace(".${FileOrganizer.MAP_EXT}", ""))
+                    }
                 }
             }
         }
@@ -182,6 +203,7 @@ class LevelEditingScreen implements BundleEntrypoint {
         FileIO.delete(cacheZipPath)
 
         BeatbackData.INSTANCE.levelPublished = isPublished
+        FileOrganizer.generateCacheForLevel(finalMapPath)
         VariableHandler.setVariable(FM_LEVEL_EXPORT_BLOCKER_VARIABLE_NAME, "0")
 
         if (showExportedLevel) FileHighlighter.revealInFileExplorer(finalMapPath)
