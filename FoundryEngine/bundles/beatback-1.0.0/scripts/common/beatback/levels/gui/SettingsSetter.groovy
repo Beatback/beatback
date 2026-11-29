@@ -8,6 +8,7 @@ import de.keksuccino.fancymenu.customization.variables.VariableHandler
 import de.luckymcdev.foundryengine.EngineMod
 import de.luckymcdev.foundryengine.event.common.ClientEvents
 import de.luckymcdev.foundryengine.script.common.BundleEntrypoint
+import de.luckymcdev.foundryengine.util.common.ReflectionHelper
 import net.minecraft.client.Minecraft
 import net.minecraft.client.sounds.SoundPreviewHandler
 import net.minecraft.sounds.SoundSource
@@ -44,7 +45,7 @@ class SettingsSetter implements BundleEntrypoint {
 
             if (volume == prevVolume) return
 
-            mc.options.getSoundSourceOptionInstance(SoundSource.UI).set(volume)
+            ReflectionHelper.setFieldValue(mc.options.getSoundSourceOptionInstance(SoundSource.UI), "value", volume)
             mc.soundManager.refreshCategoryVolume(SoundSource.UI)
 
             if (mc.screen instanceof CustomGuiBaseScreen && ((CustomGuiBaseScreen)mc.screen).identifier == SETTINGS_CUSTOM_GUI_ID)
