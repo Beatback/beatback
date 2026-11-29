@@ -111,20 +111,21 @@ class FileOrganizer implements BundleEntrypoint {
         LevelLoader.levelIdToTrackInfo[levelId] = levelAndTrackInfo.getB()
     }
     static void generateRatings() {
-        new Thread({
-            LevelLoader.levelRatings = []
-            def rawRatings = JsonParser.parseString(GithubAuth.getGithubRawFile("${GithubAuth.LEVELS_REPO}/refs/heads/main/ratings.json")).getAsJsonObject()
+        LevelLoader.levelRatings = []
+        def rawRatings = JsonParser.parseString(GithubAuth.getGithubRawFile("${GithubAuth.LEVELS_REPO}/refs/heads/main/ratings.json")).getAsJsonObject()
 
-            rawRatings.keySet().forEach {
-                def ratingArr = rawRatings.get(it).getAsJsonArray()
-                def rating = new LevelRating(
-                    LevelRating.LevelDifficulty.values()[ratingArr.get(0).getAsInt() + 1],
-                    ratingArr.get(1).getAsBoolean()
-                )
+        rawRatings.keySet().forEach {
+            def ratingArr = rawRatings.get(it).getAsJsonArray()
+            def rating = new LevelRating(
+                LevelRating.LevelDifficulty.values()[ratingArr.get(0).getAsInt() + 1],
+                ratingArr.get(1).getAsBoolean()
+            )
 
-                LevelLoader.levelRatings.put(it, rating)
-            }
-        }).start()
+            LevelLoader.levelRatings.put(it, rating)
+        }
+//        new Thread({
+//
+//        }).start()
     }
 
     static Pair<LevelInfo, TrackInfo> getLevelAndTrackInfoFromBBMap(Path map, String cacheName, @Nullable Boolean loadTexture) {

@@ -86,7 +86,7 @@ class LevelSelectionScreen implements BundleEntrypoint {
                     break
                 case 2:
                     retrievedOnlineLevelEntries = []
-                    FileOrganizer.generateRatings()
+                    new Thread({FileOrganizer.generateRatings()}).start()
                     break
             }
 
