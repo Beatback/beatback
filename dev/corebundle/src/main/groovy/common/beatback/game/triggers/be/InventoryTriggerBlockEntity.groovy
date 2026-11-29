@@ -30,7 +30,6 @@ import net.minecraft.world.level.storage.ValueInput
 import net.minecraft.world.level.storage.ValueOutput
 
 class InventoryTriggerBlockEntity extends AbstractTriggerBlockEntity implements MenuProvider, Container {
-    final def COLOR_BLOCK_TAG = TagKey.create(Registries.BLOCK, HelperFunctions.id("color_blocks"))
     NonNullList<ItemStack> items = NonNullList.withSize(9, ItemStack.EMPTY)
 
     InventoryTriggerBlockEntity(BlockPos pos, BlockState state) {
@@ -54,7 +53,11 @@ class InventoryTriggerBlockEntity extends AbstractTriggerBlockEntity implements 
         for (def i = 0; i < items.size(); i++) {
             ItemStack stack = items.get(i)
 
-            if (stack.item instanceof BlockItem && ((BlockItem)(stack.item)).block.is(COLOR_BLOCK_TAG)) {
+            if (
+                stack.item instanceof BlockItem &&
+//                ((BlockItem)(stack.item)).block.is(COLOR_BLOCK_TAG) // no, I don't know why this doesnt work
+                ((BlockItem)(stack.item)).block.builtInRegistryHolder().tags().toList().find {it.location().toString() == "${HelperFunctions.BUNDLE_ID}:color_blocks"} != null
+            ) {
                 def newId = BuiltInRegistries.ITEM.getKey(stack.item).path.replace("_block", "_block_item")
                 stack = HelperFunctions.getItemByName(newId).getDefaultInstance()
             }
