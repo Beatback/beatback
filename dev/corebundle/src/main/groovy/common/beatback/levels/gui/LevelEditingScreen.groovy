@@ -110,7 +110,7 @@ class LevelEditingScreen implements BundleEntrypoint {
             }
             else if (exportAndPlayLevelCheck) {
                 VariableHandler.removeVariable(FM_EXPORT_AND_PLAY_LEVEL_VARIABLE_NAME)
-                
+
                 def mc = Minecraft.getInstance()
                 mc.setScreen(new GenericMessageScreen(Component.literal("Exporting level...")))
 

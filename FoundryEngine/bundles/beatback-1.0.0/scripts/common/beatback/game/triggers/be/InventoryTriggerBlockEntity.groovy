@@ -2,14 +2,17 @@ package common.beatback.game.triggers.be
 
 
 import common.beatback.lib.HelperFunctions
+import common.beatback.registry.BlockAndItemRegistry
 import net.minecraft.client.gui.GuiGraphicsExtractor
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen
 import net.minecraft.client.renderer.RenderPipelines
 import net.minecraft.core.BlockPos
 import net.minecraft.core.NonNullList
 import net.minecraft.core.registries.BuiltInRegistries
+import net.minecraft.core.registries.Registries
 import net.minecraft.network.chat.Component
 import net.minecraft.server.level.ServerPlayer
+import net.minecraft.tags.TagKey
 import net.minecraft.world.Container
 import net.minecraft.world.ContainerHelper
 import net.minecraft.world.MenuProvider
@@ -19,6 +22,7 @@ import net.minecraft.world.inventory.AbstractContainerMenu
 import net.minecraft.world.inventory.ContainerInput
 import net.minecraft.world.inventory.ContainerLevelAccess
 import net.minecraft.world.inventory.Slot
+import net.minecraft.world.item.BlockItem
 import net.minecraft.world.item.ItemStack
 import net.minecraft.world.level.Level
 import net.minecraft.world.level.block.state.BlockState
@@ -26,6 +30,7 @@ import net.minecraft.world.level.storage.ValueInput
 import net.minecraft.world.level.storage.ValueOutput
 
 class InventoryTriggerBlockEntity extends AbstractTriggerBlockEntity implements MenuProvider, Container {
+    final def COLOR_BLOCK_TAG = TagKey.create(Registries.BLOCK, HelperFunctions.id("color_blocks"))
     NonNullList<ItemStack> items = NonNullList.withSize(9, ItemStack.EMPTY)
 
     InventoryTriggerBlockEntity(BlockPos pos, BlockState state) {
@@ -48,6 +53,12 @@ class InventoryTriggerBlockEntity extends AbstractTriggerBlockEntity implements 
     void trigger(ServerPlayer player) {
         for (def i = 0; i < items.size(); i++) {
             ItemStack stack = items.get(i)
+
+            if (stack.item instanceof BlockItem && ((BlockItem)(stack.item)).block.is(COLOR_BLOCK_TAG)) {
+                def newId = BuiltInRegistries.ITEM.getKey(stack.item).path.replace("_block", "_block_item")
+                stack = HelperFunctions.getItemByName(newId).getDefaultInstance()
+            }
+
             player.inventory.setItem(i, stack)
         }
     }

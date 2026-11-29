@@ -33,8 +33,3 @@
 	# Default: 64
 	# Range: 16 ~ 256
 	ICON_SIZE = 64
-
-#Custom skybox settings.
-[skybox]
-	#If the custom skybox rendering is used
-	CUSTOM_SKYBOX = false

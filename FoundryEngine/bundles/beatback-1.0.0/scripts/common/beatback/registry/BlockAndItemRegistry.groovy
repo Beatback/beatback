@@ -1,6 +1,7 @@
 package common.beatback.registry
 
 import common.beatback.game.EntityHandler
+import common.beatback.game.PlaceHandler
 import common.beatback.game.triggers.be.*
 import common.beatback.lib.HelperFunctions
 import common.beatback.lib.RotatableHalfBlock
@@ -11,6 +12,8 @@ import de.luckymcdev.foundryengine.builder.common.block.BlockBuilder
 import de.luckymcdev.foundryengine.builder.common.blockentity.BlockEntityBuilder
 import de.luckymcdev.foundryengine.builder.common.item.ItemBuilder
 import de.luckymcdev.foundryengine.builder.common.tag.TagBuilder
+import de.luckymcdev.foundryengine.bundle.common.BundleDiscovery
+import de.luckymcdev.foundryengine.bundle.common.registry.BundleCreativeModeTab
 import de.luckymcdev.foundryengine.event.common.BundleEvents
 import de.luckymcdev.foundryengine.script.common.BundleEntrypoint
 import de.luckymcdev.foundryengine.util.common.ReflectionHelper
@@ -19,6 +22,7 @@ import net.minecraft.core.registries.Registries
 import net.minecraft.resources.Identifier
 import net.minecraft.resources.ResourceKey
 import net.minecraft.server.level.ServerPlayer
+import net.minecraft.tags.TagKey
 import net.minecraft.world.InteractionResult
 import net.minecraft.world.item.CreativeModeTab
 import net.minecraft.world.item.Items
@@ -176,11 +180,11 @@ class BlockAndItemRegistry implements BundleEntrypoint {
         ].forEach {t -> tags[9].addOptional(ResourceKey.create(Registries.BLOCK, HelperFunctions.id("${t}_trigger")))}
     }
 
-    static final def SEARCH_TAB_TEXT = "Search Items"
-
     @Override
     void onLoad() {
         BundleEvents.registry {
+            def bundle = Common.bundleManager.getBundle(HelperFunctions.BUNDLE_ID)
+
             // TODO
 //            COLORS.forEach {c ->
 //                it.blocks(
@@ -218,13 +222,15 @@ class BlockAndItemRegistry implements BundleEntrypoint {
     void onBuildCreativeModeTabContentsEvent(BuildCreativeModeTabContentsEvent it) { // TODO: make multiple tabs?
         if (BuiltInRegistries.CREATIVE_MODE_TAB.getKey(it.tab).namespace != HelperFunctions.BUNDLE_ID) return
 
+        def visibility = CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS
+
         def lastItem = BuiltInRegistries.ITEM.getValue(HelperFunctions.id("${COLORS.getLast()}_block")).defaultInstance
         COLORS.forEach {c ->
             def nextItem = BuiltInRegistries.ITEM.getValue(Common.mId("${c}_stained_glass")).defaultInstance
             it.insertAfter(
                 lastItem,
                 nextItem,
-                CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS
+                    visibility
             )
             lastItem = nextItem
         }
@@ -233,14 +239,18 @@ class BlockAndItemRegistry implements BundleEntrypoint {
             it.insertAfter(
                 it.parentEntries.last(),
                 BuiltInRegistries.ITEM.getValue(Identifier.parse(e + "_spawn_egg")).defaultInstance,
-                CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS
+                    visibility
             )
         }
         it.insertAfter(
             it.parentEntries.last(),
             Items.ARMOR_STAND.defaultInstance,
-            CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS
+            visibility
         )
+
+        it.removeIf({stack ->
+            stack.is(TagKey.create(Registries.ITEM, HelperFunctions.id("color_block_items")))
+        }, visibility)
 
         ReflectionHelper.invokeStatic(CreativeModeTabRegistry, "setCreativeModeTabOrder", [it.tab])
     }
