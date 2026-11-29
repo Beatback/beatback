@@ -294,7 +294,7 @@ class LevelSelectionScreen implements BundleEntrypoint {
                     def iconSize = 16
                     graphics.blit(
                         RenderPipelines.GUI_TEXTURED,
-                        Common.id("minecraft", "textures/gui/sprites/container/beacon/confirm.png"),
+                        Common.mId("textures/gui/sprites/container/beacon/confirm.png"),
                         this.getContentX() + this.contentWidth - iconSize - INNER_MARGIN,
                         this.getContentY() + INNER_MARGIN - 1,
                         0.0F, 0.0F,

@@ -165,8 +165,8 @@ class BlockAndItemRegistry implements BundleEntrypoint {
         color_blocks.forEach {b -> tags[0].addOptional(ResourceKey.create(Registries.BLOCK, b.id))}
         color_empty_blocks.forEach {b -> tags[1].addOptional(ResourceKey.create(Registries.BLOCK, b.id))}
         color_slab_blocks.forEach {b -> tags[2].addOptional(ResourceKey.create(Registries.BLOCK, b.id))}
-        color_slope_blocks.forEach {b -> tags[3].addOptional(ResourceKey.create(Registries.BLOCK, b.id))}
-        color_empty_slab_blocks.forEach {b -> tags[4].addOptional(ResourceKey.create(Registries.BLOCK, b.id))}
+        color_empty_slab_blocks.forEach {b -> tags[3].addOptional(ResourceKey.create(Registries.BLOCK, b.id))}
+        color_slope_blocks.forEach {b -> tags[4].addOptional(ResourceKey.create(Registries.BLOCK, b.id))} // TODO: figure out why slope blocks get this tag huh
         color_spike_blocks.forEach {b -> tags[5].addOptional(ResourceKey.create(Registries.BLOCK, b.id))}
         color_block_items.forEach {b -> tags[6].addOptional(ResourceKey.create(Registries.ITEM, b.id))}
         pads.forEach {b -> tags[7].addOptional(ResourceKey.create(Registries.BLOCK, b.id))}
@@ -183,8 +183,6 @@ class BlockAndItemRegistry implements BundleEntrypoint {
     @Override
     void onLoad() {
         BundleEvents.registry {
-            def bundle = Common.bundleManager.getBundle(HelperFunctions.BUNDLE_ID)
-
             // TODO
 //            COLORS.forEach {c ->
 //                it.blocks(
@@ -239,7 +237,7 @@ class BlockAndItemRegistry implements BundleEntrypoint {
             it.insertAfter(
                 it.parentEntries.last(),
                 BuiltInRegistries.ITEM.getValue(Identifier.parse(e + "_spawn_egg")).defaultInstance,
-                    visibility
+                visibility
             )
         }
         it.insertAfter(
