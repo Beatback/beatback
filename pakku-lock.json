@@ -8,6 +8,42 @@
     },
     "projects": [
         {
+            "pakku_id": "KY6seNYl5kojGH1p",
+            "type": "MOD",
+            "slug": {
+                "curseforge": "advancementdisable"
+            },
+            "name": {
+                "curseforge": "Advancement Disable"
+            },
+            "id": {
+                "curseforge": "1055905"
+            },
+            "files": [
+                {
+                    "type": "curseforge",
+                    "file_name": "advancementdisable-neoforge-1.1.2+26.1.2.jar",
+                    "mc_versions": [
+                        "26.1.2"
+                    ],
+                    "loaders": [
+                        "neoforge"
+                    ],
+                    "release_type": "release",
+                    "url": "https://edge.forgecdn.net/files/8411/359/advancementdisable-neoforge-1.1.2+26.1.2.jar",
+                    "id": "8411359",
+                    "parent_id": "1055905",
+                    "hashes": {
+                        "sha1": "32c28d7942836b3cd4e9fe0711c6bf969adbf35f",
+                        "md5": "686b115e347fc5f7c5e61cfd081d0b32"
+                    },
+                    "required_dependencies": [],
+                    "size": 11493,
+                    "date_published": "2026-07-11T09:45:28.053Z"
+                }
+            ]
+        },
+        {
             "pakku_id": "dddJxZaWDWZ3Fe6z",
             "pakku_links": [
                 "2613BhuyPzGRLJFo"
@@ -387,6 +423,47 @@
             ]
         },
         {
+            "pakku_id": "xj9EQ68bNyzuDDMg",
+            "pakku_links": [
+                "X9M99mYUka1hRqeW"
+            ],
+            "type": "MOD",
+            "slug": {
+                "curseforge": "notenoughrecipebook"
+            },
+            "name": {
+                "curseforge": "Not Enough Recipe Book [NERB]"
+            },
+            "id": {
+                "curseforge": "738663"
+            },
+            "files": [
+                {
+                    "type": "curseforge",
+                    "file_name": "nerb-neoforge-0.6.2-26.1.2.jar",
+                    "mc_versions": [
+                        "26.1.2"
+                    ],
+                    "loaders": [
+                        "neoforge"
+                    ],
+                    "release_type": "release",
+                    "url": "https://edge.forgecdn.net/files/9563/465/nerb-neoforge-0.6.2-26.1.2.jar",
+                    "id": "9563465",
+                    "parent_id": "738663",
+                    "hashes": {
+                        "sha1": "a0a82e3533f2541a36fb600168a4ecbe9d7c6a80",
+                        "md5": "60cb5fd18375a0512f4b497a2a1340b4"
+                    },
+                    "required_dependencies": [
+                        "916747"
+                    ],
+                    "size": 40421,
+                    "date_published": "2026-11-11T20:09:22.810Z"
+                }
+            ]
+        },
+        {
             "pakku_id": "uiB78tj8TjAltgoQ",
             "pakku_links": [
                 "cKITP8Xxbd1p7y5Z"
@@ -464,6 +541,42 @@
                     "required_dependencies": [],
                     "size": 1064786,
                     "date_published": "2026-08-05T11:15:29.990Z"
+                }
+            ]
+        },
+        {
+            "pakku_id": "X9M99mYUka1hRqeW",
+            "type": "MOD",
+            "slug": {
+                "curseforge": "shatterbyte-lib"
+            },
+            "name": {
+                "curseforge": "ShatterLib | OctoLib"
+            },
+            "id": {
+                "curseforge": "916747"
+            },
+            "files": [
+                {
+                    "type": "curseforge",
+                    "file_name": "shatterlib-neoforge-0.7.0.1-26.1.2.jar",
+                    "mc_versions": [
+                        "26.1.2"
+                    ],
+                    "loaders": [
+                        "neoforge"
+                    ],
+                    "release_type": "release",
+                    "url": "https://edge.forgecdn.net/files/9742/562/shatterlib-neoforge-0.7.0.1-26.1.2.jar",
+                    "id": "9742562",
+                    "parent_id": "916747",
+                    "hashes": {
+                        "sha1": "9003f62ced9dc4b83acb365b7d7ed4e60441074e",
+                        "md5": "3e6bff09e4ffc90d81b5400e8bf9b684"
+                    },
+                    "required_dependencies": [],
+                    "size": 416748,
+                    "date_published": "2026-11-22T00:01:20.193Z"
                 }
             ]
         },
