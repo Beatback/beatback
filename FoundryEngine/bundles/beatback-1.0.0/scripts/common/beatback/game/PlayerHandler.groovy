@@ -13,12 +13,15 @@ import de.luckymcdev.foundryengine.util.common.ReflectionHelper
 import net.minecraft.client.Minecraft
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen
 import net.minecraft.client.gui.screens.inventory.InventoryScreen
+import net.minecraft.client.resources.sounds.SimpleSoundInstance
+import net.minecraft.client.resources.sounds.SoundInstance
 import net.minecraft.core.BlockPos
 import net.minecraft.core.Direction
 import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.core.registries.Registries
 import net.minecraft.network.protocol.game.ClientboundStopSoundPacket
 import net.minecraft.server.level.ServerPlayer
+import net.minecraft.sounds.SoundEvents
 import net.minecraft.tags.TagKey
 import net.minecraft.world.entity.ai.attributes.Attributes
 import net.minecraft.world.entity.decoration.ArmorStand
@@ -153,7 +156,7 @@ class PlayerHandler implements BundleEntrypoint { // TODO: disable drop damage i
             if (newItems != prevItems) onPlayerInventoryUpdate(it.entity.inventory)
             prevItems = newItems
 
-            tick++
+            if (BeatbackData.INSTANCE.speed) tick++
         }
         BundleEvents.custom(LivingIncomingDamageEvent.class, {
             if (it.source != it.entity.damageSources().fall()) return

@@ -3,13 +3,13 @@ type = fancymenu_layout
 layout-meta {
   identifier = settings_menu
   render_custom_elements_behind_vanilla = false
-  last_edited_time = 1795999679116
+  last_edited_time = 1796063447724
   is_enabled = true
   randommode = false
   randomgroup = 1
   randomonlyfirsttime = false
   layout_index = 0
-  [loading_requirement_container_meta:9d677c21-7cc1-45db-a979-47b39fa9a472-1795999653236] = [groups:][instances:]
+  [loading_requirement_container_meta:ae6f5104-4acc-43e4-9554-8d5db42699ae-1796063427635] = [groups:][instances:]
 }
 
 menu_background {
@@ -2430,7 +2430,7 @@ element {
 
 element {
   interactable = true
-  source = UI Volume
+  source = UI/SFX Volume
   source_mode = direct
   shadow = true
   enable_scrolling = false
@@ -2468,7 +2468,7 @@ element {
   anchor_point = mid-centered
   x = 0
   y = 0
-  width = 53
+  width = 77
   height = 15
   stay_on_screen = true
   element_loading_requirement_container_identifier = 1fc5c792-2629-44ba-b251-1b1eb970f92a-1794943561320

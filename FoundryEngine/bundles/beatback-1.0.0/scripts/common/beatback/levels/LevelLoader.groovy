@@ -30,10 +30,12 @@ import net.minecraft.client.gui.screens.DeathScreen
 import net.minecraft.client.gui.screens.LevelLoadingScreen
 import net.minecraft.client.gui.screens.Screen
 import net.minecraft.client.gui.screens.TitleScreen
+import net.minecraft.client.resources.sounds.SimpleSoundInstance
 import net.minecraft.client.sounds.AudioStream
 import net.minecraft.client.sounds.JOrbisAudioStream
 import net.minecraft.core.BlockPos
 import net.minecraft.network.protocol.game.ClientboundSetHeldSlotPacket
+import net.minecraft.sounds.SoundEvents
 import net.minecraft.sounds.SoundSource
 import net.minecraft.world.level.GameType
 import net.minecraft.world.level.block.Blocks
@@ -48,9 +50,11 @@ class LevelLoader implements BundleEntrypoint {
     static final def FM_RESTART_VARIABLE_NAME = "restart_level"
     static final def FM_ENABLE_DEATH_SCREEN_VARIABLE_NAME = "enable_death_screen"
 
+    static final def NO_DEATH_SCREEN_RESPAWN_DELAY = 250
     static final def DEFAULT_PLAY_RENDER_DIST = 16
 
     static Integer startingTick = 0
+    static boolean dead = false
 
     static Boolean restartingLevel = false
     static Integer lastChangedStartpos = null
@@ -127,9 +131,26 @@ class LevelLoader implements BundleEntrypoint {
                 !(it.getNewScreen() instanceof DeathScreen) ||
                 (!VariableHandler.variableExists(FM_ENABLE_DEATH_SCREEN_VARIABLE_NAME) || VariableHandler.getVariable(FM_ENABLE_DEATH_SCREEN_VARIABLE_NAME).value == "1")
             ) return
-            it.setCanceled(true)
 
-            restartLevel() // TODO: add x tick delay
+            it.setCanceled(true)
+            if (dead) return
+            dead = true
+
+            BeatbackData.INSTANCE.speed = 0
+
+            def mc = Minecraft.getInstance()
+            stopLevelSong()
+            mc.soundManager.play(SimpleSoundInstance.forUI(
+                SoundEvents.PLAYER_HURT,
+                1
+            ))
+
+            new Timer().schedule(
+                {
+                    mc.execute {restartLevel()}
+                },
+                NO_DEATH_SCREEN_RESPAWN_DELAY // TODO: make configurable?
+            )
         })
         BundleEvents.custom(ScreenEvent.Init.Post.class, {
             if (currentlyPlayingSong == null) return
@@ -207,6 +228,8 @@ class LevelLoader implements BundleEntrypoint {
     static void startLevel() {
         def player = HelperFunctions.getSingleplayerServerPlayer()
         def server = player.level().server
+
+        dead = false
 
         if (!restartingLevel) PracticeHandler.setPracticeMode(false)
         PercentageHandler.addAttempt(currentlyOpenedLevel)
