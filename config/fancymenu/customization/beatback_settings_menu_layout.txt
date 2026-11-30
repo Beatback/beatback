@@ -3,13 +3,13 @@ type = fancymenu_layout
 layout-meta {
   identifier = settings_menu
   render_custom_elements_behind_vanilla = false
-  last_edited_time = 1795464442258
+  last_edited_time = 1795999679116
   is_enabled = true
   randommode = false
   randomgroup = 1
   randomonlyfirsttime = false
   layout_index = 0
-  [loading_requirement_container_meta:d2dd3d72-e366-4776-9c2d-39d8d0ccf019-1795464435126] = [groups:][instances:]
+  [loading_requirement_container_meta:9d677c21-7cc1-45db-a979-47b39fa9a472-1795999653236] = [groups:][instances:]
 }
 
 menu_background {
@@ -342,6 +342,11 @@ layout_action_executable_blocks {
 }
 
 layer_group {
+  group_name = Credits
+  element_ids = 48bb082f-a603-4249-955f-2b69bd65a379-1795997590912;87d70ff2-6bf5-4f21-9afe-35d36f552474-1795997590914;34962f0d-3a4d-4eb9-8c58-df5524f8be77-1795997590915;
+}
+
+layer_group {
   group_name = No Fun Allowed
   element_ids = c25d7e7f-ef91-430b-8574-940db7e65bd8-1795018413985;95e908de-f15e-474e-b99a-f2ad36a0d986-1795018413986;58639440-1946-47f8-9b4a-d92800fe23d9-1795018413987;2720efd2-2eee-4c44-a48b-91b2dc92fe05-1795018413988;
 }
@@ -368,7 +373,6 @@ layer_group {
 
 layer_group {
   group_name = Mouse Sensitivity
-  collapsed = true
   element_ids = 2a02bf7f-e18a-4b0e-bc87-b165e79fac07-1795462262196;0f98ef11-801b-485f-ac14-784fd001d61f-1795462262198;1956fa7d-f682-4d5c-a853-1fa0c2695893-1795462262199;
 }
 
@@ -500,6 +504,235 @@ element {
   corner_radius_top_right = 0.0
   corner_radius_bottom_right = 0.0
   corner_radius_bottom_left = 0.0
+}
+
+element {
+  element_type = shape
+  instance_identifier = 48bb082f-a603-4249-955f-2b69bd65a379-1795997590912
+  custom_element_layer_name = Credits BG
+  appearance_delay = no_delay
+  disappearance_delay = no_delay
+  fade_in_v2 = no_fading
+  fade_out = no_fading
+  auto_sizing = false
+  auto_sizing_base_screen_width = 1906
+  auto_sizing_base_screen_height = 1036
+  auto_sizing_base_gui_scale = 2
+  sticky_anchor = false
+  anchor_point = mid-centered
+  x = 32
+  y = -298
+  width = 614
+  height = 70
+  stay_on_screen = true
+  element_loading_requirement_container_identifier = b876adf6-8804-4566-afa1-361d08b0a887-1794942479509
+  [loading_requirement_container_meta:b876adf6-8804-4566-afa1-361d08b0a887-1794942479509] = [groups:][instances:]
+  enable_parallax = false
+  invert_parallax = false
+  animated_offset_x = 0
+  animated_offset_y = 0
+  load_once_per_session = false
+  layer_hidden_in_editor = false
+  advanced_rotation_mode = false
+  advanced_vertical_tilt_mode = false
+  advanced_horizontal_tilt_mode = false
+  should_be_affected_by_decoration_overlays = false
+  in_editor_color = #FFC800FF
+  advanced_posx = {"placeholder":"calc","values":{"expression":"%!n!%%!s!%%!s!%%!s!%%!s!%{"placeholder":"elementposx","values":{"id":"7499675b-fed0-4e8d-814b-90971af17ed4-1794942479509"}} + ({"placeholder":"elementwidth","values":{"id":"7499675b-fed0-4e8d-814b-90971af17ed4-1794942479509"}} / 2) - ({"placeholder":"elementwidth","values":{"id":"48bb082f-a603-4249-955f-2b69bd65a379-1795997590912"}} / 2)%!n!%","decimal":"true"}}
+  advanced_posy = {"placeholder":"calc","values":{"expression":"%!n!%%!s!%%!s!%%!s!%%!s!%{"placeholder":"elementposy","values":{"id":"c25d7e7f-ef91-430b-8574-940db7e65bd8-1795018413985"}} + {"placeholder":"elementheight","values":{"id":"c25d7e7f-ef91-430b-8574-940db7e65bd8-1795018413985"}} + 10%!n!%","decimal":"true"}}
+  advanced_width = {"placeholder":"calc","values":{"expression":"%!n!%%!s!%%!s!%%!s!%%!s!%{"placeholder":"elementwidth","values":{"id":"7499675b-fed0-4e8d-814b-90971af17ed4-1794942479509"}} - 20%!n!%","decimal":"true"}}
+  advanced_height = 26
+  stretch_x = false
+  stretch_y = false
+  appearance_delay_seconds = 1.0
+  disappearance_delay_seconds = 1.0
+  fade_in_speed = 1.0
+  fade_out_speed = 1.0
+  base_opacity = 1.0
+  parallax_intensity_x = 0.5
+  parallax_intensity_y = 0.5
+  rotation_degrees = 0.0
+  advanced_rotation_degrees = 0.0
+  vertical_tilt_degrees = 0.0
+  advanced_vertical_tilt_degrees = 0.0
+  horizontal_tilt_degrees = 0.0
+  advanced_horizontal_tilt_degrees = 0.0
+  color = #00000066
+  blur_enabled = false
+  blur_radius = 3.0
+  corner_radius_top_left = 0.0
+  corner_radius_top_right = 0.0
+  corner_radius_bottom_right = 0.0
+  corner_radius_bottom_left = 0.0
+}
+
+element {
+  interactable = true
+  source = Credits
+  source_mode = direct
+  shadow = true
+  enable_scrolling = false
+  auto_line_wrapping = true
+  remove_html_breaks = true
+  code_block_single_color = #737373FF
+  code_block_multi_color = #565656FF
+  headline_line_color = #A9A9A9FF
+  separation_line_color = #A9A9A9FF
+  hyperlink_color = #0771FCFF
+  click_event_color = #0771FCFF
+  hover_event_color = #0771FCFF
+  quote_color = #818181FF
+  quote_italic = false
+  bullet_list_dot_color = #A9A9A9FF
+  parse_markdown = true
+  table_show_header = true
+  table_alternate_row_colors = true
+  table_line_color = #787878FF
+  table_header_background_color = #323232FF
+  table_row_background_color = #282828FF
+  table_alternate_row_color = #3C3C3CFF
+  element_type = text_v2
+  instance_identifier = 87d70ff2-6bf5-4f21-9afe-35d36f552474-1795997590914
+  custom_element_layer_name = Credits Text
+  appearance_delay = no_delay
+  disappearance_delay = no_delay
+  fade_in_v2 = no_fading
+  fade_out = no_fading
+  auto_sizing = false
+  auto_sizing_base_screen_width = 1906
+  auto_sizing_base_screen_height = 1036
+  auto_sizing_base_gui_scale = 2
+  sticky_anchor = false
+  anchor_point = mid-centered
+  x = 0
+  y = 0
+  width = 50
+  height = 15
+  stay_on_screen = true
+  element_loading_requirement_container_identifier = 1fc5c792-2629-44ba-b251-1b1eb970f92a-1794943561320
+  [loading_requirement_container_meta:1fc5c792-2629-44ba-b251-1b1eb970f92a-1794943561320] = [groups:][instances:]
+  enable_parallax = false
+  invert_parallax = false
+  animated_offset_x = 0
+  animated_offset_y = 0
+  load_once_per_session = false
+  layer_hidden_in_editor = false
+  advanced_rotation_mode = false
+  advanced_vertical_tilt_mode = false
+  advanced_horizontal_tilt_mode = false
+  should_be_affected_by_decoration_overlays = false
+  in_editor_color = #FFC800FF
+  advanced_posx = {"placeholder":"calc","values":{"expression":"%!n!%%!s!%%!s!%%!s!%%!s!%{"placeholder":"elementposx","values":{"id":"48bb082f-a603-4249-955f-2b69bd65a379-1795997590912"}} + 5%!n!%","decimal":"true"}}
+  advanced_posy = {"placeholder":"calc","values":{"expression":"%!n!%%!s!%%!s!%%!s!%%!s!%{"placeholder":"elementposy","values":{"id":"48bb082f-a603-4249-955f-2b69bd65a379-1795997590912"}} + ({"placeholder":"elementheight","values":{"id":"48bb082f-a603-4249-955f-2b69bd65a379-1795997590912"}} / 2) - ({"placeholder":"elementheight","values":{"id":"87d70ff2-6bf5-4f21-9afe-35d36f552474-1795997590914"}} / 2)%!n!%","decimal":"true"}}
+  advanced_width = -2147483648
+  advanced_height = -2147483648
+  stretch_x = false
+  stretch_y = false
+  appearance_delay_seconds = 1.0
+  disappearance_delay_seconds = 1.0
+  fade_in_speed = 1.0
+  fade_out_speed = 1.0
+  base_opacity = 1.0
+  parallax_intensity_x = 0.5
+  parallax_intensity_y = 0.5
+  rotation_degrees = 0.0
+  advanced_rotation_degrees = 0.0
+  vertical_tilt_degrees = 0.0
+  advanced_vertical_tilt_degrees = 0.0
+  horizontal_tilt_degrees = 0.0
+  advanced_horizontal_tilt_degrees = 0.0
+  base_color = #FFFFFFFF
+  scale = 1.0
+  text_border = 2
+  line_spacing = 2
+  quote_indent = 8
+  bullet_list_indent = 8
+  bullet_list_spacing = 3
+  table_line_thickness = 1.0
+  table_cell_padding = 8.0
+  table_margin = 4.0
+}
+
+element {
+  button_element_executable_block_identifier = 773173c1-93d5-49ca-b7c3-3c5952e9420a-1795016080171
+  [executable_action_instance:9d1df8db-2bed-41ce-84eb-85267f0166b6-1795016778517][action_type:opengui] = credits_screen
+  [executable_block:773173c1-93d5-49ca-b7c3-3c5952e9420a-1795016080171][type:generic] = [executables:9d1df8db-2bed-41ce-84eb-85267f0166b6-1795016778517;]
+  backgroundnormal = [source:local]/config/fancymenu/assets/button_bg.png
+  backgroundhovered = [source:local]/config/fancymenu/assets/button_bg_active.png
+  underline_label_on_hover = false
+  transparent_background = false
+  restartbackgroundanimations = true
+  nine_slice_custom_background = false
+  label = See
+  navigatable = true
+  widget_active_state_requirement_container_identifier = 3b89c9ab-d69a-4d83-b7ed-df9414c54b60-1795016080171
+  [loading_requirement_container_meta:3b89c9ab-d69a-4d83-b7ed-df9414c54b60-1795016080171] = [groups:][instances:]
+  is_template = false
+  template_apply_width = false
+  template_apply_height = false
+  template_apply_posx = false
+  template_apply_posy = false
+  template_apply_opacity = false
+  template_apply_visibility = false
+  template_apply_label = false
+  template_share_with = buttons
+  nine_slice_slider_handle = false
+  element_type = custom_button
+  instance_identifier = 34962f0d-3a4d-4eb9-8c58-df5524f8be77-1795997590915
+  custom_element_layer_name = Credits Button
+  appearance_delay = no_delay
+  disappearance_delay = no_delay
+  fade_in_v2 = no_fading
+  fade_out = no_fading
+  auto_sizing = false
+  auto_sizing_base_screen_width = 1906
+  auto_sizing_base_screen_height = 1036
+  auto_sizing_base_gui_scale = 2
+  sticky_anchor = false
+  anchor_point = mid-centered
+  x = 0
+  y = 0
+  width = 100
+  height = 20
+  stay_on_screen = true
+  element_loading_requirement_container_identifier = b0767b4c-cbda-420a-898c-b51a1d56b51c-1795016080171
+  [loading_requirement_container_meta:b0767b4c-cbda-420a-898c-b51a1d56b51c-1795016080171] = [groups:][instances:]
+  enable_parallax = false
+  invert_parallax = false
+  animated_offset_x = 0
+  animated_offset_y = 0
+  load_once_per_session = false
+  layer_hidden_in_editor = false
+  advanced_rotation_mode = false
+  advanced_vertical_tilt_mode = false
+  advanced_horizontal_tilt_mode = false
+  should_be_affected_by_decoration_overlays = true
+  in_editor_color = #FFC800FF
+  advanced_posx = {"placeholder":"calc","values":{"expression":"%!n!%%!s!%%!s!%%!s!%%!s!%{"placeholder":"elementposx","values":{"id":"48bb082f-a603-4249-955f-2b69bd65a379-1795997590912"}} + {"placeholder":"elementwidth","values":{"id":"48bb082f-a603-4249-955f-2b69bd65a379-1795997590912"}} - {"placeholder":"elementwidth","values":{"id":"34962f0d-3a4d-4eb9-8c58-df5524f8be77-1795997590915"}} - 5%!n!%","decimal":"true"}}
+  advanced_posy = {"placeholder":"calc","values":{"expression":"%!n!%%!s!%%!s!%%!s!%%!s!%{"placeholder":"elementposy","values":{"id":"48bb082f-a603-4249-955f-2b69bd65a379-1795997590912"}} + ({"placeholder":"elementheight","values":{"id":"48bb082f-a603-4249-955f-2b69bd65a379-1795997590912"}} / 2) - ({"placeholder":"elementheight","values":{"id":"34962f0d-3a4d-4eb9-8c58-df5524f8be77-1795997590915"}} / 2)%!n!%","decimal":"true"}}
+  advanced_width = -2147483648
+  advanced_height = -2147483648
+  stretch_x = false
+  stretch_y = false
+  appearance_delay_seconds = 1.0
+  disappearance_delay_seconds = 1.0
+  fade_in_speed = 1.0
+  fade_out_speed = 1.0
+  base_opacity = 1.0
+  parallax_intensity_x = 0.5
+  parallax_intensity_y = 0.5
+  rotation_degrees = 0.0
+  advanced_rotation_degrees = 0.0
+  vertical_tilt_degrees = 0.0
+  advanced_vertical_tilt_degrees = 0.0
+  horizontal_tilt_degrees = 0.0
+  advanced_horizontal_tilt_degrees = 0.0
+  label_scale = 1.0
+  label_shadow = true
+  nine_slice_border_x = 5
+  nine_slice_border_y = 5
+  nine_slice_slider_handle_border_x = 5
+  nine_slice_slider_handle_border_y = 5
 }
 
 element {
@@ -1667,7 +1900,7 @@ element {
   horizontal_tilt_degrees = 0.0
   advanced_horizontal_tilt_degrees = 0.0
   min_range_value = 30.0
-  max_range_value = 110
+  max_range_value = 110.0
   rounding_decimal_place = 2
   label_scale = 1.0
   label_shadow = true

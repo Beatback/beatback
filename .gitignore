@@ -17,3 +17,4 @@
 /dev/corebundle/bin
 /dev/corebundle/.foundryengine
 *.bak
+*.tmp

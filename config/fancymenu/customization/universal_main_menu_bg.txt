@@ -3,14 +3,14 @@ type = fancymenu_layout
 layout-meta {
   identifier = %fancymenu:universal_layout%
   render_custom_elements_behind_vanilla = false
-  last_edited_time = 1795901264375
+  last_edited_time = 1795997979339
   is_enabled = true
   randommode = false
   randomgroup = 1
   randomonlyfirsttime = false
   layout_index = 0
-  universal_layout_whitelist = title_screen;main_menu.level_selection;level_loading_screen;progress_screen;connect_screen;generic_dirt_message_screen;main_menu.level_creation;main_menu.level_creation.new_level;settings_menu;net.minecraft.client.gui.screens.options.controls.KeyBindsScreen;drippy_loading_overlay;
-  [loading_requirement_container_meta:5fc94386-d500-47a1-9eeb-13bf1e1495f5-1795901234509] = [groups:][instances:]
+  universal_layout_whitelist = title_screen;main_menu.level_selection;level_loading_screen;progress_screen;connect_screen;generic_dirt_message_screen;main_menu.level_creation;main_menu.level_creation.new_level;settings_menu;net.minecraft.client.gui.screens.options.controls.KeyBindsScreen;drippy_loading_overlay;credits_screen;
+  [loading_requirement_container_meta:96835a0b-b2d5-4bd4-b005-d4a5105e78dd-1795997964517] = [groups:][instances:]
 }
 
 menu_background {
