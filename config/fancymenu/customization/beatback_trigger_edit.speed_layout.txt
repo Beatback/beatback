@@ -3,13 +3,13 @@ type = fancymenu_layout
 layout-meta {
   identifier = trigger_edit.speed
   render_custom_elements_behind_vanilla = false
-  last_edited_time = 1795536558364
+  last_edited_time = 1795997481992
   is_enabled = true
   randommode = false
   randomgroup = 1
   randomonlyfirsttime = false
   layout_index = 0
-  [loading_requirement_container_meta:61040f34-6892-48c0-b826-ac50bd0aa882-1795536530350] = [groups:][instances:]
+  [loading_requirement_container_meta:d806695b-6451-4fe5-8b42-9c6a9f967a89-1795996993686] = [groups:][instances:]
 }
 
 menu_background {
@@ -518,6 +518,93 @@ element {
   nine_slice_border_y = 5
   nine_slice_slider_handle_border_x = 5
   nine_slice_slider_handle_border_y = 5
+}
+
+element {
+  interactable = false
+  source = **Speed Trigger** - This trigger allows you to change the speed of the player when activating it.%n%The speed (in blocks per second, aka blocks per 20 ticks) set to the player uses the following formula: `&1speed &0= (&eBPM&0 / &860&0) * &eXth note&r`%n%Think about it as the "*Xth note*" is the speed multiplier whereas *BPM* is just constant and set to your songs (unless your song has variable BPM, &mthen god save your soul&r)%n%%n%**Parameters:**%n%*BPM* - Your song's BPM at the time of the trigger activation (most likely the same for every trigger).%n%*Xth note* - On which fraction note do you want your blocks to land (AKA how many blocks should there be per one beat). Basically just a speed multiplier.
+  source_mode = direct
+  shadow = true
+  enable_scrolling = false
+  auto_line_wrapping = true
+  remove_html_breaks = true
+  code_block_single_color = #737373FF
+  code_block_multi_color = #565656FF
+  headline_line_color = #A9A9A9FF
+  separation_line_color = #A9A9A9FF
+  hyperlink_color = #0771FCFF
+  click_event_color = #0771FCFF
+  hover_event_color = #0771FCFF
+  quote_color = #818181FF
+  quote_italic = false
+  bullet_list_dot_color = #A9A9A9FF
+  parse_markdown = true
+  table_show_header = true
+  table_alternate_row_colors = true
+  table_line_color = #787878FF
+  table_header_background_color = #323232FF
+  table_row_background_color = #282828FF
+  table_alternate_row_color = #3C3C3CFF
+  element_type = text_v2
+  instance_identifier = 3fa37a36-7b61-413c-93b8-0c7d8dcf5075-1795995815338
+  custom_element_layer_name = Description
+  appearance_delay = no_delay
+  disappearance_delay = no_delay
+  fade_in_v2 = no_fading
+  fade_out = no_fading
+  auto_sizing = false
+  auto_sizing_base_screen_width = 1906
+  auto_sizing_base_screen_height = 1036
+  auto_sizing_base_gui_scale = 2
+  sticky_anchor = false
+  anchor_point = mid-centered
+  x = -452
+  y = -190
+  width = 200
+  height = 40
+  stay_on_screen = false
+  element_loading_requirement_container_identifier = aa3348f4-ebf9-4d76-992a-6465328635cc-1795995815338
+  [loading_requirement_container_meta:aa3348f4-ebf9-4d76-992a-6465328635cc-1795995815338] = [groups:][instances:]
+  enable_parallax = false
+  invert_parallax = false
+  animated_offset_x = 0
+  animated_offset_y = 0
+  load_once_per_session = false
+  layer_hidden_in_editor = false
+  advanced_rotation_mode = false
+  advanced_vertical_tilt_mode = false
+  advanced_horizontal_tilt_mode = false
+  should_be_affected_by_decoration_overlays = false
+  in_editor_color = #FFC800FF
+  advanced_posx = {"placeholder":"calc","values":{"expression":"%!n!%%!s!%%!s!%%!s!%%!s!%{"placeholder":"elementposx","values":{"id":"ed1ee3eb-e992-4858-9397-6dde51a4d1e2-1785424719996"}} - 2%!n!%","decimal":"true"}}
+  advanced_posy = {"placeholder":"calc","values":{"expression":"%!n!%%!s!%%!s!%%!s!%%!s!%{"placeholder":"elementposy","values":{"id":"8524ca9e-2393-4410-9e1e-2bc91eaa2039-1785514008144"}} + {"placeholder":"elementheight","values":{"id":"8524ca9e-2393-4410-9e1e-2bc91eaa2039-1785514008144"}} + 16%!n!%","decimal":"true"}}
+  advanced_width = {"placeholder":"calc","values":{"expression":"%!n!%%!s!%%!s!%%!s!%%!s!%{"placeholder":"elementwidth","values":{"id":"ed1ee3eb-e992-4858-9397-6dde51a4d1e2-1785424719996"}}  + 4%!n!%","decimal":"true"}}
+  advanced_height = {"placeholder":"calc","values":{"expression":"%!n!%%!s!%%!s!%%!s!%%!s!%{"placeholder":"guiheight"} - {"placeholder":"elementposy","values":{"id":"ed1ee3eb-e992-4858-9397-6dde51a4d1e2-1785424719996"}}%!n!%","decimal":"true"}}
+  stretch_x = false
+  stretch_y = false
+  appearance_delay_seconds = 1.0
+  disappearance_delay_seconds = 1.0
+  fade_in_speed = 1.0
+  fade_out_speed = 1.0
+  base_opacity = 1.0
+  parallax_intensity_x = 0.5
+  parallax_intensity_y = 0.5
+  rotation_degrees = 0.0
+  advanced_rotation_degrees = 0.0
+  vertical_tilt_degrees = 0.0
+  advanced_vertical_tilt_degrees = 0.0
+  horizontal_tilt_degrees = 0.0
+  advanced_horizontal_tilt_degrees = 0.0
+  base_color = #AAAAAA
+  scale = 1.0
+  text_border = 2
+  line_spacing = 2
+  quote_indent = 8
+  bullet_list_indent = 8
+  bullet_list_spacing = 3
+  table_line_thickness = 1.0
+  table_cell_padding = 8.0
+  table_margin = 4.0
 }
 
 element {

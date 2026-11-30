@@ -3,13 +3,13 @@ type = fancymenu_layout
 layout-meta {
   identifier = trigger_edit.fov
   render_custom_elements_behind_vanilla = false
-  last_edited_time = 1795537777125
+  last_edited_time = 1795996977801
   is_enabled = true
   randommode = false
   randomgroup = 1
   randomonlyfirsttime = false
   layout_index = 0
-  [loading_requirement_container_meta:13c369fa-062a-44c0-a7c1-1fe809d2471c-1795537487011] = [groups:][instances:]
+  [loading_requirement_container_meta:60e08feb-e6d3-4dcd-9440-77f99e1032ca-1795996836834] = [groups:][instances:]
 }
 
 menu_background {
@@ -514,6 +514,93 @@ element {
 }
 
 element {
+  interactable = false
+  source = **FOV Trigger** - This trigger allows you to temporarily change the player's Field of View.%n%The change will be gone once the player exits the level. The default FOV is 95°.%n%%n%**Parameters:**%n%*FOV* - Field of View (in degrees, just like in vanilla Minecraft settings) to be set once the trigger is activated. Minimum is 30°, maximum is 110° (Quake Pro).
+  source_mode = direct
+  shadow = true
+  enable_scrolling = false
+  auto_line_wrapping = true
+  remove_html_breaks = true
+  code_block_single_color = #737373FF
+  code_block_multi_color = #565656FF
+  headline_line_color = #A9A9A9FF
+  separation_line_color = #A9A9A9FF
+  hyperlink_color = #0771FCFF
+  click_event_color = #0771FCFF
+  hover_event_color = #0771FCFF
+  quote_color = #818181FF
+  quote_italic = false
+  bullet_list_dot_color = #A9A9A9FF
+  parse_markdown = true
+  table_show_header = true
+  table_alternate_row_colors = true
+  table_line_color = #787878FF
+  table_header_background_color = #323232FF
+  table_row_background_color = #282828FF
+  table_alternate_row_color = #3C3C3CFF
+  element_type = text_v2
+  instance_identifier = 3fa37a36-7b61-413c-93b8-0c7d8dcf5075-1795995815338
+  custom_element_layer_name = Description
+  appearance_delay = no_delay
+  disappearance_delay = no_delay
+  fade_in_v2 = no_fading
+  fade_out = no_fading
+  auto_sizing = false
+  auto_sizing_base_screen_width = 1906
+  auto_sizing_base_screen_height = 1036
+  auto_sizing_base_gui_scale = 2
+  sticky_anchor = false
+  anchor_point = mid-centered
+  x = -452
+  y = -190
+  width = 200
+  height = 40
+  stay_on_screen = false
+  element_loading_requirement_container_identifier = aa3348f4-ebf9-4d76-992a-6465328635cc-1795995815338
+  [loading_requirement_container_meta:aa3348f4-ebf9-4d76-992a-6465328635cc-1795995815338] = [groups:][instances:]
+  enable_parallax = false
+  invert_parallax = false
+  animated_offset_x = 0
+  animated_offset_y = 0
+  load_once_per_session = false
+  layer_hidden_in_editor = false
+  advanced_rotation_mode = false
+  advanced_vertical_tilt_mode = false
+  advanced_horizontal_tilt_mode = false
+  should_be_affected_by_decoration_overlays = false
+  in_editor_color = #FFC800FF
+  advanced_posx = {"placeholder":"calc","values":{"expression":"%!n!%%!s!%%!s!%%!s!%%!s!%{"placeholder":"elementposx","values":{"id":"d47c514f-71d6-47d1-b35a-57fc71ed691e-1795536806931"}} - 2%!n!%","decimal":"true"}}
+  advanced_posy = {"placeholder":"calc","values":{"expression":"%!n!%%!s!%%!s!%%!s!%%!s!%{"placeholder":"elementposy","values":{"id":"d47c514f-71d6-47d1-b35a-57fc71ed691e-1795536806931"}} + {"placeholder":"elementheight","values":{"id":"d47c514f-71d6-47d1-b35a-57fc71ed691e-1795536806931"}} + 16%!n!%","decimal":"true"}}
+  advanced_width = {"placeholder":"calc","values":{"expression":"%!n!%%!s!%%!s!%%!s!%%!s!%{"placeholder":"elementwidth","values":{"id":"d47c514f-71d6-47d1-b35a-57fc71ed691e-1795536806931"}}  + 4%!n!%","decimal":"true"}}
+  advanced_height = {"placeholder":"calc","values":{"expression":"%!n!%%!s!%%!s!%%!s!%%!s!%{"placeholder":"guiheight"} - {"placeholder":"elementposy","values":{"id":"ed1ee3eb-e992-4858-9397-6dde51a4d1e2-1785424719996"}}%!n!%","decimal":"true"}}
+  stretch_x = false
+  stretch_y = false
+  appearance_delay_seconds = 1.0
+  disappearance_delay_seconds = 1.0
+  fade_in_speed = 1.0
+  fade_out_speed = 1.0
+  base_opacity = 1.0
+  parallax_intensity_x = 0.5
+  parallax_intensity_y = 0.5
+  rotation_degrees = 0.0
+  advanced_rotation_degrees = 0.0
+  vertical_tilt_degrees = 0.0
+  advanced_vertical_tilt_degrees = 0.0
+  horizontal_tilt_degrees = 0.0
+  advanced_horizontal_tilt_degrees = 0.0
+  base_color = #AAAAAA
+  scale = 1.0
+  text_border = 2
+  line_spacing = 2
+  quote_indent = 8
+  bullet_list_indent = 8
+  bullet_list_spacing = 3
+  table_line_thickness = 1.0
+  table_cell_padding = 8.0
+  table_margin = 4.0
+}
+
+element {
   interactable = true
   source = |||%n%{"placeholder":"getvariable","values":{"name":"blockentityvalue_fov"}}°%n%|||
   source_mode = direct
@@ -669,8 +756,8 @@ element {
   advanced_vertical_tilt_degrees = 0.0
   horizontal_tilt_degrees = 0.0
   advanced_horizontal_tilt_degrees = 0.0
-  min_range_value = 30
-  max_range_value = 110
+  min_range_value = 30.0
+  max_range_value = 110.0
   rounding_decimal_place = 2
   label_scale = 1.0
   label_shadow = true
