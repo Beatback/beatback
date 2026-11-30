@@ -5,6 +5,7 @@ import common.beatback.levels.LevelLoader
 import common.beatback.levels.info.LevelInfo
 import common.beatback.levels.info.LevelRating
 import common.beatback.levels.info.TrackInfo
+import common.beatback.lib.HelperFunctions
 import de.keksuccino.fancymenu.customization.variables.VariableHandler
 import de.luckymcdev.foundryengine.util.common.FileIO
 import net.minecraft.ChatFormatting
@@ -139,7 +140,7 @@ class LevelListWidget<T extends Entry> extends ObjectSelectionList<T> {
             // Text
             font = Minecraft.getInstance().font
 
-            nameWidget = new StringWidget(Component.literal(levelInfo.name()), font)
+            nameWidget = new StringWidget(Component.literal(HelperFunctions.ellipsisText(levelInfo.name(), 25)), font)
             nameWidget.setPosition(
                 (int)((this.getContentX() + INNER_MARGIN + ICON_SIZE + 8) / NAME_WIDGET_SIZE),
                 (int)(((this.getContentY() + INNER_MARGIN + 1) / NAME_WIDGET_SIZE))

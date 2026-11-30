@@ -246,7 +246,7 @@ class LevelSelectionScreen implements BundleEntrypoint {
                     partialTicks
                 )
 
-                def descWidget = new StringWidget(Component.literal(levelInfo.description()).withStyle(ChatFormatting.GRAY), font)
+                def descWidget = new StringWidget(Component.literal(HelperFunctions.ellipsisText(levelInfo.description(), 60)).withStyle(ChatFormatting.GRAY), font)
                 descWidget.setPosition(
                     (int)((this.getContentX() + INNER_MARGIN + ICON_SIZE + 8) / DESC_WIDGET_SIZE),
                     (int)(((this.getContentY() + INNER_MARGIN + (nameWidget.height * NAME_WIDGET_SIZE) + 4) / DESC_WIDGET_SIZE))

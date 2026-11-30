@@ -38,6 +38,8 @@ class HelperFunctions {
     static final String BUNDLE_ID = "beatback"
     static final Integer CURRENT_PROTOCOL_VERSION = 1
 
+    static final String ELLIPSIS = "..."
+
     static final HttpClient HTTP_CLIENT = HttpClient.newHttpClient()
     static final Gson GSON = new GsonBuilder().setPrettyPrinting().create()
     static final Gson UNPRETTY_GSON = new GsonBuilder().create()
@@ -52,6 +54,11 @@ class HelperFunctions {
     }
     static double easeOutCubic(double x) {
         return 1 - Math.pow(1 - x, 3)
+    }
+
+    static def ellipsisText(String text, Integer maxLength) {
+        if (text.length() < maxLength) return text
+        return text.substring(0, maxLength - ELLIPSIS.length()) + ELLIPSIS
     }
 
     static ServerLevel getLevelDim(MinecraftServer server) {
