@@ -9,13 +9,19 @@ import de.luckymcdev.foundryengine.event.common.ClientEvents
 import de.luckymcdev.foundryengine.event.common.PlayerEvents
 import de.luckymcdev.foundryengine.script.common.BundleEntrypoint
 import de.luckymcdev.foundryengine.util.common.FileIO
+import net.aminoglycoside.modernmarkings.AGSModernMarkingsMod
+import net.aminoglycoside.modernmarkings.block.ModBlocks
+import net.aminoglycoside.modernmarkings.block.custom.MarkingFloor
 import net.minecraft.client.Minecraft
+import net.minecraft.core.BlockPos
+import net.minecraft.core.Direction
 import net.minecraft.core.registries.Registries
 import net.minecraft.server.level.ServerPlayer
 import net.minecraft.world.level.GameType
 import net.minecraft.world.level.LevelSettings
 import net.minecraft.world.level.WorldDataConfiguration
 import net.minecraft.world.level.biome.Biomes
+import net.minecraft.world.level.block.state.BlockBehaviour
 import net.minecraft.world.level.dimension.LevelStem
 import net.minecraft.world.level.levelgen.FlatLevelSource
 import net.minecraft.world.level.levelgen.WorldDimensions
@@ -32,6 +38,8 @@ class LevelCreator implements BundleEntrypoint {
 
     static final def FM_LEVEL_TO_COPY_VARIABLE_NAME = "level_to_copy"
     static final def FM_WORLD_TO_COPY_VARIABLE_NAME = "world_to_copy"
+
+    static final def ORIGIN_ARROW_POSITION = new BlockPos(0, 1, 0)
 
     static def buildModeIndicator = false
 
@@ -80,6 +88,10 @@ class LevelCreator implements BundleEntrypoint {
 
             def player = (ServerPlayer)it.entity
             HelperFunctions.teleportToLevelDim(player)
+
+            def arrowState = ModBlocks.FLOOR_MARKING_WHITE_ARROW.get().defaultBlockState()
+            arrowState.setValue(MarkingFloor.FACING, Direction.NORTH)
+            player.level().setBlock(ORIGIN_ARROW_POSITION, arrowState, 3)
 
             def savePath = HelperFunctions.getCurrentWorldDirectory().resolve(SAVE_PATH_SUBDIR)
             FileIO.mkdirs(savePath)

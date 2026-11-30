@@ -239,7 +239,7 @@ class BlockAndItemRegistry implements BundleEntrypoint {
                 BuiltInRegistries.ITEM.getValue(Identifier.parse(e + "_spawn_egg")).defaultInstance,
                 visibility
             )
-        }
+        } // TODO: add modernmarkings blocks to the tab?
         it.insertAfter(
             it.parentEntries.last(),
             Items.ARMOR_STAND.defaultInstance,

@@ -5,6 +5,7 @@ import common.beatback.lib.HelperFunctions
 import de.luckymcdev.foundryengine.Common
 import de.luckymcdev.foundryengine.event.common.BundleEvents
 import de.luckymcdev.foundryengine.script.common.BundleEntrypoint
+import net.aminoglycoside.modernmarkings.block.ModBlocks
 import net.minecraft.ChatFormatting
 import net.minecraft.client.Minecraft
 import net.minecraft.client.gui.components.Tooltip
@@ -222,6 +223,18 @@ class TooltipRegistry implements BundleEntrypoint {
                 addTooltip(it.toolTip, [
                     Component.literal("Temporarily changes the player's").withStyle(ChatFormatting.BLUE),
                     Component.literal("render distance setting.").withStyle(ChatFormatting.BLUE)
+                ])
+            }
+
+            if (block == ModBlocks.FLOOR_MARKING_WHITE_ARROW.get()) {
+                addTooltip(it.toolTip, [
+                    Component.literal("This block spawns in new levels").withStyle(ChatFormatting.BLUE),
+                    Component.literal("at position (0, 1, 0) as a marking").withStyle(ChatFormatting.BLUE),
+                    Component.literal("for the origin point of the player").withStyle(ChatFormatting.BLUE),
+                    Component.literal("and the direction they will be going").withStyle(ChatFormatting.BLUE),
+                    Component.literal("in. When in that position, the block").withStyle(ChatFormatting.BLUE),
+                    Component.literal("will be turned into air when joining").withStyle(ChatFormatting.BLUE),
+                    Component.literal("an exported level.").withStyle(ChatFormatting.BLUE)
                 ])
             }
         })

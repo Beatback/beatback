@@ -24,6 +24,7 @@ import de.luckymcdev.foundryengine.sound.client.Mp3AudioStream
 import de.luckymcdev.foundryengine.util.common.FileIO
 import de.luckymcdev.foundryengine.util.common.ReflectionHelper
 import de.luckymcdev.foundryengine.world.common.StorageSourceManager
+import net.aminoglycoside.modernmarkings.block.ModBlocks
 import net.minecraft.client.Minecraft
 import net.minecraft.client.gui.screens.DeathScreen
 import net.minecraft.client.gui.screens.LevelLoadingScreen
@@ -31,9 +32,11 @@ import net.minecraft.client.gui.screens.Screen
 import net.minecraft.client.gui.screens.TitleScreen
 import net.minecraft.client.sounds.AudioStream
 import net.minecraft.client.sounds.JOrbisAudioStream
+import net.minecraft.core.BlockPos
 import net.minecraft.network.protocol.game.ClientboundSetHeldSlotPacket
 import net.minecraft.sounds.SoundSource
 import net.minecraft.world.level.GameType
+import net.minecraft.world.level.block.Blocks
 import net.neoforged.neoforge.client.event.ScreenEvent
 import org.jspecify.annotations.Nullable
 import org.lwjgl.openal.AL11
@@ -214,6 +217,8 @@ class LevelLoader implements BundleEntrypoint {
         player.inventory.clearContent()
         player.connection.send(new ClientboundSetHeldSlotPacket(0))
         HelperFunctions.teleportToLevelDim(player)
+        if (player.level().getBlockState(LevelCreator.ORIGIN_ARROW_POSITION).is(ModBlocks.FLOOR_MARKING_WHITE_ARROW))
+            player.level().setBlock(LevelCreator.ORIGIN_ARROW_POSITION, Blocks.AIR.defaultBlockState(), 3)
         BeatbackData.INSTANCE.speed = 0
         Minecraft.getInstance().options.renderDistance().set(DEFAULT_PLAY_RENDER_DIST)
 
