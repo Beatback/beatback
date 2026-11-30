@@ -27,6 +27,7 @@ class LevelListWidget<T extends Entry> extends ObjectSelectionList<T> {
     static Font font
 
     def searchBar = ""
+    def displayLock = false
     ArrayList<T> originalEntries = []
 
     LevelListWidget(Minecraft minecraft, int width, int height, int x, int y) {
@@ -40,6 +41,7 @@ class LevelListWidget<T extends Entry> extends ObjectSelectionList<T> {
     protected void extractListBackground(GuiGraphicsExtractor graphics) {}
     @Override
     void extractWidgetRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
+        if (displayLock) return
         super.extractWidgetRenderState(graphics, mouseX, mouseY, partialTicks)
 
         def newSearchbar = VariableHandler.variableExists(FM_LEVEL_SEARCHBAR_VARIABLE_NAME) ? VariableHandler.getVariable(FM_LEVEL_SEARCHBAR_VARIABLE_NAME).value : ""

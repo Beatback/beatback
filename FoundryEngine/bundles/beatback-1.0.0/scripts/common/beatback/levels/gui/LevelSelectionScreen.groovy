@@ -156,8 +156,10 @@ class LevelSelectionScreen implements BundleEntrypoint {
             loadingLevels = false
 
             if (prevTab == 2) {
+                levelList.displayLock = true
                 levelList.clearEntries()
                 levelList.originalEntries = []
+                levelList.displayLock = false
                 renderSearchTab(levelList, Minecraft.getInstance().screen)
             }
             updatingOnlineLevelsThread = null
