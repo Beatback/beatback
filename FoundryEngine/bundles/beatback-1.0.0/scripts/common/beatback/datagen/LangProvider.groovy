@@ -18,6 +18,15 @@ class LangProvider extends LanguageProvider {
         this.add("itemGroup.${HelperFunctions.BUNDLE_ID}.beatback_creative_tab", "Beatback")
         this.add("itemGroup.search", "Search Items §c(P.S. Blocks and items outside of the \"Beatback\" tab have not been tested)§r")
 
+        this.add("key.category.${HelperFunctions.BUNDLE_ID}.play_and_build_mode", "Play & Build Mode")
+        this.add("key.category.${HelperFunctions.BUNDLE_ID}.play_mode", "Play Mode")
+        this.add("key.category.${HelperFunctions.BUNDLE_ID}.build_mode", "Build Mode")
+
+        this.add("key.left", "Strafe/Walk Left")
+        this.add("key.right", "Strafe/Walk Right")
+        this.add("key.foundryengine.editor", "Toggle Foundry Engine Editor")
+        this.add("key.foundryengine.menu_bar", "Toggle Foundry Engine Menu Bar")
+
         BuiltInRegistries.BLOCK.findAll {BuiltInRegistries.BLOCK.getKey(it).namespace == HelperFunctions.BUNDLE_ID}.forEach { Block it ->
             this.add(it, prettify(BuiltInRegistries.BLOCK.getKey(it).path))
         }
@@ -31,6 +40,6 @@ class LangProvider extends LanguageProvider {
     }
 
     static String prettify(String str) {
-        return str.replaceAll("_", " ").split(" ").collect {i -> i.capitalize()}.join(" ")
+        return str.replaceAll("_", " ").split(" ").collect {i -> i.capitalize().replace("Fov", "FOV")}.join(" ")
     }
 }

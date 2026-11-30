@@ -47,11 +47,11 @@ class PracticeHandler implements BundleEntrypoint {
             if (!LevelLoader.currentlyOpenedInstance || !inPractice) return
 
             def player = HelperFunctions.getSingleplayerServerPlayer()
-            while (KeybindRegistry.INSTANCED_KEYBINDS.get("add_checkpoint").consumeClick()) {
+            while (KeybindRegistry.INSTANCED_KEYBINDS.get("add_practice_mode_checkpoint").consumeClick()) {
                 checkpoints.add(player.position())
                 recalculateLastCheckpointFraction()
             }
-            while (KeybindRegistry.INSTANCED_KEYBINDS.get("remove_checkpoint").consumeClick()) {
+            while (KeybindRegistry.INSTANCED_KEYBINDS.get("remove_practice_mode_checkpoint").consumeClick()) {
                 if (checkpoints.size() > 1) checkpoints.removeLast()
                 recalculateLastCheckpointFraction()
             }

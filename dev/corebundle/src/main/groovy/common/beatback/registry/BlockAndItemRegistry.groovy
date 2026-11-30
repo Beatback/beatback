@@ -17,6 +17,7 @@ import de.luckymcdev.foundryengine.bundle.common.registry.BundleCreativeModeTab
 import de.luckymcdev.foundryengine.event.common.BundleEvents
 import de.luckymcdev.foundryengine.script.common.BundleEntrypoint
 import de.luckymcdev.foundryengine.util.common.ReflectionHelper
+import net.aminoglycoside.modernmarkings.item.ModItems
 import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.core.registries.Registries
 import net.minecraft.resources.Identifier
@@ -239,12 +240,19 @@ class BlockAndItemRegistry implements BundleEntrypoint {
                 BuiltInRegistries.ITEM.getValue(Identifier.parse(e + "_spawn_egg")).defaultInstance,
                 visibility
             )
-        } // TODO: add modernmarkings blocks to the tab?
+        }
         it.insertAfter(
             it.parentEntries.last(),
             Items.ARMOR_STAND.defaultInstance,
             visibility
         )
+        ModItems.ITEMS.getEntries().forEach {item ->
+            it.insertAfter(
+                it.parentEntries.last(),
+                item.get().defaultInstance,
+                visibility
+            )
+        }
 
         it.removeIf({stack ->
             stack.is(TagKey.create(Registries.ITEM, HelperFunctions.id("color_block_items")))
