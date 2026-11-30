@@ -351,6 +351,42 @@
             ]
         },
         {
+            "pakku_id": "TKEm7lbKIHcTWjAH",
+            "type": "MOD",
+            "slug": {
+                "curseforge": "modernmarkings"
+            },
+            "name": {
+                "curseforge": "ModernMarkings"
+            },
+            "id": {
+                "curseforge": "1267477"
+            },
+            "files": [
+                {
+                    "type": "curseforge",
+                    "file_name": "ags_modernmarkings-1.0.0.jar",
+                    "mc_versions": [
+                        "26.1.2"
+                    ],
+                    "loaders": [
+                        "neoforge"
+                    ],
+                    "release_type": "beta",
+                    "url": "https://edge.forgecdn.net/files/9930/8/ags_modernmarkings-1.0.0.jar",
+                    "id": "9930008",
+                    "parent_id": "1267477",
+                    "hashes": {
+                        "sha1": "00034b0e1e715555ffd5e4e11b5cc8ab31ac0b4d",
+                        "md5": "b3530e65af76fb0ee6ce489533e4f00f"
+                    },
+                    "required_dependencies": [],
+                    "size": 332491,
+                    "date_published": "2026-11-30T11:57:12.537Z"
+                }
+            ]
+        },
+        {
             "pakku_id": "uiB78tj8TjAltgoQ",
             "pakku_links": [
                 "cKITP8Xxbd1p7y5Z"
