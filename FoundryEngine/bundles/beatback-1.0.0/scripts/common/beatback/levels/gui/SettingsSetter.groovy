@@ -85,7 +85,7 @@ class SettingsSetter implements BundleEntrypoint {
                 Minecraft.getInstance().options.renderDistance().set(BUILD_RENDER_DIST)
             }
 
-            Minecraft.getInstance().options.gamma().set(1)
+            Minecraft.getInstance().options.gamma().set(1.0D)
             Minecraft.getInstance().options.simulationDistance().set(Math.max(BUILD_RENDER_DIST, Minecraft.getInstance().options.renderDistance().get()))
         }
 
