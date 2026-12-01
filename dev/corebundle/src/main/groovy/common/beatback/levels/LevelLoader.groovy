@@ -121,6 +121,10 @@ class LevelLoader implements BundleEntrypoint {
             PercentageHandler.writePercentageRecord(currentlyOpenedLevel, Math.min(PercentageHandler.getCurrentPercentage(), 99.9D))
             StorageSourceManager.deleteInstance(currentlyOpenedInstance)
             FileIO.deleteDirectory(FileOrganizer.DEFAULT_SUBDIRS["cache"].resolve("${currentlyOpenedLevel}"))
+            
+            VariableHandler.setVariable(StartposHandler.SELECTED_STARTPOS_FM_VARIABLE_NAME, "0")
+            VariableHandler.setVariable(PracticeHandler.IN_PRACTICE_MODE_FM_VARIABLE_NAME, "0")
+            VariableHandler.setVariable(PracticeHandler.IN_SAFE_MODE_FM_VARIABLE_NAME, "0")
 
             currentlyOpenedLevel = null
             currentlyOpenedInstance = null

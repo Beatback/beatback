@@ -214,6 +214,13 @@ class TooltipRegistry implements BundleEntrypoint {
                     Component.literal("according slot in player's hotbar.").withStyle(ChatFormatting.BLUE),
                 ])
             }
+            else if (block == HelperFunctions.getBlockByName("redstone_trigger")) {
+                addTooltip(it.toolTip, [
+                    Component.literal("Starts emitting a redstone").withStyle(ChatFormatting.BLUE),
+                    Component.literal("signal of the maximum (15)").withStyle(ChatFormatting.BLUE),
+                    Component.literal("strength when activated.").withStyle(ChatFormatting.BLUE)
+                ])
+            }
             else if (block == HelperFunctions.getBlockByName("fov_trigger")) {
                 addTooltip(it.toolTip, [
                     Component.literal("Temporarily changes the player's").withStyle(ChatFormatting.BLUE),

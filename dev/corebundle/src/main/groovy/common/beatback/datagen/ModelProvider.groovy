@@ -5,6 +5,7 @@ import common.beatback.registry.BlockAndItemRegistry
 import de.luckymcdev.foundryengine.data.client.provider.BundleModelProvider
 import net.minecraft.client.data.models.BlockModelGenerators
 import net.minecraft.client.data.models.ItemModelGenerators
+import net.minecraft.client.data.models.blockstates.BlockModelDefinitionGenerator
 import net.minecraft.client.data.models.blockstates.MultiVariantGenerator
 import net.minecraft.client.data.models.blockstates.PropertyDispatch
 import net.minecraft.client.data.models.model.*
@@ -31,6 +32,11 @@ class ModelProvider extends BundleModelProvider {
         CUSTOM_PARTICLE_MAPPING(c)
             .put(ZERO_SLOT, new Material(HelperFunctions.id("block/${c}")))
     }
+    private static final ModelTemplate INVISIBLE_MODEL = new ModelTemplate(
+        Optional.empty(),
+        Optional.empty(),
+        TextureSlot.PARTICLE
+    )
     private static final Closure<ModelTemplate> INHERIT_PARENT_MODEL = { String parent ->
         new ModelTemplate(
             Optional.of(HelperFunctions.id("block/${parent}")),
@@ -177,9 +183,6 @@ class ModelProvider extends BundleModelProvider {
             itemModels.generateFlatItem(spikeBlock.asItem(), GENERATE_ITEM_BLOCK_MODEL(spikeBlock))
 
             itemModels.generateFlatItem(HelperFunctions.getItemByName("${c}_block_item"), HelperFunctions.getItemByName("${c}_block"), ModelTemplates.FLAT_ITEM)
-            
-            itemModels.generateFlatItem(HelperFunctions.getItemByName("pickaxe"), Items.DIAMOND_PICKAXE, ModelTemplates.FLAT_ITEM)
-            itemModels.generateFlatItem(HelperFunctions.getItemByName("sword"), Items.DIAMOND_SWORD, ModelTemplates.FLAT_ITEM)
         }
         BlockAndItemRegistry.PAD_COLORS.forEach { c ->
             def pad = HelperFunctions.getBlockByName("${c}_pad")
@@ -216,6 +219,16 @@ class ModelProvider extends BundleModelProvider {
                 )
             )
         }
+
+        blockModels.createTrivialBlock(HelperFunctions.getBlockByName("activated_redstone_trigger"), TexturedModel.createDefault(
+            {
+                CUSTOM_PARTICLE_MAPPING("activated_redstone_trigger")
+            },
+            INVISIBLE_MODEL
+        ))
+
+        itemModels.generateFlatItem(HelperFunctions.getItemByName("pickaxe"), Items.DIAMOND_PICKAXE, ModelTemplates.FLAT_ITEM)
+        itemModels.generateFlatItem(HelperFunctions.getItemByName("sword"), Items.DIAMOND_SWORD, ModelTemplates.FLAT_ITEM)
     }
 
     private static createRotatableHalfBlock(BlockModelGenerators blockModels, Block block, ModelTemplate template, TextureMapping mapping) {
@@ -235,6 +248,11 @@ class ModelProvider extends BundleModelProvider {
                     .select(AttachFace.WALL, BlockModelGenerators.X_ROT_90)
                     .select(AttachFace.CEILING, BlockModelGenerators.X_ROT_180)
             )
+        )
+    }
+    private static createInvisibleBlock(BlockModelGenerators blockModels, Block block, ModelTemplate template, TextureMapping mapping) {
+        blockModels.blockStateOutput.accept(
+                BlockModelDefinitionGenerator
         )
     }
 }

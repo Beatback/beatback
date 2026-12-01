@@ -10,6 +10,7 @@ import de.luckymcdev.foundryengine.event.common.ClientEvents
 import de.luckymcdev.foundryengine.script.common.BundleEntrypoint
 import de.luckymcdev.foundryengine.util.common.ReflectionHelper
 import net.minecraft.client.Minecraft
+import net.minecraft.client.resources.model.sprite.Material
 import net.minecraft.client.sounds.SoundPreviewHandler
 import net.minecraft.sounds.SoundSource
 import net.neoforged.bus.api.SubscribeEvent
@@ -83,6 +84,9 @@ class SettingsSetter implements BundleEntrypoint {
                 Minecraft.getInstance().options.fov().set(Integer.valueOf(VariableHandler.getVariable("settings_editor_fov").value))
                 Minecraft.getInstance().options.renderDistance().set(BUILD_RENDER_DIST)
             }
+
+            Minecraft.getInstance().options.gamma().set(1)
+            Minecraft.getInstance().options.simulationDistance().set(Math.max(BUILD_RENDER_DIST, Minecraft.getInstance().options.renderDistance().get()))
         }
 
         EngineMod.modBus.register(this)

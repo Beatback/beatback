@@ -1,9 +1,9 @@
 package common.beatback.registry
 
 import common.beatback.game.EntityHandler
-import common.beatback.game.PlaceHandler
 import common.beatback.game.triggers.be.*
 import common.beatback.lib.HelperFunctions
+
 import common.beatback.lib.RotatableHalfBlock
 import common.beatback.session.BeatbackData
 import de.luckymcdev.foundryengine.Common
@@ -12,8 +12,6 @@ import de.luckymcdev.foundryengine.builder.common.block.BlockBuilder
 import de.luckymcdev.foundryengine.builder.common.blockentity.BlockEntityBuilder
 import de.luckymcdev.foundryengine.builder.common.item.ItemBuilder
 import de.luckymcdev.foundryengine.builder.common.tag.TagBuilder
-import de.luckymcdev.foundryengine.bundle.common.BundleDiscovery
-import de.luckymcdev.foundryengine.bundle.common.registry.BundleCreativeModeTab
 import de.luckymcdev.foundryengine.event.common.BundleEvents
 import de.luckymcdev.foundryengine.script.common.BundleEntrypoint
 import de.luckymcdev.foundryengine.util.common.ReflectionHelper
@@ -27,6 +25,7 @@ import net.minecraft.tags.TagKey
 import net.minecraft.world.InteractionResult
 import net.minecraft.world.item.CreativeModeTab
 import net.minecraft.world.item.Items
+import net.minecraft.world.level.block.PoweredBlock
 import net.minecraft.world.level.block.SlabBlock
 import net.minecraft.world.level.block.StairBlock
 import net.neoforged.bus.api.SubscribeEvent
@@ -85,11 +84,9 @@ class BlockAndItemRegistry implements BundleEntrypoint {
     }
 
     static def beatbackPickaxe = ItemBuilder.create(HelperFunctions.id("pickaxe"))
-        .properties {it.stacksTo(1)
-    }
+        .properties {it.stacksTo(1)}
     static def beatbackSword = ItemBuilder.create(HelperFunctions.id("sword"))
-        .properties {it.stacksTo(1)
-    }
+        .properties {it.stacksTo(1)}
 
     static final def PAD_COLORS = [
         "green",
@@ -101,6 +98,10 @@ class BlockAndItemRegistry implements BundleEntrypoint {
         .properties {it.noOcclusion().noCollision().lightLevel {15}}
 //        .tag(Common.id("beatback", "pads"))
     }
+
+    static def activatedRedstoneTrigger = BlockBuilder.create(HelperFunctions.id("activated_redstone_trigger"))
+        .properties {it.noCollision()}
+        .factory {new PoweredBlock(it)}
 
     static final def TRIGGER_TYPES = [
         "win":
@@ -117,6 +118,9 @@ class BlockAndItemRegistry implements BundleEntrypoint {
         "inventory":
             BlockEntityBuilder.create(HelperFunctions.id("inventory_trigger_entity"))
                 .factory {pos, state -> new InventoryTriggerBlockEntity(pos, state)},
+        "redstone":
+            BlockEntityBuilder.create(HelperFunctions.id("redstone_trigger_entity"))
+                .factory {pos, state -> new RedstoneTriggerBlockEntity(pos, state)},
 
         "fov":
             BlockEntityBuilder.create(HelperFunctions.id("fov_trigger_entity"))
@@ -130,19 +134,19 @@ class BlockAndItemRegistry implements BundleEntrypoint {
             .properties {it.noCollision()}
             .ghost((player, state) -> BeatbackData.INSTANCE.buildMode)
 //            .tag(Common.id("beatback", "trigger_blocks"))
-            .use {state, level, pos, player, result ->
-                if (
-                    b != "inventory" ||
-                    !BeatbackData.INSTANCE.buildMode ||
-                    level.isClientSide() ||
-                    player.isCrouching()
-                ) return InteractionResult.PASS
 
-                def be = (InventoryTriggerBlockEntity)(level.getBlockEntity(pos))
-                ((ServerPlayer) player).openMenu(be, { buf -> buf.writeBlockPos(pos) })
+        if (b == "inventory") builder.use {state, level, pos, player, result ->
+            if (
+                !BeatbackData.INSTANCE.buildMode ||
+                level.isClientSide() ||
+                player.isCrouching()
+            ) return InteractionResult.PASS
 
-                return InteractionResult.SUCCESS
-            }
+            def be = (InventoryTriggerBlockEntity)(level.getBlockEntity(pos))
+            ((ServerPlayer) player).openMenu(be, { buf -> buf.writeBlockPos(pos) })
+
+            return InteractionResult.SUCCESS
+        }
 
         def entity = TRIGGER_TYPES.get(b)
         if (entity != null) builder.blockEntity(entity)
@@ -177,7 +181,8 @@ class BlockAndItemRegistry implements BundleEntrypoint {
 
         [
             "inventory",
-            "win"
+            "win",
+            "redstone"
         ].forEach {t -> tags[9].addOptional(ResourceKey.create(Registries.BLOCK, HelperFunctions.id("${t}_trigger")))}
     }
 
@@ -205,6 +210,9 @@ class BlockAndItemRegistry implements BundleEntrypoint {
             it.items(
                 beatbackPickaxe,
                 beatbackSword
+            )
+            it.blocks(
+                activatedRedstoneTrigger
             )
 
             tags.forEach {t -> it.tags(t)}
@@ -255,7 +263,8 @@ class BlockAndItemRegistry implements BundleEntrypoint {
         }
 
         it.removeIf({stack ->
-            stack.is(TagKey.create(Registries.ITEM, HelperFunctions.id("color_block_items")))
+            stack.is(TagKey.create(Registries.ITEM, HelperFunctions.id("color_block_items"))) ||
+            stack.is(HelperFunctions.getBlockByName("activated_redstone_trigger"))
         }, visibility)
 
         ReflectionHelper.invokeStatic(CreativeModeTabRegistry, "setCreativeModeTabOrder", [it.tab])
