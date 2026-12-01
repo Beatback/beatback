@@ -277,6 +277,50 @@
             ]
         },
         {
+            "pakku_id": "xrbjk8jwlHVKnH5d",
+            "pakku_links": [
+                "HGxI3KT5fHmnAku1",
+                "Dfd2dGMHhWJcM0BG"
+            ],
+            "type": "MOD",
+            "slug": {
+                "curseforge": "irisshaders"
+            },
+            "name": {
+                "curseforge": "Iris Shaders"
+            },
+            "id": {
+                "curseforge": "455508"
+            },
+            "files": [
+                {
+                    "type": "curseforge",
+                    "file_name": "iris-neoforge-1.11.4+mc26.1.2.jar",
+                    "mc_versions": [
+                        "26.1",
+                        "26.1.1",
+                        "26.1.2"
+                    ],
+                    "loaders": [
+                        "neoforge"
+                    ],
+                    "release_type": "release",
+                    "url": "https://edge.forgecdn.net/files/8868/960/iris-neoforge-1.11.4+mc26.1.2.jar",
+                    "id": "8868960",
+                    "parent_id": "455508",
+                    "hashes": {
+                        "sha1": "15ac52fe7b35c66bb799f0f13021f549bf302c3c",
+                        "md5": "0feb210a0b0267bb511794b4dd3c1ed1"
+                    },
+                    "required_dependencies": [
+                        "394468"
+                    ],
+                    "size": 2756643,
+                    "date_published": "2026-09-13T00:04:34.557Z"
+                }
+            ]
+        },
+        {
             "pakku_id": "iJEkaQfIafYp3P3q",
             "type": "MOD",
             "slug": {
@@ -577,6 +621,42 @@
                     "required_dependencies": [],
                     "size": 416748,
                     "date_published": "2026-11-22T00:01:20.193Z"
+                }
+            ]
+        },
+        {
+            "pakku_id": "Dfd2dGMHhWJcM0BG",
+            "type": "MOD",
+            "slug": {
+                "curseforge": "sodium"
+            },
+            "name": {
+                "curseforge": "Sodium"
+            },
+            "id": {
+                "curseforge": "394468"
+            },
+            "files": [
+                {
+                    "type": "curseforge",
+                    "file_name": "sodium-neoforge-0.9.2+mc26.1.2.jar",
+                    "mc_versions": [
+                        "26.1.2"
+                    ],
+                    "loaders": [
+                        "neoforge"
+                    ],
+                    "release_type": "release",
+                    "url": "https://edge.forgecdn.net/files/8859/590/sodium-neoforge-0.9.2+mc26.1.2.jar",
+                    "id": "8859590",
+                    "parent_id": "394468",
+                    "hashes": {
+                        "sha1": "e03e21bf6553fc517241d59c2c116b8e5cc882f8",
+                        "md5": "88bb375625809d56af962849803af744"
+                    },
+                    "required_dependencies": [],
+                    "size": 1260562,
+                    "date_published": "2026-09-11T18:18:32.207Z"
                 }
             ]
         },

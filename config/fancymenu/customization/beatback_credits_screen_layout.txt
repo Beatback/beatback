@@ -3,13 +3,13 @@ type = fancymenu_layout
 layout-meta {
   identifier = credits_screen
   render_custom_elements_behind_vanilla = false
-  last_edited_time = 1796067228927
+  last_edited_time = 1796154169733
   is_enabled = true
   randommode = false
   randomgroup = 1
   randomonlyfirsttime = false
   layout_index = 0
-  [loading_requirement_container_meta:a82b778f-4910-4d88-b8cb-d4cc531d8181-1796067169533] = [groups:][instances:]
+  [loading_requirement_container_meta:9f2fbefc-5045-436a-ab18-d7551ed362b3-1796154010713] = [groups:][instances:]
 }
 
 menu_background {
@@ -473,7 +473,7 @@ element {
 
 element {
   interactable = true
-  source = ^^^%n%**Created By:**%n%[G\_cat](https://github.com/Gcat101)%n%%n%**With The Help From:**%n%[LuckyMcDev](https://github.com/LuckyMcDev)%n%%n%**Testers:**%n%Phemethyst, spiriniar, Dom, Frog%n%%n%**Special Thanks To:**%n%[LuckyMcDev](https://github.com/LuckyMcDev) - Creating [Foundry Engine](https://www.curseforge.com/minecraft/mc-mods/foundry-engine)%n%and letting me beta-test it%n%%n%[RobTop Games](https://www.robtopgames.com) - Creating [Geometry Dash](https://store.steampowered.com/app/322170/Geometry_Dash),%n%being the biggest inspiration%n%%n%[Beat Games](https://www.beatsaber.com) - Creating [Beat Saber](https://store.steampowered.com/app/620980/Beat\_Saber),%n%the second biggest inspiration%n%%n%[hugetrust](https://www.curseforge.com/members/aminoglycoside148) - Porting [ModernMarkings](https://www.curseforge.com/minecraft/mc-mods/modernmarkings) to 26.1.2%n%in 3 days just for this pack%n%%n%[FL Studio](https://www.image-line.com) - Providing the win sound effect%n%(repurposed export sound)%n%%n%[Just Enough Opinions Community](https://www.youtube.com/@JustEnoughOpinionsPodcast) - Believing in me%n%%n%[Modpack Dev Knowledgebase Discord](https://discord.gg/xzhfA79BwE) - Being%n%a useful resource%n%%n%*You!* - Playing this pack <3%n%^^^
+  source = ^^^%n%**Created By:**%n%[G\_cat](https://github.com/Gcat101)%n%%n%**With The Help From:**%n%[LuckyMcDev](https://github.com/LuckyMcDev)%n%%n%**Testers:**%n%Phemethyst, spiriniar, Dom, Frog%n%%n%**Special Thanks To:**%n%[LuckyMcDev](https://github.com/LuckyMcDev) - Creating [Foundry Engine](https://www.curseforge.com/minecraft/mc-mods/foundry-engine)%n%and letting me beta-test it%n%%n%[RobTop Games](https://www.robtopgames.com) - Creating [Geometry Dash](https://store.steampowered.com/app/322170/Geometry_Dash),%n%being the biggest inspiration%n%%n%[Beat Games](https://www.beatsaber.com) - Creating [Beat Saber](https://store.steampowered.com/app/620980/Beat\_Saber),%n%the second biggest inspiration%n%%n%[hugetrust](https://www.curseforge.com/members/aminoglycoside148) - Porting [ModernMarkings](https://www.curseforge.com/minecraft/mc-mods/modernmarkings) to 26.1.2%n%in 3 days just for this pack%n%%n%[Valve Corporation](https://www.valvesoftware.com) - Providing the skybox/background%n%(pixelated [SteamVR aurora sky](https://steamcommunity.com/sharedfiles/filedetails/?id=3033868267))%n%%n%[FL Studio](https://www.image-line.com) - Providing the win sound effect%n%(repurposed export sound)%n%%n%[Just Enough Opinions Community](https://www.youtube.com/@JustEnoughOpinionsPodcast) - Believing in me%n%%n%[Modpack Dev Knowledgebase Discord](https://discord.gg/xzhfA79BwE) - Being%n%a useful resource%n%%n%*You!* - Playing this pack <3%n%^^^
   source_mode = direct
   shadow = true
   enable_scrolling = true
