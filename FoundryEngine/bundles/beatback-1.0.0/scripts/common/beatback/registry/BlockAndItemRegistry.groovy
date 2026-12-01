@@ -1,5 +1,8 @@
 package common.beatback.registry
 
+import com.kestalkayden.wirelessredstone.WirelessRedstoneNeoForge
+import com.kestalkayden.wirelessredstone.block.ReceiverBlocks
+import com.kestalkayden.wirelessredstone.block.TransmitterBlocks
 import common.beatback.game.EntityHandler
 import common.beatback.game.triggers.be.*
 import common.beatback.lib.HelperFunctions
@@ -15,6 +18,7 @@ import de.luckymcdev.foundryengine.builder.common.tag.TagBuilder
 import de.luckymcdev.foundryengine.event.common.BundleEvents
 import de.luckymcdev.foundryengine.script.common.BundleEntrypoint
 import de.luckymcdev.foundryengine.util.common.ReflectionHelper
+import it.unimi.dsi.fastutil.objects.ObjectSortedSet
 import net.aminoglycoside.modernmarkings.item.ModItems
 import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.core.registries.Registries
@@ -24,6 +28,9 @@ import net.minecraft.server.level.ServerPlayer
 import net.minecraft.tags.TagKey
 import net.minecraft.world.InteractionResult
 import net.minecraft.world.item.CreativeModeTab
+import net.minecraft.world.item.CreativeModeTabs
+import net.minecraft.world.item.Item
+import net.minecraft.world.item.ItemStack
 import net.minecraft.world.item.Items
 import net.minecraft.world.level.block.PoweredBlock
 import net.minecraft.world.level.block.SlabBlock
@@ -31,6 +38,8 @@ import net.minecraft.world.level.block.StairBlock
 import net.neoforged.bus.api.SubscribeEvent
 import net.neoforged.neoforge.common.CreativeModeTabRegistry
 import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent
+
+import java.util.function.Consumer
 
 class BlockAndItemRegistry implements BundleEntrypoint {
     static final def COLORS = [
@@ -186,6 +195,8 @@ class BlockAndItemRegistry implements BundleEntrypoint {
         ].forEach {t -> tags[9].addOptional(ResourceKey.create(Registries.BLOCK, HelperFunctions.id("${t}_trigger")))}
     }
 
+    static ObjectSortedSet<ItemStack> redstoneItems = null
+
     @Override
     void onLoad() {
         BundleEvents.registry {
@@ -227,9 +238,19 @@ class BlockAndItemRegistry implements BundleEntrypoint {
 
     @SubscribeEvent
     void onBuildCreativeModeTabContentsEvent(BuildCreativeModeTabContentsEvent it) { // TODO: make multiple tabs?
-        if (BuiltInRegistries.CREATIVE_MODE_TAB.getKey(it.tab).namespace != HelperFunctions.BUNDLE_ID) return
+        def key = BuiltInRegistries.CREATIVE_MODE_TAB.getKey(it.tab)
+        if (key == CreativeModeTabs.REDSTONE_BLOCKS.identifier()) redstoneItems = it.parentEntries
+        if (key.namespace != HelperFunctions.BUNDLE_ID) return
 
         def visibility = CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS
+        def addItem = {Item item ->
+            if (it.parentEntries.contains(item.defaultInstance)) return
+            it.insertAfter(
+                it.parentEntries.last(),
+                item.defaultInstance,
+                visibility
+            )
+        }
 
         def lastItem = BuiltInRegistries.ITEM.getValue(HelperFunctions.id("${COLORS.getLast()}_block")).defaultInstance
         COLORS.forEach {c ->
@@ -237,29 +258,26 @@ class BlockAndItemRegistry implements BundleEntrypoint {
             it.insertAfter(
                 lastItem,
                 nextItem,
-                    visibility
+                visibility
             )
             lastItem = nextItem
         }
 
         EntityHandler.ALLOWED_ENTITIES.forEach {e ->
-            it.insertAfter(
-                it.parentEntries.last(),
-                BuiltInRegistries.ITEM.getValue(Identifier.parse(e + "_spawn_egg")).defaultInstance,
-                visibility
-            )
+            addItem(BuiltInRegistries.ITEM.getValue(Identifier.parse(e + "_spawn_egg")))
         }
-        it.insertAfter(
-            it.parentEntries.last(),
-            Items.ARMOR_STAND.defaultInstance,
-            visibility
-        )
+        addItem(Items.ARMOR_STAND)
         ModItems.ITEMS.getEntries().forEach {item ->
-            it.insertAfter(
-                it.parentEntries.last(),
-                item.get().defaultInstance,
-                visibility
-            )
+            addItem(item.get())
+        }
+        if (redstoneItems != null) redstoneItems.forEach {stack -> // TODO: remove some items?
+            addItem(stack.item)
+        }
+        TransmitterBlocks.ITEMS.getEntries().forEach {item ->
+            addItem(item.get())
+        }
+        ReceiverBlocks.ITEMS.getEntries().forEach { item ->
+            addItem(item.get())
         }
 
         it.removeIf({stack ->

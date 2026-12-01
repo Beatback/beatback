@@ -625,6 +625,44 @@
             ]
         },
         {
+            "pakku_id": "FfE9xk5jeMAnwptV",
+            "type": "MOD",
+            "slug": {
+                "curseforge": "wireless-redstone-lite"
+            },
+            "name": {
+                "curseforge": "Wireless Redstone Lite"
+            },
+            "id": {
+                "curseforge": "1546959"
+            },
+            "files": [
+                {
+                    "type": "curseforge",
+                    "file_name": "wirelessredstone-neoforge-0.1.5.jar",
+                    "mc_versions": [
+                        "26.1",
+                        "26.1.1",
+                        "26.1.2"
+                    ],
+                    "loaders": [
+                        "neoforge"
+                    ],
+                    "release_type": "release",
+                    "url": "https://edge.forgecdn.net/files/8940/734/wirelessredstone-neoforge-0.1.5.jar",
+                    "id": "8940734",
+                    "parent_id": "1546959",
+                    "hashes": {
+                        "sha1": "e783178ee40202e1a058712d9a07900e65b5802f",
+                        "md5": "13dba3119e8650c526ddceac6949dd73"
+                    },
+                    "required_dependencies": [],
+                    "size": 114418,
+                    "date_published": "2026-09-21T15:32:41.140Z"
+                }
+            ]
+        },
+        {
             "pakku_id": "1I3kuxjBfFLrKoKI",
             "type": "MOD",
             "slug": {

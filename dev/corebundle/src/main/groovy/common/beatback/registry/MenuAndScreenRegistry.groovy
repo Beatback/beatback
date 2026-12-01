@@ -7,7 +7,6 @@ import de.luckymcdev.foundryengine.event.common.BundleEvents
 import de.luckymcdev.foundryengine.script.common.BundleEntrypoint
 
 class MenuAndScreenRegistry implements BundleEntrypoint {
-
     static final MenuBuilder<InventoryTriggerBlockEntity.InventoryTriggerMenu> INVENTORY_TRIGGER_MENU =
         MenuBuilder.<InventoryTriggerBlockEntity.InventoryTriggerMenu> create(
             HelperFunctions.id("inventory_trigger_menu")
