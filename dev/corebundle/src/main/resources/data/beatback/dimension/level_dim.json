@@ -8,6 +8,10 @@
       "features": false,
       "layers": [
         {
+          "height": 64,
+          "block": "minecraft:barrier"
+        },
+        {
           "height": 1,
           "block": "minecraft:barrier"
         }

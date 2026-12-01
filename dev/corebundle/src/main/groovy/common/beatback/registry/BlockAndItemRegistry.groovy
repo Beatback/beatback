@@ -227,9 +227,6 @@ class BlockAndItemRegistry implements BundleEntrypoint {
 
     @SubscribeEvent
     void onBuildCreativeModeTabContentsEvent(BuildCreativeModeTabContentsEvent it) { // TODO: make multiple tabs?
-        it.removeIf({stack ->
-            stack.is(HelperFunctions.getBlockByName("activated_redstone_trigger"))
-        }, CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS)
         if (BuiltInRegistries.CREATIVE_MODE_TAB.getKey(it.tab).namespace != HelperFunctions.BUNDLE_ID) return
 
         def visibility = CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS
@@ -266,7 +263,8 @@ class BlockAndItemRegistry implements BundleEntrypoint {
         }
 
         it.removeIf({stack ->
-            stack.is(TagKey.create(Registries.ITEM, HelperFunctions.id("color_block_items")))
+            stack.is(TagKey.create(Registries.ITEM, HelperFunctions.id("color_block_items"))) ||
+            stack.is(HelperFunctions.getBlockByName("activated_redstone_trigger"))
         }, visibility)
 
         ReflectionHelper.invokeStatic(CreativeModeTabRegistry, "setCreativeModeTabOrder", [it.tab])
