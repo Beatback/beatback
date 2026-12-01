@@ -11,8 +11,11 @@ import common.beatback.levels.info.TrackInfo
 import common.beatback.lib.FileHighlighter
 import common.beatback.lib.HelperFunctions
 import common.beatback.session.BeatbackData
+import common.beatback.session.BeatbackSession
+import common.beatback.session.BeatbackSessionInstantiator
 import de.keksuccino.fancymenu.customization.customgui.CustomGuiBaseScreen
 import de.keksuccino.fancymenu.customization.variables.VariableHandler
+import de.luckymcdev.foundryengine.Common
 import de.luckymcdev.foundryengine.event.common.BundleEvents
 import de.luckymcdev.foundryengine.event.common.ClientEvents
 import de.luckymcdev.foundryengine.script.common.BundleEntrypoint
@@ -182,7 +185,10 @@ class LevelEditingScreen implements BundleEntrypoint {
     static Path exportLevel(boolean showExportedLevel) {
         def isPublished = BeatbackData.INSTANCE.levelPublished // TODO: figure out how to actually make copied levels not be published
         BeatbackData.INSTANCE.levelPublished = false
-        Minecraft.getInstance().singleplayerServer.saveEverything(false, true, true)
+
+        def server = Minecraft.getInstance().singleplayerServer
+        Common.gameManager.getSession(server.worldData.levelName, BeatbackSession.SESSION_ID).save()
+        server.saveEverything(false, true, true)
 
         def exportedLevelId = "${levelInfo.author()}_${levelInfo.name()}".replace(" ", "_").toLowerCase()
         def cachePath = FileOrganizer.DEFAULT_SUBDIRS["cache"].resolve("_new_level_export")
