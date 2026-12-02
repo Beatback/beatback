@@ -10,6 +10,7 @@
 /FoundryEngine/.cache/data
 /FoundryEngine/.cache/icons
 /FoundryEngine/.cache/libraries
+/config/iris.properties
 /config/fancymenu/user_variables.db
 /config/fancymenu/assets/selected_level
 /config/fancymenu/layout_editor
