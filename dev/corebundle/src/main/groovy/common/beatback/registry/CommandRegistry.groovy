@@ -5,6 +5,7 @@ import common.beatback.lib.HelperFunctions
 import common.beatback.session.BeatbackData
 import de.luckymcdev.foundryengine.event.common.CommandEvents
 import de.luckymcdev.foundryengine.script.common.BundleEntrypoint
+import net.irisshaders.iris.Iris
 import net.minecraft.commands.Commands
 import net.minecraft.core.BlockPos
 import net.minecraft.core.registries.Registries
@@ -48,6 +49,10 @@ class CommandRegistry implements BundleEntrypoint {
                         println("Startposes: ${BeatbackData.INSTANCE.startposesInLevel}")
                         return 1
                     })
+//                    .then(Commands.literal("reload_shaders").executes {
+//                        Iris.reload()
+//                        return 1
+//                    })
                     .then(Commands.literal("clear_trigger_locations").executes {
                         BeatbackData.INSTANCE.triggersInLevel.forEach {p ->
                             it.source.level.setBlock(new BlockPos(

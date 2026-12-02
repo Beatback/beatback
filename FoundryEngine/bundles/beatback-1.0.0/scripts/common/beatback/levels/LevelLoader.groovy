@@ -10,6 +10,7 @@ import common.beatback.levels.info.LevelInfo
 import common.beatback.levels.info.LevelRating
 import common.beatback.levels.info.TrackInfo
 import common.beatback.lib.HelperFunctions
+import common.beatback.lib.ShaderLoader
 import common.beatback.session.BeatbackData
 import de.keksuccino.fancymenu.customization.action.actions.level.EnterWorldAction
 import de.keksuccino.fancymenu.customization.variables.VariableHandler
@@ -120,8 +121,11 @@ class LevelLoader implements BundleEntrypoint {
             stopLevelSong()
             PercentageHandler.writePercentageRecord(currentlyOpenedLevel, Math.min(PercentageHandler.getCurrentPercentage(), 99.9D))
             StorageSourceManager.deleteInstance(currentlyOpenedInstance)
+
             FileIO.deleteDirectory(FileOrganizer.DEFAULT_SUBDIRS["cache"].resolve("${currentlyOpenedLevel}"))
-            
+            def shaderPath = FileOrganizer.DEFAULT_SUBDIRS["cache"].resolve("${currentlyOpenedLevel}_shaders")
+            if (FileIO.exists(shaderPath)) FileIO.deleteDirectory(shaderPath)
+
             VariableHandler.setVariable(StartposHandler.SELECTED_STARTPOS_FM_VARIABLE_NAME, "0")
             VariableHandler.setVariable(PracticeHandler.IN_PRACTICE_MODE_FM_VARIABLE_NAME, "0")
             VariableHandler.setVariable(PracticeHandler.IN_SAFE_MODE_FM_VARIABLE_NAME, "0")
@@ -187,11 +191,19 @@ class LevelLoader implements BundleEntrypoint {
 
         def mapPath = FileOrganizer.DEFAULT_SUBDIRS["cache"].resolve("${levelId}")
         if (FileIO.exists(mapPath)) FileIO.delete(mapPath)
+        def shadersPath = FileOrganizer.DEFAULT_SUBDIRS["cache"].resolve("${levelId}_shaders")
+        if (FileIO.exists(shadersPath)) FileIO.delete(shadersPath)
 
+        def levelZip = FileOrganizer.DEFAULT_SUBDIRS["levels"].resolve("${levelId}.bbmap")
         FileIO.saveZipEntry(
-            FileOrganizer.DEFAULT_SUBDIRS["levels"].resolve("${levelId}.bbmap"),
+            levelZip,
             "level/",
             mapPath
+        )
+        if (FileIO.listZip(levelZip).find {it == "shaders/"}) FileIO.saveZipEntry(
+            levelZip,
+            "shaders/",
+            shadersPath
         )
 
         StorageSourceManager.ensureInstanced(instanceLevelId, StorageSourceManager.resolveWorldPath(FileOrganizer.DEFAULT_SUBDIRS["cache"], levelId))
@@ -239,6 +251,7 @@ class LevelLoader implements BundleEntrypoint {
         PercentageHandler.addAttempt(currentlyOpenedLevel)
 
         HelperFunctions.setEnabledWorldCommands(server, false)
+        ShaderLoader.loadShaderFromPath(FileOrganizer.DEFAULT_SUBDIRS["cache"].resolve("${currentlyOpenedLevel}_shaders"))
         player.setGameMode(GameType.SURVIVAL)
         player.inventory.selectedSlot = 0
         player.inventory.clearContent()

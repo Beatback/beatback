@@ -98,11 +98,11 @@ class LevelCreator implements BundleEntrypoint {
 
             for (def i in FileIO.list(FileOrganizer.DEFAULT_SUBDIRS["cache"])) {
                 def fName = i.fileName.toString()
+                if (!fName.contains(".")) continue
                 def fExt = fName.split("\\.", 2)[1]
 
                 if (
                     !fName.startsWith(SongSelector.NEW_LEVEL_SONG_FILENAME) ||
-                    !fName.contains(".") ||
                     !FileOrganizer.SONG_EXTS.contains(fExt)
                 ) continue
 

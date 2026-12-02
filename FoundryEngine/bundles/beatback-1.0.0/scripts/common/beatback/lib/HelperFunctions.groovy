@@ -178,6 +178,7 @@ class HelperFunctions {
     static Path findSongInSubdir(Path subdir, @Nullable String fileName) {
         return FileIO.list(subdir).find({
             FileOrganizer.SONG_EXTS.collect({ ext -> (
+                it.fileName.toString().contains(".") &&
                 it.fileName.toString().split("\\.", 2)[1] == ext &&
                 (fileName == null || it.fileName.toString().split("\\.")[0] == fileName)
             )}).contains(true)
