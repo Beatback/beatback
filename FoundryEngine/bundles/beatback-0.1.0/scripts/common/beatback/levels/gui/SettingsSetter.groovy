@@ -63,10 +63,10 @@ class SettingsSetter implements BundleEntrypoint {
         "editor_fov": {}
     ]
     static LinkedHashMap<String, String> defaultSettings = [ // TODO: remove most keybinds?
-        "music_volume": "1.0", // TODO: get default settings from mc?
-        "ui_volume": "1.0",
+        "music_volume": "100", // TODO: get default settings from mc?
+        "ui_volume": "100",
 
-        "mouse_sensitivity": "0.5",
+        "mouse_sensitivity": "50",
         "editor_fov": String.valueOf(PlayerHandler.DEFAULT_PLAY_FOV)
     ] // TODO: remove onboarding screen
 
