@@ -44,7 +44,7 @@ import net.neoforged.neoforge.client.event.ScreenEvent
 import org.jspecify.annotations.Nullable
 import org.lwjgl.openal.AL11
 
-class LevelLoader implements BundleEntrypoint {
+class LevelLoader implements BundleEntrypoint { // TODO: fix chunks not loaded bug sometimes still happening
     static final def FM_LEVEL_VARIABLE_NAME = "level_to_open"
     static final def FM_DOWNLOAD_LEVEL_VARIABLE_NAME = "level_to_download"
     static final def FM_DOWNLOADING_VARIABLE_NAME = "downloading_level"

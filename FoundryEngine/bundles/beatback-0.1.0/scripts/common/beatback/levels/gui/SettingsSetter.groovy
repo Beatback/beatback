@@ -22,6 +22,8 @@ class SettingsSetter implements BundleEntrypoint {
     static final def SETTINGS_CUSTOM_GUI_ID = "settings_menu"
     static final def BUILD_RENDER_DIST = 16
 
+    static final def FIRST_TIME_SETTINGS_SET_FM_VARIABLE_NAME = "first_time_settings_set"
+
     static LinkedHashMap<String, Consumer<String>> settingsSetters = [
         "music_volume": {String it ->
             def mc = Minecraft.getInstance()
@@ -68,7 +70,7 @@ class SettingsSetter implements BundleEntrypoint {
 
         "mouse_sensitivity": "50",
         "editor_fov": String.valueOf(PlayerHandler.DEFAULT_PLAY_FOV)
-    ] // TODO: remove onboarding screen
+    ] // TODO: remove onboarding screen and first time movement toasts
 
     @Override
     void onLoad() {
@@ -83,6 +85,10 @@ class SettingsSetter implements BundleEntrypoint {
             if (BeatbackData.INSTANCE.buildMode) {
                 Minecraft.getInstance().options.fov().set(Integer.valueOf(VariableHandler.getVariable("settings_editor_fov").value))
                 Minecraft.getInstance().options.renderDistance().set(BUILD_RENDER_DIST)
+            }
+            if (!VariableHandler.variableExists(FIRST_TIME_SETTINGS_SET_FM_VARIABLE_NAME)) {
+                Minecraft.getInstance().options.fullscreen().set(true)
+                VariableHandler.setVariable(FIRST_TIME_SETTINGS_SET_FM_VARIABLE_NAME, "1")
             }
 
             Minecraft.getInstance().options.bobView().set(false)
