@@ -1,4 +1,4 @@
-name: prmerger
+name: export
 run-name: Exporting and publishing the modpack...
 
 on: [workflow_dispatch]
