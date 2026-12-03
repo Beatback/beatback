@@ -4,8 +4,10 @@
 !/dev
 !/FoundryEngine
 !/default_shaders
+!/.github
 !/pakku*.json
 !/icon.png
+!/export.py
 !/LICENSE
 
 /FoundryEngine/.cache/data

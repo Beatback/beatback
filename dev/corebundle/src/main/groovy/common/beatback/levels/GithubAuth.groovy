@@ -10,6 +10,7 @@ import common.beatback.levels.gui.LevelSelectionScreen
 import common.beatback.lib.HelperFunctions
 
 import de.keksuccino.fancymenu.customization.variables.VariableHandler
+import de.luckymcdev.foundryengine.Common
 import de.luckymcdev.foundryengine.event.common.BundleEvents
 import de.luckymcdev.foundryengine.script.common.BundleEntrypoint
 import de.luckymcdev.foundryengine.util.common.FileIO
@@ -30,6 +31,7 @@ class GithubAuth implements BundleEntrypoint {
 
     static final String ACCESS_TOKEN_FM_VARIABLE_NAME = "github_auth_token"
     static final String GITHUB_LOGIN_FM_VARIABLE_NAME = "github_auth_login"
+    static final String FM_PACK_VERSION_VARIABLE_NAME = "pack_version"
 
     static final int LOGIN_SERVER_PORT = 3367
     static final String OAUTH_APP_CLIENT_ID = "Ov23lixNRqbrO16Yn5qc"
@@ -60,6 +62,11 @@ class GithubAuth implements BundleEntrypoint {
         BundleEvents.custom(ScreenEvent.Init.Post.class, {
             if (sessionInitiated || !(it.getScreen() instanceof TitleScreen)) return
             sessionInitiated = true
+
+            VariableHandler.setVariable(
+                FM_PACK_VERSION_VARIABLE_NAME,
+                Common.getBundleManager().getBundle(HelperFunctions.BUNDLE_ID).info().versionInfo().toString()
+            )
 
             if (!VariableHandler.variableExists(ACCESS_TOKEN_FM_VARIABLE_NAME)) VariableHandler.setVariable(ACCESS_TOKEN_FM_VARIABLE_NAME, "")
             accessToken = VariableHandler.getVariable(ACCESS_TOKEN_FM_VARIABLE_NAME).value

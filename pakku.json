@@ -1,6 +1,6 @@
 {
     "name": "beatback",
-    "version": "0.1.0",
+    "version": "$VERSION",
     "overrides": [
         "config",
         "FoundryEngine",
