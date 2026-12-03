@@ -741,43 +741,7 @@
                     "date_published": "2026-09-21T15:32:41.140Z"
                 }
             ]
-        },
-        {
-            "pakku_id": "1I3kuxjBfFLrKoKI",
-            "type": "MOD",
-            "slug": {
-                "curseforge": "yeetusexperimentus"
-            },
-            "name": {
-                "curseforge": "Yeetus Experimentus"
-            },
-            "id": {
-                "curseforge": "635427"
-            },
-            "files": [
-                {
-                    "type": "curseforge",
-                    "file_name": "yeetusexperimentus-neoforge-99.0.0.jar",
-                    "mc_versions": [
-                        "26.1"
-                    ],
-                    "loaders": [
-                        "neoforge"
-                    ],
-                    "release_type": "release",
-                    "url": "https://edge.forgecdn.net/files/7830/957/yeetusexperimentus-neoforge-99.0.0.jar",
-                    "id": "7830957",
-                    "parent_id": "635427",
-                    "hashes": {
-                        "sha1": "7ce53fea8cd627f736bab80a1f804d163fe10608",
-                        "md5": "1984d4343c475c6a21441250ed75be08"
-                    },
-                    "required_dependencies": [],
-                    "size": 567601,
-                    "date_published": "2026-03-28T19:55:20.423Z"
-                }
-            ]
         }
     ],
-    "lockfile_version": 1
+    "lockfile_version": 2
 }

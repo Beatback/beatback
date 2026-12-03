@@ -68,7 +68,7 @@ class SettingsSetter implements BundleEntrypoint {
 
         "mouse_sensitivity": "0.5",
         "editor_fov": String.valueOf(PlayerHandler.DEFAULT_PLAY_FOV)
-    ]
+    ] // TODO: remove onboarding screen
 
     @Override
     void onLoad() {
