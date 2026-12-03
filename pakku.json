@@ -4,6 +4,8 @@
     "overrides": [
         "config",
         "FoundryEngine",
-        "default_shaders"
+        "default_shaders",
+        "icon.png",
+        "LICENSE"
     ]
 }
