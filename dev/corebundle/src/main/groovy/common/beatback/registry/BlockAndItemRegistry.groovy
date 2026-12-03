@@ -136,7 +136,10 @@ class BlockAndItemRegistry implements BundleEntrypoint {
                 .factory {pos, state -> new FovTriggerBlockEntity(pos, state)},
         "render_distance":
             BlockEntityBuilder.create(HelperFunctions.id("render_distance_trigger_entity"))
-                .factory {pos, state -> new RenderDistTriggerBlockEntity(pos, state)}
+                .factory {pos, state -> new RenderDistTriggerBlockEntity(pos, state)},
+        "shader":
+            BlockEntityBuilder.create(HelperFunctions.id("shader_trigger_entity"))
+                .factory {pos, state -> new ShaderTriggerBlockEntity(pos, state)}
     ]
     static def trigger_blocks = TRIGGER_TYPES.keySet().collect {b ->
         def builder = BlockBuilder.create(HelperFunctions.id("${b}_trigger"))

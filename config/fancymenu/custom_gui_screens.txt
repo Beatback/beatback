@@ -64,7 +64,7 @@ custom_gui {
   allow_esc = true
   transparent_world_background = true
   transparent_world_background_overlay = true
-  pause_game = true
+  pause_game = false
   popup_mode = false
   popup_mode_background_overlay = true
 }
@@ -75,7 +75,7 @@ custom_gui {
   allow_esc = true
   transparent_world_background = true
   transparent_world_background_overlay = true
-  pause_game = true
+  pause_game = false
   popup_mode = false
   popup_mode_background_overlay = true
 }
@@ -108,7 +108,7 @@ custom_gui {
   allow_esc = true
   transparent_world_background = true
   transparent_world_background_overlay = true
-  pause_game = true
+  pause_game = false
   popup_mode = false
   popup_mode_background_overlay = true
 }
@@ -163,7 +163,7 @@ custom_gui {
   allow_esc = true
   transparent_world_background = true
   transparent_world_background_overlay = true
-  pause_game = true
+  pause_game = false
   popup_mode = false
   popup_mode_background_overlay = true
 }
@@ -174,6 +174,17 @@ custom_gui {
   allow_esc = false
   transparent_world_background = true
   transparent_world_background_overlay = false
+  pause_game = false
+  popup_mode = false
+  popup_mode_background_overlay = true
+}
+
+custom_gui {
+  identifier = trigger_edit.shader
+  title = 
+  allow_esc = true
+  transparent_world_background = true
+  transparent_world_background_overlay = true
   pause_game = false
   popup_mode = false
   popup_mode_background_overlay = true

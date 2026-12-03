@@ -36,6 +36,7 @@ class ShaderLoader implements BundleEntrypoint {
 
         ReflectionHelper.setStaticFieldValue(Iris.class, "shaderpacksDirectory", path.getParent())
         Iris.irisConfig.setShaderPackName(path.iterator().toList().getLast().toString())
+        Iris.queueDefaultShaderPackOptionValues()
         IrisApi.getInstance().config.setShadersEnabledAndApply(true)
     }
 }

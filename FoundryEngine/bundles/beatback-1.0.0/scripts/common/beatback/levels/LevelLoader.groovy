@@ -125,6 +125,8 @@ class LevelLoader implements BundleEntrypoint {
             FileIO.deleteDirectory(FileOrganizer.DEFAULT_SUBDIRS["cache"].resolve("${currentlyOpenedLevel}"))
             def shaderPath = FileOrganizer.DEFAULT_SUBDIRS["cache"].resolve("${currentlyOpenedLevel}_shaders")
             if (FileIO.exists(shaderPath)) FileIO.deleteDirectory(shaderPath)
+            def shaderConfigPath = FileOrganizer.DEFAULT_SUBDIRS["cache"].resolve("${currentlyOpenedLevel}_shaders.txt")
+            if (FileIO.exists(shaderConfigPath)) FileIO.delete(shaderConfigPath)
 
             VariableHandler.setVariable(StartposHandler.SELECTED_STARTPOS_FM_VARIABLE_NAME, "0")
             VariableHandler.setVariable(PracticeHandler.IN_PRACTICE_MODE_FM_VARIABLE_NAME, "0")

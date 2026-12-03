@@ -242,6 +242,16 @@ class TooltipRegistry implements BundleEntrypoint {
                     Component.literal("render distance setting.").withStyle(ChatFormatting.BLUE)
                 ])
             }
+            else if (block == HelperFunctions.getBlockByName("shader_trigger")) {
+                addTooltip(it.toolTip, [
+                    Component.literal("Temporarily changes the a").withStyle(ChatFormatting.BLUE),
+                    Component.literal("specified config value of the").withStyle(ChatFormatting.BLUE),
+                    Component.literal("shader included with the level.").withStyle(ChatFormatting.BLUE),
+                    Component.empty(),
+                    Component.literal("Shader trigger abuse may lead").withStyle(ChatFormatting.RED),
+                    Component.literal("to song desync!").withStyle(ChatFormatting.RED),
+                ])
+            }
 
             if (block == ModBlocks.FLOOR_MARKING_WHITE_ARROW.get()) {
                 addTooltip(it.toolTip, [
