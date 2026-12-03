@@ -9,7 +9,7 @@
       "layers": [
         {
           "height": 64,
-          "block": "minecraft:barrier"
+          "block": "minecraft:air"
         },
         {
           "height": 1,
