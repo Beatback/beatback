@@ -3,6 +3,7 @@
 !/config
 !/dev
 !/FoundryEngine
+!/default_shaders
 !/pakku*.json
 !/icon.png
 !/LICENSE

@@ -1,5 +1,6 @@
 package common.beatback.lib
 
+import common.beatback.levels.LevelCreator
 import common.beatback.levels.gui.LevelEditingScreen
 import common.beatback.session.BeatbackData
 import de.luckymcdev.foundryengine.event.common.ClientEvents
@@ -16,7 +17,7 @@ class ShaderLoader implements BundleEntrypoint {
     @Override
     void onLoad() {
         ClientEvents.loggedIn {
-            if (!BeatbackData.INSTANCE.buildMode) return
+            if (!BeatbackData.INSTANCE.buildMode || LevelCreator.buildModeIndicator) return
 
             LevelEditingScreen.readLevelData()
             def shaderPath = LevelEditingScreen.savePath.resolve("shaders")

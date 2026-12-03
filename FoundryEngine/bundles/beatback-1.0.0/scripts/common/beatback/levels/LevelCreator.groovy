@@ -3,6 +3,7 @@ package common.beatback.levels
 import common.beatback.levels.gui.LevelCreationScreen
 import common.beatback.levels.info.LevelInfo
 import common.beatback.lib.HelperFunctions
+import common.beatback.lib.ShaderLoader
 import common.beatback.session.BeatbackData
 import de.keksuccino.fancymenu.customization.variables.VariableHandler
 import de.luckymcdev.foundryengine.event.common.ClientEvents
@@ -31,6 +32,7 @@ import net.minecraft.world.level.levelgen.presets.WorldPresets
 
 class LevelCreator implements BundleEntrypoint {
     static final def SAVE_PATH_SUBDIR = "beatback_data"
+    static final def DEFAULT_SHADER_PATH = "default_shaders"
 
     static final def FM_NEW_LEVEL_CREATE_VARIABLE_NAME = "create_new_level"
     static final def FM_NEW_LEVEL_NAME_VARIABLE_NAME = "new_level_name"
@@ -80,13 +82,13 @@ class LevelCreator implements BundleEntrypoint {
 
             createLevel(currentName)
         }
-        PlayerEvents.loggedIn {
-            if (!buildModeIndicator || !(it.entity instanceof ServerPlayer)) return
+        ClientEvents.loggedIn {
+            if (!buildModeIndicator) return
 
             buildModeIndicator = false
             BeatbackData.INSTANCE.buildMode = true
 
-            def player = (ServerPlayer)it.entity
+            def player = HelperFunctions.getSingleplayerServerPlayer()
             HelperFunctions.teleportToLevelDim(player)
 
             def arrowState = ModBlocks.FLOOR_MARKING_WHITE_ARROW.get().defaultBlockState()
@@ -121,6 +123,14 @@ class LevelCreator implements BundleEntrypoint {
             ).toJSON()))
             currentName = null
             currentDescription = null
+
+            def defaultShader = FileIO.gameDir().resolve(DEFAULT_SHADER_PATH)
+            def shaderDir = savePath.resolve("shaders")
+            if (FileIO.exists(defaultShader)) FileIO.copy(
+                defaultShader,
+                shaderDir
+            )
+            ShaderLoader.loadShaderFromPath(shaderDir)
         }
     }
     @Override

@@ -1,9 +1,9 @@
 {
     "name": "beatback",
-    "version": "0.0.1",
+    "version": "0.1.0",
     "overrides": [
         "config",
         "FoundryEngine",
-        "levels"
+        "default_shaders"
     ]
 }
