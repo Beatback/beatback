@@ -19,6 +19,6 @@ ogoptions = open(FM_CONFIG_FILE).read()
 changedoptions = ogoptions.replace("B:modpack_mode = 'false';", "B:modpack_mode = 'true';").replace("B:show_customization_overlay = 'true';", "B:show_customization_overlay = 'false';")
 with open(FM_CONFIG_FILE, "w+") as f: f.write(changedoptions)
 
-system("pakku export")
+system("java -jar pakku.jar export")
 with open(PAKKU_FILE, "w+") as f: f.write(ogpakku)
 with open(FM_CONFIG_FILE, "w+") as f: f.write(ogoptions)
