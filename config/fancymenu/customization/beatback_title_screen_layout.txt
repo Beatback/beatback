@@ -784,7 +784,7 @@ element {
 
 element {
   button_element_executable_block_identifier = cda21fe5-7e90-48e5-88a1-498129c6735b-1789852154093
-  [executable_action_instance:98822734-9b4e-49c1-a9c4-49180e97a96f-1789852460241][action_type:openlink] = https://discord.gg/B3HXmTmFNr
+  [executable_action_instance:98822734-9b4e-49c1-a9c4-49180e97a96f-1789852460241][action_type:openlink] = https://discord.gg/GJUKDKGVVp
   [executable_block:cda21fe5-7e90-48e5-88a1-498129c6735b-1789852154093][type:generic] = [executables:98822734-9b4e-49c1-a9c4-49180e97a96f-1789852460241;]
   iconnormal = [source:local]/config/fancymenu/assets/socials/discord_diactivated.png
   iconhovered = [source:local]/config/fancymenu/assets/socials/discord.png
