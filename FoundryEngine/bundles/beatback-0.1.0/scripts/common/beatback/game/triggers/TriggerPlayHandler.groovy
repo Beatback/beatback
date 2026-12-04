@@ -34,7 +34,9 @@ class TriggerPlayHandler implements BundleEntrypoint {
     static void activateTriggerColumn(ServerPlayer player, ArrayList<BlockPos> column) {
         def level = player.level()
         column.forEach {pos ->
-            def be = level.getChunkAt(pos).getBlockEntity(pos)
+            def chunk = level.getChunkAt(pos)
+            level.setChunkForced(chunk.pos.x(), chunk.pos.z(), true)
+            def be = chunk.getBlockEntity(pos)
             if (!(be instanceof AbstractTriggerBlockEntity)) return
 
             ((AbstractTriggerBlockEntity)be).trigger(player)
