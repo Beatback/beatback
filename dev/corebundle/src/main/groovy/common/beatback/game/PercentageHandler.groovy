@@ -51,6 +51,7 @@ class PercentageHandler implements BundleEntrypoint { // TODO: test with speed c
             def pos = speedTriggers.get(i)
             def speedTrigger = (SpeedTriggerBlockEntity)dim.getChunkAt(pos).getBlockEntity(pos)
 
+            if (speedTrigger.blocksPerTick == 0) continue
             levelTime += (nextZPos - pos.z) / speedTrigger.blocksPerTick
         }
     }
@@ -67,11 +68,13 @@ class PercentageHandler implements BundleEntrypoint { // TODO: test with speed c
             def pos = speedTriggers.get(i)
             def speedTrigger = (SpeedTriggerBlockEntity)dim.getChunkAt(pos).getBlockEntity(pos)
 
+            if (speedTrigger.blocksPerTick == 0) continue
             time += 2 * ((nextZPos - pos.z) / speedTrigger.blocksPerTick) // See below
         }
         return time
     }
     static Double calculatePercentageAtTick(Integer tick) {
+        if (levelTime == 0) return 0
         return Math.min(Math.floor(((tick / 2) / levelTime) * 1000) / 10, 100.0D) // About the /2 - idk man, it needs it fsr, maybe something gets activated twice because I'm doing everything in common
     }
     static Double getCurrentPercentage() {

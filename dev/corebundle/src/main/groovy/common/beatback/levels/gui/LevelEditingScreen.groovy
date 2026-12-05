@@ -194,7 +194,13 @@ class LevelEditingScreen implements BundleEntrypoint {
         def cachePath = FileOrganizer.DEFAULT_SUBDIRS["cache"].resolve("_new_level_export")
         FileIO.mkdirs(cachePath)
 
-        FileIO.copy(HelperFunctions.getCurrentWorldDirectory(), cachePath.resolve("level/"))
+        def levelPath = cachePath.resolve("level/")
+        FileIO.mkdirs(levelPath)
+        FileIO.list(HelperFunctions.getCurrentWorldDirectory()).forEach {
+            def fName = it.fileName.toString()
+            if (!fName.endsWith(".lock")) FileIO.copy(it, levelPath.resolve(fName))
+        }
+
         FileIO.list(savePath).forEach {
             FileIO.copy(it, cachePath.resolve(it.getFileName()))
         }

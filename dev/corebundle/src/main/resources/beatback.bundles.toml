@@ -1,6 +1,6 @@
 [[bundles]]
 bundleId = "beatback"
-version = "0.1.0"
+version = "0.1.1"
 displayName = "Beatback Core-bundle"
 authors = "G_cat"
 description = "A bundle that contains code for the Beatback modpack"
