@@ -8,5 +8,6 @@ dependencies = [
     "mod:fancymenu@3.9.8"
 ]
 libraries = [
-    "com.github.RouHim:jaudiotagger:2.0.40"
+    "com.github.RouHim:jaudiotagger:2.0.40",
+    "dev.nanite.forks:discord-ipc:0.5.2"
 ]

@@ -22,7 +22,7 @@
 	#Reject libraries whose .bundles.toml entry has no sha256. Strongly recommended for public servers.
 	MAVEN_REQUIRE_SHA256 = false
 	#Whitelisted Maven repositories, tried in order. Only https:// URLs are accepted.
-	MAVEN_REPOSITORIES = ["https://jitpack.io"]
+	MAVEN_REPOSITORIES = ["https://jitpack.io", "https://maven.nanite.dev/releases"]
 
 	#Bundle scripting settings.
 	[bundle.scripting]

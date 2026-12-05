@@ -467,6 +467,44 @@
             ]
         },
         {
+            "pakku_id": "S4l04BZzCWiRAYsO",
+            "type": "MOD",
+            "slug": {
+                "curseforge": "nanite-library"
+            },
+            "name": {
+                "curseforge": "Nanite Library"
+            },
+            "id": {
+                "curseforge": "1171906"
+            },
+            "files": [
+                {
+                    "type": "curseforge",
+                    "file_name": "nanite-library-neoforge-26.1.2.7.jar",
+                    "mc_versions": [
+                        "26.1",
+                        "26.1.1",
+                        "26.1.2"
+                    ],
+                    "loaders": [
+                        "neoforge"
+                    ],
+                    "release_type": "beta",
+                    "url": "https://edge.forgecdn.net/files/8989/885/nanite-library-neoforge-26.1.2.7.jar",
+                    "id": "8989885",
+                    "parent_id": "1171906",
+                    "hashes": {
+                        "sha1": "10a70d2d6ee611c49009999a4df90b70e2591628",
+                        "md5": "9b0c685aab29b64c6f263d67f6cc669d"
+                    },
+                    "required_dependencies": [],
+                    "size": 131423,
+                    "date_published": "2026-09-27T12:13:24.397Z"
+                }
+            ]
+        },
+        {
             "pakku_id": "xj9EQ68bNyzuDDMg",
             "pakku_links": [
                 "X9M99mYUka1hRqeW"
@@ -621,6 +659,49 @@
                     "required_dependencies": [],
                     "size": 416748,
                     "date_published": "2026-11-22T00:01:20.193Z"
+                }
+            ]
+        },
+        {
+            "pakku_id": "Ju7YA0M2rJuiN0B7",
+            "pakku_links": [
+                "S4l04BZzCWiRAYsO"
+            ],
+            "type": "MOD",
+            "slug": {
+                "curseforge": "simple-discord-rich-presence"
+            },
+            "name": {
+                "curseforge": "Simple Discord Rich Presence (Forge /  Fabric)"
+            },
+            "id": {
+                "curseforge": "334853"
+            },
+            "files": [
+                {
+                    "type": "curseforge",
+                    "file_name": "SimpleDiscordRichPresence-neoforge-26.1.2.1.jar",
+                    "mc_versions": [
+                        "26.1",
+                        "26.1.1",
+                        "26.1.2"
+                    ],
+                    "loaders": [
+                        "neoforge"
+                    ],
+                    "release_type": "release",
+                    "url": "https://edge.forgecdn.net/files/7958/434/SimpleDiscordRichPresence-neoforge-26.1.2.1.jar",
+                    "id": "7958434",
+                    "parent_id": "334853",
+                    "hashes": {
+                        "sha1": "c03d73c3b850492a1ae73d5f3f6b5a0e89e82cee",
+                        "md5": "94f0e89ec844f3b9e3e019bd09d2683e"
+                    },
+                    "required_dependencies": [
+                        "1171906"
+                    ],
+                    "size": 76927,
+                    "date_published": "2026-04-20T22:55:29.717Z"
                 }
             ]
         },
