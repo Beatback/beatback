@@ -3,13 +3,13 @@ type = fancymenu_layout
 layout-meta {
   identifier = main_menu.level_creation
   render_custom_elements_behind_vanilla = true
-  last_edited_time = 1795895782831
+  last_edited_time = 1796481276437
   is_enabled = true
   randommode = false
   randomgroup = 1
   randomonlyfirsttime = false
   layout_index = 0
-  [loading_requirement_container_meta:dc1c9fa4-5a07-4e45-ac04-974260e177d6-1795895748590] = [groups:][instances:]
+  [loading_requirement_container_meta:f67c34d9-da4e-4b3b-91cc-1b714310415e-1796481256218] = [groups:][instances:]
 }
 
 customization {
@@ -351,7 +351,8 @@ layout_action_executable_blocks {
   [executable_action_instance:44e9fc55-504d-4a47-a8b3-d91dff2ce077-1790362601835][action_type:set_variable] = level_selected:0
   [executable_action_instance:3ceefeeb-a2e3-4f84-85d7-093a7aff6618-1790363933213][action_type:set_variable] = selected_levelinfo:{}
   [executable_action_instance:be1f234b-2255-4854-95f3-125bd92d737b-1791906798145][action_type:set_variable] = level_searchbar:
-  [executable_block:2365947c-a42c-4ce5-bfd1-ab004d0aee1f-1791826091068][type:if] = [executables:78d80b5a-fc71-4b23-ba41-9b0b1e48b9d9-1790089671890;50c89dd3-3ad0-442e-b22c-7dc0eda4b0a1-1790362415313;44e9fc55-504d-4a47-a8b3-d91dff2ce077-1790362601835;3ceefeeb-a2e3-4f84-85d7-093a7aff6618-1790363933213;be1f234b-2255-4854-95f3-125bd92d737b-1791906798145;][appended:90d363c2-8193-4fcf-84d5-86b485b43872-1791826108326]
+  [executable_action_instance:647f4a43-8052-4670-b0d1-39439ffa1fc1-1796481272281][action_type:reloadmenu] = 
+  [executable_block:2365947c-a42c-4ce5-bfd1-ab004d0aee1f-1791826091068][type:if] = [executables:78d80b5a-fc71-4b23-ba41-9b0b1e48b9d9-1790089671890;50c89dd3-3ad0-442e-b22c-7dc0eda4b0a1-1790362415313;44e9fc55-504d-4a47-a8b3-d91dff2ce077-1790362601835;3ceefeeb-a2e3-4f84-85d7-093a7aff6618-1790363933213;be1f234b-2255-4854-95f3-125bd92d737b-1791906798145;647f4a43-8052-4670-b0d1-39439ffa1fc1-1796481272281;][appended:90d363c2-8193-4fcf-84d5-86b485b43872-1791826108326]
   [executable_action_instance:7715e4e2-0b45-4f97-bd10-0f14fa669c13-1791826115147][action_type:set_variable] = clear_level_selection:1
   [executable_block:90d363c2-8193-4fcf-84d5-86b485b43872-1791826108326][type:else] = [executables:7715e4e2-0b45-4f97-bd10-0f14fa669c13-1791826115147;]
   [if_executable_block_body:2365947c-a42c-4ce5-bfd1-ab004d0aee1f-1791826091068] = 3a7028f8-7480-4412-8a5e-305fe36dffd5-1791826027195

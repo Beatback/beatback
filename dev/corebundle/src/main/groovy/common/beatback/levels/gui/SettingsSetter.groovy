@@ -82,18 +82,19 @@ class SettingsSetter implements BundleEntrypoint {
                 settingsSetters.get(it)(VariableHandler.getVariable(varName).getValue())
             }
 
+            def options = Minecraft.getInstance().options
             if (BeatbackData.INSTANCE.buildMode) {
-                Minecraft.getInstance().options.fov().set(Integer.valueOf(VariableHandler.getVariable("settings_editor_fov").value))
-                Minecraft.getInstance().options.renderDistance().set(BUILD_RENDER_DIST)
+                options.fov().set(Integer.valueOf(VariableHandler.getVariable("settings_editor_fov").value))
+                options.renderDistance().set(BUILD_RENDER_DIST)
             }
             if (!VariableHandler.variableExists(FIRST_TIME_SETTINGS_SET_FM_VARIABLE_NAME)) {
-                Minecraft.getInstance().options.fullscreen().set(true)
+                options.fullscreen().set(true)
                 VariableHandler.setVariable(FIRST_TIME_SETTINGS_SET_FM_VARIABLE_NAME, "1")
             }
 
-            Minecraft.getInstance().options.bobView().set(false)
-            Minecraft.getInstance().options.gamma().set(1.0D)
-            Minecraft.getInstance().options.simulationDistance().set(Math.max(BUILD_RENDER_DIST, Minecraft.getInstance().options.renderDistance().get()))
+            options.bobView().set(false)
+            options.gamma().set(1.0D)
+            options.simulationDistance().set(Math.max(BUILD_RENDER_DIST, options.renderDistance().get()))
         }
 
         EngineMod.modBus.register(this)

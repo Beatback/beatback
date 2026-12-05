@@ -27,7 +27,8 @@ class SongSelector implements BundleEntrypoint {
             def ogPath = retrievePathFromSongSelector()
             if (ogPath == null) return
 
-            def pathExt = ogPath.fileName.toString().split("\\.", 2)[1]
+            def fNameParts = ogPath.fileName.toString().split("\\.")
+            def pathExt = fNameParts[fNameParts.length - 1]
             def copyPath = FileOrganizer.DEFAULT_SUBDIRS["cache"].resolve("${NEW_LEVEL_SONG_FILENAME}.${pathExt}")
 
             if (FileIO.exists(copyPath)) FileIO.delete(copyPath)

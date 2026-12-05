@@ -27,6 +27,8 @@ import de.luckymcdev.foundryengine.util.common.ReflectionHelper
 import de.luckymcdev.foundryengine.world.common.StorageSourceManager
 import net.aminoglycoside.modernmarkings.block.ModBlocks
 import net.minecraft.client.Minecraft
+import net.minecraft.client.gui.components.toasts.ToastManager
+import net.minecraft.client.gui.components.toasts.TutorialToast
 import net.minecraft.client.gui.screens.DeathScreen
 import net.minecraft.client.gui.screens.LevelLoadingScreen
 import net.minecraft.client.gui.screens.Screen
@@ -41,7 +43,9 @@ import net.minecraft.sounds.SoundSource
 import net.minecraft.world.level.GameType
 import net.minecraft.world.level.block.Blocks
 import net.neoforged.neoforge.client.event.ScreenEvent
+import net.neoforged.neoforge.client.event.ToastAddEvent
 import org.jspecify.annotations.Nullable
+import org.lwjgl.openal.AL10
 import org.lwjgl.openal.AL11
 
 class LevelLoader implements BundleEntrypoint { // TODO: fix chunks not loaded bug sometimes still happening
@@ -181,6 +185,10 @@ class LevelLoader implements BundleEntrypoint { // TODO: fix chunks not loaded b
 
             currentlyPlayingSong.resume()
         })
+
+        BundleEvents.custom(ToastAddEvent.class, {
+            if (it.toast instanceof TutorialToast) it.setCanceled(true)
+        })
     }
     @Override
     void onUnload() {
@@ -266,6 +274,7 @@ class LevelLoader implements BundleEntrypoint { // TODO: fix chunks not loaded b
 
         TriggerPlayHandler.calculateSortedTriggers()
         calculateAndSetStartposes()
+        if (StartposHandler.currentStartPos == 0 && !PracticeHandler.inPractice) TriggerPlayHandler.activateTriggersBeforeZ(player, 0)
         if (PracticeHandler.inPractice) PracticeHandler.teleportToLastCheckpoint()
         VariableHandler.setVariable(PracticeHandler.IN_SAFE_MODE_FM_VARIABLE_NAME, StartposHandler.currentStartPos > 0 || PracticeHandler.inPractice ? "1" : "0")
         PercentageHandler.calculateLevelTime()
@@ -330,10 +339,20 @@ class LevelLoader implements BundleEntrypoint { // TODO: fix chunks not loaded b
         Float secondsOffset = offsetInTicks / 20 // TODO: account for TPS?? does this even need it
 
         int source = ReflectionHelper.getFieldValue(currentlyPlayingSong, "source")
-        AL11.alSourcef(source, AL11.AL_SEC_OFFSET, secondsOffset)
+        int buffer = AL11.alGetSourcei(source, AL11.AL_BUFFER)
+        def duration = getBufferDuration(buffer)
+
+        if (duration < secondsOffset) {
+            currentlyPlayingSong.stop()
+            return
+        }
+        else AL11.alSourcef(source, AL11.AL_SEC_OFFSET, secondsOffset)
 
         currentlyPlayingSong.setVolume(Minecraft.getInstance().options.getSoundSourceVolume(SoundSource.MUSIC)) // TODO: replace main menu music
         currentlyPlayingSong.play()
+    }
+    static Double getBufferDuration(int buffer) {
+        return (AL11.alGetBufferi(buffer, AL11.AL_SIZE) * 8) / (AL11.alGetBufferi(buffer, AL11.AL_CHANNELS) * AL11.alGetBufferi(buffer, AL11.AL_BITS)) / AL11.alGetBufferi(buffer, AL11.AL_FREQUENCY)
     }
     static void stopLevelSong() {
         if (currentlyPlayingSong == null) return
