@@ -1,8 +1,7 @@
 package common.beatback.lib
 
-import com.sunekaer.sdrp.SDRP
-import com.sunekaer.sdrp.discord.RPClient
 import com.jagrosh.discordipc.entities.RichPresence
+import com.sunekaer.sdrp.SDRP
 import common.beatback.levels.LevelLoader
 import common.beatback.session.BeatbackData
 import de.luckymcdev.foundryengine.event.common.ClientEvents

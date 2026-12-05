@@ -190,7 +190,7 @@ class LevelEditingScreen implements BundleEntrypoint {
         Common.gameManager.getSession(server.worldData.levelName, BeatbackSession.SESSION_ID).save()
         server.saveEverything(false, true, true)
 
-        def exportedLevelId = "${levelInfo.author()}_${levelInfo.name()}".replace(" ", "_").toLowerCase()
+        def exportedLevelId = "${levelInfo.author()}_${levelInfo.name()}".replaceAll("[^a-zA-Z0-9_-]", "_").toLowerCase()
         def cachePath = FileOrganizer.DEFAULT_SUBDIRS["cache"].resolve("_new_level_export")
         FileIO.mkdirs(cachePath)
 
