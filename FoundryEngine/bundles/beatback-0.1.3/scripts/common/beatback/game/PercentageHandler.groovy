@@ -45,15 +45,16 @@ class PercentageHandler implements BundleEntrypoint { // TODO: test with speed c
         def speedTriggers = getFinalTriggersOfName(SPEED_TRIGGER_NAME)
         def winTriggers = getFinalTriggersOfName(WIN_TRIGGER_NAME)
         
-        if (speedTriggers.isEmpty() || winTriggers.isEmpty() || speedTriggers[0].z != 0) return
+        if (speedTriggers.isEmpty() || winTriggers.isEmpty() || speedTriggers[0].z > 0) return
 
         for (int i = 0; i < speedTriggers.size(); i++) {
-            def nextZPos = (i == speedTriggers.size() - 1) ? winTriggers[0].z : speedTriggers[i + 1].z
+            def nextZPos = Math.max((i == speedTriggers.size() - 1) ? winTriggers[0].z : speedTriggers[i + 1].z, 0)
             def pos = speedTriggers.get(i)
+            def currentZPos = Math.max(pos.z, 0)
             def speedTrigger = (SpeedTriggerBlockEntity)dim.getChunkAt(pos).getBlockEntity(pos)
 
             if (speedTrigger.blocksPerTick == 0) continue
-            levelTime += (nextZPos - pos.z) / speedTrigger.blocksPerTick
+            levelTime += (nextZPos - currentZPos) / speedTrigger.blocksPerTick
         }
     }
     static Integer getLevelTimeOnZPos(Double zPos) {
@@ -63,14 +64,15 @@ class PercentageHandler implements BundleEntrypoint { // TODO: test with speed c
             it.z <= zPos
         }
 
-        if (speedTriggers.isEmpty() || speedTriggers[0].z != 0) return 0
+        if (speedTriggers.isEmpty() || speedTriggers[0].z > 0) return 0
         for (int i = 0; i < speedTriggers.size(); i++) {
-            def nextZPos = (i == speedTriggers.size() - 1) ? zPos : speedTriggers[i + 1].z
+            def nextZPos = Math.max((i == speedTriggers.size() - 1) ? zPos : speedTriggers[i + 1].z, 0)
             def pos = speedTriggers.get(i)
+            def currentZPos = Math.max(pos.z, 0)
             def speedTrigger = (SpeedTriggerBlockEntity)dim.getChunkAt(pos).getBlockEntity(pos)
 
             if (speedTrigger.blocksPerTick == 0) continue
-            time += 2 * ((nextZPos - pos.z) / speedTrigger.blocksPerTick) // See below
+            time += 2 * ((nextZPos - currentZPos) / speedTrigger.blocksPerTick) // See below
         }
         return time
     }
