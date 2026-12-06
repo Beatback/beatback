@@ -154,7 +154,7 @@ class LevelListWidget<T extends Entry> extends ObjectSelectionList<T> {
                 partialTicks
             )
 
-            def trackWidget = new StringWidget(Component.literal("♫ ${trackInfo.format()}").withStyle(ChatFormatting.GRAY), font)
+            def trackWidget = new StringWidget(Component.literal("♫ ${HelperFunctions.ellipsisText(trackInfo.format(), 70)}").withStyle(ChatFormatting.GRAY), font)
             trackWidget.setPosition(
                 (int)((this.getContentX() + INNER_MARGIN + ICON_SIZE + 8) / TRACK_WIDGET_SIZE),
                 (int)(((this.getContentY() + ITEM_HEIGHT - 4 - INNER_MARGIN - 8) / TRACK_WIDGET_SIZE))

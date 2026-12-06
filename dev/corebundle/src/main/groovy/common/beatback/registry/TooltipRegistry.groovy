@@ -143,7 +143,16 @@ class TooltipRegistry implements BundleEntrypoint {
                             Component.literal(" lightly")
                                 .withStyle(ChatFormatting.GREEN)
                         ),
-                    Component.literal("into the air upon contact.").withStyle(ChatFormatting.GRAY)
+                    Component.empty()
+                        .append(
+                            Component.literal("(~3 blocks)")
+                                .withStyle(ChatFormatting.GREEN)
+                        )
+                        .append(
+                            Component.literal(" into the air upon contact.")
+                                .withStyle(ChatFormatting.GRAY)
+                        ),
+                    Component.literal("upon contact.").withStyle(ChatFormatting.GRAY)
                 ])
             }
             else if (block == HelperFunctions.getBlockByName("yellow_pad")) {
@@ -157,7 +166,16 @@ class TooltipRegistry implements BundleEntrypoint {
                             Component.literal(" decently high")
                                 .withStyle(ChatFormatting.YELLOW)
                         ),
-                    Component.literal("into the air upon contact.").withStyle(ChatFormatting.GRAY)
+                    Component.empty()
+                        .append(
+                            Component.literal("(~5 blocks)")
+                                .withStyle(ChatFormatting.YELLOW)
+                        )
+                        .append(
+                            Component.literal(" into the air upon contact.")
+                                .withStyle(ChatFormatting.GRAY)
+                        ),
+                    Component.literal("upon contact.").withStyle(ChatFormatting.GRAY)
                 ])
             }
             else if (block == HelperFunctions.getBlockByName("red_pad")) {
@@ -171,7 +189,16 @@ class TooltipRegistry implements BundleEntrypoint {
                             Component.literal(" really high")
                                 .withStyle(ChatFormatting.RED)
                         ),
-                    Component.literal("into the air upon contact.").withStyle(ChatFormatting.GRAY)
+                    Component.empty()
+                        .append(
+                            Component.literal("(~19 blocks)")
+                                .withStyle(ChatFormatting.RED)
+                        )
+                        .append(
+                            Component.literal(" into the air")
+                                .withStyle(ChatFormatting.GRAY)
+                        ),
+                    Component.literal("upon contact.").withStyle(ChatFormatting.GRAY)
                 ])
             }
 
