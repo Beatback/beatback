@@ -30,7 +30,10 @@ class EntityHandler implements BundleEntrypoint { // TODO: make armor stands kil
             ) return
 
             def livingEntity = (LivingEntity)it.entity
-            if (livingEntity instanceof Mob) ((Mob)livingEntity).setNoAi(true) // TODO: make zombies not burn in dimension and make baby zombies not spawn
+            if (livingEntity instanceof Mob) {
+                ((Mob)livingEntity).setPersistenceRequired()
+                ((Mob)livingEntity).setNoAi(true)
+            } // TODO: make baby zombies not spawn
             livingEntity.setHealth(0.5)
         }
         BundleEvents.custom(EntityInvulnerabilityCheckEvent.class, {

@@ -59,7 +59,8 @@ class TooltipRegistry implements BundleEntrypoint {
                     Component.empty(),
                     Component.literal("This mob has been marked as").withStyle(ChatFormatting.BLUE),
                     Component.literal("\"allowed\". Thus its AI").withStyle(ChatFormatting.BLUE),
-                    Component.literal("(if it had one) has been disabled.").withStyle(ChatFormatting.BLUE),
+                    Component.literal("(if it had one) has been disabled,").withStyle(ChatFormatting.BLUE),
+                    Component.literal("and it will no longer despawn.").withStyle(ChatFormatting.BLUE),
                 ])
             }
 
