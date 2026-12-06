@@ -44,12 +44,8 @@ class PercentageHandler implements BundleEntrypoint { // TODO: test with speed c
         def dim = HelperFunctions.getLevelDim(Minecraft.getInstance().singleplayerServer)
         def speedTriggers = getFinalTriggersOfName(SPEED_TRIGGER_NAME)
         def winTriggers = getFinalTriggersOfName(WIN_TRIGGER_NAME)
-
-        println("!!!")
-        println(speedTriggers)
-        println(winTriggers)
+        
         if (speedTriggers.isEmpty() || winTriggers.isEmpty() || speedTriggers[0].z != 0) return
-        println("!!!!")
 
         for (int i = 0; i < speedTriggers.size(); i++) {
             def nextZPos = (i == speedTriggers.size() - 1) ? winTriggers[0].z : speedTriggers[i + 1].z
@@ -111,7 +107,6 @@ class PercentageHandler implements BundleEntrypoint { // TODO: test with speed c
             if (lastTrigger != null) foundTriggers.add(lastTrigger)
         }
 
-        if (block == HelperFunctions.getBlockByName(SPEED_TRIGGER_NAME)) println(foundTriggers)
         return foundTriggers
     }
 
