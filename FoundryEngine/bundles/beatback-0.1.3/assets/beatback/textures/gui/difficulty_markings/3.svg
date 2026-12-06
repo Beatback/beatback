@@ -27,7 +27,7 @@
      inkscape:deskcolor="#d1d1d1"
      inkscape:document-units="mm"
      inkscape:zoom="1.0482005"
-     inkscape:cx="458.88168"
+     inkscape:cx="459.35868"
      inkscape:cy="283.34274"
      inkscape:window-width="1906"
      inkscape:window-height="1036"
@@ -55,7 +55,7 @@
      inkscape:groupmode="layer"
      id="layer1">
     <rect
-       style="opacity:0.65;fill:#00ff1b;fill-opacity:1;stroke-width:1.3581;stroke-linejoin:round;paint-order:markers stroke fill"
+       style="opacity:0.65;fill:#80f90e;fill-opacity:1;stroke-width:1.3581;stroke-linejoin:round;paint-order:markers stroke fill"
        id="rect1"
        width="22.099829"
        height="138.18999"
@@ -63,7 +63,7 @@
        y="1.92979e-06"
        transform="matrix(1,0,-0.19754964,0.98029288,0,0)" />
     <rect
-       style="opacity:0.65;fill:#00ff1b;fill-opacity:1;stroke-width:1.3581;stroke-linejoin:round;paint-order:markers stroke fill"
+       style="opacity:0.65;fill:#80f90e;fill-opacity:1;stroke-width:1.3581;stroke-linejoin:round;paint-order:markers stroke fill"
        id="rect2"
        width="22.099867"
        height="138.19"
@@ -74,11 +74,11 @@
        xml:space="preserve"
        transform="matrix(0.26458333,0,0,0.26458333,-22.051029,52.969375)"
        id="text3"
-       style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:540px;line-height:0;font-family:Minecraftia;-inkscape-font-specification:Minecraftia;text-align:center;letter-spacing:-50px;word-spacing:0px;white-space:pre;shape-inside:url(#rect4);display:inline;opacity:0.65;fill:#00ff1b;fill-opacity:1;stroke-width:5;stroke-linejoin:round;paint-order:markers stroke fill"><tspan
+       style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:540px;line-height:0;font-family:Minecraftia;-inkscape-font-specification:Minecraftia;text-align:center;letter-spacing:-50px;word-spacing:0px;white-space:pre;shape-inside:url(#rect4);display:inline;opacity:0.65;fill:#80f90e;fill-opacity:1;stroke-width:5;stroke-linejoin:round;paint-order:markers stroke fill"><tspan
          x="664.83841"
          y="629.55079"
-         id="tspan2"><tspan
+         id="tspan4"><tspan
            style="line-height:1.1"
-           id="tspan1">.</tspan></tspan></text>
+           id="tspan3">.</tspan></tspan></text>
   </g>
 </svg>

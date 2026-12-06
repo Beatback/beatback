@@ -11,7 +11,7 @@ record LevelRating(LevelDifficulty difficulty, Boolean featured) {
         DASH("-", "cdcdcd"),
         TILDE("~", "00f2ff"),
         COMMA(",", "00ff1b"),
-        PERIOD(".", "00ff1b"),
+        PERIOD(".", "80f90e"),
         ELLIPSIS("...", "fff200"),
         SLASH("/", "ffbc00"),
         HASH("#", "ff8600"),
