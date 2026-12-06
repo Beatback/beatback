@@ -62,15 +62,21 @@ class SettingsSetter implements BundleEntrypoint {
 
             mc.options.sensitivity().set(sensitivity)
         },
+        "editor_fov": {},
 
-        "editor_fov": {}
+        "vsync": {String it ->
+            def mc = Minecraft.getInstance()
+            mc.options.enableVsync().set(it == "1")
+        }
     ]
     static LinkedHashMap<String, String> defaultSettings = [ // TODO: remove most keybinds?
         "music_volume": "100", // TODO: get default settings from mc?
         "ui_volume": "100",
 
         "mouse_sensitivity": "50",
-        "editor_fov": String.valueOf(PlayerHandler.DEFAULT_PLAY_FOV)
+        "editor_fov": String.valueOf(PlayerHandler.DEFAULT_PLAY_FOV),
+
+        "vsync": "0"
     ] // TODO: remove onboarding screen and first time movement toasts
 
     @Override
@@ -94,7 +100,7 @@ class SettingsSetter implements BundleEntrypoint {
             }
 
             Minecraft.getInstance().getWindow().setTitle("Beatback (v${HelperFunctions.getPackVersion()})")
-            
+
             options.bobView().set(false)
             options.gamma().set(1.0D)
             options.simulationDistance().set(Math.max(BUILD_RENDER_DIST, options.renderDistance().get()))
