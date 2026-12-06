@@ -65,7 +65,7 @@ class GithubAuth implements BundleEntrypoint {
 
             VariableHandler.setVariable(
                 FM_PACK_VERSION_VARIABLE_NAME,
-                Common.getBundleManager().getBundle(HelperFunctions.BUNDLE_ID).info().versionInfo().toString()
+                HelperFunctions.getPackVersion()
             )
 
             if (!VariableHandler.variableExists(ACCESS_TOKEN_FM_VARIABLE_NAME)) VariableHandler.setVariable(ACCESS_TOKEN_FM_VARIABLE_NAME, "")

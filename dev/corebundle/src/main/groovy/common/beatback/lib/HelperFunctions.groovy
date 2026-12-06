@@ -162,6 +162,9 @@ class HelperFunctions {
     static ServerPlayer getSingleplayerServerPlayer() {
         return getSingleplayerServer().playerList.players[0]
     }
+    static String getPackVersion() {
+        return Common.getBundleManager().getBundle(BUNDLE_ID).info().versionInfo().toString()
+    }
 
 //    static String formattedCharSeqToString(FormattedCharSequence seq) {
 //        def builder = new StringBuilder()

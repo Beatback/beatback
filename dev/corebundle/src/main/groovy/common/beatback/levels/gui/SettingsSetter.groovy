@@ -2,6 +2,7 @@ package common.beatback.levels.gui
 
 import common.beatback.game.PlayerHandler
 import common.beatback.levels.LevelLoader
+import common.beatback.lib.HelperFunctions
 import common.beatback.session.BeatbackData
 import de.keksuccino.fancymenu.customization.customgui.CustomGuiBaseScreen
 import de.keksuccino.fancymenu.customization.variables.VariableHandler
@@ -92,6 +93,8 @@ class SettingsSetter implements BundleEntrypoint {
                 VariableHandler.setVariable(FIRST_TIME_SETTINGS_SET_FM_VARIABLE_NAME, "1")
             }
 
+            Minecraft.getInstance().getWindow().setTitle("Beatback (v${HelperFunctions.getPackVersion()})")
+            
             options.bobView().set(false)
             options.gamma().set(1.0D)
             options.simulationDistance().set(Math.max(BUILD_RENDER_DIST, options.renderDistance().get()))

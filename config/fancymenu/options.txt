@@ -28,7 +28,7 @@ S:custom_game_intro_skip_text = '';
 B:show_custom_window_icon = 'true';
 S:custom_window_icon_macos = '/config/fancymenu/assets/logo.icns';
 S:custom_window_icon_32 = '/config/fancymenu/assets/logo.png';
-S:custom_window_title = 'Beatback';
+S:custom_window_title = '';
 S:custom_window_icon_16 = '/config/fancymenu/assets/logo_small.png';
 
 
