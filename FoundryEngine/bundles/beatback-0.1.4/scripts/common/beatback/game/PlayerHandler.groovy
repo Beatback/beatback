@@ -78,9 +78,9 @@ class PlayerHandler implements BundleEntrypoint { // TODO: disable drop damage i
             def blockReachAttr = it.entity.getAttribute(Attributes.BLOCK_INTERACTION_RANGE)
             def blockBreakSpeed = it.entity.getAttribute(Attributes.BLOCK_BREAK_SPEED)
             if (BeatbackData.INSTANCE.buildMode) {
-                entityReachAttr.setBaseValue(3)
-                blockReachAttr.setBaseValue(4.5)
-                blockBreakSpeed.setBaseValue(1)
+                if (entityReachAttr.getValue() < 3) entityReachAttr.setBaseValue(3)
+                if (blockReachAttr.getValue() < 4.5) blockReachAttr.setBaseValue(4.5)
+                if (entityReachAttr.getValue() < 1) blockBreakSpeed.setBaseValue(1)
                 return
             }
             entityReachAttr.setBaseValue(2.5)
