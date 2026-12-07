@@ -23,6 +23,8 @@
 	MAVEN_REQUIRE_SHA256 = false
 	#Whitelisted Maven repositories, tried in order. Only https:// URLs are accepted.
 	MAVEN_REPOSITORIES = ["https://jitpack.io", "https://maven.nanite.dev/releases"]
+	#Disables the button to keep the script sandbox enabled, and replaces it with a 'Quit Game' Button
+	DISABLE_KEEP_SANDBOX_ENABLED_BUTTON = true
 
 	#Bundle scripting settings.
 	[bundle.scripting]
