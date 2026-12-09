@@ -36,7 +36,7 @@ import java.nio.file.Path
 
 class HelperFunctions {
     static final String BUNDLE_ID = "beatback"
-    static final Integer CURRENT_PROTOCOL_VERSION = 1
+    static final Integer CURRENT_PROTOCOL_VERSION = 201
 
     static final String ELLIPSIS = "..."
 
