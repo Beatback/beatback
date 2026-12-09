@@ -131,10 +131,10 @@ class LevelLoader implements BundleEntrypoint { // TODO: fix chunks not loaded b
             StorageSourceManager.deleteInstance(currentlyOpenedInstance)
 
             FileIO.deleteDirectory(FileOrganizer.DEFAULT_SUBDIRS["cache"].resolve("${currentlyOpenedLevel}"))
-            def shaderPath = FileOrganizer.DEFAULT_SUBDIRS["cache"].resolve("${currentlyOpenedLevel}_shaders")
-            if (FileIO.exists(shaderPath)) FileIO.deleteDirectory(shaderPath)
-            def shaderConfigPath = FileOrganizer.DEFAULT_SUBDIRS["cache"].resolve("${currentlyOpenedLevel}_shaders.txt")
-            if (FileIO.exists(shaderConfigPath)) FileIO.delete(shaderConfigPath)
+//            def shaderPath = FileOrganizer.DEFAULT_SUBDIRS["cache"].resolve("${currentlyOpenedLevel}_shaders")
+//            if (FileIO.exists(shaderPath)) FileIO.deleteDirectory(shaderPath)
+//            def shaderConfigPath = FileOrganizer.DEFAULT_SUBDIRS["cache"].resolve("${currentlyOpenedLevel}_shaders.txt")
+//            if (FileIO.exists(shaderConfigPath)) FileIO.delete(shaderConfigPath)
 
             currentlyOpenedLevel = null
             currentlyOpenedInstance = null
@@ -201,8 +201,8 @@ class LevelLoader implements BundleEntrypoint { // TODO: fix chunks not loaded b
 
         def mapPath = FileOrganizer.DEFAULT_SUBDIRS["cache"].resolve("${levelId}")
         if (FileIO.exists(mapPath)) FileIO.delete(mapPath)
-        def shadersPath = FileOrganizer.DEFAULT_SUBDIRS["cache"].resolve("${levelId}_shaders")
-        if (FileIO.exists(shadersPath)) FileIO.delete(shadersPath)
+//        def shadersPath = FileOrganizer.DEFAULT_SUBDIRS["cache"].resolve("${levelId}_shaders")
+//        if (FileIO.exists(shadersPath)) FileIO.delete(shadersPath)
 
         def levelZip = FileOrganizer.DEFAULT_SUBDIRS["levels"].resolve("${levelId}.bbmap")
         FileIO.saveZipEntry(
@@ -210,11 +210,11 @@ class LevelLoader implements BundleEntrypoint { // TODO: fix chunks not loaded b
             "level/",
             mapPath
         )
-        if (FileIO.listZip(levelZip).find {it == "shaders/"}) FileIO.saveZipEntry(
-            levelZip,
-            "shaders/",
-            shadersPath
-        )
+//        if (FileIO.listZip(levelZip).find {it == "shaders/"}) FileIO.saveZipEntry(
+//            levelZip,
+//            "shaders/",
+//            shadersPath
+//        )
 
         StorageSourceManager.ensureInstanced(instanceLevelId, StorageSourceManager.resolveWorldPath(FileOrganizer.DEFAULT_SUBDIRS["cache"], levelId))
         return instanceLevelId
@@ -261,7 +261,7 @@ class LevelLoader implements BundleEntrypoint { // TODO: fix chunks not loaded b
         PercentageHandler.addAttempt(currentlyOpenedLevel)
 
         HelperFunctions.setEnabledWorldCommands(server, false)
-        ShaderLoader.loadShaderFromPath(FileOrganizer.DEFAULT_SUBDIRS["cache"].resolve("${currentlyOpenedLevel}_shaders"))
+        ShaderLoader.loadShaderFromPath(FileOrganizer.DEFAULT_SUBDIRS["cache"].resolve("${currentlyOpenedLevel}/beatback_data/shaders"))
         player.setGameMode(GameType.SURVIVAL)
         player.inventory.selectedSlot = 0
         player.inventory.clearContent()

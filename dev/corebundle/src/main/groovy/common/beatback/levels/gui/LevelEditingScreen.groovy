@@ -202,7 +202,11 @@ class LevelEditingScreen implements BundleEntrypoint {
         }
 
         FileIO.list(savePath).forEach {
-            FileIO.copy(it, cachePath.resolve(it.getFileName()))
+            def fName = it.getFileName().toString()
+            if (FileOrganizer.CACHED_FILES.contains(fName)) {
+                FileIO.copy(it, cachePath.resolve(fName))
+                FileIO.delete(levelPath.resolve("beatback_data/${fName}"))
+            }
         }
 
         def cacheZipPath = FileOrganizer.DEFAULT_SUBDIRS["cache"].resolve("_new_level_export.zip")
