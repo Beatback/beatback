@@ -277,6 +277,45 @@
             ]
         },
         {
+            "pakku_id": "xwI4cMUdNAFZySeF",
+            "type": "MOD",
+            "slug": {
+                "curseforge": "ipc"
+            },
+            "name": {
+                "curseforge": "Immersive Portals Continued (LTS, WIKI, VR, 26.x)"
+            },
+            "id": {
+                "curseforge": "1851377"
+            },
+            "redistributable": false,
+            "files": [
+                {
+                    "type": "curseforge",
+                    "file_name": "immersive-portals-26.1.0-beta.1-26.1-neoforge.jar",
+                    "mc_versions": [
+                        "26.1",
+                        "26.1.1",
+                        "26.1.2"
+                    ],
+                    "loaders": [
+                        "neoforge"
+                    ],
+                    "release_type": "beta",
+                    "url": "https://edge.forgecdn.net/files/1007/8539/immersive-portals-26.1.0-beta.1-26.1-neoforge.jar",
+                    "id": "10078539",
+                    "parent_id": "1851377",
+                    "hashes": {
+                        "sha1": "d5bce6cac1c5b1a15ae5b67dac19a09584350111",
+                        "md5": "44204e37a904e2e354aa84570a803442"
+                    },
+                    "required_dependencies": [],
+                    "size": 3144062,
+                    "date_published": "2026-12-06T06:33:35.333Z"
+                }
+            ]
+        },
+        {
             "pakku_id": "xrbjk8jwlHVKnH5d",
             "pakku_links": [
                 "HGxI3KT5fHmnAku1",
@@ -321,6 +360,43 @@
             ]
         },
         {
+            "pakku_id": "L51OVUAvK6CBk1n4",
+            "type": "MOD",
+            "slug": {
+                "curseforge": "kilagraph"
+            },
+            "name": {
+                "curseforge": "KilaGraph"
+            },
+            "id": {
+                "curseforge": "1579792"
+            },
+            "files": [
+                {
+                    "type": "curseforge",
+                    "file_name": "kilagraph-neoforge-26.1-26.1.0.18.jar",
+                    "mc_versions": [
+                        "26.1.1",
+                        "26.1.2"
+                    ],
+                    "loaders": [
+                        "neoforge"
+                    ],
+                    "release_type": "beta",
+                    "url": "https://edge.forgecdn.net/files/10077/470/kilagraph-neoforge-26.1-26.1.0.18.jar",
+                    "id": "10077470",
+                    "parent_id": "1579792",
+                    "hashes": {
+                        "sha1": "560e06041cfd359d14906d5bda5aca2206aec7a4",
+                        "md5": "cd0139a59bee423219a9d7c0fa15d0db"
+                    },
+                    "required_dependencies": [],
+                    "size": 2613821,
+                    "date_published": "2026-12-06T04:52:27.213Z"
+                }
+            ]
+        },
+        {
             "pakku_id": "iJEkaQfIafYp3P3q",
             "type": "MOD",
             "slug": {
@@ -354,6 +430,43 @@
                     "required_dependencies": [],
                     "size": 612182,
                     "date_published": "2026-04-07T20:05:17.933Z"
+                }
+            ]
+        },
+        {
+            "pakku_id": "1Rae4Z4uiPTVQCGM",
+            "type": "MOD",
+            "slug": {
+                "curseforge": "ldlib"
+            },
+            "name": {
+                "curseforge": "LDLib"
+            },
+            "id": {
+                "curseforge": "626676"
+            },
+            "files": [
+                {
+                    "type": "curseforge",
+                    "file_name": "ldlib2-neoforge-26.1-26.1.2.49.jar",
+                    "mc_versions": [
+                        "26.1.1",
+                        "26.1.2"
+                    ],
+                    "loaders": [
+                        "neoforge"
+                    ],
+                    "release_type": "release",
+                    "url": "https://edge.forgecdn.net/files/10076/470/ldlib2-neoforge-26.1-26.1.2.49.jar",
+                    "id": "10076470",
+                    "parent_id": "626676",
+                    "hashes": {
+                        "sha1": "58e3c6870dc85ae0a471006fc168251833de8a8c",
+                        "md5": "5636ffb9068ea0af72bd2af999f375a2"
+                    },
+                    "required_dependencies": [],
+                    "size": 8150071,
+                    "date_published": "2026-12-06T03:48:36.263Z"
                 }
             ]
         },
@@ -542,6 +655,48 @@
                     ],
                     "size": 40421,
                     "date_published": "2026-11-11T20:09:22.810Z"
+                }
+            ]
+        },
+        {
+            "pakku_id": "RDEjZkmUrJLQ7O2y",
+            "pakku_links": [
+                "L51OVUAvK6CBk1n4"
+            ],
+            "type": "MOD",
+            "slug": {
+                "curseforge": "photon"
+            },
+            "name": {
+                "curseforge": "Photon"
+            },
+            "id": {
+                "curseforge": "871522"
+            },
+            "files": [
+                {
+                    "type": "curseforge",
+                    "file_name": "photon-neoforge-26.1-26.1.2.12.jar",
+                    "mc_versions": [
+                        "26.1.1",
+                        "26.1.2"
+                    ],
+                    "loaders": [
+                        "neoforge"
+                    ],
+                    "release_type": "beta",
+                    "url": "https://edge.forgecdn.net/files/10105/226/photon-neoforge-26.1-26.1.2.12.jar",
+                    "id": "10105226",
+                    "parent_id": "871522",
+                    "hashes": {
+                        "sha1": "9f3cf3eea069d98991f991cd7b16787bf8c62ac2",
+                        "md5": "2b46b9e2f385d2941d953eb8f4122401"
+                    },
+                    "required_dependencies": [
+                        "1579792"
+                    ],
+                    "size": 9068907,
+                    "date_published": "2026-12-07T03:00:05.497Z"
                 }
             ]
         },

@@ -2,10 +2,8 @@ package common.beatback.game.triggers.be
 
 import common.beatback.levels.LevelLoader
 import common.beatback.lib.HelperFunctions
-import common.beatback.session.BeatbackData
 import net.irisshaders.iris.Iris
 import net.irisshaders.iris.api.v0.IrisApi
-import net.irisshaders.iris.config.IrisConfig
 import net.minecraft.client.Minecraft
 import net.minecraft.core.BlockPos
 import net.minecraft.server.level.ServerPlayer
