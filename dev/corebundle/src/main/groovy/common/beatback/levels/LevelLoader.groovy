@@ -10,6 +10,7 @@ import common.beatback.levels.info.LevelInfo
 import common.beatback.levels.info.LevelRating
 import common.beatback.levels.info.TrackInfo
 import common.beatback.lib.HelperFunctions
+import common.beatback.lib.PhotonHelper
 import common.beatback.lib.ShaderLoader
 import common.beatback.session.BeatbackData
 import de.keksuccino.fancymenu.customization.action.actions.level.EnterWorldAction
@@ -262,6 +263,7 @@ class LevelLoader implements BundleEntrypoint { // TODO: fix chunks not loaded b
 
         HelperFunctions.setEnabledWorldCommands(server, false)
         ShaderLoader.loadShaderFromPath(FileOrganizer.DEFAULT_SUBDIRS["cache"].resolve("${currentlyOpenedLevel}/beatback_data/shaders"))
+        PhotonHelper.setPhotonDirectory(FileOrganizer.DEFAULT_SUBDIRS["cache"].resolve("${currentlyOpenedLevel}/beatback_data/photon"))
         player.setGameMode(GameType.SURVIVAL)
         player.inventory.selectedSlot = 0
         player.inventory.clearContent()
