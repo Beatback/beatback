@@ -36,7 +36,11 @@ class SpeedTriggerBlockEntity extends AbstractTriggerBlockEntity {
     void trigger(ServerPlayer player) {
         BeatbackData.INSTANCE.speed = (this.bpm / 60) * this.note
     }
+    
     Double getBlocksPerTick() {
         return (((this.bpm / 60) * this.note) / 20) / 2
+    }
+    Integer getNote() {
+        return this.note
     }
 }

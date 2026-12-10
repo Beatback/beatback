@@ -9,18 +9,21 @@ import net.minecraft.client.KeyMapping
 import net.neoforged.bus.api.SubscribeEvent
 import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent
 import org.lwjgl.glfw.GLFW
+import oshi.util.tuples.Pair
 
 class KeybindRegistry implements BundleEntrypoint {
     static final PLAY_AND_BUILD_MODE_KEYBIND_CATEGORY = new KeyMapping.Category(HelperFunctions.id("play_and_build_mode"))
     static final PLAY_MODE_KEYBIND_CATEGORY = new KeyMapping.Category(HelperFunctions.id("play_mode"))
     static final BUILD_MODE_KEYBIND_CATEGORY = new KeyMapping.Category(HelperFunctions.id("build_mode"))
 
-    static final LinkedHashMap<String, Integer> KEYBINDS = [
-        "next_startpos": GLFW.GLFW_KEY_E,
-        "prev_startpos": GLFW.GLFW_KEY_Q,
+    static final LinkedHashMap<String, Pair<Integer, KeyMapping.Category>> KEYBINDS = [
+        "next_startpos": new Pair<>(GLFW.GLFW_KEY_E, KeyMapping.Category.GAMEPLAY),
+        "prev_startpos": new Pair<>(GLFW.GLFW_KEY_Q, KeyMapping.Category.GAMEPLAY),
 
-        "add_practice_mode_checkpoint": GLFW.GLFW_KEY_Z,
-        "remove_practice_mode_checkpoint": GLFW.GLFW_KEY_X
+        "add_practice_mode_checkpoint": new Pair<>(GLFW.GLFW_KEY_Z, KeyMapping.Category.GAMEPLAY),
+        "remove_practice_mode_checkpoint": new Pair<>(GLFW.GLFW_KEY_X, KeyMapping.Category.GAMEPLAY),
+
+        "show_bpm_markers": new Pair<>(GLFW.GLFW_KEY_Y, KeyMapping.Category.DEBUG)
     ]
     static final LinkedHashMap<String, KeyMapping> INSTANCED_KEYBINDS = []
 
@@ -41,15 +44,16 @@ class KeybindRegistry implements BundleEntrypoint {
 
         KEYBINDS.keySet().forEach {String name ->
             def id = "key.${HelperFunctions.BUNDLE_ID}.${name}"
-            def category = KeybindHandler.getCategoryOfKey(id)
 
-            if (category == null) return
+//            def category = KeybindHandler.getCategoryOfKey(id)
+//            if (category == null) return
+
             def mapping = new KeyMapping(
                 id,
                 InputConstants.Type.KEYSYM,
-                KEYBINDS.get(name),
+                KEYBINDS.get(name).getA(),
 //                category // TODO: see keybind handler
-                KeyMapping.Category.GAMEPLAY
+                KEYBINDS.get(name).getB()
             )
             it.register(mapping)
             INSTANCED_KEYBINDS.put(name, mapping)

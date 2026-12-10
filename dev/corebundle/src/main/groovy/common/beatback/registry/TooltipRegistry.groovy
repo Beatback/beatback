@@ -238,8 +238,13 @@ class TooltipRegistry implements BundleEntrypoint {
                 ])
             }
             else if (block == HelperFunctions.getBlockByName("speed_trigger")) {
+                def bpmKey = KeybindRegistry.INSTANCED_KEYBINDS.get("show_bpm_markers").key
                 addTooltip(it.toolTip, [
-                    Component.literal("Changes the player speed.").withStyle(ChatFormatting.BLUE)
+                    Component.literal("Changes the player speed.").withStyle(ChatFormatting.BLUE),
+                    Component.empty(),
+                    Component.literal("Press F3 + ${bpmKey.displayName.string} to enable").withStyle(ChatFormatting.BLUE),
+                    Component.literal("in-world BPM markers for easier").withStyle(ChatFormatting.BLUE),
+                    Component.literal("syncing.").withStyle(ChatFormatting.BLUE)
                 ])
             }
             else if (block == HelperFunctions.getBlockByName("inventory_trigger")) {
