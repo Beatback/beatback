@@ -5,6 +5,7 @@
 !/default_shaders
 !/.github
 !/pakku*.json
+!/icon.png
 !/export.py
 !/LICENSE
 
