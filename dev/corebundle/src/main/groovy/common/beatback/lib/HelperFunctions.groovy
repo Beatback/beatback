@@ -75,13 +75,15 @@ class HelperFunctions {
         ))
     }
     static void teleportToAndForceLoad(ServerPlayer player, Double x, Double y, Double z) {
-        def chunk = player.level().getChunkAt(BlockPos.containing(
+        def blockPos = BlockPos.containing(
             x,
             y,
             z
-        ))
+        )
+        def chunk = player.level().getChunkAt(blockPos)
 
-        player.level().setChunkForced(chunk.pos.x(), chunk.pos.z(), true)
+        def level = player.level()
+        if (!level.isLoaded(blockPos)) player.level().setChunkForced(chunk.pos.x(), chunk.pos.z(), true)
         player.teleportTo(x, y, z)
     }
     static Integer findGroundAt(ServerLevel level, Integer x, Integer z) {
