@@ -41,7 +41,7 @@ import net.neoforged.neoforge.client.event.ScreenEvent
 import net.neoforged.neoforge.client.event.ViewportEvent
 import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent
 
-class PlayerHandler implements BundleEntrypoint { // TODO: disable drop damage in survival
+class PlayerHandler implements BundleEntrypoint {
     final static def HITBOX_ERROR_CORRECTION = 0.26
     final static def IFRAME_TICK_COUNT = 5
 
@@ -134,7 +134,7 @@ class PlayerHandler implements BundleEntrypoint { // TODO: disable drop damage i
                 it.entity instanceof ServerPlayer
             ) killPlayer((ServerPlayer) it.entity)
 
-            it.entity.setDeltaMovement(0, it.entity.deltaMovement.y, blockPerTick) // TODO: default settings: disable head bop, disable all sounds except UI and music (and death sfx), make FOV fixed
+            it.entity.setDeltaMovement(0, it.entity.deltaMovement.y, blockPerTick)
 
             def padLower = getPad(it.entity.level().getBlockState(halfBlockCheckPos))
             def padUpper = getPad(it.entity.level().getBlockState(halfBlockCheckPos.offset(0, 1, 0)))
@@ -228,7 +228,13 @@ class PlayerHandler implements BundleEntrypoint { // TODO: disable drop damage i
             if (!BeatbackData.INSTANCE.buildMode) it.setYaw(Math.clamp(it.yaw, -MAX_TURN_ANGLE, MAX_TURN_ANGLE))
         })
         EntityEvents.death {
-            if (!(it.entity instanceof Player) || !BeatbackData.INSTANCE.buildMode) return
+            if (!(it.entity instanceof Player)) return
+            if (!BeatbackData.INSTANCE.buildMode) {
+                it.setCanceled(true)
+                if (it.entity instanceof ServerPlayer) killPlayer((ServerPlayer)it.entity)
+                
+                return
+            }
 
             it.entity.health = it.entity.maxHealth
             it.setCanceled(true)
