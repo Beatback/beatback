@@ -204,8 +204,8 @@ class LevelSelectionScreen implements BundleEntrypoint {
                 prevTab == 2 &&
                 localLevel &&
                 retrievedOnlineLevelEntries.containsKey(selected.levelId) &&
-                retrievedOnlineLevelEntries.get(selected.levelId).levelInfo.editedTimestamp() > selected.levelInfo.editedTimestamp()
-//                retrievedOnlineLevelEntries.get(selected.levelId).levelInfo.editedTimestamp() >= selected.levelInfo.editedTimestamp() // ! TEST
+                retrievedOnlineLevelEntries.get(selected.levelId).levelInfo.editedTimestamp() > LevelLoader.levelIdToInfo[selected.levelId].editedTimestamp()
+//                retrievedOnlineLevelEntries.get(selected.levelId).levelInfo.editedTimestamp() >= LevelLoader.levelIdToInfo[selected.levelId].editedTimestamp() // ! TEST
             ) ? "1" : "0")
             if (!(selected instanceof LoadMoreEntry)) FileIO.copy(FileOrganizer.DEFAULT_SUBDIRS["cache"].resolve("${selected.levelId}.png"), FileOrganizer.DEFAULT_SUBDIRS["config/fancymenu/assets/selected_level"].resolve("${selected.levelId}.png"))
         }
