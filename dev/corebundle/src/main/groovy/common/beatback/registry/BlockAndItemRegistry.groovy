@@ -38,6 +38,8 @@ import net.minecraft.world.level.block.StairBlock
 import net.neoforged.bus.api.SubscribeEvent
 import net.neoforged.neoforge.common.CreativeModeTabRegistry
 import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent
+import qouteall.imm_ptl.peripheral.CommandStickItem
+import qouteall.imm_ptl.peripheral.PeripheralModMain
 
 import java.util.function.Consumer
 
@@ -205,6 +207,7 @@ class BlockAndItemRegistry implements BundleEntrypoint {
     }
 
     static ObjectSortedSet<ItemStack> redstoneItems = null
+    static ObjectSortedSet<ItemStack> immersivePortalsItems = null
 
     @Override
     void onLoad() {
@@ -248,7 +251,15 @@ class BlockAndItemRegistry implements BundleEntrypoint {
     @SubscribeEvent
     void onBuildCreativeModeTabContentsEvent(BuildCreativeModeTabContentsEvent it) { // TODO: make multiple tabs?
         def key = BuiltInRegistries.CREATIVE_MODE_TAB.getKey(it.tab)
-        if (key == CreativeModeTabs.REDSTONE_BLOCKS.identifier()) redstoneItems = it.parentEntries
+
+        switch (key) {
+            case CreativeModeTabs.REDSTONE_BLOCKS.identifier():
+                redstoneItems = it.parentEntries
+                break
+            case BuiltInRegistries.CREATIVE_MODE_TAB.getKey(PeripheralModMain.TAB):
+                immersivePortalsItems = it.parentEntries
+                break
+        }
         if (key.namespace != HelperFunctions.BUNDLE_ID) return
 
         def visibility = CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS
@@ -257,6 +268,14 @@ class BlockAndItemRegistry implements BundleEntrypoint {
             it.insertAfter(
                 it.parentEntries.last(),
                 item.defaultInstance,
+                visibility
+            )
+        }
+        def addItemStack = {ItemStack stack ->
+            if (it.parentEntries.contains(stack)) return
+            it.insertAfter(
+                it.parentEntries.last(),
+                stack,
                 visibility
             )
         }
@@ -282,6 +301,13 @@ class BlockAndItemRegistry implements BundleEntrypoint {
         if (redstoneItems != null) redstoneItems.forEach {stack -> // TODO: remove some items?
             addItem(stack.item)
         }
+        if (immersivePortalsItems != null) immersivePortalsItems.forEach {stack ->
+            if (!(stack.item instanceof CommandStickItem)) addItem(stack.item)
+        }
+        addItem(Items.FLINT_AND_STEEL)
+        CommandStickItem.addIntoCreativeTag {stack, _ ->
+            addItemStack(stack)
+        }
         TransmitterBlocks.ITEMS.getEntries().forEach {item ->
             addItem(item.get())
         }
@@ -291,7 +317,7 @@ class BlockAndItemRegistry implements BundleEntrypoint {
 
         it.removeIf({stack ->
             stack.is(TagKey.create(Registries.ITEM, HelperFunctions.id("color_block_items"))) ||
-            stack.is(HelperFunctions.getBlockByName("activated_redstone_trigger"))
+            stack.item == HelperFunctions.getItemByName("activated_redstone_trigger")
         }, visibility)
 
         ReflectionHelper.invokeStatic(CreativeModeTabRegistry, "setCreativeModeTabOrder", [it.tab])

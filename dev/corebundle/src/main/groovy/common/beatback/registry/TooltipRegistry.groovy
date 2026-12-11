@@ -63,6 +63,12 @@ class TooltipRegistry implements BundleEntrypoint {
                     Component.literal("and it will no longer despawn.").withStyle(ChatFormatting.BLUE),
                 ])
             }
+            if (BuiltInRegistries.ITEM.getKey(item).namespace == "immersive_portals" || item == Items.FLINT_AND_STEEL) {
+                addTooltip(it.toolTip, [
+                    Component.literal("Immersive portals abuse").withStyle(ChatFormatting.RED),
+                    Component.literal("may lead to poor performance!").withStyle(ChatFormatting.RED)
+                ])
+            }
 
             if (block == null) return
 
@@ -294,7 +300,7 @@ class TooltipRegistry implements BundleEntrypoint {
                     Component.literal("shader included with the level.").withStyle(ChatFormatting.BLUE),
                     Component.empty(),
                     Component.literal("Shader trigger abuse may lead").withStyle(ChatFormatting.RED),
-                    Component.literal("to song desync!").withStyle(ChatFormatting.RED),
+                    Component.literal("to song desync!").withStyle(ChatFormatting.RED)
                 ])
             }
 
