@@ -130,6 +130,42 @@
             ]
         },
         {
+            "pakku_id": "Axyiv5AER4CegnOf",
+            "type": "MOD",
+            "slug": {
+                "curseforge": "effortless-building"
+            },
+            "name": {
+                "curseforge": "Effortless Building"
+            },
+            "id": {
+                "curseforge": "302113"
+            },
+            "files": [
+                {
+                    "type": "curseforge",
+                    "file_name": "effortlessbuilding-neoforge-26.1.2-4.3.jar",
+                    "mc_versions": [
+                        "26.1.2"
+                    ],
+                    "loaders": [
+                        "neoforge"
+                    ],
+                    "release_type": "release",
+                    "url": "https://edge.forgecdn.net/files/8553/874/effortlessbuilding-neoforge-26.1.2-4.3.jar",
+                    "id": "8553874",
+                    "parent_id": "302113",
+                    "hashes": {
+                        "sha1": "1e96e5718b03d46ce1c369d1a6cc8a4b327be8cd",
+                        "md5": "82d1523030e2025170d4b9d40acbc1d1"
+                    },
+                    "required_dependencies": [],
+                    "size": 661572,
+                    "date_published": "2026-08-01T12:11:12.863Z"
+                }
+            ]
+        },
+        {
             "pakku_id": "5v0ulnDUV7cmQLVA",
             "pakku_links": [
                 "iJEkaQfIafYp3P3q",
@@ -1136,6 +1172,45 @@
                     "required_dependencies": [],
                     "size": 114418,
                     "date_published": "2026-09-21T15:32:41.140Z"
+                }
+            ]
+        },
+        {
+            "pakku_id": "VdZRpuxoXjflMcUe",
+            "type": "MOD",
+            "slug": {
+                "curseforge": "worldedit"
+            },
+            "name": {
+                "curseforge": "WorldEdit"
+            },
+            "id": {
+                "curseforge": "225608"
+            },
+            "files": [
+                {
+                    "type": "curseforge",
+                    "file_name": "worldedit-mod-7.4.3.jar",
+                    "mc_versions": [
+                        "26.1",
+                        "26.1.1",
+                        "26.1.2"
+                    ],
+                    "loaders": [
+                        "fabric",
+                        "neoforge"
+                    ],
+                    "release_type": "release",
+                    "url": "https://edge.forgecdn.net/files/8037/379/worldedit-mod-7.4.3.jar",
+                    "id": "8037379",
+                    "parent_id": "225608",
+                    "hashes": {
+                        "sha1": "87dc85780868e38885d188a60fc7f9f7d8be5277",
+                        "md5": "9aa3c7f4ef7efd451374a5f766dfd6fe"
+                    },
+                    "required_dependencies": [],
+                    "size": 5215216,
+                    "date_published": "2026-05-04T11:29:50.190Z"
                 }
             ]
         }
