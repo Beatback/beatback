@@ -130,6 +130,12 @@ class BlockAndItemRegistry implements BundleEntrypoint {
         "redstone":
             BlockEntityBuilder.create(HelperFunctions.id("redstone_trigger_entity"))
                 .factory {pos, state -> new RedstoneTriggerBlockEntity(pos, state)},
+        "sfx":
+            BlockEntityBuilder.create(HelperFunctions.id("sfx_trigger_entity"))
+                .factory {pos, state -> new SfxTriggerBlockEntity(pos, state)},
+//        "photon": // UNUSED: just use the command
+//            BlockEntityBuilder.create(HelperFunctions.id("photon_trigger_entity"))
+//                .factory {pos, state -> new PhotonTriggerBlockEntity(pos, state)},
 
         "fov":
             BlockEntityBuilder.create(HelperFunctions.id("fov_trigger_entity"))

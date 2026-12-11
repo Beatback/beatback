@@ -263,6 +263,18 @@ class TooltipRegistry implements BundleEntrypoint {
                     Component.literal("strength when activated.").withStyle(ChatFormatting.BLUE)
                 ])
             }
+            else if (block == HelperFunctions.getBlockByName("redstone_trigger")) {
+                addTooltip(it.toolTip, [
+                    Component.literal("Plays a specified sound").withStyle(ChatFormatting.BLUE),
+                    Component.literal("event directly to the").withStyle(ChatFormatting.BLUE),
+                    Component.literal("player. If you want to").withStyle(ChatFormatting.BLUE),
+                    Component.literal("play a directional sound").withStyle(ChatFormatting.BLUE),
+                    Component.literal("instead, please use the").withStyle(ChatFormatting.BLUE),
+                    Component.literal("redstone trigger with a").withStyle(ChatFormatting.BLUE),
+                    Component.literal("command block using the").withStyle(ChatFormatting.BLUE),
+                    Component.literal("/playsound command.").withStyle(ChatFormatting.BLUE),
+                ])
+            }
             else if (block == HelperFunctions.getBlockByName("fov_trigger")) {
                 addTooltip(it.toolTip, [
                     Component.literal("Temporarily changes the player's").withStyle(ChatFormatting.BLUE),

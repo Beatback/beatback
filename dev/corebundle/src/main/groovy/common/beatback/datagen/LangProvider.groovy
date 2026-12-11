@@ -40,6 +40,10 @@ class LangProvider extends LanguageProvider {
     }
 
     static String prettify(String str) {
-        return str.replaceAll("_", " ").split(" ").collect {i -> i.capitalize().replace("Fov", "FOV").replace("Bpm", "BPM")}.join(" ")
+        return str.replaceAll("_", " ").split(" ").collect {i -> i.capitalize()
+            .replace("Fov", "FOV")
+            .replace("Bpm", "BPM")
+            .replace("Sfx", "SFX")
+        }.join(" ")
     }
 }

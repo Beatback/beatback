@@ -1,11 +1,13 @@
 package common.beatback.game.triggers
 
 import common.beatback.lib.HelperFunctions
+import common.beatback.registry.KeybindRegistry
 import common.beatback.session.BeatbackData
 import de.keksuccino.fancymenu.customization.variables.VariableHandler
 import de.luckymcdev.foundryengine.event.common.BlockEvents
 import de.luckymcdev.foundryengine.event.common.ServerEvents
 import de.luckymcdev.foundryengine.script.common.BundleEntrypoint
+import net.minecraft.client.Minecraft
 import net.minecraft.core.BlockPos
 import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.core.registries.Registries
@@ -162,6 +164,9 @@ class TriggerBuildHandler implements BundleEntrypoint {
             VariableHandler.setVariable("${FM_BLOCK_ENTITY_DATA_VARIABLE_PREFIX}${k}", ((StringTag)v).asString().get())
             VariableHandler.setVariable("${FM_BLOCK_ENTITY_PREVIOUS_DATA_VARIABLE_PREFIX}${k}", ((StringTag)v).asString().get())
         }
+
+        if (triggerType == "speed") VariableHandler.setVariable("bpm_markers_keybind", KeybindRegistry.INSTANCED_KEYBINDS.get("show_bpm_markers").key.displayName.string)
+        else if (triggerType == "sfx") VariableHandler.setVariable("available_sound_events", Minecraft.getInstance().soundManager.availableSounds.sort().join("\n"))
 
         HelperFunctions.openFmGui(sPlayer, guiName)
     }
