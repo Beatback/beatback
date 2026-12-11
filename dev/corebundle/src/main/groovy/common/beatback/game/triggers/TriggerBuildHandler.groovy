@@ -33,67 +33,17 @@ class TriggerBuildHandler implements BundleEntrypoint {
 
     @Override
     void onLoad() {
-        BlockEvents.placed {
-            def isStartpos = it.placedBlock.block == HelperFunctions.getBlockByName(STARTPOS_TRIGGER_NAME)
-            if (
-                !isStartpos &&
-                !it.placedBlock.is(TRIGGER_BLOCK_TAG)
-            ) return
-
-            if (!BeatbackData.INSTANCE.buildMode) {
-                it.setCanceled(true)
-                return
-            }
-
-            def newPos = new ListTag(3)
-            newPos.add(IntTag.valueOf(it.pos.x))
-            newPos.add(IntTag.valueOf(it.pos.y))
-            newPos.add(IntTag.valueOf(it.pos.z))
-
-            def newTriggers = !isStartpos ? BeatbackData.INSTANCE.triggersInLevel : BeatbackData.INSTANCE.startposesInLevel
-            newTriggers.add(newPos)
-
-            if (!isStartpos) BeatbackData.INSTANCE.triggersInLevel = newTriggers
-            else BeatbackData.INSTANCE.startposesInLevel = newTriggers
-
-            // println(BeatbackData.INSTANCE.triggersInLevel) // TEST
-        }
-        BlockEvents.broken {
-            if (!(it.level instanceof ServerLevel)) return
-
-            for (int i = 0; i < BeatbackData.INSTANCE.triggersInLevel.size(); i++) {
-                ListTag p = (ListTag)BeatbackData.INSTANCE.triggersInLevel.get(i)
-                if (
-                    p.getInt(0).get() != it.pos.x ||
-                    p.getInt(1).get() != it.pos.y ||
-                    p.getInt(2).get() != it.pos.z
-                ) continue
-
-                def newTriggers = BeatbackData.INSTANCE.triggersInLevel
-                newTriggers.removeAt(i)
-                BeatbackData.INSTANCE.triggersInLevel = newTriggers
-
-                // println(BeatbackData.INSTANCE.triggersInLevel) // TEST
-
-                return
-            }
-            for (int i = 0; i < BeatbackData.INSTANCE.startposesInLevel.size(); i++) {
-                ListTag p = (ListTag)BeatbackData.INSTANCE.startposesInLevel.get(i)
-                if (
-                    p.getInt(0).get() != it.pos.x ||
-                    p.getInt(1).get() != it.pos.y ||
-                    p.getInt(2).get() != it.pos.z
-                ) continue
-
-                def newTriggers = BeatbackData.INSTANCE.startposesInLevel
-                newTriggers.removeAt(i)
-                BeatbackData.INSTANCE.startposesInLevel = newTriggers
-
-//                println(BeatbackData.INSTANCE.startposesInLevel) // TEST
-
-                return
-            }
-        }
+//        BlockEvents.placed {
+//            if (!BeatbackData.INSTANCE.buildMode) {
+//                it.setCanceled(true)
+//                return
+//            }
+//            registerTrigger(it.placedBlock, it.pos)
+//        }
+//        BlockEvents.broken {
+//            if (!(it.level instanceof ServerLevel)) return
+//            unregisterTrigger(it.pos)
+//        }
         BlockEvents.rightClicked {
             def state = it.level.getBlockState(it.pos)
             if (
@@ -139,6 +89,68 @@ class TriggerBuildHandler implements BundleEntrypoint {
     @Override
     void onUnload() {}
 
+    static void registerTrigger(BlockState state, BlockPos pos) {
+        registerTrigger(state, pos, false)
+    }
+    static void registerTrigger(BlockState state, BlockPos pos, Boolean isStartpos) {
+        if (
+            !isStartpos &&
+            !state.is(TRIGGER_BLOCK_TAG)
+        ) return
+
+        def newPos = new ListTag(3)
+        newPos.add(IntTag.valueOf(pos.x))
+        newPos.add(IntTag.valueOf(pos.y))
+        newPos.add(IntTag.valueOf(pos.z))
+
+        def newTriggers = !isStartpos ? BeatbackData.INSTANCE.triggersInLevel : BeatbackData.INSTANCE.startposesInLevel
+        if (newTriggers.toList().find {
+            ((ListTag)it).getInt(0).get() == pos.x &&
+            ((ListTag)it).getInt(1).get() == pos.y &&
+            ((ListTag)it).getInt(2).get() == pos.z
+        } != null) return
+        newTriggers.add(newPos)
+
+        if (!isStartpos) BeatbackData.INSTANCE.triggersInLevel = newTriggers
+        else BeatbackData.INSTANCE.startposesInLevel = newTriggers
+    }
+    static void unregisterTrigger(BlockPos pos) {
+        unregisterTrigger(pos, false)
+    }
+    static void unregisterTrigger(BlockPos pos, Boolean isStartpos) {
+        if (isStartpos) {
+            for (int i = 0; i < BeatbackData.INSTANCE.startposesInLevel.size(); i++) {
+                ListTag p = (ListTag) BeatbackData.INSTANCE.startposesInLevel.get(i)
+                if (
+                    p.getInt(0).get() != pos.x ||
+                    p.getInt(1).get() != pos.y ||
+                    p.getInt(2).get() != pos.z
+                ) continue
+
+                def newTriggers = BeatbackData.INSTANCE.startposesInLevel
+                newTriggers.removeAt(i)
+                BeatbackData.INSTANCE.startposesInLevel = newTriggers
+
+//                println(BeatbackData.INSTANCE.startposesInLevel) // TEST
+            }
+            return
+        }
+
+        for (int i = 0; i < BeatbackData.INSTANCE.triggersInLevel.size(); i++) {
+            ListTag p = (ListTag)BeatbackData.INSTANCE.triggersInLevel.get(i)
+            if (
+                p.getInt(0).get() != pos.x ||
+                p.getInt(1).get() != pos.y ||
+                p.getInt(2).get() != pos.z
+            ) continue
+
+            def newTriggers = BeatbackData.INSTANCE.triggersInLevel
+            newTriggers.removeAt(i)
+            BeatbackData.INSTANCE.triggersInLevel = newTriggers
+
+            // println(BeatbackData.INSTANCE.triggersInLevel) // TEST
+        }
+    }
     static void openEditGui(BlockState state, BlockPos pos, Player player) {
         def triggerType = BuiltInRegistries.BLOCK.getKey(state.block).path.replace("_trigger", "")
         def guiName = "trigger_edit.${triggerType}"

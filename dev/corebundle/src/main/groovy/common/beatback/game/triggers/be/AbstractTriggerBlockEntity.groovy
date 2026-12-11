@@ -1,5 +1,6 @@
 package common.beatback.game.triggers.be
 
+import common.beatback.game.triggers.TriggerBuildHandler
 import net.minecraft.core.BlockPos
 import net.minecraft.server.level.ServerPlayer
 import net.minecraft.world.level.block.entity.BlockEntity
@@ -12,4 +13,15 @@ abstract class AbstractTriggerBlockEntity extends BlockEntity {
     }
 
     abstract void trigger(ServerPlayer player)
+
+    @Override
+    void onLoad() {
+        super.onLoad()
+        TriggerBuildHandler.registerTrigger(this.blockState, this.blockPos)
+    }
+    @Override
+    void setRemoved() {
+        super.setRemoved()
+        TriggerBuildHandler.unregisterTrigger(this.blockPos)
+    }
 }

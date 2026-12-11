@@ -118,7 +118,9 @@ class BlockAndItemRegistry implements BundleEntrypoint {
         "win":
             BlockEntityBuilder.create(HelperFunctions.id("win_trigger_entity"))
                 .factory {pos, state -> new WinTriggerBlockEntity(pos, state)},
-        "startpos": null,
+        "startpos":
+            BlockEntityBuilder.create(HelperFunctions.id("startpos_trigger_entity"))
+                .factory {pos, state -> new StartposTriggerBlockEntity(pos, state)},
         "log":
             BlockEntityBuilder.create(HelperFunctions.id("log_trigger_entity"))
                 .factory {pos, state -> new LogTriggerBlockEntity(pos, state)},

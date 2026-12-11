@@ -1,6 +1,6 @@
 package common.beatback.game.triggers.be
 
-
+import common.beatback.game.triggers.TriggerBuildHandler
 import common.beatback.lib.HelperFunctions
 import common.beatback.registry.BlockAndItemRegistry
 import net.minecraft.client.gui.GuiGraphicsExtractor

@@ -210,13 +210,14 @@ class TooltipRegistry implements BundleEntrypoint {
             }
 
             if (doesBlockHaveTag(block, "trigger_blocks")) {
-                addTooltip(it.toolTip, [
-                    Component.literal("Do not place triggers with the").withStyle(ChatFormatting.RED),
-                    Component.literal("/fill command or in any other").withStyle(ChatFormatting.RED),
-                    Component.literal("way either than by hand. It will").withStyle(ChatFormatting.RED),
-                    Component.literal("most likely lead to them not").withStyle(ChatFormatting.RED),
-                    Component.literal("activating after level export.").withStyle(ChatFormatting.RED)
-                ])
+                // Fixed!
+//                addTooltip(it.toolTip, [
+//                    Component.literal("Do not place triggers with the").withStyle(ChatFormatting.RED),
+//                    Component.literal("/fill command or in any other").withStyle(ChatFormatting.RED),
+//                    Component.literal("way either than by hand. It will").withStyle(ChatFormatting.RED),
+//                    Component.literal("most likely lead to them not").withStyle(ChatFormatting.RED),
+//                    Component.literal("activating after level export.").withStyle(ChatFormatting.RED)
+//                ])
             }
             if (block == HelperFunctions.getBlockByName("win_trigger")) {
                 addTooltip(it.toolTip, [
