@@ -211,6 +211,44 @@
             ]
         },
         {
+            "pakku_id": "Hl0iTSMMFKwmFJDu",
+            "type": "MOD",
+            "slug": {
+                "curseforge": "forgified-fabric-api"
+            },
+            "name": {
+                "curseforge": "Forgified Fabric API"
+            },
+            "id": {
+                "curseforge": "889079"
+            },
+            "files": [
+                {
+                    "type": "curseforge",
+                    "file_name": "forgified-fabric-api-0.155.3+26.1.2+3.5.10.jar",
+                    "mc_versions": [
+                        "26.1",
+                        "26.1.1",
+                        "26.1.2"
+                    ],
+                    "loaders": [
+                        "neoforge"
+                    ],
+                    "release_type": "release",
+                    "url": "https://edge.forgecdn.net/files/9302/20/forgified-fabric-api-0.155.3+26.1.2+3.5.10.jar",
+                    "id": "9302020",
+                    "parent_id": "889079",
+                    "hashes": {
+                        "sha1": "1892cbf759985722c5c78dc121574c16b4669df5",
+                        "md5": "9c82e2f6cf84e35fe1b890dfbb4f7e56"
+                    },
+                    "required_dependencies": [],
+                    "size": 2980636,
+                    "date_published": "2026-10-23T20:11:25.857Z"
+                }
+            ]
+        },
+        {
             "pakku_id": "JxFuTZXKeaUryi35",
             "type": "MOD",
             "slug": {
@@ -467,6 +505,44 @@
                     "required_dependencies": [],
                     "size": 8150071,
                     "date_published": "2026-12-06T03:48:36.263Z"
+                }
+            ]
+        },
+        {
+            "pakku_id": "HpcBoZhu4Cwukvzo",
+            "type": "MOD",
+            "slug": {
+                "curseforge": "launchpad"
+            },
+            "name": {
+                "curseforge": "Launchpad"
+            },
+            "id": {
+                "curseforge": "1584761"
+            },
+            "files": [
+                {
+                    "type": "curseforge",
+                    "file_name": "launchpad-1.10.2+26.1.2-full.jar",
+                    "mc_versions": [
+                        "26.1",
+                        "26.1.1",
+                        "26.1.2"
+                    ],
+                    "loaders": [
+                        "neoforge"
+                    ],
+                    "release_type": "release",
+                    "url": "https://edge.forgecdn.net/files/9213/130/launchpad-1.10.2+26.1.2-full.jar",
+                    "id": "9213130",
+                    "parent_id": "1584761",
+                    "hashes": {
+                        "sha1": "c3c0301fe8b03386b2e28f72d716816fc134edf4",
+                        "md5": "980447aedae01c25aab6574cbc23db1a"
+                    },
+                    "required_dependencies": [],
+                    "size": 464898,
+                    "date_published": "2026-10-16T20:33:23.017Z"
                 }
             ]
         },
@@ -782,6 +858,48 @@
             ]
         },
         {
+            "pakku_id": "yNTkZmsf3Xqoq2H0",
+            "pakku_links": [
+                "xrbjk8jwlHVKnH5d"
+            ],
+            "type": "MOD",
+            "slug": {
+                "curseforge": "seamless-shader-reload"
+            },
+            "name": {
+                "curseforge": "Seamless Shader Reload"
+            },
+            "id": {
+                "curseforge": "1762994"
+            },
+            "files": [
+                {
+                    "type": "curseforge",
+                    "file_name": "seamless-shader-reload-0.3.8-26.1.2.jar",
+                    "mc_versions": [
+                        "26.1.2"
+                    ],
+                    "loaders": [
+                        "fabric"
+                    ],
+                    "release_type": "release",
+                    "url": "https://edge.forgecdn.net/files/9887/475/seamless-shader-reload-0.3.8-26.1.2.jar",
+                    "id": "9887475",
+                    "parent_id": "1762994",
+                    "hashes": {
+                        "sha1": "51f38d23bc35239cd101fbdeefc64e8d8cd57e66",
+                        "md5": "8820fccfeacae6ada294836d513d0637"
+                    },
+                    "required_dependencies": [
+                        "455508",
+                        "306612"
+                    ],
+                    "size": 186430,
+                    "date_published": "2026-11-29T11:23:53.643Z"
+                }
+            ]
+        },
+        {
             "pakku_id": "X9M99mYUka1hRqeW",
             "type": "MOD",
             "slug": {
@@ -857,6 +975,49 @@
                     ],
                     "size": 76927,
                     "date_published": "2026-04-20T22:55:29.717Z"
+                }
+            ]
+        },
+        {
+            "pakku_id": "ORwgVkbob9NEcDje",
+            "pakku_links": [
+                "Hl0iTSMMFKwmFJDu",
+                "HpcBoZhu4Cwukvzo"
+            ],
+            "type": "MOD",
+            "slug": {
+                "curseforge": "sinytra-connector"
+            },
+            "name": {
+                "curseforge": "Sinytra Connector"
+            },
+            "id": {
+                "curseforge": "890127"
+            },
+            "files": [
+                {
+                    "type": "curseforge",
+                    "file_name": "connector-3.0.0-beta.7-26.1.2-full.jar",
+                    "mc_versions": [
+                        "26.1.2"
+                    ],
+                    "loaders": [
+                        "neoforge"
+                    ],
+                    "release_type": "beta",
+                    "url": "https://edge.forgecdn.net/files/9371/736/connector-3.0.0-beta.7-26.1.2-full.jar",
+                    "id": "9371736",
+                    "parent_id": "890127",
+                    "hashes": {
+                        "sha1": "feff269e360d1466db1bc5e5c834b53d7c6f3d72",
+                        "md5": "a973b5b5727506caa60afa6748b55a0d"
+                    },
+                    "required_dependencies": [
+                        "889079",
+                        "1584761"
+                    ],
+                    "size": 1068805,
+                    "date_published": "2026-10-30T10:11:34.633Z"
                 }
             ]
         },
