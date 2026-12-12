@@ -24,4 +24,8 @@ abstract class AbstractTriggerBlockEntity extends BlockEntity {
         super.setRemoved()
         TriggerBuildHandler.unregisterTrigger(this.blockPos)
     }
+
+    Boolean affectedByCondition() {
+        return true
+    }
 }

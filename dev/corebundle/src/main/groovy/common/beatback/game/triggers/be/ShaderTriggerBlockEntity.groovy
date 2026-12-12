@@ -40,9 +40,9 @@ class ShaderTriggerBlockEntity extends AbstractTriggerBlockEntity {
             if (!IrisApi.getInstance().config.areShadersEnabled()) return
 
             Iris.getShaderPackOptionQueue().put(this.key.toUpperCase(), this.value)
-            LevelLoader.currentlyPlayingSong.pause()
+            if (LevelLoader.currentlyPlayingSong != null) LevelLoader.currentlyPlayingSong.pause()
             IrisApi.getInstance().config.setShadersEnabledAndApply(true)
-            LevelLoader.currentlyPlayingSong.resume()
+            if (LevelLoader.currentlyPlayingSong != null) LevelLoader.currentlyPlayingSong.resume()
         }
     }
 }

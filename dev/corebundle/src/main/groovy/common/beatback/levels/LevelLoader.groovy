@@ -258,7 +258,10 @@ class LevelLoader implements BundleEntrypoint { // TODO: fix chunks not loaded b
 
         dead = false
 
-        if (!restartingLevel) PracticeHandler.setPracticeMode(false)
+        if (!restartingLevel) {
+            TriggerPlayHandler.conditionCheckResults = [:]
+            PracticeHandler.setPracticeMode(false)
+        }
         PercentageHandler.addAttempt(currentlyOpenedLevel)
 
         HelperFunctions.setEnabledWorldCommands(server, false)
@@ -276,8 +279,8 @@ class LevelLoader implements BundleEntrypoint { // TODO: fix chunks not loaded b
 
         TriggerPlayHandler.calculateSortedTriggers()
         calculateAndSetStartposes()
-        if (StartposHandler.currentStartPos == 0 && !PracticeHandler.inPractice) TriggerPlayHandler.activateTriggersBeforeZ(player, 0)
         if (PracticeHandler.inPractice) PracticeHandler.teleportToLastCheckpoint()
+        if (StartposHandler.currentStartPos == 0 && !PracticeHandler.inPractice) TriggerPlayHandler.activateTriggersBeforeZ(player, 0)
         VariableHandler.setVariable(PracticeHandler.IN_SAFE_MODE_FM_VARIABLE_NAME, StartposHandler.currentStartPos > 0 || PracticeHandler.inPractice ? "1" : "0")
         PercentageHandler.calculateLevelTime()
 

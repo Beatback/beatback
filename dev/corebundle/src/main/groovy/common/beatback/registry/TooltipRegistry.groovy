@@ -219,6 +219,17 @@ class TooltipRegistry implements BundleEntrypoint {
 //                    Component.literal("activating after level export.").withStyle(ChatFormatting.RED)
 //                ])
             }
+            if ([
+                "speed",
+                "clear_condition"
+            ].collect({HelperFunctions.getBlockByName("${it}_trigger")}).contains(block)) {
+                addTooltip(it.toolTip, [
+                    Component.literal("This trigger is not").withStyle(ChatFormatting.RED),
+                    Component.literal("affected by other").withStyle(ChatFormatting.RED),
+                    Component.literal("conditional triggers and").withStyle(ChatFormatting.RED),
+                    Component.literal("will always activate!").withStyle(ChatFormatting.RED)
+                ])
+            }
             if (block == HelperFunctions.getBlockByName("win_trigger")) {
                 addTooltip(it.toolTip, [
                     Component.literal("Marks the end of the level.").withStyle(ChatFormatting.BLUE),
@@ -270,7 +281,7 @@ class TooltipRegistry implements BundleEntrypoint {
                     Component.literal("strength when activated.").withStyle(ChatFormatting.BLUE)
                 ])
             }
-            else if (block == HelperFunctions.getBlockByName("redstone_trigger")) {
+            else if (block == HelperFunctions.getBlockByName("sfx_trigger")) {
                 addTooltip(it.toolTip, [
                     Component.literal("Plays a specified sound").withStyle(ChatFormatting.BLUE),
                     Component.literal("event directly to the").withStyle(ChatFormatting.BLUE),
@@ -302,6 +313,23 @@ class TooltipRegistry implements BundleEntrypoint {
                     Component.empty(),
                     Component.literal("Shader trigger abuse may lead").withStyle(ChatFormatting.RED),
                     Component.literal("to song desync!").withStyle(ChatFormatting.RED)
+                ])
+            }
+            else if (block == HelperFunctions.getBlockByName("clear_condition_trigger")) {
+                addTooltip(it.toolTip, [
+                    Component.literal("Clears the conditions set").withStyle(ChatFormatting.BLUE),
+                    Component.literal("by other conditional triggers").withStyle(ChatFormatting.BLUE),
+                    Component.literal("above it, making all triggers").withStyle(ChatFormatting.BLUE),
+                    Component.literal("below it behave like if they").withStyle(ChatFormatting.BLUE),
+                    Component.literal("were in a different column.").withStyle(ChatFormatting.BLUE)
+                ])
+            }
+            else if (block == HelperFunctions.getBlockByName("random_condition_trigger")) {
+                addTooltip(it.toolTip, [
+                    Component.literal("Allows you to specify").withStyle(ChatFormatting.BLUE),
+                    Component.literal("a percentage chance of").withStyle(ChatFormatting.BLUE),
+                    Component.literal("the triggers below").withStyle(ChatFormatting.BLUE),
+                    Component.literal("getting activated.").withStyle(ChatFormatting.BLUE)
                 ])
             }
 

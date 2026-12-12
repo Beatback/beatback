@@ -5,6 +5,8 @@ import com.kestalkayden.wirelessredstone.block.ReceiverBlocks
 import com.kestalkayden.wirelessredstone.block.TransmitterBlocks
 import common.beatback.game.EntityHandler
 import common.beatback.game.triggers.be.*
+import common.beatback.game.triggers.be.conditional.ClearConditionTriggerBlockEntity
+import common.beatback.game.triggers.be.conditional.RandomConditionTriggerBlockEntity
 import common.beatback.lib.HelperFunctions
 
 import common.beatback.lib.RotatableHalfBlock
@@ -149,7 +151,14 @@ class BlockAndItemRegistry implements BundleEntrypoint {
                 .factory {pos, state -> new RenderDistTriggerBlockEntity(pos, state)},
         "shader":
             BlockEntityBuilder.create(HelperFunctions.id("shader_trigger_entity"))
-                .factory {pos, state -> new ShaderTriggerBlockEntity(pos, state)}
+                .factory {pos, state -> new ShaderTriggerBlockEntity(pos, state)},
+
+        "clear_condition":
+            BlockEntityBuilder.create(HelperFunctions.id("clear_condition_trigger_entity"))
+                .factory {pos, state -> new ClearConditionTriggerBlockEntity(pos, state)},
+        "random_condition":
+            BlockEntityBuilder.create(HelperFunctions.id("random_condition_trigger_entity"))
+                .factory {pos, state -> new RandomConditionTriggerBlockEntity(pos, state)}
     ]
     static def trigger_blocks = TRIGGER_TYPES.keySet().collect {b ->
         def builder = BlockBuilder.create(HelperFunctions.id("${b}_trigger"))
@@ -204,7 +213,8 @@ class BlockAndItemRegistry implements BundleEntrypoint {
         [
             "inventory",
             "win",
-            "redstone"
+            "redstone",
+            "clear_condition"
         ].forEach {t -> tags[9].addOptional(ResourceKey.create(Registries.BLOCK, HelperFunctions.id("${t}_trigger")))}
     }
 

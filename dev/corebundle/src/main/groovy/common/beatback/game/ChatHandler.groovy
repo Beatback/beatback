@@ -1,10 +1,8 @@
 package common.beatback.game
 
-import de.luckymcdev.foundryengine.event.common.BundleEvents
 import de.luckymcdev.foundryengine.event.common.ClientEvents
 import de.luckymcdev.foundryengine.script.common.BundleEntrypoint
 import net.minecraft.network.chat.contents.TranslatableContents
-import net.minecraft.server.level.ServerPlayer
 
 class ChatHandler implements BundleEntrypoint {
     final static ArrayList<String> CHAT_BLACKLIST = [
