@@ -27,6 +27,6 @@ class LogTriggerBlockEntity extends AbstractTriggerBlockEntity {
 
     @Override
     void trigger(ServerPlayer player) {
-        println(logString)
+        println("[LogTrigger(${blockPos.x},${blockPos.y},${blockPos.z})] ${logString}")
     }
 }
