@@ -318,6 +318,7 @@ class BlockAndItemRegistry implements BundleEntrypoint {
         if (redstoneItems != null) redstoneItems.forEach {stack -> // TODO: remove some items?
             addItem(stack.item)
         }
+        addItem(Items.WOODEN_AXE)
         if (immersivePortalsItems != null) immersivePortalsItems.forEach {stack ->
             if (!(stack.item instanceof CommandStickItem)) addItem(stack.item)
         }

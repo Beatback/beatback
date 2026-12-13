@@ -50,6 +50,14 @@ class TooltipRegistry implements BundleEntrypoint {
                     Component.literal("are killed with one hit.").withStyle(ChatFormatting.GRAY)
                 ])
             }
+            else if (item == Items.WOODEN_AXE) {
+                addTooltip(it.toolTip, [
+                    Component.literal("A WorldEdit selection tool.").withStyle(ChatFormatting.GRAY),
+                    Component.empty(),
+                    Component.literal("You probably don't want to").withStyle(ChatFormatting.RED),
+                    Component.literal("give this to the player.").withStyle(ChatFormatting.RED)
+                ])
+            }
 
             if (EntityHandler.ALLOWED_ENTITIES.collect({BuiltInRegistries.ITEM.getValue(
                 Identifier.parse(it + "_spawn_egg")
