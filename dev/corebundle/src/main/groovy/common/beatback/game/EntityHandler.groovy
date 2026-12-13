@@ -16,7 +16,7 @@ import net.neoforged.neoforge.event.entity.EntityInvulnerabilityCheckEvent
 import net.neoforged.neoforge.event.entity.living.LivingExperienceDropEvent
 import net.neoforged.neoforge.event.entity.player.AttackEntityEvent
 
-class EntityHandler implements BundleEntrypoint { // TODO: make armor stands killable in build mode
+class EntityHandler implements BundleEntrypoint {
     final static def ALLOWED_ENTITIES = [
         "minecraft:zombie"
     ]

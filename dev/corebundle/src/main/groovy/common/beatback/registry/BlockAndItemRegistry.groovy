@@ -6,6 +6,7 @@ import com.kestalkayden.wirelessredstone.block.TransmitterBlocks
 import common.beatback.game.EntityHandler
 import common.beatback.game.triggers.be.*
 import common.beatback.game.triggers.be.conditional.ClearConditionTriggerBlockEntity
+import common.beatback.game.triggers.be.conditional.PracticeConditionTriggerBlockEntity
 import common.beatback.game.triggers.be.conditional.RandomConditionTriggerBlockEntity
 import common.beatback.game.triggers.be.conditional.TouchConditionTriggerBlockEntity
 import common.beatback.lib.HelperFunctions
@@ -162,7 +163,10 @@ class BlockAndItemRegistry implements BundleEntrypoint {
                 .factory {pos, state -> new RandomConditionTriggerBlockEntity(pos, state)},
         "touch_condition":
             BlockEntityBuilder.create(HelperFunctions.id("touch_condition_trigger_entity"))
-                .factory {pos, state -> new TouchConditionTriggerBlockEntity(pos, state)}
+                .factory {pos, state -> new TouchConditionTriggerBlockEntity(pos, state)},
+        "practice_condition":
+            BlockEntityBuilder.create(HelperFunctions.id("practice_condition_trigger_entity"))
+                .factory {pos, state -> new PracticeConditionTriggerBlockEntity(pos, state)}
     ]
     static def trigger_blocks = TRIGGER_TYPES.keySet().collect {b ->
         def builder = BlockBuilder.create(HelperFunctions.id("${b}_trigger"))

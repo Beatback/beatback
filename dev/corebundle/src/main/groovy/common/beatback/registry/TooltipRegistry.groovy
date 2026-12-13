@@ -362,6 +362,15 @@ class TooltipRegistry implements BundleEntrypoint {
                     Component.literal("activated!").withStyle(ChatFormatting.RED)
                 ])
             }
+            else if (block == HelperFunctions.getBlockByName("practice_condition_trigger")) {
+                addTooltip(it.toolTip, [
+                    Component.literal("Only activates the").withStyle(ChatFormatting.BLUE),
+                    Component.literal("triggers below it if").withStyle(ChatFormatting.BLUE),
+                    Component.literal("the player is in practice").withStyle(ChatFormatting.BLUE),
+                    Component.literal("mode during the triggers'").withStyle(ChatFormatting.BLUE),
+                    Component.literal("activation.").withStyle(ChatFormatting.BLUE)
+                ])
+            }
 
             if (block == ModBlocks.FLOOR_MARKING_WHITE_ARROW.get()) {
                 addTooltip(it.toolTip, [
