@@ -7,6 +7,7 @@ import common.beatback.game.EntityHandler
 import common.beatback.game.triggers.be.*
 import common.beatback.game.triggers.be.conditional.ClearConditionTriggerBlockEntity
 import common.beatback.game.triggers.be.conditional.RandomConditionTriggerBlockEntity
+import common.beatback.game.triggers.be.conditional.TouchConditionTriggerBlockEntity
 import common.beatback.lib.HelperFunctions
 
 import common.beatback.lib.RotatableHalfBlock
@@ -158,7 +159,10 @@ class BlockAndItemRegistry implements BundleEntrypoint {
                 .factory {pos, state -> new ClearConditionTriggerBlockEntity(pos, state)},
         "random_condition":
             BlockEntityBuilder.create(HelperFunctions.id("random_condition_trigger_entity"))
-                .factory {pos, state -> new RandomConditionTriggerBlockEntity(pos, state)}
+                .factory {pos, state -> new RandomConditionTriggerBlockEntity(pos, state)},
+        "touch_condition":
+            BlockEntityBuilder.create(HelperFunctions.id("touch_condition_trigger_entity"))
+                .factory {pos, state -> new TouchConditionTriggerBlockEntity(pos, state)}
     ]
     static def trigger_blocks = TRIGGER_TYPES.keySet().collect {b ->
         def builder = BlockBuilder.create(HelperFunctions.id("${b}_trigger"))
@@ -214,7 +218,8 @@ class BlockAndItemRegistry implements BundleEntrypoint {
             "inventory",
             "win",
             "redstone",
-            "clear_condition"
+            "clear_condition",
+            "touch_condition"
         ].forEach {t -> tags[9].addOptional(ResourceKey.create(Registries.BLOCK, HelperFunctions.id("${t}_trigger")))}
     }
 

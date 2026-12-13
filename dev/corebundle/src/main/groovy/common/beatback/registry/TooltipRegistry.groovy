@@ -332,6 +332,28 @@ class TooltipRegistry implements BundleEntrypoint {
                     Component.literal("getting activated.").withStyle(ChatFormatting.BLUE)
                 ])
             }
+            else if (block == HelperFunctions.getBlockByName("touch_condition_trigger")) {
+                addTooltip(it.toolTip, [
+                    Component.literal("Makes the triggers").withStyle(ChatFormatting.BLUE),
+                    Component.literal("below it only trigger").withStyle(ChatFormatting.BLUE),
+                    Component.literal("if the player is").withStyle(ChatFormatting.BLUE),
+                    Component.literal("\"touching\" this").withStyle(ChatFormatting.BLUE),
+                    Component.literal("trigger (the positions").withStyle(ChatFormatting.BLUE),
+                    Component.literal("of the player's head").withStyle(ChatFormatting.BLUE),
+                    Component.literal("or legs match the position").withStyle(ChatFormatting.BLUE),
+                    Component.literal("of the block).").withStyle(ChatFormatting.BLUE),
+                    Component.empty(),
+                    Component.literal("This is still just a").withStyle(ChatFormatting.RED),
+                    Component.literal("conditional trigger!").withStyle(ChatFormatting.RED),
+                    Component.literal("It only checks for the").withStyle(ChatFormatting.RED),
+                    Component.literal("positions on the first").withStyle(ChatFormatting.RED),
+                    Component.literal("pixel of the block. If").withStyle(ChatFormatting.RED),
+                    Component.literal("the player slides/drops").withStyle(ChatFormatting.RED),
+                    Component.literal("onto it later than that").withStyle(ChatFormatting.RED),
+                    Component.literal("the triggers will not get").withStyle(ChatFormatting.RED),
+                    Component.literal("activated!").withStyle(ChatFormatting.RED)
+                ])
+            }
 
             if (block == ModBlocks.FLOOR_MARKING_WHITE_ARROW.get()) {
                 addTooltip(it.toolTip, [
