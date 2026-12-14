@@ -22,6 +22,8 @@ import net.minecraft.world.level.block.Blocks
 import net.neoforged.neoforge.client.event.RenderTooltipEvent
 import net.neoforged.neoforge.common.Tags
 import net.neoforged.neoforge.event.entity.player.ItemTooltipEvent
+import qouteall.imm_ptl.peripheral.PortalHelperItem
+import qouteall.imm_ptl.peripheral.wand.PortalWandItem
 
 import javax.swing.text.html.parser.Entity
 
@@ -72,6 +74,27 @@ class TooltipRegistry implements BundleEntrypoint {
                 ])
             }
             if (BuiltInRegistries.ITEM.getKey(item).namespace == "immersive_portals" || item == Items.FLINT_AND_STEEL) {
+                if (
+                    item instanceof PortalWandItem ||
+                    item instanceof PortalHelperItem
+                ) {
+                    addTooltip(it.toolTip, [
+                        Component.literal("Portals are only").withStyle(ChatFormatting.RED),
+                        Component.literal("recommended to be").withStyle(ChatFormatting.RED),
+                        Component.literal("created in the spots").withStyle(ChatFormatting.RED),
+                        Component.literal("where the player can't").withStyle(ChatFormatting.RED),
+                        Component.literal("reach them or when by").withStyle(ChatFormatting.RED),
+                        Component.literal("entering the portal, only").withStyle(ChatFormatting.RED),
+                        Component.literal("player's X and/or Y coordinates").withStyle(ChatFormatting.RED),
+                        Component.literal("will be changed and no").withStyle(ChatFormatting.RED),
+                        Component.literal("rotation will be applied.").withStyle(ChatFormatting.RED),
+                        Component.literal("Otherwise, effects may vary").withStyle(ChatFormatting.RED),
+                        Component.literal("from the percentage bar").withStyle(ChatFormatting.RED),
+                        Component.literal("displaying incorrectly to").withStyle(ChatFormatting.RED),
+                        Component.literal("the game crashing!").withStyle(ChatFormatting.RED),
+                    ])
+                }
+
                 addTooltip(it.toolTip, [
                     Component.literal("Immersive portals abuse").withStyle(ChatFormatting.RED),
                     Component.literal("may lead to poor performance!").withStyle(ChatFormatting.RED)
@@ -360,6 +383,19 @@ class TooltipRegistry implements BundleEntrypoint {
                     Component.literal("onto it later than that").withStyle(ChatFormatting.RED),
                     Component.literal("the triggers will not get").withStyle(ChatFormatting.RED),
                     Component.literal("activated!").withStyle(ChatFormatting.RED)
+                ])
+            }
+            else if (block == HelperFunctions.getBlockByName("redstone_condition_trigger")) {
+                addTooltip(it.toolTip, [
+                    Component.literal("Blocks the triggers below").withStyle(ChatFormatting.BLUE),
+                    Component.literal("it unless a redstone").withStyle(ChatFormatting.BLUE),
+                    Component.literal("signal is received by").withStyle(ChatFormatting.BLUE),
+                    Component.literal("this trigger. Depending").withStyle(ChatFormatting.BLUE),
+                    Component.literal("on the selected mode,").withStyle(ChatFormatting.BLUE),
+                    Component.literal("can also make the triggers").withStyle(ChatFormatting.BLUE),
+                    Component.literal("activate immediately").withStyle(ChatFormatting.BLUE),
+                    Component.literal("upon the conditional").withStyle(ChatFormatting.BLUE),
+                    Component.literal("trigger getting powered.").withStyle(ChatFormatting.BLUE)
                 ])
             }
             else if (block == HelperFunctions.getBlockByName("practice_condition_trigger")) {

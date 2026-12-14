@@ -8,6 +8,7 @@ import common.beatback.game.triggers.be.*
 import common.beatback.game.triggers.be.conditional.ClearConditionTriggerBlockEntity
 import common.beatback.game.triggers.be.conditional.PracticeConditionTriggerBlockEntity
 import common.beatback.game.triggers.be.conditional.RandomConditionTriggerBlockEntity
+import common.beatback.game.triggers.be.conditional.RedstoneConditionTriggerBlockEntity
 import common.beatback.game.triggers.be.conditional.TouchConditionTriggerBlockEntity
 import common.beatback.lib.HelperFunctions
 
@@ -164,6 +165,9 @@ class BlockAndItemRegistry implements BundleEntrypoint {
         "touch_condition":
             BlockEntityBuilder.create(HelperFunctions.id("touch_condition_trigger_entity"))
                 .factory {pos, state -> new TouchConditionTriggerBlockEntity(pos, state)},
+        "redstone_condition":
+            BlockEntityBuilder.create(HelperFunctions.id("redstone_condition_trigger_entity"))
+                .factory {pos, state -> new RedstoneConditionTriggerBlockEntity(pos, state)},
         "practice_condition":
             BlockEntityBuilder.create(HelperFunctions.id("practice_condition_trigger_entity"))
                 .factory {pos, state -> new PracticeConditionTriggerBlockEntity(pos, state)}

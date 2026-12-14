@@ -81,11 +81,11 @@ class PracticeHandler implements BundleEntrypoint {
         def player = HelperFunctions.getSingleplayerServerPlayer()
         def practicePos = checkpoints.getLast()
 
-        TriggerPlayHandler.activateTriggersBeforeZ(player, practicePos.z())
         if (practicePos.z() < 0.5) BeatbackData.INSTANCE.tiltingRight = true
         else if (practicePos.z() > 0.5) BeatbackData.INSTANCE.tiltingLeft = true
 
         HelperFunctions.teleportToAndForceLoad(player, practicePos.x(), practicePos.y(), practicePos.z())
+        TriggerPlayHandler.activateTriggersBeforeZ(player, practicePos.z())
         ClientHooks.onMovementInputUpdate(player, Minecraft.getInstance().player.input)
     }
     static Double recalculateLastCheckpointFraction() {

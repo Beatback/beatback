@@ -15,6 +15,8 @@ class TriggerPlayHandler implements BundleEntrypoint {
     static LinkedHashMap<Integer, ArrayList<ArrayList<BlockPos>>> originalSortedTriggers = [:]
     static LinkedHashMap<BlockPos, Boolean> conditionCheckResults = [:]
 
+    static final def POS_ERR_CORRECTION = 0.05
+
     @Override
     void onLoad() {
         PlayerEvents.tick {
@@ -53,10 +55,10 @@ class TriggerPlayHandler implements BundleEntrypoint {
             if (triggerbe instanceof AbstractConditionalTriggerBlockEntity) {
                 condition = (
                     conditionCheckResults.containsKey(pos) ?
-                    conditionCheckResults.get(pos) :
+                    (pos.z < (player.position().z - POS_ERR_CORRECTION) && conditionCheckResults.get(pos)) :
                     ((AbstractConditionalTriggerBlockEntity)triggerbe).check(player)
                 )
-                conditionCheckResults.put(pos, condition)
+                if (!conditionCheckResults.containsValue(pos)) conditionCheckResults.put(pos, condition)
             }
             else ((AbstractTriggerBlockEntity)triggerbe).trigger(player)
         }
@@ -64,6 +66,7 @@ class TriggerPlayHandler implements BundleEntrypoint {
     static void activateTriggersBeforeZ(ServerPlayer player, Double z) {
         if (!PracticeHandler.inPractice) conditionCheckResults = [:]
         else conditionCheckResults = (LinkedHashMap)(conditionCheckResults.findAll {it.key.z < z})
+        println(conditionCheckResults)
 
         sortedTriggers.keySet().forEach {
             if (it >= z) return
