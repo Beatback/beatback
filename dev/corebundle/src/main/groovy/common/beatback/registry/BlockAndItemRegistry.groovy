@@ -69,6 +69,7 @@ class BlockAndItemRegistry implements BundleEntrypoint {
     ]
     static def color_blocks = COLORS.collect {c -> BlockBuilder.create(HelperFunctions.id("${c}_block"))
         .properties {it.noOcclusion().lightLevel {15}}
+        .itemProperties {it.stacksTo(1)}
 //        .tag(Common.id("beatback", "color_blocks"))
     }
     static def color_empty_blocks = COLORS.collect {c -> BlockBuilder.create(HelperFunctions.id("${c}_empty_block"))
@@ -96,6 +97,7 @@ class BlockAndItemRegistry implements BundleEntrypoint {
 //        .tag(Common.id("beatback", "spike_blocks"))
     }
     static def color_block_items = COLORS.collect {c -> ItemBuilder.create(HelperFunctions.id("${c}_block_item"))
+        .properties {it.stacksTo(1)}
 //        .tag(Common.id("beatback", "color_block_items"))
     }
 

@@ -25,11 +25,12 @@ import net.minecraft.world.inventory.Slot
 import net.minecraft.world.item.BlockItem
 import net.minecraft.world.item.ItemStack
 import net.minecraft.world.level.Level
+import net.minecraft.world.level.block.entity.ChestBlockEntity
 import net.minecraft.world.level.block.state.BlockState
 import net.minecraft.world.level.storage.ValueInput
 import net.minecraft.world.level.storage.ValueOutput
 
-class InventoryTriggerBlockEntity extends AbstractTriggerBlockEntity implements MenuProvider, Container {
+class InventoryTriggerBlockEntity extends AbstractTriggerBlockEntity implements MenuProvider, Container { // TODO: figure out how to make the items stack
     NonNullList<ItemStack> items = NonNullList.withSize(9, ItemStack.EMPTY)
 
     InventoryTriggerBlockEntity(BlockPos pos, BlockState state) {
@@ -104,7 +105,7 @@ class InventoryTriggerBlockEntity extends AbstractTriggerBlockEntity implements 
     @Override
     void setItem(int i, ItemStack stack) {
         def newStack = stack.copy()
-        newStack.setCount(1)
+//        newStack.setCount(1)
         items.set(i, newStack)
     }
 
@@ -139,7 +140,7 @@ class InventoryTriggerBlockEntity extends AbstractTriggerBlockEntity implements 
 
         @Override
         ItemStack quickMoveStack(Player player, int i) {
-            return blockEntity.removeItem(i, 1)
+            return blockEntity.removeItem(i, blockEntity.getItem(i).count())
         }
         @Override
         boolean stillValid(Player player) {
@@ -173,7 +174,7 @@ class InventoryTriggerBlockEntity extends AbstractTriggerBlockEntity implements 
 
             Slot slot = this.getSlot(slotIndex)
             ItemStack slotItem = carried.copy()
-            slotItem.setCount(1)
+//            slotItem.setCount(1)
             slot.set(slotItem)
             slot.setChanged()
         }
