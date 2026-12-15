@@ -112,7 +112,7 @@ class FileOrganizer implements BundleEntrypoint {
     }
     static void generateRatings() {
         LevelLoader.levelRatings = []
-        def rawRatings = JsonParser.parseString(GithubAuth.getGithubRawFile("${GithubAuth.LEVELS_REPO}/refs/heads/main/ratings.json")).getAsJsonObject()
+        def rawRatings = GithubAuth.getRatingsFromGithub()
 
         rawRatings.keySet().forEach {
             def ratingArr = rawRatings.get(it).getAsJsonArray()

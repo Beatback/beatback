@@ -30,7 +30,7 @@ import net.minecraft.world.level.block.state.BlockState
 import net.minecraft.world.level.storage.ValueInput
 import net.minecraft.world.level.storage.ValueOutput
 
-class InventoryTriggerBlockEntity extends AbstractTriggerBlockEntity implements MenuProvider, Container { // TODO: figure out how to make the items stack
+class InventoryTriggerBlockEntity extends AbstractTriggerBlockEntity implements MenuProvider, Container {
     NonNullList<ItemStack> items = NonNullList.withSize(9, ItemStack.EMPTY)
 
     InventoryTriggerBlockEntity(BlockPos pos, BlockState state) {
