@@ -1,10 +1,7 @@
 package common.beatback.game.triggers.be
 
-import common.beatback.levels.LevelLoader
+import common.beatback.game.triggers.TriggerPlayHandler
 import common.beatback.lib.HelperFunctions
-import net.irisshaders.iris.Iris
-import net.irisshaders.iris.api.v0.IrisApi
-import net.minecraft.client.Minecraft
 import net.minecraft.core.BlockPos
 import net.minecraft.server.level.ServerPlayer
 import net.minecraft.world.level.block.state.BlockState
@@ -36,13 +33,6 @@ class ShaderTriggerBlockEntity extends AbstractTriggerBlockEntity {
 
     @Override
     void trigger(ServerPlayer player) {
-        Minecraft.getInstance().schedule {
-            if (!IrisApi.getInstance().config.areShadersEnabled()) return
-
-            Iris.getShaderPackOptionQueue().put(this.key.toUpperCase(), this.value)
-            if (LevelLoader.currentlyPlayingSong != null) LevelLoader.currentlyPlayingSong.pause()
-            IrisApi.getInstance().config.setShadersEnabledAndApply(true)
-            if (LevelLoader.currentlyPlayingSong != null) LevelLoader.currentlyPlayingSong.resume()
-        }
+        TriggerPlayHandler.updateShaderConfigValues.put(this.key, this.value)
     }
 }

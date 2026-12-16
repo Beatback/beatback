@@ -23,7 +23,6 @@ import net.minecraft.world.item.Items
 import net.minecraft.world.level.block.state.BlockState
 
 class TriggerBuildHandler implements BundleEntrypoint {
-    static final def STARTPOS_TRIGGER_NAME = "startpos_trigger"
     static final def TRIGGER_BLOCK_TAG = TagKey.create(Registries.BLOCK, HelperFunctions.id("trigger_blocks"))
     static final def NO_FM_UI_TRIGGER_BLOCK_TAG = TagKey.create(Registries.BLOCK, HelperFunctions.id("trigger_blocks/no_fm_ui"))
 
