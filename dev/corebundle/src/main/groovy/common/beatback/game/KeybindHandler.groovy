@@ -23,7 +23,9 @@ class KeybindHandler implements BundleEntrypoint {
         "key.spectatorOutlines",
         "key.spectatorHotbar",
         "key.foundryengine.primary_waypoint",
-        "key.foundryengine.remove_waypoint"
+        "key.foundryengine.remove_waypoint",
+        "iris.keybind.shaderPackSelection",
+        "iris.keybind.wireframe"
     ]
     final static LinkedHashMap<KeyMapping.Category, ArrayList<String>> ASSIGNED_KEYBIND_CATEGORIES = [
         (KeybindRegistry.PLAY_AND_BUILD_MODE_KEYBIND_CATEGORY): [
