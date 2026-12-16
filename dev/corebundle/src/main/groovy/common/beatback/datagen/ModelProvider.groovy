@@ -21,7 +21,7 @@ import net.minecraft.world.level.block.state.properties.Half
 import net.neoforged.neoforge.client.model.generators.loaders.ObjModelBuilder
 import net.neoforged.neoforge.client.model.generators.template.ExtendedModelTemplate
 
-class ModelProvider extends BundleModelProvider {
+class ModelProvider extends BundleModelProvider { // TODO: gen custom block blockstates but not models
     private static final TextureSlot ZERO_SLOT = TextureSlot.create("0")
 
     private static final Closure<TextureMapping> CUSTOM_PARTICLE_MAPPING = { String c ->
@@ -248,11 +248,6 @@ class ModelProvider extends BundleModelProvider {
                     .select(AttachFace.WALL, BlockModelGenerators.X_ROT_90)
                     .select(AttachFace.CEILING, BlockModelGenerators.X_ROT_180)
             )
-        )
-    }
-    private static createInvisibleBlock(BlockModelGenerators blockModels, Block block, ModelTemplate template, TextureMapping mapping) {
-        blockModels.blockStateOutput.accept(
-                BlockModelDefinitionGenerator
         )
     }
 }

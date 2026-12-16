@@ -27,11 +27,13 @@ import it.unimi.dsi.fastutil.objects.ObjectSortedSet
 import net.aminoglycoside.modernmarkings.item.ModItems
 import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.core.registries.Registries
+import net.minecraft.network.chat.Component
 import net.minecraft.resources.Identifier
 import net.minecraft.resources.ResourceKey
 import net.minecraft.server.level.ServerPlayer
 import net.minecraft.tags.TagKey
 import net.minecraft.world.InteractionResult
+import net.minecraft.world.item.BlockItem
 import net.minecraft.world.item.CreativeModeTab
 import net.minecraft.world.item.CreativeModeTabs
 import net.minecraft.world.item.Item
@@ -49,6 +51,8 @@ import qouteall.imm_ptl.peripheral.PeripheralModMain
 import java.util.function.Consumer
 
 class BlockAndItemRegistry implements BundleEntrypoint {
+    static final Integer CUSTOM_BLOCK_AMOUNT = 256
+
     static final def COLORS = [
         "red",
         "orange",
@@ -99,6 +103,15 @@ class BlockAndItemRegistry implements BundleEntrypoint {
     static def color_block_items = COLORS.collect {c -> ItemBuilder.create(HelperFunctions.id("${c}_block_item"))
         .properties {it.stacksTo(1)}
 //        .tag(Common.id("beatback", "color_block_items"))
+    }
+    static ArrayList<BlockBuilder> custom_blocks = []
+    static {
+        for (def i = 1; i < CUSTOM_BLOCK_AMOUNT + 1; i++) {
+            custom_blocks.add(
+                BlockBuilder.create(HelperFunctions.id("custom_block_${i}"))
+                    .properties {it.noOcclusion().lightLevel {15}}
+            )
+        }
     }
 
     static def beatbackPickaxe = ItemBuilder.create(HelperFunctions.id("pickaxe"))
@@ -209,20 +222,22 @@ class BlockAndItemRegistry implements BundleEntrypoint {
         TagBuilder.create(HelperFunctions.id("color_block_items"), Registries.ITEM),
         TagBuilder.create(HelperFunctions.id("pads"), Registries.BLOCK),
         TagBuilder.create(HelperFunctions.id("trigger_blocks"), Registries.BLOCK),
-        TagBuilder.create(HelperFunctions.id("trigger_blocks/no_fm_ui"), Registries.BLOCK)
+        TagBuilder.create(HelperFunctions.id("trigger_blocks/no_fm_ui"), Registries.BLOCK),
+        TagBuilder.create(HelperFunctions.id("custom_blocks"), Registries.BLOCK)
     ]
     static { // TODO: change to use .tag again once fixed
         color_blocks.forEach {b -> tags[0].addOptional(ResourceKey.create(Registries.BLOCK, b.id))}
         color_empty_blocks.forEach {b -> tags[1].addOptional(ResourceKey.create(Registries.BLOCK, b.id))}
         color_slab_blocks.forEach {b -> tags[2].addOptional(ResourceKey.create(Registries.BLOCK, b.id))}
         color_empty_slab_blocks.forEach {b -> tags[3].addOptional(ResourceKey.create(Registries.BLOCK, b.id))}
-        color_slope_blocks.forEach {b -> tags[4].addOptional(ResourceKey.create(Registries.BLOCK, b.id))} // TODO: figure out why slope blocks get this tag huh
+        color_slope_blocks.forEach {b -> tags[4].addOptional(ResourceKey.create(Registries.BLOCK, b.id))}
         color_spike_blocks.forEach {b -> tags[5].addOptional(ResourceKey.create(Registries.BLOCK, b.id))}
         color_block_items.forEach {b -> tags[6].addOptional(ResourceKey.create(Registries.ITEM, b.id))}
         pads.forEach {b -> tags[7].addOptional(ResourceKey.create(Registries.BLOCK, b.id))}
         trigger_blocks.forEach {b ->
             if (!b.id.path.startsWith("startpos_")) tags[8].addOptional(ResourceKey.create(Registries.BLOCK, b.id))
         }
+        custom_blocks.forEach {b -> tags[10].addOptional(ResourceKey.create(Registries.BLOCK, b.id))}
 
         [
             "inventory",
@@ -257,6 +272,8 @@ class BlockAndItemRegistry implements BundleEntrypoint {
             pads.forEach {b -> it.blocks(b)}
             trigger_blocks.forEach {b -> it.blocks(b)}
 
+            custom_blocks.forEach {b -> it.blocks(b)}
+
             it.items(
                 beatbackPickaxe,
                 beatbackSword
@@ -266,6 +283,20 @@ class BlockAndItemRegistry implements BundleEntrypoint {
             )
 
             tags.forEach {t -> it.tags(t)}
+
+            it.register(Registries.CREATIVE_MODE_TAB, {
+                it.register(HelperFunctions.id("custom_blocks"),
+                    CreativeModeTab.builder()
+                        .title(Component.literal("Beatback: Custom Blocks"))
+                        .icon {HelperFunctions.getItemByName("custom_block_1").defaultInstance}
+                        .displayItems {params, output -> {
+                            for (def i = 1; i < CUSTOM_BLOCK_AMOUNT + 1; i++) {
+                                output.accept(HelperFunctions.getItemByName("custom_block_${i}").defaultInstance)
+                            }
+                        }}
+                        .build()
+                )
+            })
         }
 
         EngineMod.modBus.register(this)
@@ -287,7 +318,10 @@ class BlockAndItemRegistry implements BundleEntrypoint {
                 immersivePortalsItems = it.parentEntries
                 break
         }
-        if (key.namespace != HelperFunctions.BUNDLE_ID) return
+        if (
+            key.namespace != HelperFunctions.BUNDLE_ID ||
+            key.path != "${HelperFunctions.BUNDLE_ID}_creative_tab"
+        ) return
 
         def visibility = CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS
         def addItem = {Item item ->
@@ -347,7 +381,14 @@ class BlockAndItemRegistry implements BundleEntrypoint {
             stack.is(TagKey.create(Registries.ITEM, HelperFunctions.id("color_block_items"))) ||
             stack.item == HelperFunctions.getItemByName("activated_redstone_trigger")
         }, visibility)
+        it.removeIf({stack ->
+            stack.item instanceof BlockItem &&
+            ((BlockItem)(stack.item)).block.builtInRegistryHolder().tags().toList().contains(TagKey.create(Registries.BLOCK, HelperFunctions.id("custom_blocks")))
+        }, CreativeModeTab.TabVisibility.PARENT_TAB_ONLY)
 
-        ReflectionHelper.invokeStatic(CreativeModeTabRegistry, "setCreativeModeTabOrder", [it.tab])
+        ReflectionHelper.invokeStatic(CreativeModeTabRegistry, "setCreativeModeTabOrder", [
+            it.tab,
+            BuiltInRegistries.CREATIVE_MODE_TAB.getValue(HelperFunctions.id("custom_blocks"))
+        ])
     }
 }

@@ -19,6 +19,7 @@ import net.minecraft.world.item.Item
 import net.minecraft.world.item.Items
 import net.minecraft.world.level.block.Block
 import net.minecraft.world.level.block.Blocks
+import net.minecraft.world.level.storage.LevelResource
 import net.neoforged.neoforge.client.event.RenderTooltipEvent
 import net.neoforged.neoforge.common.Tags
 import net.neoforged.neoforge.event.entity.player.ItemTooltipEvent
@@ -167,6 +168,22 @@ class TooltipRegistry implements BundleEntrypoint {
                     Component.literal("Unlike regular color blocks,").withStyle(ChatFormatting.BLUE),
                     Component.literal("spikes are able to be tilted").withStyle(ChatFormatting.BLUE),
                     Component.literal("into.").withStyle(ChatFormatting.BLUE)
+                ])
+            }
+            if (doesBlockHaveTag(block, "custom_blocks")) {
+                def worldPath = HelperFunctions.getSingleplayerServer().getWorldPath(LevelResource.ROOT)
+                addTooltip(it.toolTip, [
+                    Component.literal("A simple building block").withStyle(ChatFormatting.GRAY),
+                    Component.literal("with a custom texture.").withStyle(ChatFormatting.GRAY),
+                    Component.empty(),
+                    Component.literal("To set the custom texture,").withStyle(ChatFormatting.BLUE),
+                    Component.literal("side-load a resource pack").withStyle(ChatFormatting.BLUE),
+                    Component.literal("into your level by creating").withStyle(ChatFormatting.BLUE),
+                    Component.literal("an unpacked resource pack").withStyle(ChatFormatting.BLUE),
+                    Component.literal("as the .minecraft/saves/").withStyle(ChatFormatting.BLUE),
+                    Component.literal("${worldPath.iterator().toList()[worldPath.iterator().size() - 2].toString()}/").withStyle(ChatFormatting.BLUE),
+                    Component.literal("beatback_data/resourcepack").withStyle(ChatFormatting.BLUE),
+                    Component.literal("directory.").withStyle(ChatFormatting.BLUE)
                 ])
             }
 
