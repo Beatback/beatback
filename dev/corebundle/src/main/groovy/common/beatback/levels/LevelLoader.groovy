@@ -11,6 +11,7 @@ import common.beatback.levels.info.LevelRating
 import common.beatback.levels.info.TrackInfo
 import common.beatback.lib.HelperFunctions
 import common.beatback.lib.PhotonHelper
+import common.beatback.lib.ResourcePackLoader
 import common.beatback.lib.ShaderLoader
 import common.beatback.session.BeatbackData
 import de.keksuccino.fancymenu.customization.action.actions.level.EnterWorldAction
@@ -31,6 +32,7 @@ import net.minecraft.client.Minecraft
 import net.minecraft.client.gui.components.toasts.ToastManager
 import net.minecraft.client.gui.components.toasts.TutorialToast
 import net.minecraft.client.gui.screens.DeathScreen
+import net.minecraft.client.gui.screens.GenericMessageScreen
 import net.minecraft.client.gui.screens.LevelLoadingScreen
 import net.minecraft.client.gui.screens.Screen
 import net.minecraft.client.gui.screens.TitleScreen
@@ -38,6 +40,7 @@ import net.minecraft.client.resources.sounds.SimpleSoundInstance
 import net.minecraft.client.sounds.AudioStream
 import net.minecraft.client.sounds.JOrbisAudioStream
 import net.minecraft.core.BlockPos
+import net.minecraft.network.chat.Component
 import net.minecraft.network.protocol.game.ClientboundSetHeldSlotPacket
 import net.minecraft.sounds.SoundEvents
 import net.minecraft.sounds.SoundSource
@@ -139,6 +142,8 @@ class LevelLoader implements BundleEntrypoint { // TODO: fix chunks not loaded b
 
             currentlyOpenedLevel = null
             currentlyOpenedInstance = null
+
+            ResourcePackLoader.unloadResourcePacks() // TODO: make the packs not reload on level restart?
         }
         BundleEvents.custom(ScreenEvent.Opening.class, {
             if (
@@ -224,7 +229,8 @@ class LevelLoader implements BundleEntrypoint { // TODO: fix chunks not loaded b
     static void openLevel(String levelId) {
         if (levelId == null) return
 
-        if (Minecraft.getInstance().level != null) Minecraft.getInstance().disconnect(new TitleScreen(), true)
+        def mc = Minecraft.getInstance()
+        if (mc.level != null) mc.disconnect(new TitleScreen(), true)
         StorageSourceManager.clearInstanced()
 
         currentlyOpenedLevel = levelId
@@ -234,7 +240,11 @@ class LevelLoader implements BundleEntrypoint { // TODO: fix chunks not loaded b
         BeatbackData.INSTANCE.tiltingLeft = false
         BeatbackData.INSTANCE.breakingBlocks = false
 
-        new EnterWorldAction().execute(currentlyOpenedInstance)
+        def packPath = FileOrganizer.DEFAULT_SUBDIRS["cache"].resolve("${currentlyOpenedLevel}/beatback_data/resourcepack")
+        if (FileIO.exists(packPath)) mc.setScreen(new GenericMessageScreen(Component.literal("Loading resource pack...")))
+        ResourcePackLoader.loadResourcePackFromPath(packPath, {
+            new EnterWorldAction().execute(currentlyOpenedInstance)
+        })
     }
     static void restartLevel() {
         if (currentlyOpenedLevel == null) return
@@ -335,6 +345,7 @@ class LevelLoader implements BundleEntrypoint { // TODO: fix chunks not loaded b
             new ALAudioBuffer(stream.readAll(), stream.getFormat())
         )
         currentlyPlayingSong = clip
+        println(currentlyPlayingSong)
     }
     static void playLevelSong() {
         playLevelSong(0)

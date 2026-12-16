@@ -25,7 +25,6 @@ import net.minecraft.client.gui.screens.Screen
 import net.minecraft.client.input.MouseButtonEvent
 import net.minecraft.client.renderer.RenderPipelines
 import net.minecraft.network.chat.Component
-import net.minecraft.util.ARGB
 import net.neoforged.neoforge.client.event.ScreenEvent
 import org.jspecify.annotations.Nullable
 
@@ -43,13 +42,13 @@ class LevelSelectionScreen implements BundleEntrypoint {
     static LevelSelectionList levelList
     static Integer prevTab
     static boolean loadingLevels = false
-    static SortType prevSortType = SortType.DEFAULT
+    static SortType prevSortType = SortType.AUTHOR
 
     static LinkedHashMap<String, LevelSelectionList.Entry> retrievedOnlineLevelEntries = []
     static Thread updatingOnlineLevelsThread = null
 
     enum SortType {
-        DEFAULT,
+        AUTHOR,
         RECENTLY_RATED
     }
 

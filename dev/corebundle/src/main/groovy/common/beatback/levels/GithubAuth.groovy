@@ -1,6 +1,6 @@
 package common.beatback.levels
 
-import com.google.gson.JsonArray
+
 import com.google.gson.JsonElement
 import com.google.gson.JsonObject
 import com.google.gson.JsonParser
@@ -11,7 +11,6 @@ import common.beatback.levels.gui.LevelSelectionScreen.SortType
 import common.beatback.lib.HelperFunctions
 
 import de.keksuccino.fancymenu.customization.variables.VariableHandler
-import de.luckymcdev.foundryengine.Common
 import de.luckymcdev.foundryengine.event.common.BundleEvents
 import de.luckymcdev.foundryengine.script.common.BundleEntrypoint
 import de.luckymcdev.foundryengine.util.common.FileIO
@@ -204,12 +203,12 @@ class GithubAuth implements BundleEntrypoint {
     static ArrayList<Pair<String, JsonObject>> retrieveOnlineLevels(@Nullable SortType sortType, @Nullable Function<String, Boolean> filter, @Nullable Integer max) {
         ArrayList<Pair<String, JsonObject>> levels = []
 
-        if (sortType == null) sortType = SortType.DEFAULT
+        if (sortType == null) sortType = SortType.AUTHOR
         if (filter == null) filter = {String it -> true}
 
         def infoFiles
         switch (sortType) {
-            case SortType.DEFAULT:
+            case SortType.AUTHOR:
                 infoFiles = getLevelsInfoTree().get("tree").getAsJsonArray().toList()
                 break
             case SortType.RECENTLY_RATED:
@@ -220,7 +219,7 @@ class GithubAuth implements BundleEntrypoint {
                 }).reversed()
                 break
         }
-        ArrayList<JsonElement> filteredInfoFiles = infoFiles.reversed().findAll {
+        ArrayList<JsonElement> filteredInfoFiles = infoFiles.findAll {
             def fName = it.getAsJsonObject().get("path").getAsString()
             return (
                 fName.endsWith(".json") &&
@@ -236,7 +235,7 @@ class GithubAuth implements BundleEntrypoint {
             def level = JsonParser.parseString(
                 getGithubRawFile("${LEVELS_REPO}/refs/heads/main/info/${fName}")
             ).getAsJsonObject()
-            levels.push(new Pair(id, level))
+            levels.add(new Pair(id, level))
         }
         return levels
     }

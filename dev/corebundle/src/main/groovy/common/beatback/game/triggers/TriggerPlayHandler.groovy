@@ -66,7 +66,6 @@ class TriggerPlayHandler implements BundleEntrypoint {
     static void activateTriggersBeforeZ(ServerPlayer player, Double z) {
         if (!PracticeHandler.inPractice) conditionCheckResults = [:]
         else conditionCheckResults = (LinkedHashMap)(conditionCheckResults.findAll {it.key.z < z})
-        println(conditionCheckResults)
 
         sortedTriggers.keySet().forEach {
             if (it >= z) return
