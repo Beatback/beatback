@@ -3,13 +3,13 @@ type = fancymenu_layout
 layout-meta {
   identifier = main_menu.level_selection
   render_custom_elements_behind_vanilla = true
-  last_edited_time = 1797421841396
+  last_edited_time = 1797446682162
   is_enabled = true
   randommode = false
   randomgroup = 1
   randomonlyfirsttime = false
   layout_index = 0
-  [loading_requirement_container_meta:7a976cbd-27af-4402-87c8-865db9f10c0e-1797421821770] = [groups:][instances:]
+  [loading_requirement_container_meta:aeb30ec0-010a-4edd-ad5a-2220478d62d0-1797446667672] = [groups:][instances:]
 }
 
 customization {
@@ -2184,7 +2184,7 @@ element {
   advanced_posx = {"placeholder":"calc","values":{"expression":"%!n!%%!s!%%!s!%%!s!%%!s!%{"placeholder":"elementposx","values":{"id":"885527e7-c176-4e67-811c-6a018cb00b71-1789917533689"}} + ({"placeholder":"elementwidth","values":{"id":"885527e7-c176-4e67-811c-6a018cb00b71-1789917533689"}} / 2) - ({"placeholder":"elementwidth","values":{"id":"9c3e3a36-996e-4996-ba7c-85fe13de6980-1790363514476"}} / 2)%!n!%","decimal":"true"}}
   advanced_posy = {"placeholder":"calc","values":{"expression":"%!n!%%!s!%%!s!%%!s!%%!s!%{"placeholder":"elementposy","values":{"id":"36514291-fcb7-409c-a0be-d2537a97de57-1790362557415"}} + {"placeholder":"elementheight","values":{"id":"36514291-fcb7-409c-a0be-d2537a97de57-1790362557415"}} + 12%!n!%","decimal":"true"}}
   advanced_width = {"placeholder":"calc","values":{"expression":"%!n!%%!s!%%!s!%%!s!%%!s!%{"placeholder":"elementwidth","values":{"id":"36514291-fcb7-409c-a0be-d2537a97de57-1790362557415"}} + 48%!n!%","decimal":"true"}}
-  advanced_height = {"placeholder":"calc","values":{"expression":"17 * {"placeholder":"minnum","values":{"first":"2","second":"{"placeholder":"maxnum","values":{"first":"1","second":"%!n!%%!s!%%!s!%%!s!%%!s!%{"placeholder":"math_ceil","values":{"num":"%!n!%%!s!%%!s!%%!s!%%!s!%%!s!%%!s!%%!s!%%!s!%{"placeholder":"calc","values":{"expression":"%!n!%%!s!%%!s!%%!s!%%!s!%%!s!%%!s!%%!s!%%!s!%%!s!%%!s!%%!s!%%!s!%{"placeholder":"text_character_count","values":{"text":"{"placeholder":"json","values":{"source":"{"placeholder":"getvariable","values":{"name":"selected_levelinfo"}}","json_path":"$.name"}}"}} / 25%!n!%%!s!%%!s!%%!s!%%!s!%%!s!%%!s!%%!s!%%!s!%","decimal":"true"}}%!n!%%!s!%%!s!%%!s!%%!s!%"}}%!n!%"}}"}}","decimal":"true"}}
+  advanced_height = {"placeholder":"calc","values":{"expression":"20 * {"placeholder":"minnum","values":{"first":"2","second":"{"placeholder":"maxnum","values":{"first":"1","second":"%!n!%%!s!%%!s!%%!s!%%!s!%{"placeholder":"math_ceil","values":{"num":"%!n!%%!s!%%!s!%%!s!%%!s!%%!s!%%!s!%%!s!%%!s!%{"placeholder":"calc","values":{"expression":"%!n!%%!s!%%!s!%%!s!%%!s!%%!s!%%!s!%%!s!%%!s!%%!s!%%!s!%%!s!%%!s!%{"placeholder":"text_character_count","values":{"text":"{"placeholder":"json","values":{"source":"{"placeholder":"getvariable","values":{"name":"selected_levelinfo"}}","json_path":"$.name"}}"}} / 25%!n!%%!s!%%!s!%%!s!%%!s!%%!s!%%!s!%%!s!%%!s!%","decimal":"true"}}%!n!%%!s!%%!s!%%!s!%%!s!%"}}%!n!%"}}"}}","decimal":"true"}}
   stretch_x = false
   stretch_y = false
   appearance_delay_seconds = 1.0
