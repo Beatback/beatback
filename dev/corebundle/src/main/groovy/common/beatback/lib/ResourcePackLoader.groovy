@@ -62,7 +62,7 @@ class ResourcePackLoader implements BundleEntrypoint {
     void onUnload() {}
 
     static void loadResourcePackFromPath(Path path, @Nullable Runnable onReload) {
-        if (!FileIO.exists(path)) {
+        if (!FileIO.exists(path) || LevelLoader.restartingLevel) {
             if (onReload != null) onReload.run()
             return
         }

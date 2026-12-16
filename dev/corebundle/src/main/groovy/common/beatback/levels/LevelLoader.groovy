@@ -143,7 +143,7 @@ class LevelLoader implements BundleEntrypoint { // TODO: fix chunks not loaded b
             currentlyOpenedLevel = null
             currentlyOpenedInstance = null
 
-            ResourcePackLoader.unloadResourcePacks() // TODO: make the packs not reload on level restart?
+            if (!restartingLevel) ResourcePackLoader.unloadResourcePacks()
         }
         BundleEvents.custom(ScreenEvent.Opening.class, {
             if (
