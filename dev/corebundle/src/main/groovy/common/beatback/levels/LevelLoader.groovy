@@ -357,7 +357,6 @@ class LevelLoader implements BundleEntrypoint { // TODO: fix chunks not loaded b
             new ALAudioBuffer(stream.readAll(), stream.getFormat())
         )
         currentlyPlayingSong = clip
-        println(currentlyPlayingSong)
     }
     static void playLevelSong() {
         playLevelSong(0)
