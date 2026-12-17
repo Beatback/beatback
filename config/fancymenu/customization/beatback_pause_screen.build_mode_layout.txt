@@ -3,13 +3,13 @@ type = fancymenu_layout
 layout-meta {
   identifier = pause_screen.build_mode
   render_custom_elements_behind_vanilla = false
-  last_edited_time = 1796652068577
+  last_edited_time = 1797520773896
   is_enabled = true
   randommode = false
   randomgroup = 1
   randomonlyfirsttime = false
   layout_index = 0
-  [loading_requirement_container_meta:a92a61c4-227f-49cc-be98-e08a44aa5f7e-1796651819845] = [groups:][instances:]
+  [loading_requirement_container_meta:f9018200-9b53-41ac-a2f3-5fd73c9195df-1797520765628] = [groups:][instances:]
 }
 
 menu_background {
@@ -509,7 +509,7 @@ element {
   transparent_background = false
   restartbackgroundanimations = true
   nine_slice_custom_background = false
-  label = Creator Wiki
+  label = Creator Docs
   navigatable = true
   widget_active_state_requirement_container_identifier = a8b0f9bb-4c5a-4539-91c4-acd45917b34e-1793125338024
   [loading_requirement_container_meta:a8b0f9bb-4c5a-4539-91c4-acd45917b34e-1793125338024] = [groups:][instances:]
