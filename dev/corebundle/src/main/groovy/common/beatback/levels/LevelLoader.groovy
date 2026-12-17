@@ -5,6 +5,7 @@ import common.beatback.game.PlayerHandler
 import common.beatback.game.PracticeHandler
 import common.beatback.game.StartposHandler
 import common.beatback.game.triggers.TriggerPlayHandler
+import common.beatback.levels.gui.LevelEditingScreen
 import common.beatback.levels.gui.LevelSelectionScreen
 import common.beatback.levels.info.LevelInfo
 import common.beatback.levels.info.LevelRating
@@ -58,6 +59,7 @@ class LevelLoader implements BundleEntrypoint { // TODO: fix chunks not loaded b
     static final def FM_DOWNLOADING_VARIABLE_NAME = "downloading_level"
     static final def FM_RESTART_VARIABLE_NAME = "restart_level"
     static final def FM_ENABLE_DEATH_SCREEN_VARIABLE_NAME = "enable_death_screen"
+    static final def FM_SAVE_TO_OPEN_AFTER_DISCONNECT_VARIABLE_NAME = "save_to_open_after_disconnect"
 
     static final def NO_DEATH_SCREEN_RESPAWN_DELAY = 250
     static final def DEFAULT_PLAY_RENDER_DIST = 16
@@ -143,7 +145,17 @@ class LevelLoader implements BundleEntrypoint { // TODO: fix chunks not loaded b
             currentlyOpenedLevel = null
             currentlyOpenedInstance = null
 
-            if (!restartingLevel) ResourcePackLoader.unloadResourcePacks()
+            if (restartingLevel) return
+
+            if (VariableHandler.variableExists(LevelEditingScreen.FM_EDITOR_TRANSFERRED_FROM_SAVE_VARIABLE_NAME)) VariableHandler.removeVariable(LevelEditingScreen.FM_EDITOR_TRANSFERRED_FROM_SAVE_VARIABLE_NAME)
+            ResourcePackLoader.unloadResourcePacks()
+            if (VariableHandler.variableExists(FM_SAVE_TO_OPEN_AFTER_DISCONNECT_VARIABLE_NAME)) {
+                def save = VariableHandler.getVariable(FM_SAVE_TO_OPEN_AFTER_DISCONNECT_VARIABLE_NAME).value
+                VariableHandler.removeVariable(FM_SAVE_TO_OPEN_AFTER_DISCONNECT_VARIABLE_NAME)
+                Minecraft.getInstance().execute {
+                    new EnterWorldAction().execute(save)
+                }
+            }
         }
         BundleEvents.custom(ScreenEvent.Opening.class, {
             if (

@@ -161,6 +161,10 @@ class HelperFunctions {
     static Path getCurrentWorldDirectory() {
         return getSingleplayerServer().getWorldPath(LevelResource.ROOT)
     }
+    static String getCurrentWorldId() {
+        def worldPath = getCurrentWorldDirectory()
+        return worldPath.iterator().toList()[worldPath.iterator().size() - 2].toString()
+    }
     static ServerPlayer getSingleplayerServerPlayer() {
         return getSingleplayerServer().playerList.players[0]
     }

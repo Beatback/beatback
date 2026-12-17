@@ -181,7 +181,7 @@ class TooltipRegistry implements BundleEntrypoint {
                     Component.literal("into your level by creating").withStyle(ChatFormatting.BLUE),
                     Component.literal("an unpacked resource pack").withStyle(ChatFormatting.BLUE),
                     Component.literal("as the .minecraft/saves/").withStyle(ChatFormatting.BLUE),
-                    Component.literal("${worldPath.iterator().toList()[worldPath.iterator().size() - 2].toString()}/").withStyle(ChatFormatting.BLUE),
+                    Component.literal("${HelperFunctions.getCurrentWorldId()}/").withStyle(ChatFormatting.BLUE),
                     Component.literal("beatback_data/resourcepack").withStyle(ChatFormatting.BLUE),
                     Component.literal("directory.").withStyle(ChatFormatting.BLUE)
                 ])
