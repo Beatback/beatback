@@ -78,7 +78,10 @@ class ResourcePackLoader implements BundleEntrypoint {
         mc.resourcePackRepository.reload()
 
         def packId = "file/" + path.iterator().toList().getLast().toString()
-        if (!mc.resourcePackRepository.availableIds.contains(packId)) return
+        if (!mc.resourcePackRepository.availableIds.contains(packId)) {
+            if (onReload != null) onReload.run()
+            return
+        }
         mc.resourcePackRepository.addPack(packId)
         reloadResourcePacks()
 
