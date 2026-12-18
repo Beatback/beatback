@@ -5,11 +5,16 @@ import com.google.gson.GsonBuilder
 import common.beatback.levels.FileOrganizer
 import common.beatback.levels.GithubAuth
 import common.beatback.session.BeatbackData
+import de.keksuccino.melody.resources.audio.openal.ALAudioClip
 import de.luckymcdev.foundryengine.Common
+import de.luckymcdev.foundryengine.sound.client.Mp3AudioStream
 import de.luckymcdev.foundryengine.util.common.FileIO
 import de.luckymcdev.foundryengine.util.common.ReflectionHelper
 import net.minecraft.client.Minecraft
 import net.minecraft.client.server.IntegratedServer
+import net.minecraft.client.sounds.AudioStream
+import net.minecraft.client.sounds.FiniteAudioStream
+import net.minecraft.client.sounds.JOrbisAudioStream
 import net.minecraft.core.BlockPos
 import net.minecraft.core.Registry
 import net.minecraft.core.registries.BuiltInRegistries
@@ -19,6 +24,7 @@ import net.minecraft.resources.ResourceKey
 import net.minecraft.server.MinecraftServer
 import net.minecraft.server.level.ServerLevel
 import net.minecraft.server.level.ServerPlayer
+import net.minecraft.sounds.SoundSource
 import net.minecraft.util.FormattedCharSequence
 import net.minecraft.world.item.Item
 import net.minecraft.world.level.LevelSettings
@@ -30,6 +36,7 @@ import net.minecraft.world.level.storage.PrimaryLevelData
 import net.minecraft.world.level.storage.WorldData
 import net.minecraft.world.phys.Vec3
 import org.jspecify.annotations.Nullable
+import org.lwjgl.openal.AL11
 
 import java.net.http.HttpClient
 import java.nio.file.Path
@@ -192,6 +199,45 @@ class HelperFunctions {
                 (fileName == null || it.fileName.toString().split("\\.")[0] == fileName)
             )}).contains(true)
         })
+    }
+    static FiniteAudioStream getAudioFileStream(Path songPath) {
+        FiniteAudioStream stream
+        def ext = songPath.fileName.toString().contains(".") ? songPath.fileName.toString().split("\\.", 2).iterator().toList().getLast() : null
+
+        switch (ext) {
+            case "mp3":
+                stream = new Mp3AudioStream(
+                    new ByteArrayInputStream(FileIO.readBytes(songPath))
+                )
+                break
+            case "ogg":
+                stream = new JOrbisAudioStream(
+                    new ByteArrayInputStream(FileIO.readBytes(songPath))
+                )
+                break
+            default:
+                return null
+        }
+        return stream
+    }
+    static void playSongWithOffset(ALAudioClip song, Integer offsetInTicks) {
+        Float secondsOffset = offsetInTicks / 20 // TODO: account for TPS?? does this even need it
+
+        int source = ReflectionHelper.getFieldValue(song, "source")
+        int buffer = AL11.alGetSourcei(source, AL11.AL_BUFFER)
+        def duration = getBufferDuration(buffer)
+
+        if (duration < secondsOffset) {
+            song.stop()
+            return
+        }
+        else AL11.alSourcef(source, AL11.AL_SEC_OFFSET, secondsOffset)
+
+        song.setVolume(Minecraft.getInstance().options.getSoundSourceVolume(SoundSource.MUSIC))
+        song.play()
+    }
+    static Double getBufferDuration(int buffer) {
+        return (AL11.alGetBufferi(buffer, AL11.AL_SIZE) * 8) / (AL11.alGetBufferi(buffer, AL11.AL_CHANNELS) * AL11.alGetBufferi(buffer, AL11.AL_BITS)) / AL11.alGetBufferi(buffer, AL11.AL_FREQUENCY)
     }
 
     static String getSelfLevelAuthor() {

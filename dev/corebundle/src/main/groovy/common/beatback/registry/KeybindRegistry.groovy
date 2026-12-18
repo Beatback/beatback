@@ -17,12 +17,13 @@ class KeybindRegistry implements BundleEntrypoint {
     static final BUILD_MODE_KEYBIND_CATEGORY = new KeyMapping.Category(HelperFunctions.id("build_mode"))
 
     static final LinkedHashMap<String, Pair<Integer, KeyMapping.Category>> KEYBINDS = [
-        "next_startpos": new Pair<>(GLFW.GLFW_KEY_E, KeyMapping.Category.GAMEPLAY),
-        "prev_startpos": new Pair<>(GLFW.GLFW_KEY_Q, KeyMapping.Category.GAMEPLAY),
+        "next_startpos": new Pair<>(GLFW.GLFW_KEY_E, PLAY_MODE_KEYBIND_CATEGORY),
+        "prev_startpos": new Pair<>(GLFW.GLFW_KEY_Q, PLAY_MODE_KEYBIND_CATEGORY),
 
-        "add_practice_mode_checkpoint": new Pair<>(GLFW.GLFW_KEY_Z, KeyMapping.Category.GAMEPLAY),
-        "remove_practice_mode_checkpoint": new Pair<>(GLFW.GLFW_KEY_X, KeyMapping.Category.GAMEPLAY),
+        "add_practice_mode_checkpoint": new Pair<>(GLFW.GLFW_KEY_Z, PLAY_MODE_KEYBIND_CATEGORY),
+        "remove_practice_mode_checkpoint": new Pair<>(GLFW.GLFW_KEY_X, PLAY_MODE_KEYBIND_CATEGORY),
 
+        "preview_song_in_editor": new Pair<>(GLFW.GLFW_KEY_P, BUILD_MODE_KEYBIND_CATEGORY),
         "show_bpm_markers": new Pair<>(GLFW.GLFW_KEY_Y, KeyMapping.Category.DEBUG)
     ]
     static final LinkedHashMap<String, KeyMapping> INSTANCED_KEYBINDS = []

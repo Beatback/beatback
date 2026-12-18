@@ -39,6 +39,7 @@ import net.minecraft.client.gui.screens.Screen
 import net.minecraft.client.gui.screens.TitleScreen
 import net.minecraft.client.resources.sounds.SimpleSoundInstance
 import net.minecraft.client.sounds.AudioStream
+import net.minecraft.client.sounds.FiniteAudioStream
 import net.minecraft.client.sounds.JOrbisAudioStream
 import net.minecraft.core.BlockPos
 import net.minecraft.network.chat.Component
@@ -336,22 +337,8 @@ class LevelLoader implements BundleEntrypoint { // TODO: fix chunks not loaded b
         def songPath = FileOrganizer.DEFAULT_SUBDIRS["cache"].resolve("${levelId}.${ext}")
 
         ALAudioClip clip = ALAudioClip.create()
-        AudioStream stream
-
-        switch (ext) {
-            case "mp3":
-                stream = new Mp3AudioStream(
-                    new ByteArrayInputStream(FileIO.readBytes(songPath))
-                )
-                break
-            case "ogg":
-                stream = new JOrbisAudioStream(
-                    new ByteArrayInputStream(FileIO.readBytes(songPath))
-                )
-                break
-            default:
-                return
-        }
+        FiniteAudioStream stream = HelperFunctions.getAudioFileStream(songPath)
+        if (stream == null) return
 
         clip.setStaticBuffer(
             new ALAudioBuffer(stream.readAll(), stream.getFormat())
@@ -363,23 +350,7 @@ class LevelLoader implements BundleEntrypoint { // TODO: fix chunks not loaded b
     }
     static void playLevelSong(Integer offsetInTicks) {
         if (currentlyPlayingSong == null) return
-        Float secondsOffset = offsetInTicks / 20 // TODO: account for TPS?? does this even need it
-
-        int source = ReflectionHelper.getFieldValue(currentlyPlayingSong, "source")
-        int buffer = AL11.alGetSourcei(source, AL11.AL_BUFFER)
-        def duration = getBufferDuration(buffer)
-
-        if (duration < secondsOffset) {
-            currentlyPlayingSong.stop()
-            return
-        }
-        else AL11.alSourcef(source, AL11.AL_SEC_OFFSET, secondsOffset)
-
-        currentlyPlayingSong.setVolume(Minecraft.getInstance().options.getSoundSourceVolume(SoundSource.MUSIC)) // TODO: replace main menu music
-        currentlyPlayingSong.play()
-    }
-    static Double getBufferDuration(int buffer) {
-        return (AL11.alGetBufferi(buffer, AL11.AL_SIZE) * 8) / (AL11.alGetBufferi(buffer, AL11.AL_CHANNELS) * AL11.alGetBufferi(buffer, AL11.AL_BITS)) / AL11.alGetBufferi(buffer, AL11.AL_FREQUENCY)
+        HelperFunctions.playSongWithOffset(currentlyPlayingSong, offsetInTicks)
     }
     static void stopLevelSong() {
         if (currentlyPlayingSong == null) return

@@ -1,40 +1,28 @@
-package common.beatback.lib
+package common.beatback.lib.renderers
 
-import common.beatback.game.PercentageHandler
-import common.beatback.game.triggers.TriggerPlayHandler
 import common.beatback.game.triggers.be.SpeedTriggerBlockEntity
-import common.beatback.levels.LevelLoader
+import common.beatback.lib.HelperFunctions
 import common.beatback.registry.KeybindRegistry
 import common.beatback.session.BeatbackData
 import de.luckymcdev.foundryengine.EngineMod
-import de.luckymcdev.foundryengine.event.common.BundleEvents
 import de.luckymcdev.foundryengine.event.common.ClientEvents
 import de.luckymcdev.foundryengine.script.common.BundleEntrypoint
 import de.luckymcdev.foundryengine.util.common.ReflectionHelper
-import net.minecraft.client.KeyMapping
 import net.minecraft.client.Minecraft
 import net.minecraft.client.renderer.culling.Frustum
 import net.minecraft.client.renderer.debug.DebugRenderer
 import net.minecraft.core.BlockPos
 import net.minecraft.core.SectionPos
-import net.minecraft.gizmos.GizmoStyle
 import net.minecraft.gizmos.Gizmos
-import net.minecraft.nbt.CompoundTag
 import net.minecraft.nbt.ListTag
 import net.minecraft.network.chat.Component
 import net.minecraft.server.level.ServerLevel
 import net.minecraft.util.ARGB
 import net.minecraft.util.debug.DebugValueAccess
 import net.minecraft.world.entity.Entity
-import net.minecraft.world.phys.AABB
 import net.minecraft.world.phys.Vec3
-import net.neoforged.api.distmarker.Dist
-import net.neoforged.api.distmarker.OnlyIn
 import net.neoforged.bus.api.SubscribeEvent
-import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent
-import net.neoforged.neoforge.client.event.InputEvent
 import net.neoforged.neoforge.client.event.RegisterDebugRenderersEvent
-import org.lwjgl.glfw.GLFW
 
 import java.util.function.Function
 
