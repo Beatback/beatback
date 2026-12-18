@@ -351,7 +351,7 @@
             ]
         },
         {
-            "pakku_id": "VIs6xHKiVSIK8BoT",
+            "pakku_id": "evuKaCXSCBslMJij",
             "type": "MOD",
             "slug": {
                 "curseforge": "ipc"
@@ -366,26 +366,26 @@
             "files": [
                 {
                     "type": "curseforge",
-                    "file_name": "immersive-portals-26.1.0-beta.2-26.1-forge.jar",
+                    "file_name": "immersive-portals-26.1.0-beta.2-26.1-neoforge.jar",
                     "mc_versions": [
                         "26.1",
                         "26.1.1",
                         "26.1.2"
                     ],
                     "loaders": [
-                        "forge"
+                        "neoforge"
                     ],
                     "release_type": "beta",
-                    "url": "https://edge.forgecdn.net/files/1020/9183/immersive-portals-26.1.0-beta.2-26.1-forge.jar",
-                    "id": "10209183",
+                    "url": "https://edge.forgecdn.net/files/1020/9170/immersive-portals-26.1.0-beta.2-26.1-neoforge.jar",
+                    "id": "10209170",
                     "parent_id": "1851377",
                     "hashes": {
-                        "sha1": "b7a5bd4b6f804f054f55e4c54dbd9605986dc93c",
-                        "md5": "ea458975ee6a113c3e7885bb7474754f"
+                        "sha1": "17fcd7c5922eb9789f6914e59fd68aaddfc7b206",
+                        "md5": "716524904987543815c3f82617c54842"
                     },
                     "required_dependencies": [],
-                    "size": 2746916,
-                    "date_published": "2026-12-11T03:26:06.513Z"
+                    "size": 3731304,
+                    "date_published": "2026-12-11T03:25:05.563Z"
                 }
             ]
         },
