@@ -3,13 +3,13 @@ type = fancymenu_layout
 layout-meta {
   identifier = main_menu.level_selection
   render_custom_elements_behind_vanilla = true
-  last_edited_time = 1796910376364
+  last_edited_time = 1797446682162
   is_enabled = true
   randommode = false
   randomgroup = 1
   randomonlyfirsttime = false
   layout_index = 0
-  [loading_requirement_container_meta:804b58e1-95a4-4a18-a294-8b662a31cb2e-1796910283090] = [groups:][instances:]
+  [loading_requirement_container_meta:aeb30ec0-010a-4edd-ad5a-2220478d62d0-1797446667672] = [groups:][instances:]
 }
 
 customization {
@@ -351,7 +351,8 @@ layout_action_executable_blocks {
   [executable_action_instance:44e9fc55-504d-4a47-a8b3-d91dff2ce077-1790362601835][action_type:set_variable] = level_selected:0
   [executable_action_instance:3ceefeeb-a2e3-4f84-85d7-093a7aff6618-1790363933213][action_type:set_variable] = selected_levelinfo:{}
   [executable_action_instance:e99466aa-8221-4fd3-81fe-70ac037b353d-1791906824850][action_type:set_variable] = level_searchbar:
-  [executable_block:2365947c-a42c-4ce5-bfd1-ab004d0aee1f-1791826091068][type:if] = [executables:78d80b5a-fc71-4b23-ba41-9b0b1e48b9d9-1790089671890;50c89dd3-3ad0-442e-b22c-7dc0eda4b0a1-1790362415313;44e9fc55-504d-4a47-a8b3-d91dff2ce077-1790362601835;3ceefeeb-a2e3-4f84-85d7-093a7aff6618-1790363933213;e99466aa-8221-4fd3-81fe-70ac037b353d-1791906824850;][appended:90d363c2-8193-4fcf-84d5-86b485b43872-1791826108326]
+  [executable_action_instance:0d09fa8b-4004-4fcf-8418-9cbe0c8c2fc3-1797337549477][action_type:set_variable] = search_sort_type:0
+  [executable_block:2365947c-a42c-4ce5-bfd1-ab004d0aee1f-1791826091068][type:if] = [executables:78d80b5a-fc71-4b23-ba41-9b0b1e48b9d9-1790089671890;50c89dd3-3ad0-442e-b22c-7dc0eda4b0a1-1790362415313;44e9fc55-504d-4a47-a8b3-d91dff2ce077-1790362601835;3ceefeeb-a2e3-4f84-85d7-093a7aff6618-1790363933213;e99466aa-8221-4fd3-81fe-70ac037b353d-1791906824850;0d09fa8b-4004-4fcf-8418-9cbe0c8c2fc3-1797337549477;][appended:90d363c2-8193-4fcf-84d5-86b485b43872-1791826108326]
   [executable_action_instance:7715e4e2-0b45-4f97-bd10-0f14fa669c13-1791826115147][action_type:set_variable] = clear_level_selection:1
   [executable_block:90d363c2-8193-4fcf-84d5-86b485b43872-1791826108326][type:else] = [executables:7715e4e2-0b45-4f97-bd10-0f14fa669c13-1791826115147;]
   [if_executable_block_body:2365947c-a42c-4ce5-bfd1-ab004d0aee1f-1791826091068] = 3a7028f8-7480-4412-8a5e-305fe36dffd5-1791826027195
@@ -383,12 +384,19 @@ layer_group {
 
 layer_group {
   group_name = Selected
+  collapsed = true
   element_ids = 885527e7-c176-4e67-811c-6a018cb00b71-1789917533689;48289d6c-3fa8-4646-ad43-1269f06a07d0-1794585847115;f7ffd270-db88-4eed-b0f4-c06b55576b5a-1790365176986;2aff3602-da93-4f10-af01-b49283155c8a-1794760357962;4b4a00e0-be2d-4c58-b9b5-eb47460ebfa1-1794582770215;a7182995-7e06-4951-af07-ea1c934b5278-1794583040724;2018b98f-2303-49c4-9a6c-f544a46aca6e-1790374518709;64d909fe-6b1e-4487-8db0-db13fd0c0e39-1790374329958;406c1b98-b31d-44b0-9742-4fcd93409aa7-1790375294660;6e60e048-d56a-486c-b1d1-b4fbb26144bc-1790366493574;1c47da35-f2d7-4143-ab6a-cae8525429d8-1790374680437;12f2dfb3-360e-498e-a211-7fea1de53739-1790366298879;517c8bc4-7c5c-4658-8610-d15a1d03af24-1790365345651;9c3e3a36-996e-4996-ba7c-85fe13de6980-1790363514476;36514291-fcb7-409c-a0be-d2537a97de57-1790362557415;d409b378-1eea-4436-86c8-20fdb21ba6c8-1795894724328;f3004e2d-9659-428f-9bc5-ced0b4293b7b-1792706210034;
 }
 
 layer_group {
   group_name = SelectionTabs
+  collapsed = true
   element_ids = cc440dbe-ebe2-40d6-996f-7033fe04bf61-1790090575713;daa94dfb-c97e-4146-97ef-e1b25f396919-1790087616625;45346a5d-10d8-4818-bb90-b4d79d293edb-1794335798437;a4e0fdec-d2a4-4cda-80b6-40d4415df318-1790090363349;c8cbeedc-3571-483c-b014-e37b897c8237-1790087366748;64dae64e-5a45-4067-973a-b43959b2945b-1790089997852;f530a267-1ab8-47cb-8284-fec4f392df34-1790087100589;
+}
+
+layer_group {
+  group_name = Sort
+  element_ids = 7e9bdb45-5a81-48a2-ae05-457238c675e6-1797337344180;29f950ff-f539-4369-b95b-ebdc4097746c-1797334834810;
 }
 
 element {
@@ -641,7 +649,7 @@ element {
   in_editor_color = #FFC800FF
   advanced_posx = {"placeholder":"calc","values":{"expression":"%!n!%%!s!%%!s!%%!s!%%!s!%{"placeholder":"elementposx","values":{"id":"4d3efc5e-6485-4999-88d6-1c692675fdb0-1789918699331"}} + {"placeholder":"elementwidth","values":{"id":"11be48a5-5650-45c6-95ed-c4e94180e941-1791558830354"}}%!n!%","decimal":"true"}}
   advanced_posy = {"placeholder":"elementposy","values":{"id":"4d3efc5e-6485-4999-88d6-1c692675fdb0-1789918699331"}}
-  advanced_width = {"placeholder":"calc","values":{"expression":"%!n!%%!s!%%!s!%%!s!%%!s!%{"placeholder":"elementwidth","values":{"id":"4d3efc5e-6485-4999-88d6-1c692675fdb0-1789918699331"}} - {"placeholder":"elementwidth","values":{"id":"11be48a5-5650-45c6-95ed-c4e94180e941-1791558830354"}} - {"placeholder":"elementwidth","values":{"id":"827e03fd-85fe-4aca-99ee-a5ff27f34238-1792271153289"}} - 8%!n!%","decimal":"true"}}
+  advanced_width = {"placeholder":"calc","values":{"expression":"%!n!%%!s!%%!s!%%!s!%%!s!%{"placeholder":"elementwidth","values":{"id":"4d3efc5e-6485-4999-88d6-1c692675fdb0-1789918699331"}} - {"placeholder":"elementwidth","values":{"id":"11be48a5-5650-45c6-95ed-c4e94180e941-1791558830354"}} - {"placeholder":"elementwidth","values":{"id":"827e03fd-85fe-4aca-99ee-a5ff27f34238-1792271153289"}} - {"placeholder":"elementwidth","values":{"id":"29f950ff-f539-4369-b95b-ebdc4097746c-1797334834810"}} - 8%!n!%","decimal":"true"}}
   advanced_height = {"placeholder":"elementheight","values":{"id":"f530a267-1ab8-47cb-8284-fec4f392df34-1790087100589"}}
   stretch_x = false
   stretch_y = false
@@ -977,7 +985,7 @@ element {
   advanced_horizontal_tilt_mode = false
   should_be_affected_by_decoration_overlays = true
   in_editor_color = #FFC800FF
-  advanced_posx = {"placeholder":"calc","values":{"expression":"%!n!%%!s!%%!s!%%!s!%%!s!%{"placeholder":"elementposx","values":{"id":"a3314a07-39be-4500-97e9-39ca76b64657-1791558438949"}} + {"placeholder":"elementwidth","values":{"id":"a3314a07-39be-4500-97e9-39ca76b64657-1791558438949"}} + 4%!n!%","decimal":"true"}}
+  advanced_posx = {"placeholder":"calc","values":{"expression":"%!n!%%!s!%%!s!%%!s!%%!s!%{"placeholder":"elementposx","values":{"id":"29f950ff-f539-4369-b95b-ebdc4097746c-1797334834810"}} + {"placeholder":"elementwidth","values":{"id":"29f950ff-f539-4369-b95b-ebdc4097746c-1797334834810"}} + 4%!n!%","decimal":"true"}}
   advanced_posy = {"placeholder":"calc","values":{"expression":"%!n!%%!s!%%!s!%%!s!%%!s!%{"placeholder":"elementposy","values":{"id":"a3314a07-39be-4500-97e9-39ca76b64657-1791558438949"}} + ({"placeholder":"elementheight","values":{"id":"a3314a07-39be-4500-97e9-39ca76b64657-1791558438949"}} / 2) - ({"placeholder":"elementheight","values":{"id":"827e03fd-85fe-4aca-99ee-a5ff27f34238-1792271153289"}} / 2)%!n!%","decimal":"true"}}
   advanced_width = {"placeholder":"elementheight","values":{"id":"827e03fd-85fe-4aca-99ee-a5ff27f34238-1792271153289"}}
   advanced_height = {"placeholder":"calc","values":{"expression":"%!n!%%!s!%%!s!%%!s!%%!s!%{"placeholder":"elementheight","values":{"id":"a3314a07-39be-4500-97e9-39ca76b64657-1791558438949"}} - 4%!n!%","decimal":"true"}}
@@ -2176,7 +2184,7 @@ element {
   advanced_posx = {"placeholder":"calc","values":{"expression":"%!n!%%!s!%%!s!%%!s!%%!s!%{"placeholder":"elementposx","values":{"id":"885527e7-c176-4e67-811c-6a018cb00b71-1789917533689"}} + ({"placeholder":"elementwidth","values":{"id":"885527e7-c176-4e67-811c-6a018cb00b71-1789917533689"}} / 2) - ({"placeholder":"elementwidth","values":{"id":"9c3e3a36-996e-4996-ba7c-85fe13de6980-1790363514476"}} / 2)%!n!%","decimal":"true"}}
   advanced_posy = {"placeholder":"calc","values":{"expression":"%!n!%%!s!%%!s!%%!s!%%!s!%{"placeholder":"elementposy","values":{"id":"36514291-fcb7-409c-a0be-d2537a97de57-1790362557415"}} + {"placeholder":"elementheight","values":{"id":"36514291-fcb7-409c-a0be-d2537a97de57-1790362557415"}} + 12%!n!%","decimal":"true"}}
   advanced_width = {"placeholder":"calc","values":{"expression":"%!n!%%!s!%%!s!%%!s!%%!s!%{"placeholder":"elementwidth","values":{"id":"36514291-fcb7-409c-a0be-d2537a97de57-1790362557415"}} + 48%!n!%","decimal":"true"}}
-  advanced_height = {"placeholder":"calc","values":{"expression":"17 * {"placeholder":"minnum","values":{"first":"2","second":"{"placeholder":"maxnum","values":{"first":"1","second":"%!n!%%!s!%%!s!%%!s!%%!s!%{"placeholder":"math_ceil","values":{"num":"%!n!%%!s!%%!s!%%!s!%%!s!%%!s!%%!s!%%!s!%%!s!%{"placeholder":"calc","values":{"expression":"%!n!%%!s!%%!s!%%!s!%%!s!%%!s!%%!s!%%!s!%%!s!%%!s!%%!s!%%!s!%%!s!%{"placeholder":"text_character_count","values":{"text":"{"placeholder":"json","values":{"source":"{"placeholder":"getvariable","values":{"name":"selected_levelinfo"}}","json_path":"$.name"}}"}} / 25%!n!%%!s!%%!s!%%!s!%%!s!%%!s!%%!s!%%!s!%%!s!%","decimal":"true"}}%!n!%%!s!%%!s!%%!s!%%!s!%"}}%!n!%"}}"}}","decimal":"true"}}
+  advanced_height = {"placeholder":"calc","values":{"expression":"20 * {"placeholder":"minnum","values":{"first":"2","second":"{"placeholder":"maxnum","values":{"first":"1","second":"%!n!%%!s!%%!s!%%!s!%%!s!%{"placeholder":"math_ceil","values":{"num":"%!n!%%!s!%%!s!%%!s!%%!s!%%!s!%%!s!%%!s!%%!s!%{"placeholder":"calc","values":{"expression":"%!n!%%!s!%%!s!%%!s!%%!s!%%!s!%%!s!%%!s!%%!s!%%!s!%%!s!%%!s!%%!s!%{"placeholder":"text_character_count","values":{"text":"{"placeholder":"json","values":{"source":"{"placeholder":"getvariable","values":{"name":"selected_levelinfo"}}","json_path":"$.name"}}"}} / 25%!n!%%!s!%%!s!%%!s!%%!s!%%!s!%%!s!%%!s!%%!s!%","decimal":"true"}}%!n!%%!s!%%!s!%%!s!%%!s!%"}}%!n!%"}}"}}","decimal":"true"}}
   stretch_x = false
   stretch_y = false
   appearance_delay_seconds = 1.0
@@ -3103,6 +3111,174 @@ element {
   advanced_posy = {"placeholder":"calc","values":{"expression":"%!n!%%!s!%%!s!%%!s!%%!s!%{"placeholder":"elementposy","values":{"id":"885527e7-c176-4e67-811c-6a018cb00b71-1789917533689"}} + 15%!n!%","decimal":"true"}}
   advanced_width = 32
   advanced_height = {"placeholder":"elementwidth","values":{"id":"fa663c8e-f5e6-4e1b-84b6-f0b3da7d5651-1790376980315"}}
+  stretch_x = false
+  stretch_y = false
+  appearance_delay_seconds = 1.0
+  disappearance_delay_seconds = 1.0
+  fade_in_speed = 1.0
+  fade_out_speed = 1.0
+  base_opacity = 1.0
+  parallax_intensity_x = 0.5
+  parallax_intensity_y = 0.5
+  rotation_degrees = 0.0
+  advanced_rotation_degrees = 0.0
+  vertical_tilt_degrees = 0.0
+  advanced_vertical_tilt_degrees = 0.0
+  horizontal_tilt_degrees = 0.0
+  advanced_horizontal_tilt_degrees = 0.0
+  label_scale = 1.0
+  label_shadow = true
+  nine_slice_border_x = 5
+  nine_slice_border_y = 5
+  nine_slice_slider_handle_border_x = 5
+  nine_slice_slider_handle_border_y = 5
+}
+
+element {
+  button_element_executable_block_identifier = c228b7ef-6f2a-437c-97da-8e19041116b2-1792271153290
+  [executable_action_instance:75bbf613-1861-4043-a34e-980ec1885eae-1797336416436][action_type:set_variable] = search_sort_type:0
+  [executable_block:c228b7ef-6f2a-437c-97da-8e19041116b2-1792271153290][type:generic] = [executables:75bbf613-1861-4043-a34e-980ec1885eae-1797336416436;]
+  backgroundnormal = [source:local]/config/fancymenu/assets/empty.png
+  backgroundhovered = [source:local]/config/fancymenu/assets/button_bg_active.png
+  underline_label_on_hover = false
+  transparent_background = false
+  restartbackgroundanimations = true
+  nine_slice_custom_background = false
+  label = Sort by: recently rated
+  navigatable = true
+  widget_active_state_requirement_container_identifier = 8b6cb791-1acb-48c7-8d4e-083df0de05c1-1792271153290
+  [loading_requirement_container_meta:8b6cb791-1acb-48c7-8d4e-083df0de05c1-1792271153290] = [groups:][instances:]
+  is_template = false
+  template_apply_width = false
+  template_apply_height = false
+  template_apply_posx = false
+  template_apply_posy = false
+  template_apply_opacity = false
+  template_apply_visibility = false
+  template_apply_label = false
+  template_share_with = buttons
+  nine_slice_slider_handle = false
+  element_type = custom_button
+  instance_identifier = 7e9bdb45-5a81-48a2-ae05-457238c675e6-1797337344180
+  custom_element_layer_name = Sort by Rated
+  appearance_delay = no_delay
+  disappearance_delay = no_delay
+  fade_in_v2 = no_fading
+  fade_out = no_fading
+  auto_sizing = false
+  auto_sizing_base_screen_width = 1906
+  auto_sizing_base_screen_height = 1036
+  auto_sizing_base_gui_scale = 2
+  sticky_anchor = false
+  anchor_point = element
+  anchor_point_element = a3314a07-39be-4500-97e9-39ca76b64657-1791558438949
+  x = -67
+  y = 135
+  width = 120
+  height = 20
+  stay_on_screen = true
+  element_loading_requirement_container_identifier = fb5bddde-25e2-4b87-abde-d3e5a4cf8958-1792271153289
+  [loading_requirement_container_meta:fb5bddde-25e2-4b87-abde-d3e5a4cf8958-1792271153289] = [groups:][instances:54d4debd-1499-4358-9d06-ad1bb1980356-1797336385106;]
+  [loading_requirement:fancymenu_visibility_requirement_is_variable_value][requirement_mode:if][req_id:54d4debd-1499-4358-9d06-ad1bb1980356-1797336385106] = search_sort_type:1
+  enable_parallax = false
+  invert_parallax = false
+  animated_offset_x = 0
+  animated_offset_y = 0
+  load_once_per_session = false
+  layer_hidden_in_editor = false
+  advanced_rotation_mode = false
+  advanced_vertical_tilt_mode = false
+  advanced_horizontal_tilt_mode = false
+  should_be_affected_by_decoration_overlays = true
+  in_editor_color = #FFC800FF
+  advanced_posx = {"placeholder":"elementposx","values":{"id":"29f950ff-f539-4369-b95b-ebdc4097746c-1797334834810"}}
+  advanced_posy = {"placeholder":"elementposy","values":{"id":"29f950ff-f539-4369-b95b-ebdc4097746c-1797334834810"}}
+  advanced_width = {"placeholder":"elementwidth","values":{"id":"29f950ff-f539-4369-b95b-ebdc4097746c-1797334834810"}}
+  advanced_height = {"placeholder":"elementheight","values":{"id":"29f950ff-f539-4369-b95b-ebdc4097746c-1797334834810"}}
+  stretch_x = false
+  stretch_y = false
+  appearance_delay_seconds = 1.0
+  disappearance_delay_seconds = 1.0
+  fade_in_speed = 1.0
+  fade_out_speed = 1.0
+  base_opacity = 1.0
+  parallax_intensity_x = 0.5
+  parallax_intensity_y = 0.5
+  rotation_degrees = 0.0
+  advanced_rotation_degrees = 0.0
+  vertical_tilt_degrees = 0.0
+  advanced_vertical_tilt_degrees = 0.0
+  horizontal_tilt_degrees = 0.0
+  advanced_horizontal_tilt_degrees = 0.0
+  label_scale = 1.0
+  label_shadow = true
+  nine_slice_border_x = 5
+  nine_slice_border_y = 5
+  nine_slice_slider_handle_border_x = 5
+  nine_slice_slider_handle_border_y = 5
+}
+
+element {
+  button_element_executable_block_identifier = c228b7ef-6f2a-437c-97da-8e19041116b2-1792271153290
+  [executable_action_instance:75bbf613-1861-4043-a34e-980ec1885eae-1797336416436][action_type:set_variable] = search_sort_type:1
+  [executable_block:c228b7ef-6f2a-437c-97da-8e19041116b2-1792271153290][type:generic] = [executables:75bbf613-1861-4043-a34e-980ec1885eae-1797336416436;]
+  backgroundnormal = [source:local]/config/fancymenu/assets/empty.png
+  backgroundhovered = [source:local]/config/fancymenu/assets/button_bg_active.png
+  underline_label_on_hover = false
+  transparent_background = false
+  restartbackgroundanimations = true
+  nine_slice_custom_background = false
+  label = Sort by: author
+  navigatable = true
+  widget_active_state_requirement_container_identifier = 8b6cb791-1acb-48c7-8d4e-083df0de05c1-1792271153290
+  [loading_requirement_container_meta:8b6cb791-1acb-48c7-8d4e-083df0de05c1-1792271153290] = [groups:][instances:]
+  is_template = false
+  template_apply_width = false
+  template_apply_height = false
+  template_apply_posx = false
+  template_apply_posy = false
+  template_apply_opacity = false
+  template_apply_visibility = false
+  template_apply_label = false
+  template_share_with = buttons
+  nine_slice_slider_handle = false
+  element_type = custom_button
+  instance_identifier = 29f950ff-f539-4369-b95b-ebdc4097746c-1797334834810
+  custom_element_layer_name = Sort by Author
+  appearance_delay = no_delay
+  disappearance_delay = no_delay
+  fade_in_v2 = no_fading
+  fade_out = no_fading
+  auto_sizing = false
+  auto_sizing_base_screen_width = 1906
+  auto_sizing_base_screen_height = 1036
+  auto_sizing_base_gui_scale = 2
+  sticky_anchor = false
+  anchor_point = element
+  anchor_point_element = a3314a07-39be-4500-97e9-39ca76b64657-1791558438949
+  x = -67
+  y = 135
+  width = 120
+  height = 20
+  stay_on_screen = true
+  element_loading_requirement_container_identifier = fb5bddde-25e2-4b87-abde-d3e5a4cf8958-1792271153289
+  [loading_requirement_container_meta:fb5bddde-25e2-4b87-abde-d3e5a4cf8958-1792271153289] = [groups:][instances:54d4debd-1499-4358-9d06-ad1bb1980356-1797336385106;]
+  [loading_requirement:fancymenu_visibility_requirement_is_variable_value][requirement_mode:if][req_id:54d4debd-1499-4358-9d06-ad1bb1980356-1797336385106] = search_sort_type:0
+  enable_parallax = false
+  invert_parallax = false
+  animated_offset_x = 0
+  animated_offset_y = 0
+  load_once_per_session = false
+  layer_hidden_in_editor = false
+  advanced_rotation_mode = false
+  advanced_vertical_tilt_mode = false
+  advanced_horizontal_tilt_mode = false
+  should_be_affected_by_decoration_overlays = true
+  in_editor_color = #FFC800FF
+  advanced_posx = {"placeholder":"calc","values":{"expression":"%!n!%%!s!%%!s!%%!s!%%!s!%{"placeholder":"elementposx","values":{"id":"a3314a07-39be-4500-97e9-39ca76b64657-1791558438949"}} + {"placeholder":"elementwidth","values":{"id":"a3314a07-39be-4500-97e9-39ca76b64657-1791558438949"}}%!n!%","decimal":"true"}}
+  advanced_posy = {"placeholder":"calc","values":{"expression":"%!n!%%!s!%%!s!%%!s!%%!s!%{"placeholder":"elementposy","values":{"id":"a3314a07-39be-4500-97e9-39ca76b64657-1791558438949"}} + ({"placeholder":"elementheight","values":{"id":"29f950ff-f539-4369-b95b-ebdc4097746c-1797334834810"}} / 2) - ({"placeholder":"elementheight","values":{"id":"29f950ff-f539-4369-b95b-ebdc4097746c-1797334834810"}} / 2)%!n!%","decimal":"true"}}
+  advanced_width = {"placeholder":"calc","values":{"expression":"%!n!%%!s!%%!s!%%!s!%%!s!%120 * (1 - {"placeholder":"math_sign","values":{"num":"{"placeholder":"absnum","values":{"num":"{"placeholder":"calc","values":{"expression":"%!n!%%!s!%%!s!%%!s!%%!s!%%!s!%%!s!%%!s!%%!s!%{"placeholder":"getvariable","values":{"name":"level_selection_tab"}} - 2%!n!%%!s!%%!s!%%!s!%%!s!%","decimal":"true"}}"}}"}})%!n!%","decimal":"true"}}
+  advanced_height = {"placeholder":"calc","values":{"expression":"%!n!%%!s!%%!s!%%!s!%%!s!%{"placeholder":"elementheight","values":{"id":"a3314a07-39be-4500-97e9-39ca76b64657-1791558438949"}}%!n!%","decimal":"true"}}
   stretch_x = false
   stretch_y = false
   appearance_delay_seconds = 1.0

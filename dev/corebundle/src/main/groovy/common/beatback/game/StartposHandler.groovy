@@ -57,8 +57,8 @@ class StartposHandler implements BundleEntrypoint { // TODO: add song and percen
         def currentStartingPos = getStartingPosition(startpos)
         def player = HelperFunctions.getSingleplayerServerPlayer()
 
-        TriggerPlayHandler.activateTriggersBeforeZ(player, currentStartingPos.z())
         HelperFunctions.teleportToAndForceLoad(player, currentStartingPos.x(), currentStartingPos.y(), currentStartingPos.z())
+        if (!PracticeHandler.inPractice) TriggerPlayHandler.activateTriggersBeforeZ(player, currentStartingPos.z())
     }
     static Vec3 getStartingPosition(Integer startpos) {
         def currentStartPosition = sortedStartPoses.get(startpos)

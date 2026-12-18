@@ -1,6 +1,7 @@
 package common.beatback.game.triggers.be
 
 import common.beatback.lib.HelperFunctions
+import net.minecraft.client.Minecraft
 import net.minecraft.core.BlockPos
 import net.minecraft.server.commands.data.BlockDataAccessor
 import net.minecraft.server.level.ServerPlayer
@@ -18,6 +19,13 @@ class RedstoneTriggerBlockEntity extends AbstractTriggerBlockEntity {
 
     @Override
     void trigger(ServerPlayer player) {
-        this.level.setBlock(this.blockPos, HelperFunctions.getBlockByName("activated_redstone_trigger").defaultBlockState(), 3)
+        def chunk = player.level().getChunkAt(blockPos)
+        player.level().setChunkForced(chunk.pos.x(), chunk.pos.z(), true)
+
+        player.level().server.execute {
+            def block = HelperFunctions.getBlockByName("activated_redstone_trigger")
+            this.level.setBlock(this.blockPos, block.defaultBlockState(), 3)
+            this.level.updateNeighborsAt(this.blockPos, block)
+        }
     }
 }

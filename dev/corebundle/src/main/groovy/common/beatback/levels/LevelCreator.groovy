@@ -61,6 +61,11 @@ class LevelCreator implements BundleEntrypoint {
                 def copiedLevelId = "${levelId}_${UUID.randomUUID().toString()}"
                 FileIO.saveZipEntry(levelFile, "level/", FileIO.gameDir().resolve("saves/${copiedLevelId}"))
 
+                def zipContents = FileIO.listZip(levelFile)
+                FileOrganizer.CACHED_FILES.forEach {
+                    if (zipContents.contains(it)) FileIO.saveZipEntry(levelFile, it, FileIO.gameDir().resolve("saves/${copiedLevelId}/beatback_data/${it}"))
+                }
+
                 LevelCreationScreen.showWorldInUI(copiedLevelId)
             }
             else if (VariableHandler.variableExists(FM_WORLD_TO_COPY_VARIABLE_NAME)) {

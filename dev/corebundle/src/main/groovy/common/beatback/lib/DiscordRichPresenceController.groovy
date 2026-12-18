@@ -4,11 +4,14 @@ import com.jagrosh.discordipc.entities.RichPresence
 import com.sunekaer.sdrp.SDRP
 import common.beatback.levels.LevelLoader
 import common.beatback.session.BeatbackData
+import de.keksuccino.fancymenu.customization.variables.VariableHandler
 import de.luckymcdev.foundryengine.event.common.ClientEvents
 import de.luckymcdev.foundryengine.script.common.BundleEntrypoint
 import net.minecraft.client.Minecraft
 
 class DiscordRichPresenceController implements BundleEntrypoint {
+    static final String SECRET_MODE_FM_VARIABLE_NAME = "discord_rpc_secret_mode"
+
     @Override
     void onLoad() {
         ClientEvents.tick { // TODO: add an option to disable rpc
@@ -17,14 +20,14 @@ class DiscordRichPresenceController implements BundleEntrypoint {
             if (Minecraft.getInstance().level == null) stateBuilder.setState("In the main menu")
             else if (BeatbackData.INSTANCE.buildMode) stateBuilder.setState("Building a level")
             else {
-                if (LevelLoader.currentlyOpenedLevel == null) {
+                def secretMode = VariableHandler.variableExists(SECRET_MODE_FM_VARIABLE_NAME) && VariableHandler.getVariable(SECRET_MODE_FM_VARIABLE_NAME).value == "1"
+                if (LevelLoader.currentlyOpenedLevel == null || secretMode) {
                     stateBuilder.setState("Playing a level")
-                    return
+                } else {
+                    def level = LevelLoader.levelIdToInfo[LevelLoader.currentlyOpenedLevel]
+                    stateBuilder.setDetails("Playing \"${level.name()}\" by ${level.author()}")
+                    stateBuilder.setState("♫ ${LevelLoader.levelIdToTrackInfo[LevelLoader.currentlyOpenedLevel].format()}")
                 }
-
-                def level = LevelLoader.levelIdToInfo[LevelLoader.currentlyOpenedLevel]
-                stateBuilder.setDetails("Playing \"${level.name()}\" by ${level.author()}")
-                stateBuilder.setState("♫ ${LevelLoader.levelIdToTrackInfo[LevelLoader.currentlyOpenedLevel].format()}")
             }
 
             def state = stateBuilder.build()

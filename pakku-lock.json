@@ -130,6 +130,42 @@
             ]
         },
         {
+            "pakku_id": "Axyiv5AER4CegnOf",
+            "type": "MOD",
+            "slug": {
+                "curseforge": "effortless-building"
+            },
+            "name": {
+                "curseforge": "Effortless Building"
+            },
+            "id": {
+                "curseforge": "302113"
+            },
+            "files": [
+                {
+                    "type": "curseforge",
+                    "file_name": "effortlessbuilding-neoforge-26.1.2-4.3.jar",
+                    "mc_versions": [
+                        "26.1.2"
+                    ],
+                    "loaders": [
+                        "neoforge"
+                    ],
+                    "release_type": "release",
+                    "url": "https://edge.forgecdn.net/files/8553/874/effortlessbuilding-neoforge-26.1.2-4.3.jar",
+                    "id": "8553874",
+                    "parent_id": "302113",
+                    "hashes": {
+                        "sha1": "1e96e5718b03d46ce1c369d1a6cc8a4b327be8cd",
+                        "md5": "82d1523030e2025170d4b9d40acbc1d1"
+                    },
+                    "required_dependencies": [],
+                    "size": 661572,
+                    "date_published": "2026-08-01T12:11:12.863Z"
+                }
+            ]
+        },
+        {
             "pakku_id": "5v0ulnDUV7cmQLVA",
             "pakku_links": [
                 "iJEkaQfIafYp3P3q",
@@ -211,6 +247,44 @@
             ]
         },
         {
+            "pakku_id": "Hl0iTSMMFKwmFJDu",
+            "type": "MOD",
+            "slug": {
+                "curseforge": "forgified-fabric-api"
+            },
+            "name": {
+                "curseforge": "Forgified Fabric API"
+            },
+            "id": {
+                "curseforge": "889079"
+            },
+            "files": [
+                {
+                    "type": "curseforge",
+                    "file_name": "forgified-fabric-api-0.155.3+26.1.2+3.5.10.jar",
+                    "mc_versions": [
+                        "26.1",
+                        "26.1.1",
+                        "26.1.2"
+                    ],
+                    "loaders": [
+                        "neoforge"
+                    ],
+                    "release_type": "release",
+                    "url": "https://edge.forgecdn.net/files/9302/20/forgified-fabric-api-0.155.3+26.1.2+3.5.10.jar",
+                    "id": "9302020",
+                    "parent_id": "889079",
+                    "hashes": {
+                        "sha1": "1892cbf759985722c5c78dc121574c16b4669df5",
+                        "md5": "9c82e2f6cf84e35fe1b890dfbb4f7e56"
+                    },
+                    "required_dependencies": [],
+                    "size": 2980636,
+                    "date_published": "2026-10-23T20:11:25.857Z"
+                }
+            ]
+        },
+        {
             "pakku_id": "JxFuTZXKeaUryi35",
             "type": "MOD",
             "slug": {
@@ -277,6 +351,45 @@
             ]
         },
         {
+            "pakku_id": "VIs6xHKiVSIK8BoT",
+            "type": "MOD",
+            "slug": {
+                "curseforge": "ipc"
+            },
+            "name": {
+                "curseforge": "Immersive Portals Continued (LTS, WIKI, VR, 26.x)"
+            },
+            "id": {
+                "curseforge": "1851377"
+            },
+            "redistributable": false,
+            "files": [
+                {
+                    "type": "curseforge",
+                    "file_name": "immersive-portals-26.1.0-beta.2-26.1-forge.jar",
+                    "mc_versions": [
+                        "26.1",
+                        "26.1.1",
+                        "26.1.2"
+                    ],
+                    "loaders": [
+                        "forge"
+                    ],
+                    "release_type": "beta",
+                    "url": "https://edge.forgecdn.net/files/1020/9183/immersive-portals-26.1.0-beta.2-26.1-forge.jar",
+                    "id": "10209183",
+                    "parent_id": "1851377",
+                    "hashes": {
+                        "sha1": "b7a5bd4b6f804f054f55e4c54dbd9605986dc93c",
+                        "md5": "ea458975ee6a113c3e7885bb7474754f"
+                    },
+                    "required_dependencies": [],
+                    "size": 2746916,
+                    "date_published": "2026-12-11T03:26:06.513Z"
+                }
+            ]
+        },
+        {
             "pakku_id": "xrbjk8jwlHVKnH5d",
             "pakku_links": [
                 "HGxI3KT5fHmnAku1",
@@ -321,6 +434,43 @@
             ]
         },
         {
+            "pakku_id": "L51OVUAvK6CBk1n4",
+            "type": "MOD",
+            "slug": {
+                "curseforge": "kilagraph"
+            },
+            "name": {
+                "curseforge": "KilaGraph"
+            },
+            "id": {
+                "curseforge": "1579792"
+            },
+            "files": [
+                {
+                    "type": "curseforge",
+                    "file_name": "kilagraph-neoforge-26.1-26.1.0.18.jar",
+                    "mc_versions": [
+                        "26.1.1",
+                        "26.1.2"
+                    ],
+                    "loaders": [
+                        "neoforge"
+                    ],
+                    "release_type": "beta",
+                    "url": "https://edge.forgecdn.net/files/10077/470/kilagraph-neoforge-26.1-26.1.0.18.jar",
+                    "id": "10077470",
+                    "parent_id": "1579792",
+                    "hashes": {
+                        "sha1": "560e06041cfd359d14906d5bda5aca2206aec7a4",
+                        "md5": "cd0139a59bee423219a9d7c0fa15d0db"
+                    },
+                    "required_dependencies": [],
+                    "size": 2613821,
+                    "date_published": "2026-12-06T04:52:27.213Z"
+                }
+            ]
+        },
+        {
             "pakku_id": "iJEkaQfIafYp3P3q",
             "type": "MOD",
             "slug": {
@@ -354,6 +504,81 @@
                     "required_dependencies": [],
                     "size": 612182,
                     "date_published": "2026-04-07T20:05:17.933Z"
+                }
+            ]
+        },
+        {
+            "pakku_id": "1Rae4Z4uiPTVQCGM",
+            "type": "MOD",
+            "slug": {
+                "curseforge": "ldlib"
+            },
+            "name": {
+                "curseforge": "LDLib"
+            },
+            "id": {
+                "curseforge": "626676"
+            },
+            "files": [
+                {
+                    "type": "curseforge",
+                    "file_name": "ldlib2-neoforge-26.1-26.1.2.49.jar",
+                    "mc_versions": [
+                        "26.1.1",
+                        "26.1.2"
+                    ],
+                    "loaders": [
+                        "neoforge"
+                    ],
+                    "release_type": "release",
+                    "url": "https://edge.forgecdn.net/files/10076/470/ldlib2-neoforge-26.1-26.1.2.49.jar",
+                    "id": "10076470",
+                    "parent_id": "626676",
+                    "hashes": {
+                        "sha1": "58e3c6870dc85ae0a471006fc168251833de8a8c",
+                        "md5": "5636ffb9068ea0af72bd2af999f375a2"
+                    },
+                    "required_dependencies": [],
+                    "size": 8150071,
+                    "date_published": "2026-12-06T03:48:36.263Z"
+                }
+            ]
+        },
+        {
+            "pakku_id": "HpcBoZhu4Cwukvzo",
+            "type": "MOD",
+            "slug": {
+                "curseforge": "launchpad"
+            },
+            "name": {
+                "curseforge": "Launchpad"
+            },
+            "id": {
+                "curseforge": "1584761"
+            },
+            "files": [
+                {
+                    "type": "curseforge",
+                    "file_name": "launchpad-1.10.2+26.1.2-full.jar",
+                    "mc_versions": [
+                        "26.1",
+                        "26.1.1",
+                        "26.1.2"
+                    ],
+                    "loaders": [
+                        "neoforge"
+                    ],
+                    "release_type": "release",
+                    "url": "https://edge.forgecdn.net/files/9213/130/launchpad-1.10.2+26.1.2-full.jar",
+                    "id": "9213130",
+                    "parent_id": "1584761",
+                    "hashes": {
+                        "sha1": "c3c0301fe8b03386b2e28f72d716816fc134edf4",
+                        "md5": "980447aedae01c25aab6574cbc23db1a"
+                    },
+                    "required_dependencies": [],
+                    "size": 464898,
+                    "date_published": "2026-10-16T20:33:23.017Z"
                 }
             ]
         },
@@ -546,6 +771,48 @@
             ]
         },
         {
+            "pakku_id": "RDEjZkmUrJLQ7O2y",
+            "pakku_links": [
+                "L51OVUAvK6CBk1n4"
+            ],
+            "type": "MOD",
+            "slug": {
+                "curseforge": "photon"
+            },
+            "name": {
+                "curseforge": "Photon"
+            },
+            "id": {
+                "curseforge": "871522"
+            },
+            "files": [
+                {
+                    "type": "curseforge",
+                    "file_name": "photon-neoforge-26.1-26.1.2.12.jar",
+                    "mc_versions": [
+                        "26.1.1",
+                        "26.1.2"
+                    ],
+                    "loaders": [
+                        "neoforge"
+                    ],
+                    "release_type": "beta",
+                    "url": "https://edge.forgecdn.net/files/10105/226/photon-neoforge-26.1-26.1.2.12.jar",
+                    "id": "10105226",
+                    "parent_id": "871522",
+                    "hashes": {
+                        "sha1": "9f3cf3eea069d98991f991cd7b16787bf8c62ac2",
+                        "md5": "2b46b9e2f385d2941d953eb8f4122401"
+                    },
+                    "required_dependencies": [
+                        "1579792"
+                    ],
+                    "size": 9068907,
+                    "date_published": "2026-12-07T03:00:05.497Z"
+                }
+            ]
+        },
+        {
             "pakku_id": "uiB78tj8TjAltgoQ",
             "pakku_links": [
                 "cKITP8Xxbd1p7y5Z"
@@ -627,6 +894,48 @@
             ]
         },
         {
+            "pakku_id": "yNTkZmsf3Xqoq2H0",
+            "pakku_links": [
+                "xrbjk8jwlHVKnH5d"
+            ],
+            "type": "MOD",
+            "slug": {
+                "curseforge": "seamless-shader-reload"
+            },
+            "name": {
+                "curseforge": "Seamless Shader Reload"
+            },
+            "id": {
+                "curseforge": "1762994"
+            },
+            "files": [
+                {
+                    "type": "curseforge",
+                    "file_name": "seamless-shader-reload-0.3.8-26.1.2.jar",
+                    "mc_versions": [
+                        "26.1.2"
+                    ],
+                    "loaders": [
+                        "fabric"
+                    ],
+                    "release_type": "release",
+                    "url": "https://edge.forgecdn.net/files/9887/475/seamless-shader-reload-0.3.8-26.1.2.jar",
+                    "id": "9887475",
+                    "parent_id": "1762994",
+                    "hashes": {
+                        "sha1": "51f38d23bc35239cd101fbdeefc64e8d8cd57e66",
+                        "md5": "8820fccfeacae6ada294836d513d0637"
+                    },
+                    "required_dependencies": [
+                        "455508",
+                        "306612"
+                    ],
+                    "size": 186430,
+                    "date_published": "2026-11-29T11:23:53.643Z"
+                }
+            ]
+        },
+        {
             "pakku_id": "X9M99mYUka1hRqeW",
             "type": "MOD",
             "slug": {
@@ -702,6 +1011,49 @@
                     ],
                     "size": 76927,
                     "date_published": "2026-04-20T22:55:29.717Z"
+                }
+            ]
+        },
+        {
+            "pakku_id": "ORwgVkbob9NEcDje",
+            "pakku_links": [
+                "Hl0iTSMMFKwmFJDu",
+                "HpcBoZhu4Cwukvzo"
+            ],
+            "type": "MOD",
+            "slug": {
+                "curseforge": "sinytra-connector"
+            },
+            "name": {
+                "curseforge": "Sinytra Connector"
+            },
+            "id": {
+                "curseforge": "890127"
+            },
+            "files": [
+                {
+                    "type": "curseforge",
+                    "file_name": "connector-3.0.0-beta.7-26.1.2-full.jar",
+                    "mc_versions": [
+                        "26.1.2"
+                    ],
+                    "loaders": [
+                        "neoforge"
+                    ],
+                    "release_type": "beta",
+                    "url": "https://edge.forgecdn.net/files/9371/736/connector-3.0.0-beta.7-26.1.2-full.jar",
+                    "id": "9371736",
+                    "parent_id": "890127",
+                    "hashes": {
+                        "sha1": "feff269e360d1466db1bc5e5c834b53d7c6f3d72",
+                        "md5": "a973b5b5727506caa60afa6748b55a0d"
+                    },
+                    "required_dependencies": [
+                        "889079",
+                        "1584761"
+                    ],
+                    "size": 1068805,
+                    "date_published": "2026-10-30T10:11:34.633Z"
                 }
             ]
         },
@@ -820,6 +1172,45 @@
                     "required_dependencies": [],
                     "size": 114418,
                     "date_published": "2026-09-21T15:32:41.140Z"
+                }
+            ]
+        },
+        {
+            "pakku_id": "VdZRpuxoXjflMcUe",
+            "type": "MOD",
+            "slug": {
+                "curseforge": "worldedit"
+            },
+            "name": {
+                "curseforge": "WorldEdit"
+            },
+            "id": {
+                "curseforge": "225608"
+            },
+            "files": [
+                {
+                    "type": "curseforge",
+                    "file_name": "worldedit-mod-7.4.3.jar",
+                    "mc_versions": [
+                        "26.1",
+                        "26.1.1",
+                        "26.1.2"
+                    ],
+                    "loaders": [
+                        "fabric",
+                        "neoforge"
+                    ],
+                    "release_type": "release",
+                    "url": "https://edge.forgecdn.net/files/8037/379/worldedit-mod-7.4.3.jar",
+                    "id": "8037379",
+                    "parent_id": "225608",
+                    "hashes": {
+                        "sha1": "87dc85780868e38885d188a60fc7f9f7d8be5277",
+                        "md5": "9aa3c7f4ef7efd451374a5f766dfd6fe"
+                    },
+                    "required_dependencies": [],
+                    "size": 5215216,
+                    "date_published": "2026-05-04T11:29:50.190Z"
                 }
             ]
         }

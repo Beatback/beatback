@@ -19,9 +19,12 @@ import net.minecraft.world.item.Item
 import net.minecraft.world.item.Items
 import net.minecraft.world.level.block.Block
 import net.minecraft.world.level.block.Blocks
+import net.minecraft.world.level.storage.LevelResource
 import net.neoforged.neoforge.client.event.RenderTooltipEvent
 import net.neoforged.neoforge.common.Tags
 import net.neoforged.neoforge.event.entity.player.ItemTooltipEvent
+import qouteall.imm_ptl.peripheral.PortalHelperItem
+import qouteall.imm_ptl.peripheral.wand.PortalWandItem
 
 import javax.swing.text.html.parser.Entity
 
@@ -50,6 +53,14 @@ class TooltipRegistry implements BundleEntrypoint {
                     Component.literal("are killed with one hit.").withStyle(ChatFormatting.GRAY)
                 ])
             }
+            else if (item == Items.WOODEN_AXE) {
+                addTooltip(it.toolTip, [
+                    Component.literal("A WorldEdit selection tool.").withStyle(ChatFormatting.GRAY),
+                    Component.empty(),
+                    Component.literal("You probably don't want to").withStyle(ChatFormatting.RED),
+                    Component.literal("give this to the player.").withStyle(ChatFormatting.RED)
+                ])
+            }
 
             if (EntityHandler.ALLOWED_ENTITIES.collect({BuiltInRegistries.ITEM.getValue(
                 Identifier.parse(it + "_spawn_egg")
@@ -61,6 +72,33 @@ class TooltipRegistry implements BundleEntrypoint {
                     Component.literal("\"allowed\". Thus its AI").withStyle(ChatFormatting.BLUE),
                     Component.literal("(if it had one) has been disabled,").withStyle(ChatFormatting.BLUE),
                     Component.literal("and it will no longer despawn.").withStyle(ChatFormatting.BLUE),
+                ])
+            }
+            if (BuiltInRegistries.ITEM.getKey(item).namespace == "immersive_portals" || item == Items.FLINT_AND_STEEL) {
+                if (
+                    item instanceof PortalWandItem ||
+                    item instanceof PortalHelperItem
+                ) {
+                    addTooltip(it.toolTip, [
+                        Component.literal("Portals are only").withStyle(ChatFormatting.RED),
+                        Component.literal("recommended to be").withStyle(ChatFormatting.RED),
+                        Component.literal("created in the spots").withStyle(ChatFormatting.RED),
+                        Component.literal("where the player can't").withStyle(ChatFormatting.RED),
+                        Component.literal("reach them or when by").withStyle(ChatFormatting.RED),
+                        Component.literal("entering the portal, only").withStyle(ChatFormatting.RED),
+                        Component.literal("player's X and/or Y coordinates").withStyle(ChatFormatting.RED),
+                        Component.literal("will be changed and no").withStyle(ChatFormatting.RED),
+                        Component.literal("rotation will be applied.").withStyle(ChatFormatting.RED),
+                        Component.literal("Otherwise, effects may vary").withStyle(ChatFormatting.RED),
+                        Component.literal("from the percentage bar").withStyle(ChatFormatting.RED),
+                        Component.literal("displaying incorrectly to").withStyle(ChatFormatting.RED),
+                        Component.literal("the game crashing!").withStyle(ChatFormatting.RED),
+                    ])
+                }
+
+                addTooltip(it.toolTip, [
+                    Component.literal("Immersive portals abuse").withStyle(ChatFormatting.RED),
+                    Component.literal("may lead to poor performance!").withStyle(ChatFormatting.RED)
                 ])
             }
 
@@ -130,6 +168,22 @@ class TooltipRegistry implements BundleEntrypoint {
                     Component.literal("Unlike regular color blocks,").withStyle(ChatFormatting.BLUE),
                     Component.literal("spikes are able to be tilted").withStyle(ChatFormatting.BLUE),
                     Component.literal("into.").withStyle(ChatFormatting.BLUE)
+                ])
+            }
+            if (doesBlockHaveTag(block, "custom_blocks")) {
+                def worldPath = HelperFunctions.getSingleplayerServer().getWorldPath(LevelResource.ROOT)
+                addTooltip(it.toolTip, [
+                    Component.literal("A simple building block").withStyle(ChatFormatting.GRAY),
+                    Component.literal("with a custom texture.").withStyle(ChatFormatting.GRAY),
+                    Component.empty(),
+                    Component.literal("To set the custom texture,").withStyle(ChatFormatting.BLUE),
+                    Component.literal("side-load a resource pack").withStyle(ChatFormatting.BLUE),
+                    Component.literal("into your level by creating").withStyle(ChatFormatting.BLUE),
+                    Component.literal("an unpacked resource pack").withStyle(ChatFormatting.BLUE),
+                    Component.literal("as the .minecraft/saves/").withStyle(ChatFormatting.BLUE),
+                    Component.literal("${HelperFunctions.getCurrentWorldId()}/").withStyle(ChatFormatting.BLUE),
+                    Component.literal("beatback_data/resourcepack").withStyle(ChatFormatting.BLUE),
+                    Component.literal("directory.").withStyle(ChatFormatting.BLUE)
                 ])
             }
 
@@ -204,12 +258,24 @@ class TooltipRegistry implements BundleEntrypoint {
             }
 
             if (doesBlockHaveTag(block, "trigger_blocks")) {
+                // Fixed!
+//                addTooltip(it.toolTip, [
+//                    Component.literal("Do not place triggers with the").withStyle(ChatFormatting.RED),
+//                    Component.literal("/fill command or in any other").withStyle(ChatFormatting.RED),
+//                    Component.literal("way either than by hand. It will").withStyle(ChatFormatting.RED),
+//                    Component.literal("most likely lead to them not").withStyle(ChatFormatting.RED),
+//                    Component.literal("activating after level export.").withStyle(ChatFormatting.RED)
+//                ])
+            }
+            if ([
+                "speed",
+                "clear_condition"
+            ].collect({HelperFunctions.getBlockByName("${it}_trigger")}).contains(block)) {
                 addTooltip(it.toolTip, [
-                    Component.literal("Do not place triggers with the").withStyle(ChatFormatting.RED),
-                    Component.literal("/fill command or in any other").withStyle(ChatFormatting.RED),
-                    Component.literal("way either than by hand. It will").withStyle(ChatFormatting.RED),
-                    Component.literal("most likely lead to them not").withStyle(ChatFormatting.RED),
-                    Component.literal("activating after level export.").withStyle(ChatFormatting.RED)
+                    Component.literal("This trigger is not").withStyle(ChatFormatting.RED),
+                    Component.literal("affected by other").withStyle(ChatFormatting.RED),
+                    Component.literal("conditional triggers and").withStyle(ChatFormatting.RED),
+                    Component.literal("will always activate!").withStyle(ChatFormatting.RED)
                 ])
             }
             if (block == HelperFunctions.getBlockByName("win_trigger")) {
@@ -238,8 +304,13 @@ class TooltipRegistry implements BundleEntrypoint {
                 ])
             }
             else if (block == HelperFunctions.getBlockByName("speed_trigger")) {
+                def bpmKey = KeybindRegistry.INSTANCED_KEYBINDS.get("show_bpm_markers").key
                 addTooltip(it.toolTip, [
-                    Component.literal("Changes the player speed.").withStyle(ChatFormatting.BLUE)
+                    Component.literal("Changes the player speed.").withStyle(ChatFormatting.BLUE),
+                    Component.empty(),
+                    Component.literal("Press F3 + ${bpmKey.displayName.string} to enable").withStyle(ChatFormatting.BLUE),
+                    Component.literal("in-world BPM markers for easier").withStyle(ChatFormatting.BLUE),
+                    Component.literal("syncing.").withStyle(ChatFormatting.BLUE)
                 ])
             }
             else if (block == HelperFunctions.getBlockByName("inventory_trigger")) {
@@ -256,6 +327,18 @@ class TooltipRegistry implements BundleEntrypoint {
                     Component.literal("Starts emitting a redstone").withStyle(ChatFormatting.BLUE),
                     Component.literal("signal of the maximum (15)").withStyle(ChatFormatting.BLUE),
                     Component.literal("strength when activated.").withStyle(ChatFormatting.BLUE)
+                ])
+            }
+            else if (block == HelperFunctions.getBlockByName("sfx_trigger")) {
+                addTooltip(it.toolTip, [
+                    Component.literal("Plays a specified sound").withStyle(ChatFormatting.BLUE),
+                    Component.literal("event directly to the").withStyle(ChatFormatting.BLUE),
+                    Component.literal("player. If you want to").withStyle(ChatFormatting.BLUE),
+                    Component.literal("play a directional sound").withStyle(ChatFormatting.BLUE),
+                    Component.literal("instead, please use the").withStyle(ChatFormatting.BLUE),
+                    Component.literal("redstone trigger with a").withStyle(ChatFormatting.BLUE),
+                    Component.literal("command block using the").withStyle(ChatFormatting.BLUE),
+                    Component.literal("/playsound command.").withStyle(ChatFormatting.BLUE),
                 ])
             }
             else if (block == HelperFunctions.getBlockByName("fov_trigger")) {
@@ -277,7 +360,68 @@ class TooltipRegistry implements BundleEntrypoint {
                     Component.literal("shader included with the level.").withStyle(ChatFormatting.BLUE),
                     Component.empty(),
                     Component.literal("Shader trigger abuse may lead").withStyle(ChatFormatting.RED),
-                    Component.literal("to song desync!").withStyle(ChatFormatting.RED),
+                    Component.literal("to song desync!").withStyle(ChatFormatting.RED)
+                ])
+            }
+            else if (block == HelperFunctions.getBlockByName("clear_condition_trigger")) {
+                addTooltip(it.toolTip, [
+                    Component.literal("Clears the conditions set").withStyle(ChatFormatting.BLUE),
+                    Component.literal("by other conditional triggers").withStyle(ChatFormatting.BLUE),
+                    Component.literal("above it, making all triggers").withStyle(ChatFormatting.BLUE),
+                    Component.literal("below it behave like if they").withStyle(ChatFormatting.BLUE),
+                    Component.literal("were in a different column.").withStyle(ChatFormatting.BLUE)
+                ])
+            }
+            else if (block == HelperFunctions.getBlockByName("random_condition_trigger")) {
+                addTooltip(it.toolTip, [
+                    Component.literal("Allows you to specify").withStyle(ChatFormatting.BLUE),
+                    Component.literal("a percentage chance of").withStyle(ChatFormatting.BLUE),
+                    Component.literal("the triggers below").withStyle(ChatFormatting.BLUE),
+                    Component.literal("getting activated.").withStyle(ChatFormatting.BLUE)
+                ])
+            }
+            else if (block == HelperFunctions.getBlockByName("touch_condition_trigger")) {
+                addTooltip(it.toolTip, [
+                    Component.literal("Makes the triggers").withStyle(ChatFormatting.BLUE),
+                    Component.literal("below it only trigger").withStyle(ChatFormatting.BLUE),
+                    Component.literal("if the player is").withStyle(ChatFormatting.BLUE),
+                    Component.literal("\"touching\" this").withStyle(ChatFormatting.BLUE),
+                    Component.literal("trigger (the positions").withStyle(ChatFormatting.BLUE),
+                    Component.literal("of the player's head").withStyle(ChatFormatting.BLUE),
+                    Component.literal("or legs match the position").withStyle(ChatFormatting.BLUE),
+                    Component.literal("of the block).").withStyle(ChatFormatting.BLUE),
+                    Component.empty(),
+                    Component.literal("This is still just a").withStyle(ChatFormatting.RED),
+                    Component.literal("conditional trigger!").withStyle(ChatFormatting.RED),
+                    Component.literal("It only checks for the").withStyle(ChatFormatting.RED),
+                    Component.literal("positions on the first").withStyle(ChatFormatting.RED),
+                    Component.literal("pixel of the block. If").withStyle(ChatFormatting.RED),
+                    Component.literal("the player slides/drops").withStyle(ChatFormatting.RED),
+                    Component.literal("onto it later than that").withStyle(ChatFormatting.RED),
+                    Component.literal("the triggers will not get").withStyle(ChatFormatting.RED),
+                    Component.literal("activated!").withStyle(ChatFormatting.RED)
+                ])
+            }
+            else if (block == HelperFunctions.getBlockByName("redstone_condition_trigger")) {
+                addTooltip(it.toolTip, [
+                    Component.literal("Blocks the triggers below").withStyle(ChatFormatting.BLUE),
+                    Component.literal("it unless a redstone").withStyle(ChatFormatting.BLUE),
+                    Component.literal("signal is received by").withStyle(ChatFormatting.BLUE),
+                    Component.literal("this trigger. Depending").withStyle(ChatFormatting.BLUE),
+                    Component.literal("on the selected mode,").withStyle(ChatFormatting.BLUE),
+                    Component.literal("can also make the triggers").withStyle(ChatFormatting.BLUE),
+                    Component.literal("activate immediately").withStyle(ChatFormatting.BLUE),
+                    Component.literal("upon the conditional").withStyle(ChatFormatting.BLUE),
+                    Component.literal("trigger getting powered.").withStyle(ChatFormatting.BLUE)
+                ])
+            }
+            else if (block == HelperFunctions.getBlockByName("practice_condition_trigger")) {
+                addTooltip(it.toolTip, [
+                    Component.literal("Only activates the").withStyle(ChatFormatting.BLUE),
+                    Component.literal("triggers below it if").withStyle(ChatFormatting.BLUE),
+                    Component.literal("the player is in practice").withStyle(ChatFormatting.BLUE),
+                    Component.literal("mode during the triggers'").withStyle(ChatFormatting.BLUE),
+                    Component.literal("activation.").withStyle(ChatFormatting.BLUE)
                 ])
             }
 

@@ -4,6 +4,7 @@ import common.beatback.session.BeatbackData
 import de.luckymcdev.foundryengine.event.common.BundleEvents
 import de.luckymcdev.foundryengine.event.common.EntityEvents
 import de.luckymcdev.foundryengine.script.common.BundleEntrypoint
+import de.luckymcdev.foundryengine.util.common.ReflectionHelper
 import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.server.level.ServerLevel
 import net.minecraft.world.InteractionHand
@@ -16,7 +17,7 @@ import net.neoforged.neoforge.event.entity.EntityInvulnerabilityCheckEvent
 import net.neoforged.neoforge.event.entity.living.LivingExperienceDropEvent
 import net.neoforged.neoforge.event.entity.player.AttackEntityEvent
 
-class EntityHandler implements BundleEntrypoint { // TODO: make armor stands killable in build mode
+class EntityHandler implements BundleEntrypoint {
     final static def ALLOWED_ENTITIES = [
         "minecraft:zombie"
     ]
@@ -45,6 +46,8 @@ class EntityHandler implements BundleEntrypoint { // TODO: make armor stands kil
                 !(it.entity instanceof ArmorStand) ||
                 !(it.entity.level() instanceof ServerLevel)
             ) return
+
+            ReflectionHelper.invoke((ArmorStand)it.entity, "showBreakingParticles")
             it.entity.kill((ServerLevel)it.entity.level())
         })
         BundleEvents.custom(AttackEntityEvent.class, {

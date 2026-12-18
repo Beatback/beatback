@@ -25,7 +25,6 @@ import net.minecraft.client.gui.screens.Screen
 import net.minecraft.client.input.MouseButtonEvent
 import net.minecraft.client.renderer.RenderPipelines
 import net.minecraft.network.chat.Component
-import net.minecraft.util.ARGB
 import net.neoforged.neoforge.client.event.ScreenEvent
 import org.jspecify.annotations.Nullable
 
@@ -36,15 +35,22 @@ class LevelSelectionScreen implements BundleEntrypoint {
     static final def SELECTED_LEVEL_LOCAL_VARIABLE_NAME = "selected_level_local"
     static final def SELECTED_LEVEL_UPDATE_AVAILABLE_VARIABLE_NAME = "selected_level_update_available"
     static final def FIRST_ONLINE_LEVEL_LOAD_VARIABLE_NAME = "first_online_level_load"
+    static final def SEARCH_SORT_TYPE_VARIABLE_NAME = "search_sort_type"
 
     static final def SEARCH_LOAD_COUNT_PER_EACH = 5
 
     static LevelSelectionList levelList
     static Integer prevTab
     static boolean loadingLevels = false
+    static SortType prevSortType = SortType.AUTHOR
 
     static LinkedHashMap<String, LevelSelectionList.Entry> retrievedOnlineLevelEntries = []
     static Thread updatingOnlineLevelsThread = null
+
+    enum SortType {
+        AUTHOR,
+        RECENTLY_RATED
+    }
 
     @Override
     void onLoad() {
@@ -77,6 +83,15 @@ class LevelSelectionScreen implements BundleEntrypoint {
             setListTab(tab, it.screen)
         })
         ClientEvents.tick {
+            if (!VariableHandler.variableExists(SEARCH_SORT_TYPE_VARIABLE_NAME)) VariableHandler.setVariable(SEARCH_SORT_TYPE_VARIABLE_NAME, "1")
+            def sortType = Integer.valueOf(VariableHandler.getVariable(SEARCH_SORT_TYPE_VARIABLE_NAME).value)
+            if (prevSortType.ordinal() != sortType && prevTab == 2) {
+                prevSortType = SortType.values()[sortType]
+                retrievedOnlineLevelEntries = []
+                setListTab(prevTab, null)
+                return
+            }
+
             if (!VariableHandler.variableExists(RELOAD_LEVELS_VARIABLE_NAME)) return
             VariableHandler.removeVariable(RELOAD_LEVELS_VARIABLE_NAME)
 
@@ -167,7 +182,7 @@ class LevelSelectionScreen implements BundleEntrypoint {
         updatingOnlineLevelsThread.start()
     }
     static void generateOnlineLevels() {
-        def levelJsons = GithubAuth.retrieveOnlineLevels({
+        def levelJsons = GithubAuth.retrieveOnlineLevels(prevSortType, {
             return (
                 !retrievedOnlineLevelEntries.keySet().contains(it) &&
                 (!levelList.searchBar || it.toLowerCase().contains(levelList.searchBar.toLowerCase()))

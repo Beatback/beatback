@@ -1,6 +1,6 @@
 package common.beatback.game.triggers.be
 
-
+import common.beatback.game.triggers.TriggerBuildHandler
 import common.beatback.lib.HelperFunctions
 import common.beatback.registry.BlockAndItemRegistry
 import net.minecraft.client.gui.GuiGraphicsExtractor
@@ -25,6 +25,7 @@ import net.minecraft.world.inventory.Slot
 import net.minecraft.world.item.BlockItem
 import net.minecraft.world.item.ItemStack
 import net.minecraft.world.level.Level
+import net.minecraft.world.level.block.entity.ChestBlockEntity
 import net.minecraft.world.level.block.state.BlockState
 import net.minecraft.world.level.storage.ValueInput
 import net.minecraft.world.level.storage.ValueOutput
@@ -104,7 +105,7 @@ class InventoryTriggerBlockEntity extends AbstractTriggerBlockEntity implements 
     @Override
     void setItem(int i, ItemStack stack) {
         def newStack = stack.copy()
-        newStack.setCount(1)
+//        newStack.setCount(1)
         items.set(i, newStack)
     }
 
@@ -139,7 +140,7 @@ class InventoryTriggerBlockEntity extends AbstractTriggerBlockEntity implements 
 
         @Override
         ItemStack quickMoveStack(Player player, int i) {
-            return blockEntity.removeItem(i, 1)
+            return blockEntity.removeItem(i, blockEntity.getItem(i).count())
         }
         @Override
         boolean stillValid(Player player) {
@@ -173,7 +174,7 @@ class InventoryTriggerBlockEntity extends AbstractTriggerBlockEntity implements 
 
             Slot slot = this.getSlot(slotIndex)
             ItemStack slotItem = carried.copy()
-            slotItem.setCount(1)
+//            slotItem.setCount(1)
             slot.set(slotItem)
             slot.setChanged()
         }

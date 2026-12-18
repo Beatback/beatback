@@ -5,11 +5,14 @@ import common.beatback.game.PlayerHandler
 import common.beatback.game.PracticeHandler
 import common.beatback.game.StartposHandler
 import common.beatback.game.triggers.TriggerPlayHandler
+import common.beatback.levels.gui.LevelEditingScreen
 import common.beatback.levels.gui.LevelSelectionScreen
 import common.beatback.levels.info.LevelInfo
 import common.beatback.levels.info.LevelRating
 import common.beatback.levels.info.TrackInfo
 import common.beatback.lib.HelperFunctions
+import common.beatback.lib.PhotonHelper
+import common.beatback.lib.ResourcePackLoader
 import common.beatback.lib.ShaderLoader
 import common.beatback.session.BeatbackData
 import de.keksuccino.fancymenu.customization.action.actions.level.EnterWorldAction
@@ -30,13 +33,16 @@ import net.minecraft.client.Minecraft
 import net.minecraft.client.gui.components.toasts.ToastManager
 import net.minecraft.client.gui.components.toasts.TutorialToast
 import net.minecraft.client.gui.screens.DeathScreen
+import net.minecraft.client.gui.screens.GenericMessageScreen
 import net.minecraft.client.gui.screens.LevelLoadingScreen
 import net.minecraft.client.gui.screens.Screen
 import net.minecraft.client.gui.screens.TitleScreen
 import net.minecraft.client.resources.sounds.SimpleSoundInstance
 import net.minecraft.client.sounds.AudioStream
+import net.minecraft.client.sounds.FiniteAudioStream
 import net.minecraft.client.sounds.JOrbisAudioStream
 import net.minecraft.core.BlockPos
+import net.minecraft.network.chat.Component
 import net.minecraft.network.protocol.game.ClientboundSetHeldSlotPacket
 import net.minecraft.sounds.SoundEvents
 import net.minecraft.sounds.SoundSource
@@ -54,6 +60,7 @@ class LevelLoader implements BundleEntrypoint { // TODO: fix chunks not loaded b
     static final def FM_DOWNLOADING_VARIABLE_NAME = "downloading_level"
     static final def FM_RESTART_VARIABLE_NAME = "restart_level"
     static final def FM_ENABLE_DEATH_SCREEN_VARIABLE_NAME = "enable_death_screen"
+    static final def FM_SAVE_TO_OPEN_AFTER_DISCONNECT_VARIABLE_NAME = "save_to_open_after_disconnect"
 
     static final def NO_DEATH_SCREEN_RESPAWN_DELAY = 250
     static final def DEFAULT_PLAY_RENDER_DIST = 16
@@ -131,13 +138,25 @@ class LevelLoader implements BundleEntrypoint { // TODO: fix chunks not loaded b
             StorageSourceManager.deleteInstance(currentlyOpenedInstance)
 
             FileIO.deleteDirectory(FileOrganizer.DEFAULT_SUBDIRS["cache"].resolve("${currentlyOpenedLevel}"))
-            def shaderPath = FileOrganizer.DEFAULT_SUBDIRS["cache"].resolve("${currentlyOpenedLevel}_shaders")
-            if (FileIO.exists(shaderPath)) FileIO.deleteDirectory(shaderPath)
-            def shaderConfigPath = FileOrganizer.DEFAULT_SUBDIRS["cache"].resolve("${currentlyOpenedLevel}_shaders.txt")
-            if (FileIO.exists(shaderConfigPath)) FileIO.delete(shaderConfigPath)
+//            def shaderPath = FileOrganizer.DEFAULT_SUBDIRS["cache"].resolve("${currentlyOpenedLevel}_shaders")
+//            if (FileIO.exists(shaderPath)) FileIO.deleteDirectory(shaderPath)
+//            def shaderConfigPath = FileOrganizer.DEFAULT_SUBDIRS["cache"].resolve("${currentlyOpenedLevel}_shaders.txt")
+//            if (FileIO.exists(shaderConfigPath)) FileIO.delete(shaderConfigPath)
 
             currentlyOpenedLevel = null
             currentlyOpenedInstance = null
+
+            if (restartingLevel) return
+
+            if (VariableHandler.variableExists(LevelEditingScreen.FM_EDITOR_TRANSFERRED_FROM_SAVE_VARIABLE_NAME)) VariableHandler.removeVariable(LevelEditingScreen.FM_EDITOR_TRANSFERRED_FROM_SAVE_VARIABLE_NAME)
+            ResourcePackLoader.unloadResourcePacks()
+            if (VariableHandler.variableExists(FM_SAVE_TO_OPEN_AFTER_DISCONNECT_VARIABLE_NAME)) {
+                def save = VariableHandler.getVariable(FM_SAVE_TO_OPEN_AFTER_DISCONNECT_VARIABLE_NAME).value
+                VariableHandler.removeVariable(FM_SAVE_TO_OPEN_AFTER_DISCONNECT_VARIABLE_NAME)
+                Minecraft.getInstance().execute {
+                    new EnterWorldAction().execute(save)
+                }
+            }
         }
         BundleEvents.custom(ScreenEvent.Opening.class, {
             if (
@@ -201,8 +220,8 @@ class LevelLoader implements BundleEntrypoint { // TODO: fix chunks not loaded b
 
         def mapPath = FileOrganizer.DEFAULT_SUBDIRS["cache"].resolve("${levelId}")
         if (FileIO.exists(mapPath)) FileIO.delete(mapPath)
-        def shadersPath = FileOrganizer.DEFAULT_SUBDIRS["cache"].resolve("${levelId}_shaders")
-        if (FileIO.exists(shadersPath)) FileIO.delete(shadersPath)
+//        def shadersPath = FileOrganizer.DEFAULT_SUBDIRS["cache"].resolve("${levelId}_shaders")
+//        if (FileIO.exists(shadersPath)) FileIO.delete(shadersPath)
 
         def levelZip = FileOrganizer.DEFAULT_SUBDIRS["levels"].resolve("${levelId}.bbmap")
         FileIO.saveZipEntry(
@@ -210,11 +229,11 @@ class LevelLoader implements BundleEntrypoint { // TODO: fix chunks not loaded b
             "level/",
             mapPath
         )
-        if (FileIO.listZip(levelZip).find {it == "shaders/"}) FileIO.saveZipEntry(
-            levelZip,
-            "shaders/",
-            shadersPath
-        )
+//        if (FileIO.listZip(levelZip).find {it == "shaders/"}) FileIO.saveZipEntry(
+//            levelZip,
+//            "shaders/",
+//            shadersPath
+//        )
 
         StorageSourceManager.ensureInstanced(instanceLevelId, StorageSourceManager.resolveWorldPath(FileOrganizer.DEFAULT_SUBDIRS["cache"], levelId))
         return instanceLevelId
@@ -223,7 +242,8 @@ class LevelLoader implements BundleEntrypoint { // TODO: fix chunks not loaded b
     static void openLevel(String levelId) {
         if (levelId == null) return
 
-        if (Minecraft.getInstance().level != null) Minecraft.getInstance().disconnect(new TitleScreen(), true)
+        def mc = Minecraft.getInstance()
+        if (mc.level != null) mc.disconnect(new TitleScreen(), true)
         StorageSourceManager.clearInstanced()
 
         currentlyOpenedLevel = levelId
@@ -233,7 +253,11 @@ class LevelLoader implements BundleEntrypoint { // TODO: fix chunks not loaded b
         BeatbackData.INSTANCE.tiltingLeft = false
         BeatbackData.INSTANCE.breakingBlocks = false
 
-        new EnterWorldAction().execute(currentlyOpenedInstance)
+        def packPath = FileOrganizer.DEFAULT_SUBDIRS["cache"].resolve("${currentlyOpenedLevel}/beatback_data/resourcepack")
+        if (FileIO.exists(packPath)) mc.setScreen(new GenericMessageScreen(Component.literal("Loading resource pack...")))
+        ResourcePackLoader.loadResourcePackFromPath(packPath, {
+            new EnterWorldAction().execute(currentlyOpenedInstance)
+        })
     }
     static void restartLevel() {
         if (currentlyOpenedLevel == null) return
@@ -257,11 +281,15 @@ class LevelLoader implements BundleEntrypoint { // TODO: fix chunks not loaded b
 
         dead = false
 
-        if (!restartingLevel) PracticeHandler.setPracticeMode(false)
+        if (!restartingLevel) {
+            TriggerPlayHandler.conditionCheckResults = [:]
+            PracticeHandler.setPracticeMode(false)
+        }
         PercentageHandler.addAttempt(currentlyOpenedLevel)
 
         HelperFunctions.setEnabledWorldCommands(server, false)
-        ShaderLoader.loadShaderFromPath(FileOrganizer.DEFAULT_SUBDIRS["cache"].resolve("${currentlyOpenedLevel}_shaders"))
+        ShaderLoader.loadShaderFromPath(FileOrganizer.DEFAULT_SUBDIRS["cache"].resolve("${currentlyOpenedLevel}/beatback_data/shaders"))
+        PhotonHelper.setPhotonDirectory(FileOrganizer.DEFAULT_SUBDIRS["cache"].resolve("${currentlyOpenedLevel}/beatback_data/photon"))
         player.setGameMode(GameType.SURVIVAL)
         player.inventory.selectedSlot = 0
         player.inventory.clearContent()
@@ -274,8 +302,8 @@ class LevelLoader implements BundleEntrypoint { // TODO: fix chunks not loaded b
 
         TriggerPlayHandler.calculateSortedTriggers()
         calculateAndSetStartposes()
-        if (StartposHandler.currentStartPos == 0 && !PracticeHandler.inPractice) TriggerPlayHandler.activateTriggersBeforeZ(player, 0)
         if (PracticeHandler.inPractice) PracticeHandler.teleportToLastCheckpoint()
+        if (StartposHandler.currentStartPos == 0 && !PracticeHandler.inPractice) TriggerPlayHandler.activateTriggersBeforeZ(player, 0)
         VariableHandler.setVariable(PracticeHandler.IN_SAFE_MODE_FM_VARIABLE_NAME, StartposHandler.currentStartPos > 0 || PracticeHandler.inPractice ? "1" : "0")
         PercentageHandler.calculateLevelTime()
 
@@ -309,22 +337,8 @@ class LevelLoader implements BundleEntrypoint { // TODO: fix chunks not loaded b
         def songPath = FileOrganizer.DEFAULT_SUBDIRS["cache"].resolve("${levelId}.${ext}")
 
         ALAudioClip clip = ALAudioClip.create()
-        AudioStream stream
-
-        switch (ext) {
-            case "mp3":
-                stream = new Mp3AudioStream(
-                    new ByteArrayInputStream(FileIO.readBytes(songPath))
-                )
-                break
-            case "ogg":
-                stream = new JOrbisAudioStream(
-                    new ByteArrayInputStream(FileIO.readBytes(songPath))
-                )
-                break
-            default:
-                return
-        }
+        FiniteAudioStream stream = HelperFunctions.getAudioFileStream(songPath)
+        if (stream == null) return
 
         clip.setStaticBuffer(
             new ALAudioBuffer(stream.readAll(), stream.getFormat())
@@ -336,23 +350,7 @@ class LevelLoader implements BundleEntrypoint { // TODO: fix chunks not loaded b
     }
     static void playLevelSong(Integer offsetInTicks) {
         if (currentlyPlayingSong == null) return
-        Float secondsOffset = offsetInTicks / 20 // TODO: account for TPS?? does this even need it
-
-        int source = ReflectionHelper.getFieldValue(currentlyPlayingSong, "source")
-        int buffer = AL11.alGetSourcei(source, AL11.AL_BUFFER)
-        def duration = getBufferDuration(buffer)
-
-        if (duration < secondsOffset) {
-            currentlyPlayingSong.stop()
-            return
-        }
-        else AL11.alSourcef(source, AL11.AL_SEC_OFFSET, secondsOffset)
-
-        currentlyPlayingSong.setVolume(Minecraft.getInstance().options.getSoundSourceVolume(SoundSource.MUSIC)) // TODO: replace main menu music
-        currentlyPlayingSong.play()
-    }
-    static Double getBufferDuration(int buffer) {
-        return (AL11.alGetBufferi(buffer, AL11.AL_SIZE) * 8) / (AL11.alGetBufferi(buffer, AL11.AL_CHANNELS) * AL11.alGetBufferi(buffer, AL11.AL_BITS)) / AL11.alGetBufferi(buffer, AL11.AL_FREQUENCY)
+        HelperFunctions.playSongWithOffset(currentlyPlayingSong, offsetInTicks)
     }
     static void stopLevelSong() {
         if (currentlyPlayingSong == null) return

@@ -1,16 +1,16 @@
 package common.beatback.levels
 
-import com.google.gson.JsonArray
+
 import com.google.gson.JsonElement
 import com.google.gson.JsonObject
 import com.google.gson.JsonParser
 import com.sun.net.httpserver.HttpServer
 import common.beatback.levels.gui.LevelListWidget
 import common.beatback.levels.gui.LevelSelectionScreen
+import common.beatback.levels.gui.LevelSelectionScreen.SortType
 import common.beatback.lib.HelperFunctions
 
 import de.keksuccino.fancymenu.customization.variables.VariableHandler
-import de.luckymcdev.foundryengine.Common
 import de.luckymcdev.foundryengine.event.common.BundleEvents
 import de.luckymcdev.foundryengine.script.common.BundleEntrypoint
 import de.luckymcdev.foundryengine.util.common.FileIO
@@ -166,6 +166,9 @@ class GithubAuth implements BundleEntrypoint {
             VariableHandler.setVariable(LevelLoader.FM_DOWNLOADING_VARIABLE_NAME, "0")
         }).start()
     }
+    static JsonObject getRatingsFromGithub() {
+        return JsonParser.parseString(getGithubRawFile("${LEVELS_REPO}/refs/heads/main/ratings.json")).getAsJsonObject()
+    }
     static JsonObject postToGithubApi(String endpoint, @Nullable String params, @Nullable String method) {
         if (params == null) params = "{}"
         if (method == null) method = "POST"
@@ -197,11 +200,26 @@ class GithubAuth implements BundleEntrypoint {
             .getAsString()
         return getGithubApiData("repos/${LEVELS_REPO}/git/trees/${levelsTreeSha}")
     }
-    static ArrayList<Pair<String, JsonObject>> retrieveOnlineLevels(@Nullable Function<String, Boolean> filter, @Nullable Integer max) {
+    static ArrayList<Pair<String, JsonObject>> retrieveOnlineLevels(@Nullable SortType sortType, @Nullable Function<String, Boolean> filter, @Nullable Integer max) {
         ArrayList<Pair<String, JsonObject>> levels = []
 
-        def infoFiles = getLevelsInfoTree().get("tree").getAsJsonArray().toList()
-        ArrayList<JsonElement> filteredInfoFiles = infoFiles.reversed().findAll {
+        if (sortType == null) sortType = SortType.AUTHOR
+        if (filter == null) filter = {String it -> true}
+
+        def infoFiles
+        switch (sortType) {
+            case SortType.AUTHOR:
+                infoFiles = getLevelsInfoTree().get("tree").getAsJsonArray().toList()
+                break
+            case SortType.RECENTLY_RATED:
+                infoFiles = getRatingsFromGithub().keySet().collect({
+                    def obj = new JsonObject()
+                    obj.addProperty("path", "${it}.json")
+                    return obj
+                }).reversed()
+                break
+        }
+        ArrayList<JsonElement> filteredInfoFiles = infoFiles.findAll {
             def fName = it.getAsJsonObject().get("path").getAsString()
             return (
                 fName.endsWith(".json") &&
@@ -217,12 +235,18 @@ class GithubAuth implements BundleEntrypoint {
             def level = JsonParser.parseString(
                 getGithubRawFile("${LEVELS_REPO}/refs/heads/main/info/${fName}")
             ).getAsJsonObject()
-            levels.push(new Pair(id, level))
+            levels.add(new Pair(id, level))
         }
         return levels
     }
+    static ArrayList<Pair<String, JsonObject>> retrieveOnlineLevels(@Nullable SortType sortType, @Nullable Function<String, Boolean> filter) {
+        return retrieveOnlineLevels(sortType, filter, null)
+    }
+    static ArrayList<Pair<String, JsonObject>> retrieveOnlineLevels(@Nullable SortType sortType) {
+        return retrieveOnlineLevels(sortType, null)
+    }
     static ArrayList<Pair<String, JsonObject>> retrieveOnlineLevels(@Nullable Function<String, Boolean> filter) {
-        return retrieveOnlineLevels(filter, null)
+        return retrieveOnlineLevels(null, filter)
     }
     static ArrayList<Pair<String, JsonObject>> retrieveOnlineLevels() {
         return retrieveOnlineLevels(null)

@@ -1,5 +1,6 @@
 package common.beatback.levels.gui
 
+import com.google.errorprone.annotations.Var
 import com.google.gson.JsonParser
 import common.beatback.levels.FileOrganizer
 import common.beatback.levels.GithubAuth
@@ -13,6 +14,7 @@ import common.beatback.lib.HelperFunctions
 import common.beatback.session.BeatbackData
 import common.beatback.session.BeatbackSession
 import common.beatback.session.BeatbackSessionInstantiator
+import de.keksuccino.fancymenu.customization.action.actions.level.EnterWorldAction
 import de.keksuccino.fancymenu.customization.customgui.CustomGuiBaseScreen
 import de.keksuccino.fancymenu.customization.variables.VariableHandler
 import de.luckymcdev.foundryengine.Common
@@ -24,6 +26,7 @@ import de.luckymcdev.foundryengine.util.common.ReflectionHelper
 import net.minecraft.client.Minecraft
 import net.minecraft.client.gui.components.toasts.SystemToast
 import net.minecraft.client.gui.screens.GenericMessageScreen
+import net.minecraft.client.gui.screens.TitleScreen
 import net.minecraft.network.chat.Component
 import net.minecraft.world.level.LevelSettings
 import net.minecraft.world.level.storage.LevelStorageSource
@@ -45,6 +48,7 @@ class LevelEditingScreen implements BundleEntrypoint {
     final static FM_LEVEL_UPLOAD_BLOCKER_VARIABLE_NAME = "level_upload_blocker"
     final static FM_LEVEL_EXPORT_BLOCKER_VARIABLE_NAME = "level_export_blocker"
     final static FM_LEVEL_UPLOADED_VARIABLE_NAME = "level_uploaded"
+    final static FM_EDITOR_TRANSFERRED_FROM_SAVE_VARIABLE_NAME = "editor_transferred_from_save"
 
     static Path savePath
     static Path infoJsonFile
@@ -121,6 +125,7 @@ class LevelEditingScreen implements BundleEntrypoint {
                     readLevelData()
                     def exportedLevelPath = exportLevel(false)
 
+                    VariableHandler.setVariable(FM_EDITOR_TRANSFERRED_FROM_SAVE_VARIABLE_NAME, HelperFunctions.getCurrentWorldId())
                     mc.execute {
                         LevelLoader.openLevel(exportedLevelPath.fileName.toString().replace(".${FileOrganizer.MAP_EXT}", ""))
                     }
@@ -202,7 +207,11 @@ class LevelEditingScreen implements BundleEntrypoint {
         }
 
         FileIO.list(savePath).forEach {
-            FileIO.copy(it, cachePath.resolve(it.getFileName()))
+            def fName = it.getFileName().toString()
+            if (FileOrganizer.CACHED_FILES.contains(fName)) {
+                FileIO.copy(it, cachePath.resolve(fName))
+                FileIO.delete(levelPath.resolve("beatback_data/${fName}"))
+            }
         }
 
         def cacheZipPath = FileOrganizer.DEFAULT_SUBDIRS["cache"].resolve("_new_level_export.zip")
