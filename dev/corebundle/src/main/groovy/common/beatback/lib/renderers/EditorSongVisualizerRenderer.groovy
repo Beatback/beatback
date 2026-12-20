@@ -43,6 +43,7 @@ class EditorSongVisualizerRenderer implements BundleEntrypoint {
     @Override
     void onLoad() {
         ClientEvents.tick {
+            if (!BeatbackData.INSTANCE.buildMode) return
             while (KeybindRegistry.INSTANCED_KEYBINDS.get("preview_song_in_editor").consumeClick()) toggleSong()
         }
         ClientEvents.loggedOut {

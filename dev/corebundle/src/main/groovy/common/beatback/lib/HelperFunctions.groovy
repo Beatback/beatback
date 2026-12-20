@@ -39,6 +39,8 @@ import org.jspecify.annotations.Nullable
 import org.lwjgl.openal.AL11
 
 import java.net.http.HttpClient
+import java.nio.file.FileSystemException
+import java.nio.file.Files
 import java.nio.file.Path
 
 class HelperFunctions {
@@ -187,6 +189,20 @@ class HelperFunctions {
 //        }
 //        return builder.toString()
 //    }
+
+    static void createSymlinkOrJunction(Path link, Path target) {
+        try {
+            Files.createSymbolicLink(link, target)
+        } catch (FileSystemException e) { // Bill Gates can go suck a dick
+            String[] cmd = [
+                "mklink",
+                "/J",
+                "\"" + link.toString() + "\"",
+                "\"" + target.toString() + "\""
+            ]
+            Runtime.getRuntime().exec(cmd)
+        }
+    }
 
     static Path findSongInSubdir(Path subdir) {
         return findSongInSubdir(subdir, null)

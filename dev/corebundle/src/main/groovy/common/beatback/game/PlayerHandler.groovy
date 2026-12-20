@@ -40,6 +40,7 @@ import net.neoforged.neoforge.client.event.MovementInputUpdateEvent
 import net.neoforged.neoforge.client.event.ScreenEvent
 import net.neoforged.neoforge.client.event.ViewportEvent
 import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent
+import nl.requios.effortlessbuilding.screen.RadialMenu
 
 class PlayerHandler implements BundleEntrypoint {
     final static def HITBOX_ERROR_CORRECTION = 0.26
@@ -244,7 +245,10 @@ class PlayerHandler implements BundleEntrypoint {
             if (
                 LevelLoader.currentlyOpenedInstance == null ||
                 BeatbackData.INSTANCE.buildMode ||
-                !(it.getNewScreen() instanceof InventoryScreen)
+                (
+                    !(it.getNewScreen() instanceof InventoryScreen) &&
+                    !(it.getNewScreen() instanceof RadialMenu)
+                )
             ) return
             it.setCanceled(true)
         })

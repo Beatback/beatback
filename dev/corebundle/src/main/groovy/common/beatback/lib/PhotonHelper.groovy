@@ -40,7 +40,7 @@ class PhotonHelper implements BundleEntrypoint {
             return
         }
 
-        Files.createSymbolicLink(photonRoot, path)
+        HelperFunctions.createSymlinkOrJunction(photonRoot, path)
         FXHelper.clearCache()
     }
 }
