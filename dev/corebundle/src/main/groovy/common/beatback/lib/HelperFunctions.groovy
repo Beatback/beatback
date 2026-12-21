@@ -195,12 +195,14 @@ class HelperFunctions {
             Files.createSymbolicLink(link, target)
         } catch (FileSystemException e) { // Bill Gates can go suck a dick
             String[] cmd = [
+                "cmd.exe",
+                "/c",
                 "mklink",
                 "/J",
-                "\"" + link.toString() + "\"",
-                "\"" + target.toString() + "\""
+                link.toString(),
+                target.toString()
             ]
-            Runtime.getRuntime().exec(cmd)
+            Runtime.getRuntime().exec(cmd).waitFor()
         }
     }
 
