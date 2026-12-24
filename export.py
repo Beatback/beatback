@@ -13,15 +13,15 @@ ver = [i for i in open(f"src/main/resources/{TOML_FILE}").readlines() if i.repla
 chdir(path.dirname(path.abspath(__file__)))
 with open(VERSION_FILE, "w+") as f: f.write(ver)
 
-# ogpakku = open(PAKKU_FILE).read()
-# pakku = loads(ogpakku)
-# pakku["version"] = ver
-# with open(PAKKU_FILE, "w+") as f: dump(pakku, f)
+ogpakku = open(PAKKU_FILE).read()
+pakku = loads(ogpakku)
+pakku["version"] = ver
+with open(PAKKU_FILE, "w+") as f: dump(pakku, f)
 
-# ogoptions = open(FM_CONFIG_FILE).read()
-# changedoptions = ogoptions.replace("B:modpack_mode = 'false';", "B:modpack_mode = 'true';").replace("B:show_customization_overlay = 'true';", "B:show_customization_overlay = 'false';")
-# with open(FM_CONFIG_FILE, "w+") as f: f.write(changedoptions)
+ogoptions = open(FM_CONFIG_FILE).read()
+changedoptions = ogoptions.replace("B:modpack_mode = 'false';", "B:modpack_mode = 'true';").replace("B:show_customization_overlay = 'true';", "B:show_customization_overlay = 'false';")
+with open(FM_CONFIG_FILE, "w+") as f: f.write(changedoptions)
 
-# system("java -jar pakku.jar export")
-# with open(PAKKU_FILE, "w+") as f: f.write(ogpakku)
-# with open(FM_CONFIG_FILE, "w+") as f: f.write(ogoptions)
+system("java -jar pakku.jar export")
+with open(PAKKU_FILE, "w+") as f: f.write(ogpakku)
+with open(FM_CONFIG_FILE, "w+") as f: f.write(ogoptions)
