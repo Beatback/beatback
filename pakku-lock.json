@@ -285,30 +285,43 @@
             ]
         },
         {
-            "pakku_id": "JxFuTZXKeaUryi35",
+            "pakku_id": "dohPgrNA4aV7zbdL",
+            "pakku_links": [
+                "SUr7HBSe3XwBxw8B"
+            ],
             "type": "MOD",
             "slug": {
-                "github": "LuckyMcDev/FoundryEngine"
+                "curseforge": "foundry-engine"
             },
             "name": {
-                "github": "FoundryEngine"
+                "curseforge": "Foundry Engine"
             },
             "id": {
-                "github": "1177065895"
+                "curseforge": "1605117"
             },
             "files": [
                 {
-                    "type": "github",
-                    "file_name": "foundryengine-26.1-0.2.6-alpha.jar",
-                    "release_type": "release",
-                    "url": "https://github.com/LuckyMcDev/FoundryEngine/releases/download/v0.2.6-26.1/foundryengine-26.1-0.2.6-alpha.jar",
-                    "id": "850924622",
-                    "parent_id": "1177065895",
+                    "type": "curseforge",
+                    "file_name": "foundryengine-26.1-0.2.7-alpha.jar",
+                    "mc_versions": [
+                        "26.1.2"
+                    ],
+                    "loaders": [
+                        "neoforge"
+                    ],
+                    "release_type": "alpha",
+                    "url": "https://edge.forgecdn.net/files/10325/883/foundryengine-26.1-0.2.7-alpha.jar",
+                    "id": "10325883",
+                    "parent_id": "1605117",
                     "hashes": {
-                        "sha256": "58c5d7a34c3e9f579a4b92529fa987129409e19b7e5ab1a10b9af6cac41bd0f6"
+                        "sha1": "e7cd294006b30b1ef9eb4a411291a5ef5d66c012",
+                        "md5": "7cf2336679d41f2a16a8c55fcce73248"
                     },
-                    "size": 25100009,
-                    "date_published": "2026-12-08T14:56:37Z"
+                    "required_dependencies": [
+                        "1524200"
+                    ],
+                    "size": 26538819,
+                    "date_published": "2026-12-15T13:29:50.460Z"
                 }
             ]
         },

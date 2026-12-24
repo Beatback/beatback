@@ -8,7 +8,9 @@ import de.luckymcdev.foundryengine.script.common.BundleEntrypoint
 import de.luckymcdev.foundryengine.util.common.FileIO
 
 import java.nio.file.Files
+import java.nio.file.NoSuchFileException
 import java.nio.file.Path
+import java.util.logging.Logger
 
 class PhotonHelper implements BundleEntrypoint {
     @Override
@@ -40,7 +42,11 @@ class PhotonHelper implements BundleEntrypoint {
             return
         }
 
-        HelperFunctions.createSymlinkOrJunction(photonRoot, path)
-        FXHelper.clearCache()
+        try {
+            HelperFunctions.createSymlinkOrJunction(photonRoot, path)
+            FXHelper.clearCache()
+        } catch (NoSuchFileException e) {
+            println("[Beatback/ERROR] Photon disabled due to a Windows-specific bug")
+        }
     }
 }
