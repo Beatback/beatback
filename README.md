@@ -8,7 +8,7 @@
 
 # NOTICE
 
-**THIS MODPACK IS IN EARLY ACCESS!** If you encounter any bugs, please report them on the dedicated [Discord](https://discord.gg/GJUKDKGVVp) or on the [GitHub](https://github.com/Beatback/beatback). The plan is that the first version of non-early access will be released as version 1.0, and that will only happen when all of the official levels for the first official levelpack are made, and all of the important bugs are fixed in the process along with all of the necessary features being added.
+**THIS MODPACK IS IN EARLY ACCESS!** If you encounter any bugs, please report them on the dedicated [Discord](https://discord.gg/GJUKDKGVVp) or on the [GitHub](https://github.com/Beatback/beatback). The plan is that the first version of non-early access will be released as version 1.0, and that will only happen when all of the official levels for the first official levelpack are made and all of the important bugs are fixed in the process along with all of the necessary features being added.
 
 # Beatback
 
@@ -16,7 +16,7 @@ Beatback is a gimmick modpack repurposing vanilla Minecraft's mechanic into a rh
 
 This pack is heavily inspired by rhythm games such as [Geometry Dash](https://store.steampowered.com/app/322170/Geometry_Dash) and [Beat Saber](https://store.steampowered.com/app/620980/Beat\_Saber) in the way where, similarly to those games, you are able to see your skill progress in real time. Attempt new challenges, whether it be through playing official levelpacks, custom levels created by the community, or creating your own ones! See yourself improve and completely decimate levels that previously looked impossible. Push your abilities to the maximum and become a top player, or pick simpler levels and enjoy the way creators chose to represent their favorite songs through gameplay. There is truly no one way to play Beatback!
 
-The project is constantly getting updates with more official levels, editor features, and quality of life improvements. To keep track of them and connect with the wider community of pack's players and creator, as well as see when new levels get released, join [the official Beatback Discord server](https://discord.gg/GJUKDKGVVp)! We'd appriciate seeing you there ;)
+The project is constantly getting updates with more official levels, editor features, and quality of life improvements. To keep track of them and connect with the wider community of the pack's players and creator, as well as see when new levels get released, join [the official Beatback Discord server](https://discord.gg/GJUKDKGVVp)! We'd appreciate seeing you there ;)
 
 ## Credits
 
