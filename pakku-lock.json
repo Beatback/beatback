@@ -1816,15 +1816,12 @@
             ]
         },
         {
-            "pakku_id": "GRZhyiaLLmX0zDLf",
+            "pakku_id": "1QyliVOL4UKX2uqv",
             "pakku_links": [
-                "KY1T0wWdzWPes3i5",
-                "k5galVqB9FjrHzmC",
-                "lYNgz7bE3WtnABDE",
-                "1Qqtx2vctCNlq7Pz"
+                "lYNgz7bE3WtnABDE"
             ],
             "type": "MOD",
-            "side": "CLIENT",
+            "side": "BOTH",
             "slug": {
                 "curseforge": "spiffyhud",
                 "modrinth": "spiffyhud"
@@ -1839,54 +1836,54 @@
             },
             "files": [
                 {
-                    "type": "curseforge",
-                    "file_name": "spiffyhud_neoforge_3.2.0_MC_26.1.2.jar",
-                    "mc_versions": [
-                        "26.1.2"
-                    ],
-                    "loaders": [
-                        "neoforge"
-                    ],
-                    "release_type": "release",
-                    "url": "https://edge.forgecdn.net/files/10066/639/spiffyhud_neoforge_3.2.0_MC_26.1.2.jar",
-                    "id": "10066639",
-                    "parent_id": "483885",
-                    "hashes": {
-                        "sha1": "6957debc9143cd0491e20b8cb83c7865bc7901da",
-                        "md5": "eb68c8144dce2b0a94c7316a9e1803d2"
-                    },
-                    "required_dependencies": [
-                        "938643",
-                        "367706",
-                        "410295"
-                    ],
-                    "size": 844282,
-                    "date_published": "2026-12-05T19:23:16.403Z"
-                },
-                {
                     "type": "modrinth",
-                    "file_name": "spiffyhud_neoforge_3.2.0_MC_26.1.2.jar",
+                    "file_name": "spiffyhud_neoforge_3.1.2_MC_26.1.1-26.1.2.jar",
                     "mc_versions": [
+                        "26.1.1",
                         "26.1.2"
                     ],
                     "loaders": [
                         "neoforge"
                     ],
                     "release_type": "release",
-                    "url": "https://cdn.modrinth.com/data/wtOPHICQ/versions/dgs6Mxms/spiffyhud_neoforge_3.2.0_MC_26.1.2.jar",
-                    "id": "dgs6Mxms",
+                    "url": "https://cdn.modrinth.com/data/wtOPHICQ/versions/fC5x4B2P/spiffyhud_neoforge_3.1.2_MC_26.1.1-26.1.2.jar",
+                    "id": "fC5x4B2P",
                     "parent_id": "wtOPHICQ",
                     "hashes": {
-                        "sha512": "68a1d9a9cc282c398ffaeaa9221caae3ea9a37a63aea3cab941a5179af75c9a769454218c131e271a286ddd2f9b1e932b510532062feb663d2f35c059dd9e7f1",
-                        "sha1": "6957debc9143cd0491e20b8cb83c7865bc7901da"
+                        "sha512": "b30bd41796b1c1ff8abb68f80895649eb7d33a0c4298cabd383d41ab6b7fc62d934ded639b72f26561a4da28c21dbd774a2c3d9a717d6192b2d993c1da00a3c1",
+                        "sha1": "5a80f9b958b391dd5aa244693e0da024283221ba"
                     },
                     "required_dependencies": [
-                        "CVT4pFB2",
                         "Wq5SjeWM",
                         "J81TRJWm"
                     ],
-                    "size": 844282,
-                    "date_published": "2026-12-05T19:23:15.183112Z"
+                    "size": 660595,
+                    "date_published": "2026-05-03T15:04:57.964844Z"
+                },
+                {
+                    "type": "curseforge",
+                    "file_name": "spiffyhud_neoforge_3.1.2_MC_26.1.1-26.1.2.jar",
+                    "mc_versions": [
+                        "26.1.1",
+                        "26.1.2"
+                    ],
+                    "loaders": [
+                        "neoforge"
+                    ],
+                    "release_type": "release",
+                    "url": "https://edge.forgecdn.net/files/8032/860/spiffyhud_neoforge_3.1.2_MC_26.1.1-26.1.2.jar",
+                    "id": "8032860",
+                    "parent_id": "483885",
+                    "hashes": {
+                        "sha1": "5a80f9b958b391dd5aa244693e0da024283221ba",
+                        "md5": "2d2b990049199f16939b7af80e8c8a32"
+                    },
+                    "required_dependencies": [
+                        "410295",
+                        "367706"
+                    ],
+                    "size": 660595,
+                    "date_published": "2026-05-03T15:04:51.880Z"
                 }
             ]
         },
