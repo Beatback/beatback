@@ -46,7 +46,8 @@ class PhotonHelper implements BundleEntrypoint {
             HelperFunctions.createSymlinkOrJunction(photonRoot, path)
             FXHelper.clearCache()
         } catch (NoSuchFileException e) {
-            println("[Beatback/ERROR] Photon disabled due to a Windows-specific bug")
+            println("[Beatback/ERROR] Photon disabled due to a Windows-specific bug:")
+            e.printStackTrace()
         }
     }
 }
