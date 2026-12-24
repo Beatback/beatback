@@ -70,9 +70,10 @@
             ]
         },
         {
-            "pakku_id": "GdofGTLum3LWqpBN",
+            "pakku_id": "NGz3NNVBjDOBDGoJ",
             "pakku_links": [
-                "CufWgsWEczRVc7AF"
+                "CufWgsWEczRVc7AF",
+                "JbxTdaWvYqCO6d5n"
             ],
             "type": "MOD",
             "side": "CLIENT",
@@ -90,31 +91,8 @@
             },
             "files": [
                 {
-                    "type": "curseforge",
-                    "file_name": "drippyloadingscreen-earlywindow_neoforge_3.2.1_MC_26.1.2.jar",
-                    "mc_versions": [
-                        "26.1.2"
-                    ],
-                    "loaders": [
-                        "neoforge"
-                    ],
-                    "release_type": "release",
-                    "url": "https://edge.forgecdn.net/files/10238/431/drippyloadingscreen-earlywindow_neoforge_3.2.1_MC_26.1.2.jar",
-                    "id": "10238431",
-                    "parent_id": "1390924",
-                    "hashes": {
-                        "sha1": "06545e699c42c9e9e2087f749a7f7e3c7aa463b7",
-                        "md5": "e194b4dd4c1e4f93be7f2367a66500bc"
-                    },
-                    "required_dependencies": [
-                        "511770"
-                    ],
-                    "size": 247757,
-                    "date_published": "2026-12-12T05:13:06.860Z"
-                },
-                {
                     "type": "modrinth",
-                    "file_name": "drippyloadingscreen-earlywindow_neoforge_3.2.1_MC_26.1.2.jar",
+                    "file_name": "drippyloadingscreen-earlywindow_neoforge_3.1.5_MC_26.1.2.jar",
                     "mc_versions": [
                         "26.1.2"
                     ],
@@ -122,27 +100,51 @@
                         "neoforge"
                     ],
                     "release_type": "release",
-                    "url": "https://cdn.modrinth.com/data/k3TlcLvL/versions/jylr3orj/drippyloadingscreen-earlywindow_neoforge_3.2.1_MC_26.1.2.jar",
-                    "id": "jylr3orj",
+                    "url": "https://cdn.modrinth.com/data/k3TlcLvL/versions/TApNaR98/drippyloadingscreen-earlywindow_neoforge_3.1.5_MC_26.1.2.jar",
+                    "id": "TApNaR98",
                     "parent_id": "k3TlcLvL",
                     "hashes": {
-                        "sha512": "99dca058ac6cf7d2e3ed5bf25fd2397c9778f04291384708f23f9c3443b06287b161bcb762d309aeae83cfe5e7e5342398b889e5382ec77d47a5d29aa8c1e0ab",
-                        "sha1": "06545e699c42c9e9e2087f749a7f7e3c7aa463b7"
+                        "sha512": "798fc0e52568eee4509cdc7564e5586c4c193b47e7cd380500ce66eada496d15ac3a0d21ffbbfdf2576428c6183530a0fd8f5c11137bb17b1b87672c77866bf0",
+                        "sha1": "d91a4b796dbc4decc9fd337b534616b035533e12"
                     },
                     "required_dependencies": [
                         "v3CYg2V9"
                     ],
-                    "size": 247757,
-                    "date_published": "2026-12-12T05:13:06.175515Z"
+                    "size": 137706,
+                    "date_published": "2026-08-01T08:40:05.722778Z"
+                },
+                {
+                    "type": "curseforge",
+                    "file_name": "drippyloadingscreen-earlywindow_neoforge_3.1.5_MC_26.1.2.jar",
+                    "mc_versions": [
+                        "26.1.2"
+                    ],
+                    "loaders": [
+                        "neoforge"
+                    ],
+                    "release_type": "release",
+                    "url": "https://edge.forgecdn.net/files/8552/924/drippyloadingscreen-earlywindow_neoforge_3.1.5_MC_26.1.2.jar",
+                    "id": "8552924",
+                    "parent_id": "1390924",
+                    "hashes": {
+                        "sha1": "d91a4b796dbc4decc9fd337b534616b035533e12",
+                        "md5": "0122a08474d5284e9ac77d60494333c5"
+                    },
+                    "required_dependencies": [
+                        "511770"
+                    ],
+                    "size": 137706,
+                    "date_published": "2026-08-01T08:40:06.633Z"
                 }
             ]
         },
         {
-            "pakku_id": "CufWgsWEczRVc7AF",
+            "pakku_id": "JbxTdaWvYqCO6d5n",
             "pakku_links": [
                 "k5galVqB9FjrHzmC",
                 "KY1T0wWdzWPes3i5",
-                "lYNgz7bE3WtnABDE"
+                "lYNgz7bE3WtnABDE",
+                "1Qqtx2vctCNlq7Pz"
             ],
             "type": "MOD",
             "side": "CLIENT",
@@ -160,8 +162,8 @@
             },
             "files": [
                 {
-                    "type": "curseforge",
-                    "file_name": "drippyloadingscreen_neoforge_3.2.1_MC_26.1.2.jar",
+                    "type": "modrinth",
+                    "file_name": "drippyloadingscreen_neoforge_3.1.5_MC_26.1.2.jar",
                     "mc_versions": [
                         "26.1.2"
                     ],
@@ -169,45 +171,45 @@
                         "neoforge"
                     ],
                     "release_type": "release",
-                    "url": "https://edge.forgecdn.net/files/10238/430/drippyloadingscreen_neoforge_3.2.1_MC_26.1.2.jar",
-                    "id": "10238430",
+                    "url": "https://cdn.modrinth.com/data/v3CYg2V9/versions/DRbhrjs3/drippyloadingscreen_neoforge_3.1.5_MC_26.1.2.jar",
+                    "id": "DRbhrjs3",
+                    "parent_id": "v3CYg2V9",
+                    "hashes": {
+                        "sha512": "5aa6a5b4827981d56b7e06e56506f5d01be96f343ff457d87ff38c416a03fd8234cf7ed5375d9d31b66bfa0c8eb3bc20379283548996a02c8157a6e997ebcd65",
+                        "sha1": "43f884203e0faf22a7571765d61074b317b8c714"
+                    },
+                    "required_dependencies": [
+                        "Wq5SjeWM",
+                        "CVT4pFB2",
+                        "J81TRJWm"
+                    ],
+                    "size": 178612,
+                    "date_published": "2026-08-01T08:40:03.305039Z"
+                },
+                {
+                    "type": "curseforge",
+                    "file_name": "drippyloadingscreen_neoforge_3.1.5_MC_26.1.2.jar",
+                    "mc_versions": [
+                        "26.1.2"
+                    ],
+                    "loaders": [
+                        "neoforge"
+                    ],
+                    "release_type": "release",
+                    "url": "https://edge.forgecdn.net/files/8552/922/drippyloadingscreen_neoforge_3.1.5_MC_26.1.2.jar",
+                    "id": "8552922",
                     "parent_id": "511770",
                     "hashes": {
-                        "sha1": "5122bad6b0fe2b8b6c5af7402dff9eff81b320e1",
-                        "md5": "6b3f2942550351d84f0fdd41a4796727"
+                        "sha1": "43f884203e0faf22a7571765d61074b317b8c714",
+                        "md5": "b70e9e43d2f23e3660f1d734136258bb"
                     },
                     "required_dependencies": [
                         "367706",
-                        "938643",
-                        "410295"
+                        "410295",
+                        "938643"
                     ],
-                    "size": 290115,
-                    "date_published": "2026-12-12T05:13:05.020Z"
-                },
-                {
-                    "type": "modrinth",
-                    "file_name": "drippyloadingscreen_neoforge_3.2.1_MC_26.1.2.jar",
-                    "mc_versions": [
-                        "26.1.2"
-                    ],
-                    "loaders": [
-                        "neoforge"
-                    ],
-                    "release_type": "release",
-                    "url": "https://cdn.modrinth.com/data/v3CYg2V9/versions/BDANnI9Y/drippyloadingscreen_neoforge_3.2.1_MC_26.1.2.jar",
-                    "id": "BDANnI9Y",
-                    "parent_id": "v3CYg2V9",
-                    "hashes": {
-                        "sha512": "171461cb387a7ac213d55ba445123301cc8495ea3412389cb67e130be0116ffdc2c48fa1224f48e87520e7d20f20bd0497a08726bcaf9c5456546545117ca2c9",
-                        "sha1": "5122bad6b0fe2b8b6c5af7402dff9eff81b320e1"
-                    },
-                    "required_dependencies": [
-                        "CVT4pFB2",
-                        "J81TRJWm",
-                        "Wq5SjeWM"
-                    ],
-                    "size": 290115,
-                    "date_published": "2026-12-12T05:13:04.332145Z"
+                    "size": 178612,
+                    "date_published": "2026-08-01T08:40:04.353Z"
                 }
             ]
         },
@@ -273,13 +275,13 @@
             ]
         },
         {
-            "pakku_id": "k5galVqB9FjrHzmC",
+            "pakku_id": "1Qqtx2vctCNlq7Pz",
             "pakku_links": [
-                "lYNgz7bE3WtnABDE",
-                "KY1T0wWdzWPes3i5"
+                "KY1T0wWdzWPes3i5",
+                "lYNgz7bE3WtnABDE"
             ],
             "type": "MOD",
-            "side": "CLIENT",
+            "side": "BOTH",
             "slug": {
                 "curseforge": "fancymenu",
                 "modrinth": "fancymenu"
@@ -294,32 +296,8 @@
             },
             "files": [
                 {
-                    "type": "curseforge",
-                    "file_name": "fancymenu_neoforge_3.11.2_MC_26.1.2.jar",
-                    "mc_versions": [
-                        "26.1.2"
-                    ],
-                    "loaders": [
-                        "neoforge"
-                    ],
-                    "release_type": "release",
-                    "url": "https://edge.forgecdn.net/files/10203/580/fancymenu_neoforge_3.11.2_MC_26.1.2.jar",
-                    "id": "10203580",
-                    "parent_id": "367706",
-                    "hashes": {
-                        "sha1": "4046a5a297a1509e37e542f1a5a48f3b184efb8d",
-                        "md5": "3acf91c63b622e43d1581ade27fdddf1"
-                    },
-                    "required_dependencies": [
-                        "410295",
-                        "938643"
-                    ],
-                    "size": 37997362,
-                    "date_published": "2026-12-10T22:00:48.673Z"
-                },
-                {
                     "type": "modrinth",
-                    "file_name": "fancymenu_neoforge_3.11.2_MC_26.1.2.jar",
+                    "file_name": "fancymenu_neoforge_3.9.9_MC_26.1.2.jar",
                     "mc_versions": [
                         "26.1.2"
                     ],
@@ -327,19 +305,43 @@
                         "neoforge"
                     ],
                     "release_type": "release",
-                    "url": "https://cdn.modrinth.com/data/Wq5SjeWM/versions/pt5eo5SH/fancymenu_neoforge_3.11.2_MC_26.1.2.jar",
-                    "id": "pt5eo5SH",
+                    "url": "https://cdn.modrinth.com/data/Wq5SjeWM/versions/xLYtcidD/fancymenu_neoforge_3.9.9_MC_26.1.2.jar",
+                    "id": "xLYtcidD",
                     "parent_id": "Wq5SjeWM",
                     "hashes": {
-                        "sha512": "c6d544aa09b749fc556a503fd24ce0eaac0b6755ac1a3bf0b16e6105b64c310a8651800cd9284671ed193f851644327cd2323235e8396189387c0db88cc30efe",
-                        "sha1": "4046a5a297a1509e37e542f1a5a48f3b184efb8d"
+                        "sha512": "b2ee901a2031fe400055386c304b4eb50fa953ab20b1d0954806339863e10a70ee4052c3f03858d31691e5ab310b6c9bc89c00bb853e7cf4a7a0fbaabd6ca723",
+                        "sha1": "42700b0b18a9ebacad827ed492433324c3853ab2"
                     },
                     "required_dependencies": [
                         "CVT4pFB2",
                         "J81TRJWm"
                     ],
-                    "size": 37997362,
-                    "date_published": "2026-12-10T22:00:39.600467Z"
+                    "size": 26002331,
+                    "date_published": "2026-07-31T03:47:18.676513Z"
+                },
+                {
+                    "type": "curseforge",
+                    "file_name": "fancymenu_neoforge_3.9.9_MC_26.1.2.jar",
+                    "mc_versions": [
+                        "26.1.2"
+                    ],
+                    "loaders": [
+                        "neoforge"
+                    ],
+                    "release_type": "release",
+                    "url": "https://edge.forgecdn.net/files/8544/977/fancymenu_neoforge_3.9.9_MC_26.1.2.jar",
+                    "id": "8544977",
+                    "parent_id": "367706",
+                    "hashes": {
+                        "sha1": "42700b0b18a9ebacad827ed492433324c3853ab2",
+                        "md5": "6d1ff5783ce97ce6190c7ec14f9a535f"
+                    },
+                    "required_dependencies": [
+                        "410295",
+                        "938643"
+                    ],
+                    "size": 26002331,
+                    "date_published": "2026-07-31T03:47:26.860Z"
                 }
             ]
         },
@@ -1818,7 +1820,8 @@
             "pakku_links": [
                 "KY1T0wWdzWPes3i5",
                 "k5galVqB9FjrHzmC",
-                "lYNgz7bE3WtnABDE"
+                "lYNgz7bE3WtnABDE",
+                "1Qqtx2vctCNlq7Pz"
             ],
             "type": "MOD",
             "side": "CLIENT",
