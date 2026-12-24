@@ -25,9 +25,13 @@ jobs:
           path: |
             build/curseforge/*.zip
             build/modrinth/*.mrpack
+      - name: Get pack version
+        id: pack-version
+        run: echo "version=$(cat version.txt)" >> $GITHUB_OUTPUT
       - name: Release Draft
         uses: softprops/action-gh-release@v3
         with:
+          tag_name: ${{ steps.pack-version.outputs.version }}
           files: |
             build/curseforge/*.zip
             build/modrinth/*.mrpack
