@@ -36,3 +36,4 @@ jobs:
             build/curseforge/*.zip
             build/modrinth/*.mrpack
           draft: true
+          toekn: ${{ secrets.CUSTOM_GH_TOKEN }}
