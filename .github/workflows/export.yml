@@ -28,7 +28,7 @@ jobs:
       - name: Get pack version
         id: pack-version
         run: echo "version=$(cat version.txt)" >> $GITHUB_OUTPUT
-      - name: Release Draft
+      - name: Release draft
         uses: softprops/action-gh-release@v3
         with:
           tag_name: ${{ steps.pack-version.outputs.version }}
