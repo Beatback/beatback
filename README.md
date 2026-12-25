@@ -35,15 +35,19 @@ Phemethyst, spiriniar, Dom, Frog, crimew, eyecubed, emma, Tilles
 ### Special Thanks To
 
 * [LuckyMcDev](https://github.com/LuckyMcDev) - Creating [Foundry Engine](https://www.curseforge.com/minecraft/mc-mods/foundry-engine) and letting me beta-test it
-* [Entokito](https://www.curseforge.com/members/entokito) - Providing the base for the default shader ([E-LITE shaders](https://www.curseforge.com/minecraft/shaders/lite-shaders))
-* [desert sand feels warm at night](https://desertsand.bandcamp.com) - Providing the main menu background song ([Tomorrow, 2096 - 谁?](https://desertsand.bandcamp.com/track/--107))
+* [Entokito](https://www.curseforge.com/members/entokito) - Creating the base for the default shader ([E-LITE shaders](https://www.curseforge.com/minecraft/shaders/lite-shaders))
+* [desert sand feels warm at night](https://desertsand.bandcamp.com) - Creating the song used for main menu ([Tomorrow, 2096 - 谁?](https://desertsand.bandcamp.com/track/--107))
 * [Fcukers](https://fcukers.net) - Inspiring the modpack's name and first level
 * [RobTop Games](https://www.robtopgames.com) - Creating [Geometry Dash](https://store.steampowered.com/app/322170/Geometry_Dash), being the biggest inspiration
 * [Beat Games](https://www.beatsaber.com) - Creating [Beat Saber](https://store.steampowered.com/app/620980/Beat\_Saber), the second biggest inspiration
 * [hugetrust](https://www.curseforge.com/members/aminoglycoside148) - Porting [ModernMarkings](https://www.curseforge.com/minecraft/mc-mods/modernmarkings) to 26.1.2 in 3 days just for this pack
 * [TIGXR](https://www.curseforge.com/members/tigxr) - Fixing a bug in [Immersive Portals Continued](https://www.curseforge.com/minecraft/mc-mods/ipc) on short notice per request
-* [Valve Corporation](https://www.valvesoftware.com) - Providing the skybox/background (pixelated [SteamVR aurora sky](https://steamcommunity.com/sharedfiles/filedetails/?id=3033868267))
-* [FL Studio](https://www.image-line.com) - Providing the win sound effect (repurposed export sound)
+* [Valve Corporation](https://www.valvesoftware.com) - Creating the skybox/background repurposed for the pack (pixelated [SteamVR aurora sky](https://steamcommunity.com/sharedfiles/filedetails/?id=3033868267))
+* [FL Studio](https://www.image-line.com) - Creating the win sound effect (repurposed export sound)
 * [Just Enough Opinions Community](https://www.youtube.com/@JustEnoughOpinionsPodcast) - Believing in me
 * [Modpack Dev Knowledgebase Discord](https://discord.gg/xzhfA79BwE) - Being a useful resource
 * *You!* - Checking out this pack <3
+
+---
+
+**None of the songs used for levels inside of the pack are owned by its developers. All credits go to original authors.** If you want to have a level (or multiple) with your song removed, please contact us on [Discord](https://discord.gg/GJUKDKGVVp).
