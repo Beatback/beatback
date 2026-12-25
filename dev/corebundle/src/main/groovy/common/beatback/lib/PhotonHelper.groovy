@@ -36,7 +36,9 @@ class PhotonHelper implements BundleEntrypoint {
 
     static void setPhotonDirectory(Path path) {
         def photonRoot = FileIO.gameDir().resolve("ldlib2")
-        if (FileIO.exists(photonRoot)) FileIO.delete(photonRoot)
+        try {
+            FileIO.delete(photonRoot)
+        } catch (NoSuchFileException e) {}
 
         if (!FileIO.exists(path)) {
             FileIO.mkdirs(photonRoot)
