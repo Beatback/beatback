@@ -7,6 +7,7 @@ import de.luckymcdev.foundryengine.event.common.ClientEvents
 import de.luckymcdev.foundryengine.script.common.BundleEntrypoint
 import de.luckymcdev.foundryengine.util.common.FileIO
 
+import java.nio.file.FileSystemException
 import java.nio.file.Files
 import java.nio.file.NoSuchFileException
 import java.nio.file.Path
@@ -35,7 +36,7 @@ class PhotonHelper implements BundleEntrypoint {
 
     static void setPhotonDirectory(Path path) {
         def photonRoot = FileIO.gameDir().resolve("ldlib2")
-        FileIO.delete(photonRoot)
+        if (FileIO.exists(photonRoot)) FileIO.delete(photonRoot)
 
         if (!FileIO.exists(path)) {
             FileIO.mkdirs(photonRoot)
@@ -45,8 +46,8 @@ class PhotonHelper implements BundleEntrypoint {
         try {
             HelperFunctions.createSymlinkOrJunction(photonRoot, path)
             FXHelper.clearCache()
-        } catch (NoSuchFileException e) {
-            println("[Beatback/ERROR] Photon disabled due to a Windows-specific bug:")
+        } catch (FileSystemException e) {
+            println("[Beatback/ERROR] Photon disabled due to an unexpected symlink bug:")
             e.printStackTrace()
         }
     }
