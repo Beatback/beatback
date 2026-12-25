@@ -1,7 +1,14 @@
 name: export
-run-name: Exporting and publishing the modpack...
+run-name: Exporting the modpack...
 
-on: [workflow_dispatch]
+on: 
+  workflow_dispatch:
+    inputs:
+      draft:
+        type: boolean
+        description: "Create draft release"
+        required: false
+        default: false
 
 jobs:
   export:
@@ -29,6 +36,7 @@ jobs:
         id: pack-version
         run: echo "version=$(cat version.txt)" >> $GITHUB_OUTPUT
       - name: Release draft
+        if: github.event.inputs.draft == 'true'
         uses: softprops/action-gh-release@v3
         with:
           tag_name: ${{ steps.pack-version.outputs.version }}
