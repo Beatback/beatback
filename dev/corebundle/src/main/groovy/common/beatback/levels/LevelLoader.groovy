@@ -50,6 +50,10 @@ import net.minecraft.world.level.GameType
 import net.minecraft.world.level.block.Blocks
 import net.neoforged.neoforge.client.event.ScreenEvent
 import net.neoforged.neoforge.client.event.ToastAddEvent
+import nl.requios.effortlessbuilding.buildmode.BuildModeEnum
+import nl.requios.effortlessbuilding.buildmode.BuildModes
+import nl.requios.effortlessbuilding.modifier.ModifierSystem
+import nl.requios.effortlessbuilding.screen.RadialMenu
 import org.jspecify.annotations.Nullable
 import org.lwjgl.openal.AL10
 import org.lwjgl.openal.AL11
@@ -111,9 +115,8 @@ class LevelLoader implements BundleEntrypoint { // TODO: fix chunks not loaded b
         ClientEvents.loggedIn {
             if (currentlyOpenedInstance == null) return
 
-            // TODO: remove hunger from hud as well
             // CommandRegistry.startTestMap((ServerPlayer)it.entity) // TEST
-            startLevel() // TODO: add some delay?
+            startLevel()
         }
         BundleEvents.custom(ScreenEvent.Closing.class, {
             if (
@@ -294,6 +297,8 @@ class LevelLoader implements BundleEntrypoint { // TODO: fix chunks not loaded b
         player.inventory.selectedSlot = 0
         player.inventory.clearContent()
         player.connection.send(new ClientboundSetHeldSlotPacket(0))
+        BuildModes.CLIENT.setBuildMode(BuildModeEnum.DISABLED)
+//        ModifierSystem.CLIENT.clearModifiers()
         HelperFunctions.teleportToLevelDim(player)
         if (player.level().getBlockState(LevelCreator.ORIGIN_ARROW_POSITION).is(ModBlocks.FLOOR_MARKING_WHITE_ARROW))
             player.level().setBlock(LevelCreator.ORIGIN_ARROW_POSITION, Blocks.AIR.defaultBlockState(), 3)

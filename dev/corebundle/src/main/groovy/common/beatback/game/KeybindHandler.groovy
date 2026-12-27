@@ -25,7 +25,8 @@ class KeybindHandler implements BundleEntrypoint {
         "key.foundryengine.primary_waypoint",
         "key.foundryengine.remove_waypoint",
         "iris.keybind.shaderPackSelection",
-        "iris.keybind.wireframe"
+        "iris.keybind.wireframe",
+        "key.effortlessbuilding.open_modifiers_screen"
     ]
     final static LinkedHashMap<KeyMapping.Category, ArrayList<String>> ASSIGNED_KEYBIND_CATEGORIES = [
         (KeybindRegistry.PLAY_AND_BUILD_MODE_KEYBIND_CATEGORY): [
@@ -76,6 +77,7 @@ class KeybindHandler implements BundleEntrypoint {
         def mc = Minecraft.getInstance()
 
         mc.options.keyMappings = mc.options.keyMappings.findAll {
+            println(it.name)
             def toRemove = BLACKLISTED_KEYBINDS.contains(it.name)
 //                || getCategoryOfKey(it.name) == null
             if (!toRemove) return true

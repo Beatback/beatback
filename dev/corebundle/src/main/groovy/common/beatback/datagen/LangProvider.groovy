@@ -8,7 +8,7 @@ import net.minecraft.world.item.Item
 import net.minecraft.world.level.block.Block
 import net.neoforged.neoforge.common.data.LanguageProvider
 
-class LangProvider extends LanguageProvider {
+class LangProvider extends LanguageProvider { // TODO: fix ordering
     LangProvider(PackOutput output) {
         super(output, HelperFunctions.BUNDLE_ID, "en_us")
     }
@@ -26,6 +26,9 @@ class LangProvider extends LanguageProvider {
         this.add("key.right", "Strafe/Walk Right")
         this.add("key.foundryengine.editor", "Toggle Foundry Engine Editor")
         this.add("key.foundryengine.menu_bar", "Toggle Foundry Engine Menu Bar")
+
+        this.add("effortlessbuilding.action.open_modifier_settings", "§cModifier functionality has been disabled in Beatback§r")
+        this.add("key.effortlessbuilding.hud.desc", "")
 
         BuiltInRegistries.BLOCK.findAll {BuiltInRegistries.BLOCK.getKey(it).namespace == HelperFunctions.BUNDLE_ID}.forEach { Block it ->
             this.add(it, prettify(BuiltInRegistries.BLOCK.getKey(it).path))
